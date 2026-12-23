@@ -8,7 +8,7 @@ test("editorial review is off by default", async ({ page }) => {
   await expect(page.getByLabel("Editor token")).toHaveCount(0);
 });
 
-test.describe("with an editor token configured", () => {
+test.describe("with an editor token configured @configured", () => {
   test.use({ baseURL: CONFIGURED_URL });
 
   test("an editor signs in, compares, approves and gets a patch; the token stays out of the browser", async ({ page, request, context }, info) => {

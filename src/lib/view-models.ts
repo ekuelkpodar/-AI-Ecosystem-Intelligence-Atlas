@@ -1,5 +1,5 @@
 /** Server-side view-model builders that keep heavy data off the client. */
-import { repo } from "./data/repository";
+import { repo, type AtlasRepository } from "./data/repository";
 
 export interface ChainLayer {
   id: string; name: string; short: string; color: string; summary: string; why: string; analogy: string;
@@ -9,8 +9,8 @@ export interface ChainLayer {
   path: string | null;
 }
 
-export function chainLayers(): ChainLayer[] {
-  const r = repo();
+export async function chainLayers(): Promise<ChainLayer[]> {
+  const r = await repo();
   return r.layers().map((l) => ({
     id: l.id, name: l.name, short: l.short, color: l.color, summary: l.summary, why: l.why_it_matters, analogy: l.analogy,
     connects: l.connects_to, descriptions: l.descriptions,
@@ -24,12 +24,7 @@ export function chainLayers(): ChainLayer[] {
   }));
 }
 
-export function layerColor(layerId: string | null | undefined): string {
-  return repo().layers().find((l) => l.id === layerId)?.color ?? "#64748b";
-}
-
-export function entityLayer(classifications: string[]): string | null {
-  const r = repo();
+export function entityLayer(r: AtlasRepository, classifications: string[]): string | null {
   const d = classifications.find((c) => c.startsWith("O"));
   if (d) return r.domain(d)?.layer ?? null;
   const s = classifications.find((c) => c.startsWith("S"));

@@ -6,15 +6,15 @@ import { DepthText } from "@/components/depth";
 import { EntityGrid } from "@/components/entity-bits";
 import { BookmarkButton } from "@/components/bookmark";
 
-export function generateStaticParams() { return repo().subdomains().map((s) => ({ id: s.id })); }
+export async function generateStaticParams() { return (await repo()).subdomains().map((s) => ({ id: s.id })); }
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
-  const s = repo().subdomain((await params).id);
+  const s = (await repo()).subdomain((await params).id);
   return { title: s ? `${s.id} ${s.name}` : "Subdomain" };
 }
 
 export default async function SubdomainPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const r = repo();
+  const r = await repo();
   const s = r.subdomain(id);
   if (!s) notFound();
   const doms = r.domainsOf(s.id);

@@ -7,11 +7,11 @@ import { RelationList, SourceList } from "@/components/entity-bits";
 import { BookmarkButton } from "@/components/bookmark";
 import { entityLayer } from "@/lib/view-models";
 
-export function generateStaticParams() { return repo().entities({ limit: 200 }).items.map((e) => ({ slug: e.slug })); }
+export async function generateStaticParams() { return (await repo()).entities({ limit: 200 }).items.map((e) => ({ slug: e.slug })); }
 export const dynamicParams = true;
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
-  const e = repo().entity((await params).slug);
+  const e = (await repo()).entity((await params).slug);
   return { title: e?.display_name ?? "Entity" };
 }
 
@@ -19,14 +19,14 @@ const isOrg = (k: string) => k === "Organization" || k === "ResearchInstitution"
 
 export default async function EntityPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const r = repo();
+  const r = await repo();
   const e = r.entity(decodeURIComponent(slug));
   if (!e) notFound();
   const rel = r.relationsOf(e.id);
   const name = (id: string) => { const x = r.entity(id); return x ? { name: x.display_name, slug: x.slug } : undefined; };
   const srcIds = [...new Set([...e.source_ids, ...e.metrics.flatMap((m) => m.source_ids)])];
   const sources = srcIds.map((s) => r.source(s)!).filter(Boolean);
-  const layerId = entityLayer(e.classifications);
+  const layerId = entityLayer(r, e.classifications);
   const layer = r.layers().find((l) => l.id === layerId);
   const firstDomain = e.classifications.find((c) => c.startsWith("O"));
   const lessons = [...new Map(e.classifications.flatMap((c) => r.lessonsFor(c)).map((l) => [l.slug, l])).values()].slice(0, 4);

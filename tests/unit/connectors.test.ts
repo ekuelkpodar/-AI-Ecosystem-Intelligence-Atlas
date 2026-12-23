@@ -50,8 +50,8 @@ describe("connector safety", () => {
     await expect(CONNECTORS[id].fetchRaw("https://evil.example/")).rejects.toThrow("allowlist");
     expect(f).not.toHaveBeenCalled();
   });
-  it("tags every query with real taxonomy ids", () => {
-    const r = repo(); const ids = new Set([...r.domains(), ...r.subdomains()].map((x) => x.id));
+  it("tags every query with real taxonomy ids", async () => {
+    const r = await repo(); const ids = new Set([...r.domains(), ...r.subdomains()].map((x) => x.id));
     for (const c of Object.values(CONNECTORS)) for (const q of c.queries) for (const t of q.taxonomy) expect(ids, `${c.meta.id} ${t}`).toContain(t);
   });
   it("SEC EDGAR makes no request without contact details", async () => {

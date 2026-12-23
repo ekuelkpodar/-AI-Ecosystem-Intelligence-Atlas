@@ -19,7 +19,7 @@ function readJson(rel: string): unknown {
 }
 
 /** Dated editorial releases + observed ingestion runs. Never fabricated: only what is recorded on disk. */
-export function updatesFeed(): UpdateItem[] {
+export async function updatesFeed(): Promise<UpdateItem[]> {
   const log = z.array(ChangelogEntry).safeParse(readJson("data/seed/updates/changelog.json"));
   const runs = z.array(IngestionRun).safeParse(readJson("data/ingested/runs.json"));
   const items: UpdateItem[] = [];
@@ -32,7 +32,7 @@ export function updatesFeed(): UpdateItem[] {
         detail: `${r.records} records staged, ${r.rejected} rejected. ${r.message}`,
         status: r.status === "failed" ? "failed" : r.mode,
       });
-  const { titles, current } = currentLinkChecks();
+  const { titles, current } = await currentLinkChecks();
   if (current.length) {
     const n = summarize(Object.fromEntries(current));
     items.push({
@@ -48,8 +48,8 @@ export function updatesFeed(): UpdateItem[] {
 }
 
 /** Results that still apply: a check is dropped once its source is removed or its address changes. */
-export function currentLinkChecks() {
-  const sources = new Map(repo().sources().map((s) => [s.id, s]));
+export async function currentLinkChecks() {
+  const sources = new Map((await repo()).sources().map((s) => [s.id, s]));
   const current = Object.entries(linkChecks()).filter(([id, c]) => sources.get(id)?.uri === c.uri);
   return { titles: new Map([...sources].map(([id, s]) => [id, s.title])), current };
 }

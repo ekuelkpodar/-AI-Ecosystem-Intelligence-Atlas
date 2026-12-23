@@ -6,17 +6,17 @@ import { connectorStatuses, stagedForModule } from "@/lib/updates";
 import { Breadcrumbs, PageHeader, Section } from "@/components/ui";
 import { EntityGrid } from "@/components/entity-bits";
 
-export function generateStaticParams() { return repo().modules().map((m) => ({ id: m.id })); }
+export async function generateStaticParams() { return (await repo()).modules().map((m) => ({ id: m.id })); }
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const m = repo().modules().find((x) => x.id === id);
+  const m = (await repo()).modules().find((x) => x.id === id);
   return { title: m ? `${m.id} ${m.name}` : "Module" };
 }
 
 export default async function ModulePage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const r = repo();
-  const m = moduleCoverage().find((x) => x.id === id.toUpperCase());
+  const r = await repo();
+  const m = (await moduleCoverage()).find((x) => x.id === id.toUpperCase());
   if (!m) notFound();
   const ents = m.entity_ids.map((e) => r.entity(e)!).filter(Boolean);
   const tl = r.timeline().filter((t) => t.entity_ids.some((e) => m.entity_ids.includes(e)));

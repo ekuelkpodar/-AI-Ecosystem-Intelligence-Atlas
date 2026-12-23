@@ -33,8 +33,12 @@ interface Doc {
 
 export interface SearchIndex {
   query(q: string, opts?: { type?: string; domain?: string; limit?: number }): SearchHit[];
+  documents(): SearchDocument[];
+  hit(type: SearchType, id: string): SearchHit | undefined;
   size: number;
 }
+
+export interface SearchDocument { type: SearchType; id: string; text: string }
 
 export const normalize = (s: string) => s.toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9+#./\s-]/g, " ").replace(/\s+/g, " ").trim();
 
@@ -69,6 +73,11 @@ export function buildSearchIndex(ds: Pick<RawDataset, "layers" | "domains" | "su
 
   return {
     size: docs.length,
+    documents: () => docs.map((d) => ({ type: d.type, id: d.id, text: `${[...new Set(d.rawNames)].join(", ")}. ${d.rawBody}` })),
+    hit(type, id) {
+      const d = docs.find((x) => x.type === type && x.id === id);
+      return d && { type: d.type, id: d.id, title: d.title, subtitle: d.subtitle, href: d.href, snippet: snippet(d.rawBody, []), taxonomy: d.taxonomy, score: 0 };
+    },
     query(q, opts = {}) {
       const nq = normalize(q).slice(0, 200);
       if (!nq) return [];

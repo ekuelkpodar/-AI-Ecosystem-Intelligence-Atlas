@@ -2,10 +2,10 @@ import type { NextRequest } from "next/server";
 import { fail, ok, param } from "@/lib/api";
 import { repo } from "@/lib/data/repository";
 
-export function GET(req: NextRequest) {
+export async function GET(req: NextRequest) {
   const ids = (param(req, "ids", 400) ?? "").split(",").map((s) => s.trim()).filter(Boolean);
   if (ids.length < 2 || ids.length > 4) return fail(400, "invalid_parameter", "ids must list 2–4 comparison profile ids");
-  const all = repo().compare();
+  const all = (await repo()).compare();
   const items = ids.map((id) => all.find((c) => c.id === id || c.entity_id === id));
   const missing = ids.filter((_, i) => !items[i]);
   if (missing.length) return fail(404, "not_found", "Unknown comparison ids", { missing });

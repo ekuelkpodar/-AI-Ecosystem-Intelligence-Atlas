@@ -7,10 +7,10 @@ import { allEntities } from "@/lib/directory";
 
 export const metadata = { title: "Sources & methodology" };
 
-export default function SourcesPage() {
-  const r = repo();
+export default async function SourcesPage() {
+  const r = await repo();
   const sources = [...r.sources()].sort((a, b) => a.publisher.localeCompare(b.publisher));
-  const ck = Object.fromEntries(currentLinkChecks().current);
+  const ck = Object.fromEntries((await currentLinkChecks()).current);
   const ents = r.entities({ limit: 200 });
   const allAssertions = r.assertions();
   const ev = (list: { evidence_status: string }[]) => list.reduce<Record<string, number>>((m, x) => ((m[x.evidence_status] = (m[x.evidence_status] ?? 0) + 1), m), {});
@@ -21,7 +21,7 @@ export default function SourcesPage() {
       <Section title="Data status">
         <div className="grid gap-3 md:grid-cols-3 text-sm">
           <div className="card p-4"><div className="font-semibold text-navy">Mode</div><p>Seeded editorial draft · schema {v.schema} · data {v.data}. Works fully offline. Nothing is live-monitored.</p></div>
-          <div className="card p-4"><div className="font-semibold text-navy">Entities ({ents.total})</div><p>{Object.entries(ev(allEntities())).map(([k, n]) => `${k.replace("_", " ")}: ${n}`).join(" · ")}</p></div>
+          <div className="card p-4"><div className="font-semibold text-navy">Entities ({ents.total})</div><p>{Object.entries(ev((await allEntities()))).map(([k, n]) => `${k.replace("_", " ")}: ${n}`).join(" · ")}</p></div>
           <div className="card p-4"><div className="font-semibold text-navy">Relationships ({allAssertions.length})</div><p>{Object.entries(ev(allAssertions)).map(([k, n]) => `${k.replace("_", " ")}: ${n}`).join(" · ")}</p></div>
         </div>
       </Section>
@@ -48,7 +48,7 @@ export default function SourcesPage() {
         </div>
       </Section>
       <Section title="Update log">
-        <ul className="space-y-1 text-sm">{updatesFeed().map((u, i) => <li key={i}><span className="font-mono text-muted">{u.date.slice(0, 10)}</span> <span className="chip bg-paper-2">{u.status}</span> <strong>{u.title}</strong> — {u.detail}</li>)}</ul>
+        <ul className="space-y-1 text-sm">{(await updatesFeed()).map((u, i) => <li key={i}><span className="font-mono text-muted">{u.date.slice(0, 10)}</span> <span className="chip bg-paper-2">{u.status}</span> <strong>{u.title}</strong> — {u.detail}</li>)}</ul>
       </Section>
       <Section title={`Source registry (${sources.length})`} aside={<span className="text-sm"><a className="link" href="/api/v1/export?format=json">Export JSON</a> · <a className="link" href="/api/v1/export?format=csv&kind=entities">CSV</a> · <a className="link" href="/api/v1/export?format=jsonld">JSON-LD</a></span>}>
         <div className="overflow-x-auto rounded-xl border border-paper-3 bg-white">

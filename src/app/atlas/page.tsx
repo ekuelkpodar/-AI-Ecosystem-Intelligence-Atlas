@@ -5,8 +5,8 @@ import { PageHeader } from "@/components/ui";
 
 export const metadata = { title: "Ecosystem atlas" };
 
-export default function AtlasPage() {
-  const layers = chainLayers();
+export default async function AtlasPage() {
+  const layers = await chainLayers();
   return (
     <div>
       <PageHeader eyebrow="Ecosystem atlas" title="8 layers · 40 domains · 50 subdomains"

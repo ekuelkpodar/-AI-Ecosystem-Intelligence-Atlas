@@ -5,8 +5,8 @@ import { LessonStatusDot } from "@/components/learn/lesson-progress";
 import { ResumeLearning } from "@/components/learn/resume";
 
 export const metadata = { title: "Learn" };
-export default function LearnPage() {
-  const r = repo();
+export default async function LearnPage() {
+  const r = await repo();
   const paths = r.paths();
   const journeys = paths.filter((p) => p.journey).sort((a, b) => (a.journey! < b.journey! ? -1 : 1));
   const layerPaths = paths.filter((p) => p.layer).sort((a, b) => (a.layer! < b.layer! ? -1 : 1));

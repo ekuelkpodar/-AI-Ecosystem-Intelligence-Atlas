@@ -1,13 +1,14 @@
 /**
- * Repository interface + offline fixture implementation.
+ * Repository interface and its snapshot implementation.
  *
- * The UI and API depend only on `AtlasRepository`. The MVP implementation
- * (`FixtureRepository`) indexes version-controlled seed files in memory.
- * A PostgreSQL (source of truth) or Neo4j (derived graph projection) adapter
- * can implement the same interface without a UI rewrite. See docs/ARCHITECTURE.md.
+ * `await repo()` returns an immutable snapshot of the whole dataset; reads on it are synchronous. The snapshot
+ * comes from the seed files by default, or from Postgres when DATABASE_URL is set. Both sources feed the same
+ * indexes, so pages, search and graph queries behave identically. See docs/ARCHITECTURE.md for why.
  */
 import { loadRawDataset, type RawDataset } from "./load";
-import { buildSearchIndex, type SearchHit, type SearchIndex } from "../search";
+import { datasetHash, loadDatasetFromPostgres, storedHash } from "../db/dataset";
+import { databaseEnabled, pool } from "../db/pool";
+import { buildSearchIndex, type SearchDocument, type SearchHit, type SearchIndex, type SearchType } from "../search";
 import type {
   Assertion, CompareProfile, Domain, Entity, GlossaryTerm, IntelligenceModule, Layer, LearningPath,
   Lesson, QuizItem, Region, Source, Subdomain, SupplyChain, TimelineEvent,
@@ -51,6 +52,10 @@ export interface AtlasRepository {
   assertions(): Assertion[];
   neighborhood(entityId: string | null, depth: number, limit: number): Neighborhood;
   search(q: string, opts?: { type?: string; domain?: string; limit?: number }): SearchHit[];
+  /** Every searchable record as plain text, for embedding. */
+  searchDocuments(): SearchDocument[];
+  /** Look up one searchable record, e.g. for a vector match. */
+  searchHit(type: SearchType, id: string): SearchHit | undefined;
   sources(): Source[];
   source(id: string): Source | undefined;
   citationsOf(sourceId: string): { entities: Entity[]; assertions: Assertion[] };
@@ -72,7 +77,7 @@ export interface AtlasRepository {
 
 const LAYER_ORDER = ["L1", "L2", "L3", "L4", "L5", "L6", "L7", "L8"];
 
-class FixtureRepository implements AtlasRepository {
+class SnapshotRepository implements AtlasRepository {
   private ds: RawDataset;
   private entityById = new Map<string, Entity>();
   private entityBySlug = new Map<string, Entity>();
@@ -83,7 +88,7 @@ class FixtureRepository implements AtlasRepository {
   private index: SearchIndex;
   private dataVersion: string;
 
-  constructor(ds: RawDataset) {
+  constructor(ds: RawDataset, hash = datasetHash(ds)) {
     this.ds = ds;
     ds.domains.sort((a, b) => a.id.localeCompare(b.id));
     ds.subdomains.sort((a, b) => a.id.localeCompare(b.id));
@@ -103,8 +108,7 @@ class FixtureRepository implements AtlasRepository {
       for (const s of m.subdomains) (this.subDomains.get(s) ?? this.subDomains.set(s, []).get(s)!).push(m.domain);
     }
     this.index = buildSearchIndex(ds);
-    // Data version: content hash-ish signature from counts; real deployments stamp a release id.
-    this.dataVersion = `seed-${ds.entities.length}e-${ds.assertions.length}a-${ds.lessons.length}l`;
+    this.dataVersion = `seed-${ds.entities.length}e-${ds.assertions.length}a-${ds.lessons.length}l-${hash.slice(0, 8)}`;
   }
 
   version() { return { schema: SCHEMA_VERSION, data: this.dataVersion }; }
@@ -225,6 +229,8 @@ class FixtureRepository implements AtlasRepository {
   search(q: string, opts: { type?: string; domain?: string; limit?: number } = {}) {
     return this.index.query(q, opts);
   }
+  searchDocuments() { return this.index.documents(); }
+  searchHit(type: SearchType, id: string) { return this.index.hit(type, id); }
   sources() { return this.ds.sources; }
   source(id: string) { return this.ds.sources.find((s) => s.id === id); }
   citationsOf(sourceId: string) {
@@ -252,20 +258,44 @@ class FixtureRepository implements AtlasRepository {
   issues() { return this.ds.issues; }
 }
 
-let singleton: AtlasRepository | null = null;
-let builtAt = 0;
+interface Loaded { repo: AtlasRepository; hash: string; checkedAt: number }
+let files: Loaded | null = null;
+let db: Loaded | null = null;
+let refreshing: Promise<Loaded> | null = null;
+const DB_CHECK_MS = 15_000;
 
-/** Process-wide cached repository. Seed data is immutable at runtime (rebuilt every 5 s in dev for live editing). */
-export function repo(): AtlasRepository {
-  const stale = process.env.NODE_ENV === "development" && Date.now() - builtAt > 5000;
-  if (!singleton || stale) {
-    singleton = new FixtureRepository(loadRawDataset());
-    builtAt = Date.now();
-  }
-  return singleton;
+/** The current dataset snapshot. Take one per request or render and use it throughout, so every read agrees. */
+export async function repo(): Promise<AtlasRepository> {
+  return databaseEnabled() ? (await fromPostgres()).repo : fromFiles().repo;
 }
 
-/** For tests: build a repository from an explicit dataset. */
-export function createRepository(ds: RawDataset): AtlasRepository {
-  return new FixtureRepository(ds);
+/** Seed files do not change at runtime (rebuilt every 5 s in dev for live editing). */
+function fromFiles(): Loaded {
+  if (!files || (process.env.NODE_ENV === "development" && Date.now() - files.checkedAt > 5000))
+    files = { repo: createRepository(loadRawDataset()), hash: "", checkedAt: Date.now() };
+  return files;
+}
+
+/** Re-reads the database only when its content hash changes. An outage keeps the last good snapshot. */
+async function fromPostgres(): Promise<Loaded> {
+  if (db && Date.now() - db.checkedAt < DB_CHECK_MS) return db;
+  refreshing ??= (async () => {
+    try {
+      if (!db || (await storedHash(pool())) !== db.hash) {
+        const { ds, hash } = await loadDatasetFromPostgres(pool());
+        db = { repo: createRepository(ds, hash), hash, checkedAt: Date.now() };
+      }
+    } catch (e) {
+      if (!db) throw e; // never fall back to seed files silently: the operator asked for the database
+      console.error("dataset refresh failed, serving the previous snapshot:", (e as Error).message);
+    }
+    db.checkedAt = Date.now();
+    return db;
+  })().finally(() => { refreshing = null; });
+  return refreshing;
+}
+
+/** Build a repository from an explicit dataset. */
+export function createRepository(ds: RawDataset, hash?: string): AtlasRepository {
+  return new SnapshotRepository(ds, hash);
 }

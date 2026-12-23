@@ -3,20 +3,39 @@
 ## Overview
 
 ```
-taxonomy/*.yaml ─┐
-data/seed/**     ├─► loadRawDataset() ─► validateDataset() ─► FixtureRepository ─► pages (RSC) + /api/v1
-data/ingested/** ┘        (Zod)            (integrity rules)     (in-memory indexes)     └─► client components
+taxonomy/*.yaml ─┬─► loadRawDataset() ─► validateDataset() ─┬───────────────► snapshot ─► await repo() ─► pages (RSC) + /api/v1
+data/seed/**     ┘        (Zod)            (integrity rules)  │  (default)      (in-memory indexes)       └─► client components
+                                                              └─► Postgres ─► loadDatasetFromPostgres() ─► snapshot  (only with DATABASE_URL)
 ```
 
 - **Framework:** Next.js 16 App Router, React 19, TypeScript, Tailwind v4. Server components read through the repository; interactive visuals are client components loaded lazily (`next/dynamic`, dynamic `import()` for Cytoscape and MapLibre).
-- **Data contract:** `src/lib/schema.ts` (Zod, `SCHEMA_VERSION 1.0.0`) defines every record type: layers, domains, subdomains, mappings, modules, entities, assertions, sources, metrics, lessons, paths, quizzes, glossary, timeline, regions, compare profiles and supply chain.
-- **Repository interface:** `AtlasRepository` (`src/lib/data/repository.ts`) is the only way pages and routes read data. `FixtureRepository` builds in-memory indexes (by id, slug, alias, adjacency) from the validated dataset. The singleton rebuilds every 5 s in development and is built once in production. A Postgres/pgvector or Neo4j adapter can implement the same interface without UI changes.
+- **Data contract:** `src/lib/schema.ts` (Zod, `SCHEMA_VERSION 1.1.0`) defines every record type: layers, domains, subdomains, mappings, modules, entities, assertions, sources, metrics, lessons, paths, quizzes, glossary, timeline, regions, compare profiles and supply chain.
+- **Repository interface:** `AtlasRepository` (`src/lib/data/repository.ts`) is the only way pages and routes read data. `await repo()` returns an immutable snapshot with in-memory indexes (by id, slug, alias, adjacency). See [Data access and Postgres](#data-access-and-postgres).
 - **Graph queries** are bounded: depth ≤ 3, ≤ 150 nodes, and typed predicates only. User input is never interpolated into queries.
-- **Search** (`src/lib/search.ts`): an in-process lexical index. Matches score exact > prefix > token, with alias awareness (HBM → High Bandwidth Memory, GPS → GNSS receiver) and a type boost. Queries are capped at 200 chars and 12 terms.
+- **Search** (`src/lib/search.ts`): an in-process lexical index. Matches score exact > prefix > token, with alias awareness (HBM → High Bandwidth Memory, GPS → GNSS receiver) and a type boost. Queries are capped at 200 chars and 12 terms. `src/lib/search-service.ts` adds optional semantic search on top; see below.
 - **Simulations** (`src/lib/sim/*`): pure, deterministic functions validated with Zod. They are shared by the UI and `POST /api/v1/labs/{id}/run`, so the page and the API compute identical numbers. The supply sim uses a seeded RNG (mulberry32).
-- **Connectors** (`src/lib/connectors/*`): `Connector` interface (meta, fetchRaw, parse) and `fetchWithRetry` (timeout, backoff). OpenAlex is implemented with an editorially fixed query allowlist. Runs are executed manually via `npm run ingest`, and each run is appended to `data/ingested/runs.json`, including failures. Ingested records are staged as unreviewed; they are never merged into the catalog automatically.
-- **Editorial workflow:** `POST /api/v1/editorial/proposals` is enabled only when `AEIA_EDITOR_TOKEN` is set. It compares the token with `timingSafeEqual`, appends to `data/editorial/proposals.jsonl` and audits every attempt in `audit.log.jsonl`. Proposals stay `pending_review`; nothing is published automatically.
+- **Connectors** (`src/lib/connectors/*`): `Connector` interface (meta, fetchRaw, parse) and `fetchWithRetry` (timeout, backoff). OpenAlex, arXiv, Hugging Face Hub and SEC EDGAR each have an editorially fixed query allowlist. Runs are executed manually via `npm run ingest -- <connector>`, and each run is appended to `data/ingested/runs.json`, including failures. Ingested records are staged as unreviewed; they are never merged into the catalog automatically.
+- **Editorial workflow:** enabled only when `AEIA_EDITOR_TOKEN` is set. API clients submit proposals with the token; reviewers sign in at `/editorial`, compare each change with the current record, and approve or reject it with a reason. Approval applies the change to an in-memory copy of the seed files, validates the whole dataset, and stores a git patch that a person applies and merges. The app never edits seed files. `EditorialStore` (`src/lib/editorial/store.ts`) keeps proposals, decisions and the audit log in `data/editorial/*.jsonl`, or in Postgres when `DATABASE_URL` is set.
 - **Guest state:** progress, quiz attempts, flashcards, bookmarks, notes and depth mode live in localStorage (`aeia:v1:guest`) through `GuestStateProvider`. No server accounts.
+
+## Data access and Postgres
+
+**The problem.** `AtlasRepository` was synchronous and used in about 60 places. A database is asynchronous.
+
+**The decision.** Obtaining a repository is asynchronous (`const r = await repo()`); reading from it is not. `repo()` returns a snapshot of the whole dataset, loaded from the seed files or from Postgres, and both feed the same indexes.
+
+**Why not make every method asynchronous and run a query each time?**
+- The catalog is small (under 1,000 records) and changes only when an editor merges and imports it. Pages make dozens of small lookups per render, each of which would become a round trip.
+- A snapshot is consistent: one page never mixes two versions of the data.
+- One set of indexes, graph and search code serves both sources, so they cannot drift apart. The same contract tests (`tests/contract/`) run against both.
+
+**The cost.** Each server holds the catalog in memory. This stops being the right design at roughly tens of thousands of records; graph and entity queries should then move into SQL behind the same interface.
+
+**Refresh.** With Postgres, a server compares the stored content hash at most every 15 s and reloads when it changes. Prerendered pages are rebuilt at most every 5 minutes. If the database becomes unreachable, the last snapshot keeps serving. If it is unreachable at startup, requests fail: the app does not silently fall back to seed files.
+
+**Import.** `npm run db:setup` applies `db/migrations/*.sql` once each and imports the seed files in one transaction. Seed files stay the source of truth; repeating an import changes nothing. All statements use bound parameters.
+
+**Semantic search.** `EmbeddingProvider` (`src/lib/embeddings/provider.ts`) turns text into vectors. The one implementation calls any server with an OpenAI-style `/embeddings` endpoint. `npm run db:embed` stores vectors in pgvector, and queries combine lexical and vector rankings by reciprocal rank fusion, keeping exact name matches first. Without a provider, a database or an index, or if the provider fails, search is lexical, and the page and the API's `mode` and `note` fields say so. The `⌘K` palette always uses lexical search, so typing never waits for a model.
 
 ## Routes
 
@@ -66,6 +85,5 @@ These are set in `next.config.ts`:
 
 ## Scaling path
 
-1. Swap `FixtureRepository` for a Postgres adapter: entities and assertions as tables, pgvector for semantic search, a materialized adjacency table.
-2. Add an auth provider and implement `/api/v1/me/progress` to merge guest state.
-3. Schedule connector runs in a worker with per-source licences, and route results into the editorial queue.
+1. Move graph and entity queries into SQL if the catalog outgrows an in-memory snapshot.
+2. Schedule connector runs in a worker with per-source licences, and route results into the editorial queue.

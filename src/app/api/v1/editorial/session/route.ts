@@ -18,14 +18,14 @@ export async function POST(req: NextRequest) {
   if (!p.success) return fail(422, "invalid_sign_in", "Enter the editor token and your name.");
   if (!tokenMatches(p.data.token)) { await auditRefusal({ action: "sign_in" }); return fail(403, "forbidden", "That token is not valid."); }
   await editorialStore().audit({ action: "sign_in", allowed: true, reviewer: p.data.reviewer });
-  const res = ok({ reviewer: p.data.reviewer }, { cache: "none" });
+  const res = await ok({ reviewer: p.data.reviewer }, { cache: "none" });
   res.cookies.set(sessionCookie(req, issueSession(p.data.reviewer).value, SESSION_SECONDS));
   return res;
 }
 
 export async function DELETE(req: NextRequest) {
   if (!authorizeEditor(req, { write: true })) return fail(403, "forbidden", "No editor session.");
-  const res = ok({ signed_out: true }, { cache: "none" });
+  const res = await ok({ signed_out: true }, { cache: "none" });
   res.cookies.set(sessionCookie(req, "", 0));
   return res;
 }

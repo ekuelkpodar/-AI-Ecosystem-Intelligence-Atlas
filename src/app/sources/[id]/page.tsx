@@ -6,16 +6,16 @@ import { currentLinkChecks } from "@/lib/updates";
 import { Breadcrumbs, EvidenceBadge, PageHeader, Section } from "@/components/ui";
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
-  return { title: repo().source(`src:${(await params).id}`)?.title ?? "Source" };
+  return { title: (await repo()).source(`src:${(await params).id}`)?.title ?? "Source" };
 }
 
 export default async function SourcePage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const r = repo();
+  const r = await repo();
   const s = r.source(`src:${decodeURIComponent(id)}`);
   if (!s) notFound();
   const c = r.citationsOf(s.id);
-  const check = currentLinkChecks().current.find(([k]) => k === s.id)?.[1];
+  const check = (await currentLinkChecks()).current.find(([k]) => k === s.id)?.[1];
   const lessons = r.lessons().filter((l) => l.source_ids.includes(s.id));
   const timeline = r.timeline().filter((t) => t.source_ids.includes(s.id));
   const name = (eid: string) => r.entity(eid);

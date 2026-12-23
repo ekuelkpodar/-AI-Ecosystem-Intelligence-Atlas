@@ -4,7 +4,7 @@ import { repo } from "@/lib/data/repository";
 
 export async function GET(_req: NextRequest, ctx: { params: Promise<{ id: string }> }) {
   const { id } = await ctx.params;
-  const r = repo();
+  const r = await repo();
   const e = r.entity(decodeURIComponent(id));
   if (!e) return fail(404, "not_found", `Entity ${id} not found`);
   const rel = r.relationsOf(e.id);

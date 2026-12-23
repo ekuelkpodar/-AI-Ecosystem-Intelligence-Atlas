@@ -4,7 +4,7 @@ import { repo } from "@/lib/data/repository";
 
 export async function GET(_req: NextRequest, ctx: { params: Promise<{ id: string }> }) {
   const { id } = await ctx.params;
-  const r = repo();
+  const r = await repo();
   const sid = decodeURIComponent(id);
   const s = r.source(sid.startsWith("src:") ? sid : `src:${sid}`);
   if (!s) return fail(404, "not_found", `Source ${id} not found`);

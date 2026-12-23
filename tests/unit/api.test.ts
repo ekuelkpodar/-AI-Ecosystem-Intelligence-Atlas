@@ -17,10 +17,10 @@ describe("API contracts", () => {
     expect(d.counts).toEqual({ layers: 8, domains: 40, subdomains: 50 });
   });
   it("rejects invalid graph parameters with a stable error model", async () => {
-    const res = neighborhood(req("/api/v1/graph/neighborhood?depth=50"));
+    const res = await neighborhood(req("/api/v1/graph/neighborhood?depth=50"));
     expect(res.status).toBe(400);
     expect((await res.json()).error.code).toBe("invalid_parameter");
-    expect(neighborhood(req("/api/v1/graph/neighborhood?limit=100000")).status).toBe(400);
+    expect((await neighborhood(req("/api/v1/graph/neighborhood?limit=100000"))).status).toBe(400);
   });
   it("grades a quiz and validates input", async () => {
     const bad = await grade(req("/api/v1/quiz/grade", { method: "POST", body: "not json" }));

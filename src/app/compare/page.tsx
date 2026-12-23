@@ -4,8 +4,8 @@ import { CompareWorkspace } from "@/components/compare/compare-workspace";
 import { PageHeader } from "@/components/ui";
 
 export const metadata = { title: "Compare" };
-export default function ComparePage() {
-  const r = repo();
+export default async function ComparePage() {
+  const r = await repo();
   const profiles = r.compare();
   const entitySlugs = Object.fromEntries(profiles.filter((p) => p.entity_id).map((p) => [p.entity_id!, r.entity(p.entity_id!)?.slug ?? ""]));
   return (

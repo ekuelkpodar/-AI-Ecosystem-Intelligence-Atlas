@@ -8,17 +8,17 @@ import { publicQuiz } from "@/lib/public-quiz";
 import { DiagramSlot } from "@/components/diagrams/registry";
 import { BookmarkButton } from "@/components/bookmark";
 
-export function generateStaticParams() {
-  const r = repo();
+export async function generateStaticParams() {
+  const r = await repo();
   return [...r.lessons().map((l) => ({ pathSlug: "lesson", lessonSlug: l.slug })), ...r.paths().flatMap((p) => p.lesson_slugs.map((s) => ({ pathSlug: p.slug, lessonSlug: s })))];
 }
 export async function generateMetadata({ params }: { params: Promise<{ lessonSlug: string }> }) {
-  return { title: repo().lesson((await params).lessonSlug)?.title ?? "Lesson" };
+  return { title: (await repo()).lesson((await params).lessonSlug)?.title ?? "Lesson" };
 }
 
 export default async function LessonPage({ params }: { params: Promise<{ pathSlug: string; lessonSlug: string }> }) {
   const { pathSlug, lessonSlug } = await params;
-  const r = repo();
+  const r = await repo();
   const l = r.lesson(lessonSlug);
   if (!l) notFound();
   const path = pathSlug === "lesson" ? undefined : r.path(pathSlug);

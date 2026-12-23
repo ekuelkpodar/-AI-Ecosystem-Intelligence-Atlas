@@ -17,15 +17,15 @@ describe("link outcomes", () => {
 });
 
 describe("recorded results", () => {
-  it("are valid and cover registered sources", () => {
+  it("are valid and cover registered sources", async () => {
     const checks = LinkCheckFile.parse(linkChecks());
-    const ids = new Set(repo().sources().map((s) => s.id));
+    const ids = new Set((await repo()).sources().map((s) => s.id));
     expect(Object.keys(checks).length).toBeGreaterThan(100);
     for (const id of Object.keys(checks)) expect(ids, id).toContain(id);
   });
-  it("appear in the update log, with one line per broken link", () => {
-    const n = summarize(Object.fromEntries(currentLinkChecks().current));
-    const lines = updatesFeed().filter((u) => u.kind === "link_check");
+  it("appear in the update log, with one line per broken link", async () => {
+    const n = summarize(Object.fromEntries((await currentLinkChecks()).current));
+    const lines = (await updatesFeed()).filter((u) => u.kind === "link_check");
     expect(lines).toHaveLength(1 + n.dead + n.inconclusive);
     expect(lines.some((l) => l.detail.includes("not evidence"))).toBe(true);
   });

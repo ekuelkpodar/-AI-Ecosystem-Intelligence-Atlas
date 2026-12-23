@@ -3,8 +3,8 @@ import { repo } from "@/lib/data/repository";
 import { Breadcrumbs, PageHeader } from "@/components/ui";
 
 export const metadata = { title: "Glossary" };
-export default function GlossaryPage() {
-  const g = repo().glossary();
+export default async function GlossaryPage() {
+  const g = (await repo()).glossary();
   const letters = [...new Set(g.map((t) => t.term[0].toUpperCase()))];
   return (
     <div>

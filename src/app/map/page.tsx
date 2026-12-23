@@ -4,8 +4,8 @@ import { RegionMap } from "@/components/map/region-map";
 import { PageHeader } from "@/components/ui";
 
 export const metadata = { title: "Global map" };
-export default function MapPage() {
-  const r = repo();
+export default async function MapPage() {
+  const r = await repo();
   const regions = r.regions();
   const ids = new Set(regions.flatMap((x) => x.roles.flatMap((y) => y.example_entity_ids)));
   const entities = Object.fromEntries([...ids].map((id) => r.entity(id)).filter(Boolean).map((e) => [e!.id, { slug: e!.slug, name: e!.display_name }]));

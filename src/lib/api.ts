@@ -5,11 +5,11 @@ import { repo } from "./data/repository";
 
 export interface ApiError { error: { code: string; message: string; details?: unknown } }
 
-export function ok<T>(data: T, init: { cache?: "static" | "short" | "none"; status?: number } = {}) {
+export async function ok<T>(data: T, init: { cache?: "static" | "short" | "none"; status?: number } = {}) {
   const cache = init.cache ?? "short";
   const headers: Record<string, string> = {
     "Cache-Control": cache === "static" ? "public, max-age=300, stale-while-revalidate=3600" : cache === "short" ? "public, max-age=30" : "no-store",
-    "X-AEIA-Data-Version": repo().version().data,
+    "X-AEIA-Data-Version": (await repo()).version().data,
     "X-AEIA-Data-Mode": "seed",
   };
   return NextResponse.json(data, { status: init.status ?? 200, headers });

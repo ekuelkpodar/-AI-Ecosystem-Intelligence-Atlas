@@ -3,8 +3,8 @@ import { PageHeader } from "@/components/ui";
 import { Workspace } from "@/components/workspace";
 
 export const metadata = { title: "My workspace" };
-export default function WorkspacePage() {
-  const titles = Object.fromEntries(repo().lessons().map((l) => [l.slug, l.title]));
+export default async function WorkspacePage() {
+  const titles = Object.fromEntries((await repo()).lessons().map((l) => [l.slug, l.title]));
   return (
     <div>
       <PageHeader eyebrow="Research workspace" title="Bookmarks, notes, saved views and progress" lead="Personal and private by default: stored in this browser only. Export or delete it any time." />

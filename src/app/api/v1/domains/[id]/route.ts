@@ -4,7 +4,7 @@ import { repo } from "@/lib/data/repository";
 
 export async function GET(_req: NextRequest, ctx: { params: Promise<{ id: string }> }) {
   const { id } = await ctx.params;
-  const r = repo();
+  const r = await repo();
   const d = r.domain(id);
   if (!d) return fail(404, "not_found", `Domain ${id} not found (valid: O01–O40)`);
   return ok({

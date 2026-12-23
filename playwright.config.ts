@@ -10,6 +10,9 @@ export const E2E_EDITOR_TOKEN = "e2e-only-editor-token"; // not a secret: exists
 /** For machines that already have a Chromium other than the one this Playwright version downloads. */
 const launchOptions = process.env.PLAYWRIGHT_CHROMIUM_PATH ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_PATH } : {};
 
+/** Set E2E_DATABASE_URL to a database prepared with `npm run db:setup` to run the second server on Postgres. */
+const database: Record<string, string> = process.env.E2E_DATABASE_URL ? { DATABASE_URL: process.env.E2E_DATABASE_URL } : {};
+
 const server = (port: number, env: Record<string, string>) => ({
   command: `npx next start --port ${port}`, url: `http://localhost:${port}`, reuseExistingServer: !process.env.CI, timeout: 120_000, env,
 });
@@ -27,6 +30,6 @@ export default defineConfig({
   ],
   webServer: [
     server(PORT, {}),
-    server(PORT + 1, { AEIA_EDITOR_TOKEN: E2E_EDITOR_TOKEN, AEIA_EDITORIAL_DIR: path.join(os.tmpdir(), "aeia-e2e-editorial") }),
+    server(PORT + 1, { AEIA_EDITOR_TOKEN: E2E_EDITOR_TOKEN, AEIA_EDITORIAL_DIR: path.join(os.tmpdir(), "aeia-e2e-editorial"), ...database }),
   ],
 });

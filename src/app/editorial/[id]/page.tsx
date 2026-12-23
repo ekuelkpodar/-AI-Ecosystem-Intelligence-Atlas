@@ -19,7 +19,7 @@ export default async function ProposalPage({ params }: { params: Promise<{ id: s
   const p = ProposalId.safeParse(id).success ? await editorialStore().get(id) : null;
   if (!p) notFound();
   const change = p.decision ? null : planChange(p);
-  const r = repo();
+  const r = await repo();
   const cell = "max-w-[24rem] whitespace-pre-wrap break-words font-mono text-xs";
   return (
     <div>
