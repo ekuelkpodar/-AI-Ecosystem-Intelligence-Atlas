@@ -4,6 +4,8 @@ import { GET as neighborhood } from "@/app/api/v1/graph/neighborhood/route";
 import { POST as grade } from "@/app/api/v1/quiz/grade/route";
 import { POST as runLab } from "@/app/api/v1/labs/[id]/run/route";
 import { POST as propose } from "@/app/api/v1/editorial/proposals/route";
+import { rateLimit } from "@/lib/api";
+import { GET as listProposals } from "@/app/api/v1/editorial/proposals/route";
 import { GET as taxonomy } from "@/app/api/v1/taxonomy/route";
 
 const req = (url: string, init?: RequestInit) => new NextRequest(new URL(url, "http://localhost"), init as never);
@@ -43,5 +45,19 @@ describe("API contracts", () => {
     const wrong = await propose(req("/api/v1/editorial/proposals", { method: "POST", headers: { authorization: "Bearer wrong" }, body: "{}" }));
     expect(wrong.status).toBe(403);
     delete process.env.AEIA_EDITOR_TOKEN;
+  });
+});
+
+describe("rate limiting", () => {
+  const from = (xff: string) => req("/x", { headers: { "x-forwarded-for": xff } });
+  it("ignores caller-supplied addresses to the left of the trusted proxy's entry", () => {
+    for (let i = 0; i < 3; i++) expect(rateLimit(from(`10.0.0.${i}, 203.0.113.9`), "t-spoof", 3)).toBeNull();
+    expect(rateLimit(from("10.9.9.9, 203.0.113.9"), "t-spoof", 3)?.status).toBe(429);
+    expect(rateLimit(from("203.0.113.10"), "t-spoof", 3)).toBeNull();
+  });
+  it("limits refused editorial reads, which would otherwise write an audit line each", async () => {
+    const get = () => listProposals(req("/api/v1/editorial/proposals", { headers: { "x-forwarded-for": "203.0.113.77" } }));
+    for (let i = 0; i < 60; i++) expect((await get()).status).toBe(403);
+    expect((await get()).status).toBe(429);
   });
 });

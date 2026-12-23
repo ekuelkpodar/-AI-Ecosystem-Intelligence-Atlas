@@ -94,7 +94,7 @@ export function SupplyExplorer({ data, entities, domainNames }: { data: SupplyCh
               <svg width="26" height="8" aria-hidden><line x1="0" y1="4" x2="26" y2="4" stroke={v.color} strokeWidth="2" strokeDasharray={v.dash} /></svg>{v.label}</label>
           ))}
         </fieldset>
-        <div className="ml-auto flex items-center gap-1.5">
+        <div className="flex max-w-full flex-wrap items-center gap-1.5 sm:ml-auto">
           <button className="btn btn-ghost py-1 text-sm" onClick={() => { setStep((s) => (s === null ? 0 : Math.max(0, s - 1))); setSelected(null); }}>◀ Prev</button>
           <span className="text-xs text-muted" aria-live="polite">{step === null ? "Walkthrough" : `Step ${step + 1}/${ordered.length}`}</span>
           <button className="btn btn-primary py-1 text-sm" onClick={() => { setStep((s) => (s === null ? 0 : Math.min(ordered.length - 1, s + 1))); setSelected(null); }}>{step === null ? "Start walkthrough" : "Next ▶"}</button>

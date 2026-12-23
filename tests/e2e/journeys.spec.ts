@@ -132,8 +132,11 @@ test("fictional supply simulation is deterministic and labeled synthetic", async
 
 test("mobile navigation, drawers and no horizontal overflow", async ({ page, isMobile }) => {
   test.skip(!isMobile, "mobile only");
-  for (const p of ["/", "/atlas", "/supply-chain", "/graph", "/map", "/learn", "/compare", "/lab/energy-calculator", "/entities/tsmc"]) {
+  for (const p of ["/", "/atlas", "/supply-chain", "/graph", "/map", "/learn", "/compare", "/lab/energy-calculator", "/entities/tsmc", "/learn/lesson/company-roles-explained"]) {
     await page.goto(p);
+    await noHorizontalOverflow(page);
+    // Fallback fonts differ by platform; DejaVu Sans is among the widest and is what CI renders with.
+    await page.evaluate(() => document.documentElement.style.setProperty("--font-sans", '"DejaVu Sans", Verdana, sans-serif'));
     await noHorizontalOverflow(page);
   }
   await page.goto("/");

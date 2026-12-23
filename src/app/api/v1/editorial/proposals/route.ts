@@ -38,6 +38,8 @@ function audit(event: Record<string, unknown>) {
 }
 
 export async function GET(req: NextRequest) {
+  const limited = rateLimit(req, "editorial-read", 60);
+  if (limited) return limited; // before the audit write, so refused callers cannot grow the log without bound
   const who = authorize(req);
   audit({ action: "list_proposals", allowed: !!who });
   if (!who) return fail(403, "forbidden", "Editorial role required.");

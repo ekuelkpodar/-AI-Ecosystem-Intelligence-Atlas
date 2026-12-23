@@ -77,9 +77,9 @@ function QuizCard({ q, n }: { q: PublicQuiz; n: number }) {
       {q.type === "match" && (
         <div className="space-y-2">
           {q.left.map((l) => (
-            <div key={l.id} className="grid items-center gap-2 text-sm sm:grid-cols-[1fr_1fr]">
+            <div key={l.id} className="grid grid-cols-[minmax(0,1fr)] items-center gap-2 text-sm sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
               <label htmlFor={`${q.id}-${l.id}`}>{l.text}</label>
-              <select id={`${q.id}-${l.id}`} value={match[l.id] ?? ""} onChange={(e) => { setMatch({ ...match, [l.id]: e.target.value }); setGrade(null); }} className="rounded-md border border-paper-3 bg-white px-2 py-1.5">
+              <select id={`${q.id}-${l.id}`} value={match[l.id] ?? ""} onChange={(e) => { setMatch({ ...match, [l.id]: e.target.value }); setGrade(null); }} className="w-full min-w-0 rounded-md border border-paper-3 bg-white px-2 py-1.5">
                 <option value="" disabled>Choose…</option>
                 {q.right.map((r) => <option key={r.id} value={r.id}>{r.text}</option>)}
               </select>
