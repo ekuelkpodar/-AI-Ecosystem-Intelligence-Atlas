@@ -1,0 +1,82 @@
+# Domain -> operational subdomain crosswalk (from the AEIA spec §2.1). Many-to-many.
+# Stable IDs: never renumber. Add narrower concepts beneath existing IDs instead.
+- domain: O01
+  subdomains: [S01, S02]
+- domain: O02
+  subdomains: [S03, S04, S05]
+- domain: O03
+  subdomains: [S21, S22]
+- domain: O04
+  subdomains: [S24]
+- domain: O05
+  subdomains: [S06, S07, S08, S09, S10]
+- domain: O06
+  subdomains: [S11, S12]
+- domain: O07
+  subdomains: [S13]
+- domain: O08
+  subdomains: [S10, S14]
+- domain: O09
+  subdomains: [S16, S17, S18, S19]
+- domain: O10
+  subdomains: [S15, S33]
+- domain: O11
+  subdomains: [S20, S25]
+- domain: O12
+  subdomains: [S22, S23, S24]
+- domain: O13
+  subdomains: [S26, S27, S28, S29]
+- domain: O14
+  subdomains: [S19]
+- domain: O15
+  subdomains: [S25, S31]
+- domain: O16
+  subdomains: [S31]
+- domain: O17
+  subdomains: [S32, S33]
+- domain: O18
+  subdomains: [S34, S35]
+- domain: O19
+  subdomains: [S36]
+- domain: O20
+  subdomains: [S29, S37]
+- domain: O21
+  subdomains: [S38, S39]
+- domain: O22
+  subdomains: [S39]
+- domain: O23
+  subdomains: [S39, S41]
+- domain: O24
+  subdomains: [S40]
+- domain: O25
+  subdomains: [S40]
+- domain: O26
+  subdomains: [S28, S41]
+- domain: O27
+  subdomains: [S30, S42]
+- domain: O28
+  subdomains: [S41, S49]
+- domain: O29
+  subdomains: [S28, S30, S43]
+- domain: O30
+  subdomains: [S43, S44]
+- domain: O31
+  subdomains: [S45]
+- domain: O32
+  subdomains: [S45, S48]
+- domain: O33
+  subdomains: [S45, S46]
+- domain: O34
+  subdomains: [S46, S47, S48]
+- domain: O35
+  subdomains: [S49]
+- domain: O36
+  subdomains: [S49, S50]
+- domain: O37
+  subdomains: [S47]
+- domain: O38
+  subdomains: [S50]
+- domain: O39
+  subdomains: [S50]
+- domain: O40
+  subdomains: [S50]

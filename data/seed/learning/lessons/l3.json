@@ -1,0 +1,324 @@
+[
+  {
+    "slug": "ai-accelerators",
+    "title": "AI accelerators: CPUs, GPUs, TPUs and friends",
+    "domain_id": "O09",
+    "subdomain_ids": ["S16", "S17", "S18", "S19"],
+    "level": "beginner",
+    "estimated_minutes": 12,
+    "prerequisites": ["chip-design", "math-foundations"],
+    "status": "published_draft",
+    "hook": "Neural networks spend most of their time doing one thing: multiplying large tables of numbers. Chips that do that one thing in massive parallel have reshaped the entire computing industry.",
+    "objectives": [
+      "Explain the different roles of host CPUs and accelerators in an AI server",
+      "Describe why GPUs are well suited to neural network math",
+      "Compare GPUs, TPUs, NPUs, other ASICs and FPGAs at a high level"
+    ],
+    "explanation": [
+      "A CPU (central processing unit) is a general-purpose processor with a relatively small number of powerful cores designed to run any kind of program quickly, including complicated branching logic. In an AI server the CPU acts as the host: it runs the operating system, loads data, launches work on the accelerators and handles networking and storage. CPUs implement instruction sets such as x86 or Arm.",
+      "A GPU (graphics processing unit) contains thousands of simpler arithmetic units that execute the same operation on many pieces of data at once. Rendering graphics and running neural networks share a key feature: huge numbers of independent multiply-and-add operations. Modern data-center GPUs add dedicated matrix units (often called tensor cores) that multiply small blocks of numbers in a single step, and they are paired with very fast HBM memory. Equally important is software: mature programming platforms and libraries let researchers use GPUs without writing low-level code.",
+      "Other accelerators specialize further. Google's TPUs are custom chips (ASICs) built around large matrix-multiply units. NPUs are neural processing blocks built into phones and laptops for efficient on-device inference. Many companies build their own AI ASICs to optimize for their workloads and costs. FPGAs can be rewired after manufacturing, which suits prototyping and specialized low-latency tasks. The general trade-off is flexibility versus efficiency: the more specialized the chip, the more efficient it can be on its target workload, and the less useful it is for anything else.",
+      "Raw arithmetic speed, quoted in FLOP/s, is only part of the story. An accelerator also needs enough memory capacity to hold the model, enough memory bandwidth to feed its arithmetic units, fast links to other accelerators, a power and cooling budget, and software that compiles models efficiently. In practice, many AI workloads are limited by memory bandwidth or networking rather than by peak FLOP/s, a theme you will meet again in later lessons."
+    ],
+    "worked_example": {
+      "title": "How long does one big matrix multiply take?",
+      "body": "Multiplying an M×K matrix by a K×N matrix takes about 2·M·K·N floating-point operations (one multiply and one add per term). For M = K = N = 4,096: 2 × 4,096³ = 2 × 68,719,476,736 ≈ 1.37 × 10¹¹ FLOPs. On an accelerator that sustains 10¹⁵ FLOP/s (1 petaFLOP/s), that takes 1.37 × 10¹¹ / 10¹⁵ ≈ 1.37 × 10⁻⁴ s, about 0.14 milliseconds. A large model performs enormous numbers of such multiplications, which is why parallel hardware matters so much."
+    },
+    "diagram": "gpu-architecture",
+    "interaction": "matrix-multiply",
+    "recap": [
+      "The CPU is the host; accelerators do the bulk of the neural-network math",
+      "GPUs excel because neural networks are dominated by parallel multiply-adds",
+      "TPUs, NPUs and other ASICs trade flexibility for efficiency; FPGAs are reconfigurable",
+      "Memory, interconnect, power and software matter as much as peak FLOP/s"
+    ],
+    "glossary_terms": ["cpu", "gpu", "tpu", "npu", "asic", "fpga", "accelerator", "flops", "matrix-multiplication"],
+    "related_entity_ids": [],
+    "source_ids": []
+  },
+  {
+    "slug": "memory-and-storage",
+    "title": "Memory and storage: HBM, DRAM, SRAM and flash",
+    "domain_id": "O10",
+    "subdomain_ids": ["S15", "S33"],
+    "level": "beginner",
+    "estimated_minutes": 11,
+    "prerequisites": ["ai-accelerators"],
+    "status": "published_draft",
+    "hook": "A powerful accelerator with slow memory is like a world-class chef who has to walk to a distant pantry for every ingredient. In AI, getting data to the arithmetic units is often harder than doing the arithmetic.",
+    "objectives": [
+      "Place SRAM, HBM, DRAM, NAND flash and SSDs on the memory hierarchy",
+      "Explain what makes HBM special and why AI accelerators depend on it",
+      "Estimate how much memory a model's weights require"
+    ],
+    "explanation": [
+      "Computers use a hierarchy of memory types, trading speed for capacity and cost. At the top is SRAM, built into the processor die itself as caches and buffers: extremely fast but expensive in chip area, so there is relatively little of it. Next is DRAM, the main working memory, stored as charge in tiny capacitors. At the bottom is storage: NAND flash in solid-state drives (SSDs), and hard disks or tape for archives. Storage keeps data without power but is far slower than DRAM.",
+      "High-bandwidth memory (HBM) is a special form of DRAM made for accelerators. Several DRAM dies are stacked vertically, connected by through-silicon vias, and the stack is placed right beside the processor on an interposer. Because the stack is so close and has a very wide interface, it delivers far more bandwidth than conventional memory modules. A handful of memory makers produce HBM, notably SK hynix, Samsung and Micron, and it is one of the most important components in AI accelerators.",
+      "Why does bandwidth matter so much? When a language model generates text one token at a time, it must read essentially all of its weights from memory for every token (when serving one request at a time). The arithmetic per byte read is small, so the speed is set by how fast memory can deliver bytes. This is often called being memory-bandwidth bound, and the long-running gap between compute growth and memory growth is called the memory wall.",
+      "Storage matters too. Training data, model checkpoints and logs live in large storage systems, often object storage, and must be streamed to accelerators fast enough to keep them busy. Checkpoints of large models can be very large, and saving them regularly protects against failures. Memory capacity, bandwidth and storage throughput together set real limits on which models can run where, and how fast."
+    ],
+    "worked_example": {
+      "title": "How much memory do a model's weights need?",
+      "body": "Weights memory = number of parameters × bytes per parameter. For a 7-billion-parameter model: at 32-bit precision (4 bytes) it needs 7 × 10⁹ × 4 = 28 GB; at 16-bit (2 bytes) 14 GB; at 8-bit (1 byte) 7 GB; at 4-bit (0.5 bytes) 3.5 GB. This counts weights only. Serving also needs memory for the KV cache and activations, and training needs much more for gradients and optimizer state."
+    },
+    "recap": [
+      "Memory hierarchy: SRAM (fastest, smallest), HBM/DRAM, then NAND flash and SSDs",
+      "HBM stacks DRAM dies next to the processor for very high bandwidth",
+      "Token-by-token generation is often limited by memory bandwidth, not arithmetic",
+      "Weights memory = parameters × bytes per parameter"
+    ],
+    "glossary_terms": ["sram", "dram", "hbm", "nand", "ssd", "memory-bandwidth", "memory-wall", "tsv", "object-storage"],
+    "related_entity_ids": [],
+    "source_ids": []
+  },
+  {
+    "slug": "networking-for-ai",
+    "title": "Networking: how thousands of chips act as one",
+    "domain_id": "O11",
+    "subdomain_ids": ["S20", "S25"],
+    "level": "intermediate",
+    "estimated_minutes": 11,
+    "prerequisites": ["ai-accelerators"],
+    "status": "published_draft",
+    "hook": "No single chip can train a frontier AI model. Training happens across thousands of accelerators that must constantly share results, so the network is effectively part of the computer.",
+    "objectives": [
+      "Distinguish scale-up interconnects inside a server from scale-out networks between servers",
+      "Explain the roles of Ethernet, InfiniBand, NICs, switches and optical transceivers",
+      "Estimate how long it takes to move data across a link"
+    ],
+    "explanation": [
+      "Inside a single server, accelerators are joined by very fast chip-to-chip interconnects, so that eight or more chips can share data almost as if they were one big chip. This is often called the scale-up domain. Between servers, a scale-out network of network interface cards (NICs), switches and cables connects hundreds or thousands of servers into a cluster.",
+      "Two families of networking technology dominate large AI clusters. InfiniBand has long been used in supercomputers because of its low latency and features for high-performance computing. Ethernet is the universal networking standard, and it has been extended with features that make it suitable for AI clusters too. Over longer distances inside the data center, electrical signals are converted into light by optical transceivers and carried on fiber; at the shortest distances, copper cables are still common.",
+      "During distributed training, each accelerator computes gradients on its share of the data, then all of them must combine their results, an operation called all-reduce, before the next step. If the network is slow, expensive accelerators sit idle waiting. Network topology (how switches are arranged), bandwidth (how many bits per second each link carries) and latency (how long a message takes) all affect how efficiently a cluster scales.",
+      "Networking also matters for inference and for everyone using AI over the internet: telecommunications networks of fiber, cellular and satellite links connect users to data centers. As clusters grow, network equipment, optics and power for networking become a meaningful share of the cost and energy of AI infrastructure."
+    ],
+    "worked_example": {
+      "title": "Moving 14 GB across a 400 Gb/s link",
+      "body": "Network speeds are quoted in bits per second; data sizes in bytes. 1 byte = 8 bits. Data: 14 GB × 8 = 112 gigabits. Link: 400 gigabits per second. Ideal transfer time = 112 / 400 = 0.28 s. Real transfers are slower because of protocol overhead and congestion, and training may repeat such exchanges every step, which is why clusters use many parallel links and algorithms that overlap communication with computation."
+    },
+    "interaction": "throughput-latency",
+    "recap": [
+      "Scale-up interconnects join chips inside a server; scale-out networks join servers",
+      "InfiniBand and Ethernet are the main cluster networking families; optics carry data over fiber",
+      "Distributed training needs frequent all-reduce exchanges, so slow networks idle accelerators",
+      "Remember: bits vs bytes, divide by 8"
+    ],
+    "glossary_terms": ["interconnect", "ethernet", "infiniband", "nic", "optical-transceiver", "latency", "throughput", "distributed-training"],
+    "related_entity_ids": [],
+    "source_ids": []
+  },
+  {
+    "slug": "data-centers",
+    "title": "Data centers: the buildings where AI runs",
+    "domain_id": "O12",
+    "subdomain_ids": ["S22", "S23", "S24"],
+    "level": "beginner",
+    "estimated_minutes": 12,
+    "prerequisites": ["energy-systems-for-ai", "water-and-cooling", "networking-for-ai"],
+    "status": "published_draft",
+    "hook": "An AI data center is a machine the size of a building: a carefully balanced system of electricity, cooling, networking and computers, designed to keep thousands of chips running around the clock.",
+    "objectives": [
+      "Describe the main systems in a data center: power, cooling, network and IT",
+      "Explain why AI racks are pushing power and cooling densities higher",
+      "Calculate facility energy using PUE"
+    ],
+    "explanation": [
+      "A data center houses servers, storage and networking equipment in rows of racks. Around them sit the systems that keep them alive: electrical infrastructure (utility connection, transformers, switchgear, UPS batteries, backup generators, power distribution), cooling infrastructure (air handlers, liquid cooling loops, chillers, cooling towers or dry coolers) and network connectivity to the outside world. Operators range from hyperscale cloud companies running their own campuses to colocation providers who rent space, power and cooling to others.",
+      "AI has changed data center design. Racks of AI servers draw much more power than racks of traditional servers, so electrical systems must deliver more power per rack, and cooling must remove more heat per rack, often with direct-to-chip liquid cooling. AI training clusters also need large numbers of servers connected by high-bandwidth networks, which favors big, densely connected halls.",
+      "Reliability is designed in through redundancy: extra power paths, backup generators and spare cooling capacity so that one failure does not stop the facility. At the same time, every bit of overhead uses energy. Power usage effectiveness (PUE) measures this overhead: total facility energy divided by IT equipment energy. A PUE of 1.2 means that for every 1 kWh delivered to IT equipment, another 0.2 kWh is used for cooling, power conversion and other facility loads.",
+      "Building a new AI data center takes land, a grid connection, equipment like transformers and switchgear, cooling plant, permits and skilled labor. Each of these can become the limiting factor. Understanding data centers is therefore essential to understanding the physical pace at which AI can scale."
+    ],
+    "worked_example": {
+      "title": "One AI rack for a day",
+      "body": "An AI rack draws an average IT load of 40 kW. Over 24 hours its IT energy is 40 kW × 24 h = 960 kWh. With a facility PUE of 1.3, total facility energy attributable to it is 960 × 1.3 = 1,248 kWh, so the overhead is 1,248 − 960 = 288 kWh per day. Over a 365-day year: 1,248 × 365 = 455,520 kWh, about 456 MWh."
+    },
+    "diagram": "datacenter-anatomy",
+    "recap": [
+      "Data centers combine IT equipment with electrical, cooling and network infrastructure",
+      "AI racks are far denser in power and heat than traditional racks",
+      "Redundancy keeps facilities running through failures",
+      "PUE = total facility energy / IT energy"
+    ],
+    "glossary_terms": ["data-center", "rack", "pue", "ups", "liquid-cooling", "power-transformer"],
+    "related_entity_ids": [],
+    "source_ids": ["src:edu-green-grid"]
+  },
+  {
+    "slug": "cloud-computing",
+    "title": "Cloud computing: renting the AI supercomputer",
+    "domain_id": "O13",
+    "subdomain_ids": ["S26", "S27", "S28", "S29"],
+    "level": "beginner",
+    "estimated_minutes": 11,
+    "prerequisites": ["data-centers"],
+    "status": "published_draft",
+    "hook": "Most people and companies who use AI never touch a GPU. They rent computing by the hour, or simply call a model over the internet, from cloud providers who own and operate the hardware.",
+    "objectives": [
+      "Distinguish IaaS, PaaS and SaaS with AI examples",
+      "Describe the role of hyperscalers, AI-native GPU clouds and HPC centers",
+      "Explain how distributed computing software turns rented machines into a cluster"
+    ],
+    "explanation": [
+      "Cloud computing means renting computing resources over a network instead of owning them. Cloud service providers build data centers, buy servers and accelerators, and offer them on demand. The largest, often called hyperscalers, include Amazon Web Services, Microsoft Azure and Google Cloud. Customers pay for what they use, can scale up quickly and avoid the large upfront cost of building their own facilities.",
+      "Cloud services come in layers. Infrastructure as a service (IaaS) rents raw resources: virtual machines, GPU instances, storage and networks. Platform as a service (PaaS) offers managed platforms such as databases or machine-learning platforms where the provider runs the underlying machines. Software as a service (SaaS) delivers finished applications. For AI, there are also managed model services, where customers call a foundation model through an API without managing any infrastructure.",
+      "Alongside the hyperscalers are AI-native or GPU clouds that specialize in renting accelerators for training and inference, sovereign clouds built to keep data and computing within a particular country's jurisdiction, and high-performance computing (HPC) centers run by governments and universities for science. Many large AI developers combine several of these sources of compute.",
+      "Turning hundreds of rented machines into a working training cluster takes distributed computing software: schedulers such as Slurm or Kubernetes allocate machines, communication libraries coordinate data exchange, and frameworks split the model and data across accelerators. Cloud providers therefore sit between the hardware layers below (chips, servers, data centers) and the model developers and applications above."
+    ],
+    "worked_example": {
+      "title": "Renting versus owning: an illustrative calculation",
+      "body": "Using made-up round numbers for illustration only: suppose renting one accelerator costs $2 per accelerator-hour. A fine-tuning job uses 8 accelerators for 10 hours: 8 × 10 = 80 accelerator-hours × $2 = $160. Running the same 8 accelerators all month (720 hours) would cost 8 × 720 × $2 = $11,520. Renting is attractive for short or bursty work; organizations with steady, heavy demand compare that ongoing cost with the cost of buying hardware and operating it themselves."
+    },
+    "recap": [
+      "Cloud providers own the hardware and rent it on demand",
+      "IaaS rents infrastructure, PaaS rents managed platforms, SaaS delivers applications; model APIs are a managed AI service",
+      "Hyperscalers, GPU clouds, sovereign clouds and HPC centers all supply AI compute",
+      "Schedulers and distributed-computing software turn many machines into one cluster"
+    ],
+    "glossary_terms": ["hyperscaler", "iaas", "paas", "saas", "hpc", "distributed-training"],
+    "related_entity_ids": [],
+    "source_ids": []
+  },
+  {
+    "slug": "edge-computing",
+    "title": "Edge computing: AI on phones, cars and sensors",
+    "domain_id": "O14",
+    "subdomain_ids": ["S19"],
+    "level": "beginner",
+    "estimated_minutes": 9,
+    "prerequisites": ["ai-accelerators", "memory-and-storage"],
+    "status": "published_draft",
+    "hook": "Not all AI lives in giant data centers. Your phone unlocking with your face, a car spotting a pedestrian, a factory camera flagging a defect: these run on small chips right where the data is created.",
+    "objectives": [
+      "Explain why some AI runs at the edge instead of in the cloud",
+      "Describe the hardware constraints of edge devices",
+      "Estimate how quantization shrinks a model for on-device use"
+    ],
+    "explanation": [
+      "Edge computing means processing data close to where it is produced instead of sending it to a distant data center. For AI, this is called edge inference or on-device AI. Reasons to run at the edge include latency (a car cannot wait for a round trip to a server before braking), privacy (personal data can stay on the device), connectivity (factories, farms and vehicles may have unreliable networks) and cost (sending raw video to the cloud is expensive).",
+      "Edge devices face tight limits on power, heat, memory and cost. A phone runs on a battery and must stay cool in your hand; an embedded sensor may have to run for years on a small power budget. To cope, devices include neural processing units (NPUs) and other efficient accelerators, and models are made smaller through quantization, distillation and careful architecture choices.",
+      "Edge and cloud usually work together. A device might run a small model locally for quick, private tasks and send harder requests to a large model in the cloud. Fleets of edge devices may also collect data (with appropriate consent) that improves cloud-trained models, which are then pushed back to the devices.",
+      "Researchers are also exploring neuromorphic computing, chips inspired by the brain that communicate with sparse spikes rather than dense numbers, aiming for very low power. These remain largely in research and specialized use today, but they illustrate how energy constraints at the edge drive hardware innovation."
+    ],
+    "worked_example": {
+      "title": "Fitting a model on a phone",
+      "body": "A 3-billion-parameter model stored at 16-bit precision needs 3 × 10⁹ × 2 bytes = 6 GB for weights alone, too much for many phones once the operating system and apps are counted. Quantized to 4 bits (0.5 bytes per parameter) it needs 3 × 10⁹ × 0.5 = 1.5 GB, a quarter of the size. Smaller weights also mean fewer bytes to read per generated token, which saves both time and battery."
+    },
+    "recap": [
+      "Edge AI runs models on local devices for latency, privacy, connectivity and cost reasons",
+      "Edge devices are constrained by power, heat, memory and cost",
+      "NPUs, quantization and distillation make on-device AI practical",
+      "Edge and cloud AI typically work together"
+    ],
+    "glossary_terms": ["edge-inference", "npu", "quantization", "distillation"],
+    "related_entity_ids": [],
+    "source_ids": []
+  },
+  {
+    "slug": "sensors-and-navigation",
+    "title": "Sensors and navigation: how machines perceive and locate",
+    "domain_id": "O15",
+    "subdomain_ids": ["S25", "S31"],
+    "level": "beginner",
+    "estimated_minutes": 11,
+    "prerequisites": ["end-to-end-overview"],
+    "status": "published_draft",
+    "hook": "A robot or self-driving car must answer two questions many times per second: what is around me, and where am I? Sensors and satellite navigation provide the raw material for both answers.",
+    "objectives": [
+      "Compare cameras, radar, LiDAR and IMUs and their strengths and weaknesses",
+      "Explain how GNSS receivers such as GPS compute position from satellite signals",
+      "Describe why timing accuracy is central to satellite navigation"
+    ],
+    "explanation": [
+      "Different sensors capture different aspects of the world. Cameras provide rich color and texture, ideal for reading signs and recognizing objects, but struggle in darkness and glare and do not directly measure distance. Radar uses radio waves to measure distance and speed, and keeps working in rain and fog, but has coarse resolution. LiDAR times laser pulses to build precise 3D point clouds. Inertial measurement units (IMUs) measure acceleration and rotation, giving smooth short-term motion estimates whose errors grow over time.",
+      "Global navigation satellite systems (GNSS) provide position and time. The US Global Positioning System (GPS) is the best-known; others include Europe's Galileo, Russia's GLONASS and China's BeiDou. Each satellite broadcasts signals that include precise timing information and its orbital position. A receiver measures how long each signal took to arrive, converts that time into a distance, and solves for its own position.",
+      "Because the receiver's own clock is not perfect, it must solve for four unknowns: three position coordinates and its clock error. That is why a receiver needs signals from at least four satellites for a 3D position fix. Timing is everything: radio signals travel at the speed of light, so tiny timing errors become large distance errors. GNSS also provides precise time used by telecommunications networks, power grids and financial systems.",
+      "GNSS signals are weak by the time they reach Earth, and they can be blocked by buildings, tunnels and trees or degraded by reflections. Autonomous systems therefore never rely on a single sensor. They combine GNSS with IMUs, wheel odometry, cameras, LiDAR and maps through sensor fusion, which is the subject of a later lesson."
+    ],
+    "worked_example": {
+      "title": "Why a microsecond matters",
+      "body": "Radio signals travel at about 3 × 10⁸ meters per second. If a receiver's timing were off by just one microsecond (10⁻⁶ s), the distance error would be 3 × 10⁸ × 10⁻⁶ = 300 meters. Even a 10-nanosecond error (10⁻⁸ s) gives 3 meters. This is why GNSS satellites carry atomic clocks and why receivers solve for their own clock error as a fourth unknown."
+    },
+    "recap": [
+      "Cameras, radar, LiDAR and IMUs have complementary strengths",
+      "GNSS receivers turn signal travel times into distances and solve for position",
+      "At least four satellites are needed: three coordinates plus the receiver clock error",
+      "GNSS can be blocked or degraded, so it is fused with other sensors"
+    ],
+    "glossary_terms": ["gnss", "lidar", "radar", "imu", "sensor-fusion"],
+    "related_entity_ids": [],
+    "source_ids": ["src:edu-gps-gov"]
+  },
+  {
+    "slug": "localization-and-sensor-fusion",
+    "title": "Localization and sensor fusion: combining imperfect clues",
+    "domain_id": "O15",
+    "subdomain_ids": ["S31", "S45"],
+    "level": "intermediate",
+    "estimated_minutes": 12,
+    "prerequisites": ["sensors-and-navigation", "math-foundations"],
+    "status": "published_draft",
+    "hook": "Every sensor lies a little, in its own way. Sensor fusion is the art of combining several imperfect witnesses into one estimate you can trust more than any of them alone.",
+    "objectives": [
+      "Explain why fusing sensors gives better estimates than any single sensor",
+      "Combine two measurements by weighting them according to their uncertainty",
+      "Describe the predict-update cycle and what SLAM does"
+    ],
+    "explanation": [
+      "Localization means estimating where a vehicle or robot is, and which way it is facing. Each sensor helps differently. GNSS gives absolute position but can be noisy and drops out under bridges. Wheel odometry and IMUs give smooth, high-rate motion estimates, but their errors accumulate (drift). Cameras and LiDAR can recognize landmarks or match against a map. None is sufficient alone; together they cover each other's weaknesses.",
+      "The core idea of fusion is to weight each measurement by how much you trust it. If one sensor is very precise and another is noisy, the combined estimate should lean toward the precise one. Statistically, if measurements have independent errors with variances σ₁² and σ₂², the best simple combination weights each by the inverse of its variance, and the fused estimate is more certain than either input.",
+      "Real systems run a repeating predict-update cycle. In the predict step, a motion model uses IMU or odometry data to forecast the new position, and uncertainty grows. In the update step, a measurement such as a GNSS fix or a recognized landmark corrects the forecast, and uncertainty shrinks. The Kalman filter and its variants formalize this cycle and are used widely in navigation, robotics and aerospace.",
+      "When no map exists, a robot must build one while locating itself in it: simultaneous localization and mapping (SLAM). SLAM is how a robot vacuum learns a home's layout or a warehouse robot explores a new site. Modern systems blend classical estimation with learned perception, using neural networks to detect features and objects that the estimation framework then fuses."
+    ],
+    "worked_example": {
+      "title": "Fusing GNSS and odometry along a road",
+      "body": "GNSS says the car is at 100 m along a road, with standard deviation 5 m (variance 25 m²). Odometry says 104 m, with standard deviation 2 m (variance 4 m²). Inverse-variance weights: 1/25 = 0.04 and 1/4 = 0.25. Fused position = (100 × 0.04 + 104 × 0.25) / (0.04 + 0.25) = (4 + 26) / 0.29 ≈ 103.4 m. Fused variance = 1 / 0.29 ≈ 3.45 m², a standard deviation of about 1.86 m: better than either sensor alone, and closer to the more precise odometry reading."
+    },
+    "interaction": "sensor-fusion",
+    "recap": [
+      "Each sensor has characteristic errors; fusion covers their weaknesses",
+      "Inverse-variance weighting leans toward the more precise measurement and reduces uncertainty",
+      "Predict with a motion model, update with measurements: the Kalman filter cycle",
+      "SLAM builds a map and localizes within it at the same time"
+    ],
+    "glossary_terms": ["sensor-fusion", "slam", "gnss", "imu", "lidar"],
+    "related_entity_ids": [],
+    "source_ids": []
+  },
+  {
+    "slug": "why-workloads-are-constrained",
+    "title": "Why real AI workloads are constrained: energy, memory, networking and software",
+    "domain_id": "O12",
+    "subdomain_ids": ["S15", "S20", "S22", "S23", "S30"],
+    "level": "beginner",
+    "estimated_minutes": 13,
+    "prerequisites": ["ai-accelerators", "memory-and-storage", "data-centers"],
+    "status": "published_draft",
+    "hook": "Buying more chips does not automatically buy more AI. Real workloads hit limits in power, memory, networking and software, and the slowest of these sets the pace.",
+    "objectives": [
+      "Explain how energy and cooling limit how many accelerators can run",
+      "Explain why memory capacity and bandwidth often limit speed more than raw compute",
+      "Explain why networking and software efficiency determine how well many chips work together"
+    ],
+    "explanation": [
+      "Energy is the first wall. Every accelerator needs electricity, and every watt it uses becomes heat that must be removed. A data center has a fixed power capacity set by its grid connection, transformers and cooling plant. Once that capacity is used, adding chips is impossible no matter how many are available. New grid connections and electrical equipment can take years, so power is often the binding constraint on how fast AI capacity grows.",
+      "Memory is the second wall. A model must fit in accelerator memory: its weights, plus a KV cache that grows with conversation length and the number of simultaneous users, plus activations. If it does not fit, it must be split across more chips. And even when it fits, generating each token requires reading huge amounts of data from memory; with modest batch sizes, speed is often set by memory bandwidth, not by how many FLOP/s the chip advertises. This is why HBM is so central to AI hardware.",
+      "Networking is the third wall. Training a large model spreads work across thousands of accelerators, which must constantly exchange results. Serving very large models splits them across several chips that must talk for every token. If the interconnect or network is slow, expensive chips wait idle. Doubling the number of chips rarely doubles real performance because communication overhead grows.",
+      "Software is the fourth wall. The same hardware can run a workload several times faster or slower depending on the compiler, kernels, parallelism strategy, batching and caching. Mature software ecosystems are a major reason particular hardware platforms dominate. Together, these four constraints mean that real AI performance is a system property: it depends on the whole chain from power plant to compiler, not on any single component."
+    ],
+    "worked_example": {
+      "title": "A memory-bandwidth speed limit",
+      "body": "A 7-billion-parameter model at 16-bit precision has 14 GB of weights. Serving one user at a time, each new token requires reading roughly all 14 GB. On an accelerator with 3 TB/s (3,000 GB/s) memory bandwidth, the minimum time per token is 14 / 3,000 ≈ 0.0047 s, about 4.7 ms, so at most about 1 / 0.0047 ≈ 214 tokens per second, regardless of how many FLOP/s the chip has. Batching many users shares each weight read across all of them, which is why batching raises throughput, but every user's KV cache then competes for memory capacity. Meanwhile the server's power draw must fit within the rack's power and cooling budget."
+    },
+    "diagram": "training-vs-inference",
+    "interaction": "throughput-latency",
+    "recap": [
+      "Energy: fixed facility power and cooling capacity caps how many chips can run",
+      "Memory: models and KV caches must fit, and bandwidth often limits token speed",
+      "Networking: multi-chip work stalls when communication is slow",
+      "Software: compilers, kernels, batching and parallelism can change performance several-fold"
+    ],
+    "glossary_terms": ["memory-bandwidth", "memory-wall", "kv-cache", "hbm", "interconnect", "pue", "batching", "ml-compiler"],
+    "related_entity_ids": [],
+    "source_ids": []
+  }
+]

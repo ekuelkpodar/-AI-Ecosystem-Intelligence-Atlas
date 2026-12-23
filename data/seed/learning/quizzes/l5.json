@@ -1,0 +1,201 @@
+[
+  {
+    "id": "q:math-matvec",
+    "type": "numeric",
+    "domain_id": "O19",
+    "lesson_slug": "math-foundations",
+    "prompt": "For W = [[1, 2], [3, 4]] and x = (5, 6), what is the second entry of W·x?",
+    "answer": 39,
+    "tolerance": 0,
+    "unit": "",
+    "explanation": "Second row · x = 3 × 5 + 4 × 6 = 15 + 24 = 39. (The first entry is 1 × 5 + 2 × 6 = 17.)"
+  },
+  {
+    "id": "q:math-probability-sum",
+    "type": "mcq",
+    "domain_id": "O19",
+    "lesson_slug": "math-foundations",
+    "prompt": "A language model outputs probabilities for the next token. Which property must they have?",
+    "options": [
+      {"id": "a", "text": "They are non-negative and sum to 1", "why": "Correct. That is the definition of a probability distribution."},
+      {"id": "b", "text": "They must all be equal", "why": "Incorrect. Some tokens are much more likely than others."},
+      {"id": "c", "text": "They sum to 100 and can be negative", "why": "Incorrect. Probabilities are never negative, and as fractions they sum to 1."},
+      {"id": "d", "text": "Only the largest one may be non-zero", "why": "Incorrect. Many tokens usually have non-zero probability."}
+    ],
+    "answer": "a"
+  },
+  {
+    "id": "q:methods-gd-step",
+    "type": "numeric",
+    "domain_id": "O20",
+    "lesson_slug": "computational-methods",
+    "prompt": "Minimize f(w) = (w − 3)² with gradient 2(w − 3). Starting at w = 0 with learning rate 0.1, what is w after two gradient descent steps?",
+    "answer": 1.08,
+    "tolerance": 0.001,
+    "unit": "",
+    "explanation": "Step 1: gradient −6, w = 0 + 0.6 = 0.6. Step 2: gradient 2(0.6 − 3) = −4.8, w = 0.6 + 0.48 = 1.08."
+  },
+  {
+    "id": "q:methods-learning-rate",
+    "type": "mcq",
+    "domain_id": "O20",
+    "lesson_slug": "computational-methods",
+    "prompt": "What typically happens if the learning rate is far too large?",
+    "options": [
+      {"id": "a", "text": "Training becomes extremely slow but always converges", "why": "Incorrect. That describes a learning rate that is too small."},
+      {"id": "b", "text": "Updates overshoot the minimum and training can become unstable or diverge", "why": "Correct. Steps that are too big jump past the minimum, sometimes ending farther away each time."},
+      {"id": "c", "text": "The model gets more parameters", "why": "Incorrect. The learning rate does not change model size."},
+      {"id": "d", "text": "The gradient becomes zero immediately", "why": "Incorrect. A large step size does not zero the gradient."}
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "q:ml-mse",
+    "type": "numeric",
+    "domain_id": "O21",
+    "lesson_slug": "machine-learning-basics",
+    "prompt": "Predictions are 3, 5 and 4; actual values are 2, 7 and 3. What is the mean squared error?",
+    "answer": 2,
+    "tolerance": 0,
+    "unit": "",
+    "explanation": "Errors: 1, −2, 1. Squared: 1, 4, 1. Mean = 6 / 3 = 2."
+  },
+  {
+    "id": "q:ml-learning-types",
+    "type": "match",
+    "domain_id": "O21",
+    "lesson_slug": "machine-learning-basics",
+    "prompt": "Match each learning setup to its type.",
+    "left": [
+      {"id": "l1", "text": "Predicting house prices from labeled past sales"},
+      {"id": "l2", "text": "Grouping customers into clusters without labels"},
+      {"id": "l3", "text": "Predicting the next word in unlabeled text"}
+    ],
+    "right": [
+      {"id": "r1", "text": "Self-supervised learning"},
+      {"id": "r2", "text": "Supervised learning"},
+      {"id": "r3", "text": "Unsupervised learning"}
+    ],
+    "answer": {"l1": "r2", "l2": "r3", "l3": "r1"},
+    "explanation": "Labeled examples mean supervised; finding structure without labels is unsupervised; creating targets from the data itself is self-supervised."
+  },
+  {
+    "id": "q:dl-layer-params",
+    "type": "numeric",
+    "domain_id": "O22",
+    "lesson_slug": "deep-learning",
+    "prompt": "How many parameters does a dense layer from 512 inputs to 256 outputs have, including one bias per output?",
+    "answer": 131328,
+    "tolerance": 0,
+    "unit": "parameters",
+    "explanation": "Weights: 512 × 256 = 131,072. Biases: 256. Total = 131,328."
+  },
+  {
+    "id": "q:dl-softmax",
+    "type": "numeric",
+    "domain_id": "O22",
+    "lesson_slug": "deep-learning",
+    "prompt": "Attention scores for three tokens are 2, 1 and 0. After softmax, what is the weight on the first token? Round to two decimals.",
+    "answer": 0.67,
+    "tolerance": 0.01,
+    "unit": "",
+    "explanation": "e² ≈ 7.389, e¹ ≈ 2.718, e⁰ = 1; sum ≈ 11.107. Weight = 7.389 / 11.107 ≈ 0.665, which rounds to 0.67."
+  },
+  {
+    "id": "q:dl-nonlinearity",
+    "type": "mcq",
+    "domain_id": "O22",
+    "lesson_slug": "deep-learning",
+    "prompt": "Why do neural networks need non-linear activation functions between layers?",
+    "options": [
+      {"id": "a", "text": "Without them, a stack of linear layers collapses into a single linear function and cannot represent complex patterns", "why": "Correct. Composing linear maps gives another linear map; non-linearity provides expressive power."},
+      {"id": "b", "text": "They reduce the memory needed for weights", "why": "Incorrect. Activations do not shrink weight storage."},
+      {"id": "c", "text": "They make the network run without a GPU", "why": "Incorrect. Activation functions are unrelated to hardware choice."},
+      {"id": "d", "text": "They guarantee the network never overfits", "why": "Incorrect. Non-linear networks can still overfit."}
+    ],
+    "answer": "a"
+  },
+  {
+    "id": "q:dl-attention-cost",
+    "type": "mcq",
+    "domain_id": "O22",
+    "lesson_slug": "deep-learning",
+    "prompt": "In a standard Transformer, how does the cost of computing attention scores grow as the sequence length doubles?",
+    "options": [
+      {"id": "a", "text": "It stays the same", "why": "Incorrect. Every token compares with every other token, so cost grows with length."},
+      {"id": "b", "text": "It roughly doubles", "why": "Incorrect. That would be linear growth; attention scores grow faster."},
+      {"id": "c", "text": "It roughly quadruples, because every token is compared with every other token", "why": "Correct. The number of pairwise scores scales with the square of sequence length."},
+      {"id": "d", "text": "It halves", "why": "Incorrect. Longer sequences never make attention cheaper."}
+    ],
+    "answer": "c"
+  },
+  {
+    "id": "q:genai-sequence-prob",
+    "type": "numeric",
+    "domain_id": "O23",
+    "lesson_slug": "generative-ai",
+    "prompt": "A model assigns probabilities 0.5, 0.4 and 0.25 to three successive tokens. What is the probability of the whole three-token continuation?",
+    "answer": 0.05,
+    "tolerance": 0.0001,
+    "unit": "",
+    "explanation": "Multiply the conditional probabilities: 0.5 × 0.4 × 0.25 = 0.05."
+  },
+  {
+    "id": "q:genai-diffusion",
+    "type": "mcq",
+    "domain_id": "O23",
+    "lesson_slug": "generative-ai",
+    "prompt": "How does a diffusion model generate an image?",
+    "options": [
+      {"id": "a", "text": "It retrieves the closest image from a database", "why": "Incorrect. That is retrieval, not generation."},
+      {"id": "b", "text": "It starts from random noise and removes noise step by step, guided by a prompt", "why": "Correct. Diffusion models learn to reverse a gradual noising process."},
+      {"id": "c", "text": "It predicts the next word of an image caption", "why": "Incorrect. That describes a language model."},
+      {"id": "d", "text": "It copies pixels from its training images", "why": "Incorrect. It generates new samples by iterative denoising."}
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "q:reasoning-correlation",
+    "type": "mcq",
+    "domain_id": "O24",
+    "lesson_slug": "reasoning-and-cognition",
+    "prompt": "Ice cream sales and drownings both rise in summer. What is the best conclusion?",
+    "options": [
+      {"id": "a", "text": "Ice cream causes drowning", "why": "Incorrect. Correlation alone does not establish causation."},
+      {"id": "b", "text": "A common cause (warm weather, more swimming) can explain both, so causation is not established", "why": "Correct. This is a classic confounder; causal inference methods are needed to test causal claims."},
+      {"id": "c", "text": "Drowning causes ice cream sales", "why": "Incorrect. There is no evidence for this causal direction."},
+      {"id": "d", "text": "The data must be wrong", "why": "Incorrect. The correlation can be real without being causal."}
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "q:rl-return",
+    "type": "numeric",
+    "domain_id": "O25",
+    "lesson_slug": "reinforcement-learning",
+    "prompt": "Rewards over three steps are 0, 0 and 1, with discount γ = 0.9. What is the discounted return from the start?",
+    "answer": 0.81,
+    "tolerance": 0.001,
+    "unit": "",
+    "explanation": "G = 0 + 0.9 × 0 + 0.9² × 1 = 0.81."
+  },
+  {
+    "id": "q:rl-terms",
+    "type": "match",
+    "domain_id": "O25",
+    "lesson_slug": "reinforcement-learning",
+    "prompt": "Match each reinforcement learning term to its meaning.",
+    "left": [
+      {"id": "l1", "text": "Policy"},
+      {"id": "l2", "text": "Reward"},
+      {"id": "l3", "text": "Exploration"}
+    ],
+    "right": [
+      {"id": "r1", "text": "Trying actions whose outcomes are uncertain to discover better strategies"},
+      {"id": "r2", "text": "The rule mapping observations to actions"},
+      {"id": "r3", "text": "The numerical signal saying how good an outcome was"}
+    ],
+    "answer": {"l1": "r2", "l2": "r3", "l3": "r1"},
+    "explanation": "The policy chooses actions; the reward scores outcomes; exploration seeks new information about which actions work."
+  }
+]

@@ -1,0 +1,698 @@
+[
+  {
+    "id": "ev:point-contact-transistor",
+    "date": "1947-12",
+    "date_type": "observation",
+    "title": "Point-contact transistor demonstrated at Bell Labs",
+    "category": "semiconductor",
+    "status": "accomplished",
+    "description": "John Bardeen and Walter Brattain, working in William Shockley's group at Bell Labs, demonstrated the first point-contact transistor in December 1947; it was publicly announced in 1948. Transistors are the switches every modern chip is built from.",
+    "entity_ids": [
+      "mat:germanium"
+    ],
+    "source_ids": [
+      "src:atlas-chm-transistor"
+    ],
+    "evidence_status": "single_source"
+  },
+  {
+    "id": "ev:shannon-information-theory",
+    "date": "1948-07",
+    "date_type": "publication",
+    "title": "Shannon publishes \"A Mathematical Theory of Communication\"",
+    "category": "research",
+    "status": "accomplished",
+    "description": "Claude Shannon's paper founded information theory, defining information in bits and the limits of reliable communication; its ideas (such as entropy) underpin modern machine learning loss functions.",
+    "entity_ids": [
+      "concept:information-theory"
+    ],
+    "source_ids": [
+      "src:atlas-shannon-1948"
+    ],
+    "evidence_status": "single_source"
+  },
+  {
+    "id": "ev:turing-computing-machinery",
+    "date": "1950-10",
+    "date_type": "publication",
+    "title": "Turing publishes \"Computing Machinery and Intelligence\"",
+    "category": "research",
+    "status": "accomplished",
+    "description": "Alan Turing's paper in Mind asked whether machines can think and proposed the imitation game, later known as the Turing test.",
+    "entity_ids": [
+      "concept:research-publication"
+    ],
+    "source_ids": [
+      "src:atlas-turing-1950"
+    ],
+    "evidence_status": "single_source"
+  },
+  {
+    "id": "ev:perceptron",
+    "date": "1958",
+    "date_type": "publication",
+    "title": "Rosenblatt describes the perceptron",
+    "category": "algorithm",
+    "status": "accomplished",
+    "description": "Frank Rosenblatt's paper in Psychological Review described the perceptron, an early learning model that adjusts weights from examples, a precursor of neural networks.",
+    "entity_ids": [
+      "concept:supervised-learning"
+    ],
+    "source_ids": [
+      "src:atlas-rosenblatt-1958"
+    ],
+    "evidence_status": "single_source"
+  },
+  {
+    "id": "ev:solid-circuit",
+    "date": "1958",
+    "date_type": "observation",
+    "title": "Kilby demonstrates an all-semiconductor \"solid circuit\"",
+    "category": "semiconductor",
+    "status": "accomplished",
+    "description": "Jack Kilby at Texas Instruments produced a microcircuit with active and passive components made from semiconductor material, an early integrated circuit.",
+    "entity_ids": [],
+    "source_ids": [
+      "src:atlas-chm-solid-circuit"
+    ],
+    "evidence_status": "single_source"
+  },
+  {
+    "id": "ev:monolithic-ic-patent",
+    "date": "1959",
+    "date_type": "observation",
+    "title": "Noyce's monolithic integrated circuit concept patented",
+    "category": "semiconductor",
+    "status": "accomplished",
+    "description": "Robert Noyce at Fairchild built on Jean Hoerni's planar process to patent a monolithic integrated circuit structure suited to high-volume manufacturing.",
+    "entity_ids": [
+      "proc:wafer-fabrication"
+    ],
+    "source_ids": [
+      "src:atlas-chm-monolithic-ic"
+    ],
+    "evidence_status": "single_source"
+  },
+  {
+    "id": "ev:moores-law",
+    "date": "1965-04",
+    "date_type": "publication",
+    "title": "Moore's paper on integrated-circuit scaling published in Electronics",
+    "category": "semiconductor",
+    "status": "accomplished",
+    "description": "Gordon Moore's article in Electronics magazine observed that the number of components on integrated circuits was doubling at a regular pace and predicted this would continue, an observation later called Moore's Law.",
+    "entity_ids": [
+      "tech:process-node"
+    ],
+    "source_ids": [
+      "src:atlas-chm-moores-law"
+    ],
+    "evidence_status": "single_source"
+  },
+  {
+    "id": "ev:intel-4004",
+    "date": "1971",
+    "date_type": "availability",
+    "title": "Intel 4004 microprocessor introduced",
+    "category": "hardware",
+    "status": "accomplished",
+    "description": "The Intel 4004 integrated the central processing functions of a computer onto a single chip, marking the start of the microprocessor era.",
+    "entity_ids": [
+      "hw:cpu",
+      "org:intel"
+    ],
+    "source_ids": [
+      "src:atlas-chm-microprocessor"
+    ],
+    "evidence_status": "single_source"
+  },
+  {
+    "id": "ev:backpropagation-nature",
+    "date": "1986-10",
+    "date_type": "publication",
+    "title": "Backpropagation paper published in Nature",
+    "category": "algorithm",
+    "status": "accomplished",
+    "description": "Rumelhart, Hinton and Williams showed in Nature that back-propagating errors lets multi-layer neural networks learn useful internal representations, popularizing the method used to train nearly all deep networks.",
+    "entity_ids": [
+      "algo:backpropagation",
+      "algo:gradient-descent"
+    ],
+    "source_ids": [
+      "src:atlas-rumelhart-1986"
+    ],
+    "evidence_status": "single_source"
+  },
+  {
+    "id": "ev:tsmc-founded",
+    "date": "1987",
+    "date_type": "announcement",
+    "title": "TSMC founded as a dedicated foundry",
+    "category": "semiconductor",
+    "status": "accomplished",
+    "description": "Taiwan Semiconductor Manufacturing Company was founded in 1987, popularizing the dedicated foundry model in which one company manufactures chips designed by others.",
+    "entity_ids": [
+      "org:tsmc",
+      "proc:wafer-fabrication"
+    ],
+    "source_ids": [
+      "src:atlas-tsmc-profile"
+    ],
+    "evidence_status": "unverified"
+  },
+  {
+    "id": "ev:lecun-zip-codes",
+    "date": "1989-12",
+    "date_type": "publication",
+    "title": "Convolutional network trained with backpropagation for handwritten digits",
+    "category": "algorithm",
+    "status": "accomplished",
+    "description": "LeCun and colleagues published a convolutional neural network trained with backpropagation to recognize handwritten zip code digits, an early demonstration of CNNs.",
+    "entity_ids": [
+      "arch:cnn",
+      "algo:backpropagation"
+    ],
+    "source_ids": [
+      "src:atlas-lecun-1989"
+    ],
+    "evidence_status": "single_source"
+  },
+  {
+    "id": "ev:lstm",
+    "date": "1997-11",
+    "date_type": "publication",
+    "title": "Long Short-Term Memory (LSTM) published",
+    "category": "algorithm",
+    "status": "accomplished",
+    "description": "Hochreiter and Schmidhuber introduced the LSTM recurrent network, whose gated memory cell made it possible to learn dependencies across long sequences.",
+    "entity_ids": [
+      "arch:rnn"
+    ],
+    "source_ids": [
+      "src:atlas-hochreiter-1997"
+    ],
+    "evidence_status": "single_source"
+  },
+  {
+    "id": "ev:stanley-grand-challenge",
+    "date": "2005-10",
+    "date_type": "observation",
+    "title": "Autonomous vehicle Stanley wins the DARPA Grand Challenge",
+    "category": "robotics",
+    "status": "accomplished",
+    "description": "Stanford's Stanley completed the 2005 DARPA Grand Challenge desert course autonomously, a milestone for self-driving vehicles that combined sensors and machine learning.",
+    "entity_ids": [
+      "auto:autonomous-vehicle",
+      "sensor:lidar",
+      "concept:sensor-fusion"
+    ],
+    "source_ids": [
+      "src:atlas-thrun-2006-stanley"
+    ],
+    "evidence_status": "single_source"
+  },
+  {
+    "id": "ev:aws-ec2-beta",
+    "date": "2006-08-24",
+    "date_type": "availability",
+    "title": "Amazon EC2 launches in beta",
+    "category": "infrastructure",
+    "status": "accomplished",
+    "description": "Amazon Web Services announced the beta of Elastic Compute Cloud, offering rentable virtual servers on demand, a foundational step for infrastructure-as-a-service cloud computing.",
+    "entity_ids": [
+      "cloud:iaas",
+      "org:amazon-web-services"
+    ],
+    "source_ids": [
+      "src:atlas-aws-ec2-beta"
+    ],
+    "evidence_status": "single_source"
+  },
+  {
+    "id": "ev:cuda-announced",
+    "date": "2006-11",
+    "date_type": "announcement",
+    "title": "NVIDIA announces CUDA",
+    "category": "hardware",
+    "status": "accomplished",
+    "description": "NVIDIA introduced CUDA, a platform and programming model for general-purpose computing on GPUs, which later became central to training neural networks on GPUs.",
+    "entity_ids": [
+      "sw:cuda",
+      "hw:gpu",
+      "org:nvidia"
+    ],
+    "source_ids": [
+      "src:atlas-nvidia-cuda-zone"
+    ],
+    "evidence_status": "unverified"
+  },
+  {
+    "id": "ev:imagenet",
+    "date": "2009-06",
+    "date_type": "publication",
+    "title": "ImageNet dataset presented at CVPR 2009",
+    "category": "research",
+    "status": "accomplished",
+    "description": "Deng and colleagues presented ImageNet, a large hierarchically organized image database whose benchmark challenge later drove rapid progress in computer vision.",
+    "entity_ids": [
+      "concept:benchmark-evaluation",
+      "concept:supervised-learning"
+    ],
+    "source_ids": [
+      "src:atlas-deng-2009-imagenet"
+    ],
+    "evidence_status": "single_source"
+  },
+  {
+    "id": "ev:alexnet",
+    "date": "2012-12",
+    "date_type": "publication",
+    "title": "AlexNet paper presented at NeurIPS 2012",
+    "category": "model",
+    "status": "accomplished",
+    "description": "Krizhevsky, Sutskever and Hinton trained a deep convolutional network on GPUs that substantially improved ImageNet classification results, sparking the deep learning boom.",
+    "entity_ids": [
+      "arch:cnn",
+      "hw:gpu"
+    ],
+    "source_ids": [
+      "src:atlas-krizhevsky-2012"
+    ],
+    "evidence_status": "single_source"
+  },
+  {
+    "id": "ev:word2vec",
+    "date": "2013-01",
+    "date_type": "publication",
+    "title": "word2vec word embeddings paper",
+    "category": "algorithm",
+    "status": "accomplished",
+    "description": "Mikolov and colleagues proposed efficient methods for learning vector representations of words, popularizing learned embeddings.",
+    "entity_ids": [
+      "concept:embedding"
+    ],
+    "source_ids": [
+      "src:atlas-mikolov-2013"
+    ],
+    "evidence_status": "single_source"
+  },
+  {
+    "id": "ev:gans",
+    "date": "2014-06",
+    "date_type": "publication",
+    "title": "Generative Adversarial Networks paper",
+    "category": "algorithm",
+    "status": "accomplished",
+    "description": "Goodfellow and colleagues proposed GANs, in which a generator and a discriminator are trained against each other, an influential approach to generative modeling.",
+    "entity_ids": [
+      "concept:unsupervised-learning"
+    ],
+    "source_ids": [
+      "src:atlas-goodfellow-2014"
+    ],
+    "evidence_status": "single_source"
+  },
+  {
+    "id": "ev:adam-optimizer",
+    "date": "2014-12",
+    "date_type": "publication",
+    "title": "Adam optimizer paper",
+    "category": "algorithm",
+    "status": "accomplished",
+    "description": "Kingma and Ba introduced Adam, an adaptive stochastic gradient method that became a default optimizer for training deep networks.",
+    "entity_ids": [
+      "algo:gradient-descent"
+    ],
+    "source_ids": [
+      "src:atlas-kingma-2014"
+    ],
+    "evidence_status": "single_source"
+  },
+  {
+    "id": "ev:dqn-nature",
+    "date": "2015-02",
+    "date_type": "publication",
+    "title": "Deep Q-network reaches human-level play on Atari games",
+    "category": "algorithm",
+    "status": "accomplished",
+    "description": "Mnih and colleagues published in Nature a deep reinforcement learning agent that learned to play many Atari games from pixels.",
+    "entity_ids": [
+      "concept:reinforcement-learning"
+    ],
+    "source_ids": [
+      "src:atlas-mnih-2015-dqn"
+    ],
+    "evidence_status": "single_source"
+  },
+  {
+    "id": "ev:diffusion-models-introduced",
+    "date": "2015-03",
+    "date_type": "publication",
+    "title": "Diffusion probabilistic models introduced",
+    "category": "algorithm",
+    "status": "accomplished",
+    "description": "Sohl-Dickstein and colleagues proposed learning to reverse a gradual noising process, the idea behind later diffusion image generators.",
+    "entity_ids": [
+      "arch:diffusion-model"
+    ],
+    "source_ids": [
+      "src:atlas-sohl-dickstein-2015"
+    ],
+    "evidence_status": "single_source"
+  },
+  {
+    "id": "ev:resnet",
+    "date": "2015-12",
+    "date_type": "publication",
+    "title": "Deep residual networks (ResNet) paper",
+    "category": "algorithm",
+    "status": "accomplished",
+    "description": "He and colleagues introduced residual connections, making it practical to train much deeper neural networks.",
+    "entity_ids": [
+      "arch:cnn"
+    ],
+    "source_ids": [
+      "src:atlas-he-2015-resnet"
+    ],
+    "evidence_status": "single_source"
+  },
+  {
+    "id": "ev:alphago-nature",
+    "date": "2016-01",
+    "date_type": "publication",
+    "title": "AlphaGo paper published in Nature",
+    "category": "model",
+    "status": "accomplished",
+    "description": "Silver and colleagues described AlphaGo, which combined deep neural networks, reinforcement learning and tree search to play Go at a professional level.",
+    "entity_ids": [
+      "concept:reinforcement-learning",
+      "org:google"
+    ],
+    "source_ids": [
+      "src:atlas-silver-2016-alphago"
+    ],
+    "evidence_status": "single_source"
+  },
+  {
+    "id": "ev:google-tpu-announced",
+    "date": "2016-05-18",
+    "date_type": "announcement",
+    "title": "Google announces the Tensor Processing Unit",
+    "category": "hardware",
+    "status": "accomplished",
+    "description": "Google disclosed that it had designed a custom ASIC, the TPU, for machine learning and was already using it in its data centers.",
+    "entity_ids": [
+      "hw:tpu",
+      "hw:ai-asic",
+      "org:google"
+    ],
+    "source_ids": [
+      "src:atlas-google-tpu-2016"
+    ],
+    "evidence_status": "single_source"
+  },
+  {
+    "id": "ev:transformer",
+    "date": "2017-06",
+    "date_type": "publication",
+    "title": "Transformer architecture introduced (\"Attention Is All You Need\")",
+    "category": "algorithm",
+    "status": "accomplished",
+    "description": "Vaswani and colleagues proposed the Transformer, built entirely on attention, which became the basis of modern large language models.",
+    "entity_ids": [
+      "arch:transformer",
+      "concept:attention-mechanism"
+    ],
+    "source_ids": [
+      "src:atlas-vaswani-2017"
+    ],
+    "evidence_status": "single_source"
+  },
+  {
+    "id": "ev:bert",
+    "date": "2018-10",
+    "date_type": "publication",
+    "title": "BERT paper",
+    "category": "model",
+    "status": "accomplished",
+    "description": "Devlin and colleagues showed that pretraining a bidirectional Transformer on unlabeled text and then fine-tuning it improves many language tasks.",
+    "entity_ids": [
+      "concept:pretraining",
+      "concept:fine-tuning",
+      "concept:self-supervised-learning"
+    ],
+    "source_ids": [
+      "src:atlas-devlin-2018-bert"
+    ],
+    "evidence_status": "single_source"
+  },
+  {
+    "id": "ev:gpt-3-paper",
+    "date": "2020-05",
+    "date_type": "publication",
+    "title": "GPT-3 paper (\"Language Models are Few-Shot Learners\")",
+    "category": "model",
+    "status": "accomplished",
+    "description": "Brown and colleagues reported that a very large language model can perform many tasks from a few examples in its prompt, without task-specific fine-tuning.",
+    "entity_ids": [
+      "concept:large-language-model",
+      "org:openai"
+    ],
+    "source_ids": [
+      "src:atlas-brown-2020-gpt3"
+    ],
+    "evidence_status": "single_source"
+  },
+  {
+    "id": "ev:rag-paper",
+    "date": "2020-05",
+    "date_type": "publication",
+    "title": "Retrieval-augmented generation (RAG) paper",
+    "category": "algorithm",
+    "status": "accomplished",
+    "description": "Lewis and colleagues combined a text generator with a retriever over a document index, letting models draw on external knowledge.",
+    "entity_ids": [
+      "concept:rag",
+      "concept:vector-database"
+    ],
+    "source_ids": [
+      "src:atlas-lewis-2020-rag"
+    ],
+    "evidence_status": "single_source"
+  },
+  {
+    "id": "ev:ddpm",
+    "date": "2020-06",
+    "date_type": "publication",
+    "title": "Denoising diffusion probabilistic models (DDPM) paper",
+    "category": "algorithm",
+    "status": "accomplished",
+    "description": "Ho, Jain and Abbeel showed that diffusion models can generate high-quality images, helping launch modern diffusion-based generation.",
+    "entity_ids": [
+      "arch:diffusion-model"
+    ],
+    "source_ids": [
+      "src:atlas-ho-2020-ddpm"
+    ],
+    "evidence_status": "single_source"
+  },
+  {
+    "id": "ev:instruction-following-rlhf",
+    "date": "2022-03",
+    "date_type": "publication",
+    "title": "Instruction-following models trained with human feedback",
+    "category": "model",
+    "status": "accomplished",
+    "description": "Ouyang and colleagues described fine-tuning language models with human feedback to better follow instructions, a widely used alignment technique.",
+    "entity_ids": [
+      "concept:alignment",
+      "concept:fine-tuning",
+      "concept:reinforcement-learning"
+    ],
+    "source_ids": [
+      "src:atlas-ouyang-2022"
+    ],
+    "evidence_status": "single_source"
+  },
+  {
+    "id": "ev:chatgpt-release",
+    "date": "2022-11-30",
+    "date_type": "availability",
+    "title": "ChatGPT released to the public",
+    "category": "model",
+    "status": "accomplished",
+    "description": "OpenAI released ChatGPT as a research preview, bringing conversational large language models to a mass audience.",
+    "entity_ids": [
+      "concept:large-language-model",
+      "org:openai"
+    ],
+    "source_ids": [
+      "src:atlas-openai-chatgpt"
+    ],
+    "evidence_status": "single_source"
+  },
+  {
+    "id": "ev:nist-ai-rmf",
+    "date": "2023-01-26",
+    "date_type": "publication",
+    "title": "NIST AI Risk Management Framework 1.0 published",
+    "category": "policy",
+    "status": "accomplished",
+    "description": "The US National Institute of Standards and Technology released the voluntary AI Risk Management Framework (AI RMF 1.0, NIST AI 100-1).",
+    "entity_ids": [
+      "std:nist-ai-rmf",
+      "org:nist"
+    ],
+    "source_ids": [
+      "src:atlas-nist-ai-rmf-page",
+      "src:atlas-nist-ai-100-1"
+    ],
+    "evidence_status": "single_source"
+  },
+  {
+    "id": "ev:mamba",
+    "date": "2023-12",
+    "date_type": "publication",
+    "title": "Mamba selective state-space model paper",
+    "category": "algorithm",
+    "status": "accomplished",
+    "description": "Gu and Dao introduced Mamba, a selective state-space model that scales linearly with sequence length, as an alternative to attention for long sequences.",
+    "entity_ids": [
+      "arch:state-space-model"
+    ],
+    "source_ids": [
+      "src:atlas-gu-2023-mamba"
+    ],
+    "evidence_status": "single_source"
+  },
+  {
+    "id": "ev:iso-iec-42001",
+    "date": "2023-12",
+    "date_type": "publication",
+    "title": "ISO/IEC 42001 AI management system standard published",
+    "category": "policy",
+    "status": "accomplished",
+    "description": "ISO and IEC published ISO/IEC 42001:2023, an international standard for establishing and improving an AI management system within organizations.",
+    "entity_ids": [
+      "std:iso-iec-42001"
+    ],
+    "source_ids": [
+      "src:atlas-iso-iec-42001"
+    ],
+    "evidence_status": "single_source"
+  },
+  {
+    "id": "ev:eu-ai-act-published",
+    "date": "2024-07-12",
+    "date_type": "publication",
+    "title": "EU AI Act published in the Official Journal",
+    "category": "policy",
+    "status": "accomplished",
+    "description": "Regulation (EU) 2024/1689, the Artificial Intelligence Act, was published in the Official Journal of the European Union.",
+    "entity_ids": [
+      "reg:eu-ai-act",
+      "org:european-commission"
+    ],
+    "source_ids": [
+      "src:atlas-eurlex-ai-act"
+    ],
+    "evidence_status": "single_source"
+  },
+  {
+    "id": "ev:eu-ai-act-in-force",
+    "date": "2024-08-01",
+    "date_type": "revision",
+    "title": "EU AI Act enters into force",
+    "category": "policy",
+    "status": "accomplished",
+    "description": "The EU AI Act entered into force on 1 August 2024; its obligations apply in stages over the following years.",
+    "entity_ids": [
+      "reg:eu-ai-act"
+    ],
+    "source_ids": [
+      "src:atlas-eurlex-ai-act"
+    ],
+    "evidence_status": "single_source"
+  },
+  {
+    "id": "ev:mcp-announced",
+    "date": "2024-11-25",
+    "date_type": "announcement",
+    "title": "Model Context Protocol announced",
+    "category": "research",
+    "status": "accomplished",
+    "description": "Anthropic announced the Model Context Protocol (MCP), an open standard for connecting AI applications to tools and data sources.",
+    "entity_ids": [
+      "proto:mcp",
+      "org:anthropic",
+      "concept:tool-use"
+    ],
+    "source_ids": [
+      "src:atlas-anthropic-mcp"
+    ],
+    "evidence_status": "single_source"
+  },
+  {
+    "id": "ev:a2a-announced",
+    "date": "2025-04-09",
+    "date_type": "announcement",
+    "title": "Agent2Agent (A2A) protocol announced",
+    "category": "research",
+    "status": "accomplished",
+    "description": "Google announced the Agent2Agent protocol, an open protocol for AI agents to communicate and coordinate with each other.",
+    "entity_ids": [
+      "proto:a2a",
+      "org:google",
+      "concept:ai-agent"
+    ],
+    "source_ids": [
+      "src:atlas-google-a2a"
+    ],
+    "evidence_status": "single_source"
+  },
+  {
+    "id": "ev:neuromorphic-at-scale",
+    "date": "2026",
+    "date_type": "observation",
+    "title": "Research direction: neuromorphic computing at scale",
+    "category": "hardware",
+    "status": "proposed_emerging",
+    "description": "Research direction: brain-inspired neuromorphic chips that compute with spikes and co-located memory are being explored for energy-efficient AI. Large-scale, general-purpose adoption has not been established.",
+    "entity_ids": [
+      "hw:neuromorphic-chip"
+    ],
+    "source_ids": [],
+    "evidence_status": "unverified"
+  },
+  {
+    "id": "ev:co-packaged-optics",
+    "date": "2026",
+    "date_type": "observation",
+    "title": "Research direction: co-packaged optics",
+    "category": "infrastructure",
+    "status": "proposed_emerging",
+    "description": "Research direction: placing optical engines in the same package as switch or accelerator chips to shorten electrical paths and reduce interconnect power. Broad deployment is still emerging.",
+    "entity_ids": [
+      "net:optical-transceiver",
+      "net:network-switch",
+      "proc:advanced-packaging"
+    ],
+    "source_ids": [],
+    "evidence_status": "unverified"
+  },
+  {
+    "id": "ev:humanoid-robot-deployment",
+    "date": "2026",
+    "date_type": "observation",
+    "title": "Research direction: wide deployment of humanoid robots",
+    "category": "robotics",
+    "status": "proposed_emerging",
+    "description": "Research direction: general-purpose humanoid robots that combine learned perception and control with dexterous hardware are being piloted; wide deployment in everyday settings has not been demonstrated.",
+    "entity_ids": [
+      "robot:humanoid-robot",
+      "concept:world-model"
+    ],
+    "source_ids": [],
+    "evidence_status": "unverified"
+  }
+]

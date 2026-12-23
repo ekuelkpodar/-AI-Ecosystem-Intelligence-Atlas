@@ -1,0 +1,1289 @@
+[
+  {
+    "id": "cloud:iaas",
+    "slug": "iaas",
+    "kind": "CloudService",
+    "display_name": "Infrastructure as a Service",
+    "aliases": [
+      "IaaS"
+    ],
+    "classifications": [
+      "O13",
+      "S26"
+    ],
+    "descriptions": {
+      "beginner": "Infrastructure as a Service lets you rent raw computing resources (virtual machines, storage, networks) from a cloud provider instead of buying hardware.",
+      "intermediate": "IaaS exposes compute instances, block/object storage and virtual networks via APIs, billed by usage; customers manage operating systems and software above that layer.",
+      "advanced": null
+    },
+    "why_it_matters": "IaaS made it possible to rent GPUs by the hour.",
+    "role": {
+      "requires": [
+        "data centers",
+        "virtualization"
+      ],
+      "produces": [
+        "on-demand infrastructure"
+      ],
+      "enables": [
+        "elastic computing"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:aws"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "cloud:paas",
+    "slug": "paas",
+    "kind": "CloudService",
+    "display_name": "Platform as a Service",
+    "aliases": [
+      "PaaS"
+    ],
+    "classifications": [
+      "O13",
+      "S26"
+    ],
+    "descriptions": {
+      "beginner": "Platform as a Service gives developers a ready-made platform to run their applications, so they do not manage servers or operating systems.",
+      "intermediate": "PaaS offerings include managed runtimes, databases, container platforms and serverless functions, trading control for convenience.",
+      "advanced": null
+    },
+    "why_it_matters": "PaaS speeds up building and deploying AI-powered applications.",
+    "role": {
+      "requires": [
+        "IaaS"
+      ],
+      "produces": [
+        "managed platforms"
+      ],
+      "enables": [
+        "faster development"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:azure"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "cloud:saas",
+    "slug": "saas",
+    "kind": "CloudService",
+    "display_name": "Software as a Service",
+    "aliases": [
+      "SaaS"
+    ],
+    "classifications": [
+      "O13",
+      "S26",
+      "S46"
+    ],
+    "descriptions": {
+      "beginner": "Software as a Service is software you use over the internet, usually by subscription, without installing or running it yourself.",
+      "intermediate": "SaaS providers operate the full stack; many SaaS products now embed AI features such as assistants and summarization.",
+      "advanced": null
+    },
+    "why_it_matters": "Most people meet AI through SaaS applications.",
+    "role": {
+      "requires": [
+        "PaaS or IaaS"
+      ],
+      "produces": [
+        "hosted applications"
+      ],
+      "enables": [
+        "end-user productivity"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "unverified",
+    "source_ids": [],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "cloud:gpu-cloud",
+    "slug": "gpu-cloud",
+    "kind": "CloudService",
+    "display_name": "GPU cloud",
+    "aliases": [
+      "GPU-as-a-service",
+      "AI cloud",
+      "GPU instances"
+    ],
+    "classifications": [
+      "O13",
+      "S27"
+    ],
+    "descriptions": {
+      "beginner": "A GPU cloud rents out GPU-equipped servers or clusters over the internet, so teams can train and run AI models without buying their own hardware.",
+      "intermediate": "GPU clouds provide accelerator instances or reserved clusters with high-speed networking, storage and schedulers (e.g., Kubernetes or Slurm); they are offered by hyperscalers and specialized AI clouds.",
+      "advanced": null
+    },
+    "why_it_matters": "Access to rented GPU capacity is how most organizations obtain AI compute.",
+    "role": {
+      "requires": [
+        "GPU clusters",
+        "data centers"
+      ],
+      "produces": [
+        "rentable accelerated compute"
+      ],
+      "enables": [
+        "model training",
+        "inference"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:coreweave",
+      "src:aws"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "cloud:sovereign-cloud",
+    "slug": "sovereign-cloud",
+    "kind": "CloudService",
+    "display_name": "Sovereign cloud",
+    "aliases": [
+      "sovereign AI cloud"
+    ],
+    "classifications": [
+      "O13",
+      "S26",
+      "O39",
+      "S50"
+    ],
+    "descriptions": {
+      "beginner": "A sovereign cloud is a cloud service designed so that data, operations and control stay within a particular country's or region's laws and jurisdiction.",
+      "intermediate": "Sovereign offerings emphasize data residency, local operations staff, legal control and sometimes local ownership; definitions vary by provider and jurisdiction.",
+      "advanced": null
+    },
+    "why_it_matters": "Governments and regulated industries increasingly want AI compute under local jurisdiction.",
+    "role": {
+      "requires": [
+        "local data centers",
+        "governance controls"
+      ],
+      "produces": [
+        "jurisdiction-bound cloud services"
+      ],
+      "enables": [
+        "regulated AI adoption"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "unverified",
+    "source_ids": [],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "cloud:managed-ai-service",
+    "slug": "managed-ai-service",
+    "kind": "CloudService",
+    "display_name": "Managed AI service",
+    "aliases": [
+      "model API",
+      "AI platform service",
+      "MLaaS"
+    ],
+    "classifications": [
+      "O13",
+      "S26",
+      "S27"
+    ],
+    "descriptions": {
+      "beginner": "A managed AI service lets developers use AI models or training pipelines through a cloud API, without managing the underlying hardware.",
+      "intermediate": "Examples include hosted foundation-model APIs and managed training, fine-tuning and serving platforms offered by cloud providers and model developers.",
+      "advanced": null
+    },
+    "why_it_matters": "Managed services are the main way businesses access large models.",
+    "role": {
+      "requires": [
+        "GPU clouds",
+        "models"
+      ],
+      "produces": [
+        "AI capabilities via API"
+      ],
+      "enables": [
+        "AI applications"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:google-cloud",
+      "src:azure"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "tech:hpc",
+    "slug": "hpc",
+    "kind": "TechnologyConcept",
+    "display_name": "High-performance computing",
+    "aliases": [
+      "HPC",
+      "supercomputing"
+    ],
+    "classifications": [
+      "O13",
+      "S29",
+      "O20"
+    ],
+    "descriptions": {
+      "beginner": "High-performance computing uses many powerful computers working together to solve huge problems, such as weather forecasts or physics simulations.",
+      "intermediate": "HPC systems are tightly coupled clusters with fast interconnects, parallel file systems and batch schedulers, programmed with MPI, OpenMP and GPU frameworks.",
+      "advanced": null
+    },
+    "why_it_matters": "AI training clusters inherited many of their designs and tools from HPC.",
+    "role": {
+      "requires": [
+        "clusters",
+        "fast interconnects"
+      ],
+      "produces": [
+        "large-scale computation"
+      ],
+      "enables": [
+        "simulation",
+        "AI training"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "unverified",
+    "source_ids": [],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "sw:cuda",
+    "slug": "cuda",
+    "kind": "Software",
+    "display_name": "CUDA",
+    "aliases": [
+      "Compute Unified Device Architecture",
+      "CUDA Toolkit"
+    ],
+    "classifications": [
+      "O29",
+      "S30"
+    ],
+    "descriptions": {
+      "beginner": "CUDA is NVIDIA's platform for programming its GPUs. It lets developers write code that runs thousands of calculations in parallel on a GPU.",
+      "intermediate": "CUDA includes a C/C++ language extension, compiler, runtime, driver API and libraries (cuBLAS, cuDNN, NCCL) used by frameworks such as PyTorch.",
+      "advanced": "CUDA exposes a hierarchy of grids, thread blocks and threads mapped onto streaming multiprocessors, with explicit shared memory; performance depends on memory coalescing and occupancy."
+    },
+    "why_it_matters": "Most AI frameworks rely on CUDA libraries to run on NVIDIA GPUs.",
+    "role": {
+      "requires": [
+        "NVIDIA GPUs"
+      ],
+      "produces": [
+        "GPU programs"
+      ],
+      "enables": [
+        "AI frameworks"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:cuda-docs"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "sw:rocm",
+    "slug": "rocm",
+    "kind": "Software",
+    "display_name": "ROCm",
+    "aliases": [
+      "AMD ROCm",
+      "Radeon Open Compute"
+    ],
+    "classifications": [
+      "O29",
+      "S30"
+    ],
+    "descriptions": {
+      "beginner": "ROCm is AMD's open-source software platform for programming its GPUs for AI and scientific computing.",
+      "intermediate": "ROCm provides the HIP programming model (similar to CUDA), compilers, math and communication libraries, and support in frameworks such as PyTorch.",
+      "advanced": null
+    },
+    "why_it_matters": "ROCm is the main open alternative to CUDA for GPU computing.",
+    "role": {
+      "requires": [
+        "AMD GPUs"
+      ],
+      "produces": [
+        "GPU programs"
+      ],
+      "enables": [
+        "AI frameworks on AMD hardware"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:rocm-docs"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "sw:triton",
+    "slug": "triton",
+    "kind": "Software",
+    "display_name": "Triton (language and compiler)",
+    "aliases": [
+      "Triton language",
+      "OpenAI Triton"
+    ],
+    "classifications": [
+      "O29",
+      "S30"
+    ],
+    "descriptions": {
+      "beginner": "Triton is an open-source programming language and compiler for writing fast GPU code in Python, without needing low-level CUDA expertise. (Not the same as NVIDIA's Triton Inference Server.)",
+      "intermediate": "Triton works at the level of tiles/blocks and compiles to GPU code; PyTorch's compiler (TorchInductor) generates Triton kernels.",
+      "advanced": null
+    },
+    "why_it_matters": "Triton makes custom high-performance kernels accessible to more developers.",
+    "role": {
+      "requires": [
+        "GPUs",
+        "compiler backends"
+      ],
+      "produces": [
+        "GPU kernels"
+      ],
+      "enables": [
+        "custom AI operators"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:triton-lang"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "sw:xla",
+    "slug": "xla",
+    "kind": "Software",
+    "display_name": "XLA",
+    "aliases": [
+      "Accelerated Linear Algebra",
+      "OpenXLA"
+    ],
+    "classifications": [
+      "O29",
+      "S30"
+    ],
+    "descriptions": {
+      "beginner": "XLA is a compiler that takes machine-learning programs and optimizes them to run fast on GPUs, TPUs and CPUs.",
+      "intermediate": "XLA lowers computation graphs (via StableHLO) and applies fusion and layout optimizations; it is the compiler for JAX and TPUs and is developed under the OpenXLA project.",
+      "advanced": null
+    },
+    "why_it_matters": "XLA is how JAX and TensorFlow programs run efficiently on TPUs and GPUs.",
+    "role": {
+      "requires": [
+        "ML frameworks"
+      ],
+      "produces": [
+        "optimized device code"
+      ],
+      "enables": [
+        "TPU and GPU execution"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:openxla"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "sw:tensorrt",
+    "slug": "tensorrt",
+    "kind": "Software",
+    "display_name": "TensorRT",
+    "aliases": [
+      "NVIDIA TensorRT"
+    ],
+    "classifications": [
+      "O27",
+      "S42",
+      "O29",
+      "S30"
+    ],
+    "descriptions": {
+      "beginner": "TensorRT is NVIDIA's software for making trained AI models run faster on NVIDIA GPUs when serving predictions.",
+      "intermediate": "TensorRT optimizes models through layer fusion, kernel auto-tuning and reduced precision (FP16, INT8, FP8); TensorRT-LLM targets large language models.",
+      "advanced": null
+    },
+    "why_it_matters": "Inference optimization lowers the cost of serving AI to users.",
+    "role": {
+      "requires": [
+        "trained models",
+        "NVIDIA GPUs"
+      ],
+      "produces": [
+        "optimized inference engines"
+      ],
+      "enables": [
+        "model serving"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:tensorrt"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "sw:pytorch",
+    "slug": "pytorch",
+    "kind": "Software",
+    "display_name": "PyTorch",
+    "aliases": [
+      "torch"
+    ],
+    "classifications": [
+      "O29",
+      "S28",
+      "S43"
+    ],
+    "descriptions": {
+      "beginner": "PyTorch is a popular open-source Python library for building and training neural networks. Researchers and companies use it to create many modern AI models.",
+      "intermediate": "PyTorch provides tensors with GPU acceleration, automatic differentiation, neural network modules, distributed training (DDP, FSDP) and a compiler (torch.compile). It is governed by the PyTorch Foundation.",
+      "advanced": null
+    },
+    "why_it_matters": "PyTorch is one of the most widely used deep learning frameworks.",
+    "role": {
+      "requires": [
+        "Python",
+        "CUDA/ROCm backends"
+      ],
+      "produces": [
+        "trained models"
+      ],
+      "enables": [
+        "AI research and products"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:pytorch"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "sw:jax",
+    "slug": "jax",
+    "kind": "Software",
+    "display_name": "JAX",
+    "aliases": [],
+    "classifications": [
+      "O29",
+      "S43",
+      "O20"
+    ],
+    "descriptions": {
+      "beginner": "JAX is a Python library for high-performance numerical computing and machine learning, known for automatic differentiation and running on GPUs and TPUs.",
+      "intermediate": "JAX combines a NumPy-like API with composable transformations (grad, jit, vmap, sharding) compiled by XLA.",
+      "advanced": null
+    },
+    "why_it_matters": "JAX is widely used for large-scale research, especially on TPUs.",
+    "role": {
+      "requires": [
+        "XLA"
+      ],
+      "produces": [
+        "differentiable programs"
+      ],
+      "enables": [
+        "large-scale ML research"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:jax"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "sw:tensorflow",
+    "slug": "tensorflow",
+    "kind": "Software",
+    "display_name": "TensorFlow",
+    "aliases": [
+      "TF"
+    ],
+    "classifications": [
+      "O29",
+      "S43"
+    ],
+    "descriptions": {
+      "beginner": "TensorFlow is an open-source machine-learning framework created at Google, used to build and deploy models on servers, browsers and mobile devices.",
+      "intermediate": "TensorFlow includes Keras for model building, XLA compilation, and deployment tools for mobile/edge (LiteRT, formerly TensorFlow Lite) and serving.",
+      "advanced": null
+    },
+    "why_it_matters": "TensorFlow helped popularize deep learning frameworks in production.",
+    "role": {
+      "requires": [
+        "accelerator backends"
+      ],
+      "produces": [
+        "trained models"
+      ],
+      "enables": [
+        "ML deployment"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:tensorflow"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "sw:kubernetes",
+    "slug": "kubernetes",
+    "kind": "Software",
+    "display_name": "Kubernetes",
+    "aliases": [
+      "K8s"
+    ],
+    "classifications": [
+      "O29",
+      "S28",
+      "O13"
+    ],
+    "descriptions": {
+      "beginner": "Kubernetes is open-source software that automatically runs and manages containerized applications across many servers.",
+      "intermediate": "Kubernetes schedules containers (pods) onto nodes, handles scaling and recovery, and supports GPU scheduling via device plugins; it is hosted by the CNCF.",
+      "advanced": null
+    },
+    "why_it_matters": "Many AI inference and training platforms run on Kubernetes.",
+    "role": {
+      "requires": [
+        "containers",
+        "cluster nodes"
+      ],
+      "produces": [
+        "orchestrated workloads"
+      ],
+      "enables": [
+        "scalable AI services"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:kubernetes"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "sw:slurm",
+    "slug": "slurm",
+    "kind": "Software",
+    "display_name": "Slurm",
+    "aliases": [
+      "Slurm Workload Manager"
+    ],
+    "classifications": [
+      "O29",
+      "S28",
+      "S29"
+    ],
+    "descriptions": {
+      "beginner": "Slurm is an open-source job scheduler that decides which jobs run on which nodes of a supercomputer or GPU cluster, and when.",
+      "intermediate": "Slurm manages queues, resource allocation (including GPUs), accounting and job launching on HPC and AI clusters.",
+      "advanced": null
+    },
+    "why_it_matters": "Large training runs are often launched through Slurm.",
+    "role": {
+      "requires": [
+        "cluster nodes"
+      ],
+      "produces": [
+        "scheduled jobs"
+      ],
+      "enables": [
+        "shared cluster use"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:slurm"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "sw:ray",
+    "slug": "ray",
+    "kind": "Software",
+    "display_name": "Ray",
+    "aliases": [
+      "Ray framework"
+    ],
+    "classifications": [
+      "O29",
+      "S28"
+    ],
+    "descriptions": {
+      "beginner": "Ray is an open-source framework for scaling Python and AI workloads from a laptop to a cluster.",
+      "intermediate": "Ray provides distributed tasks and actors plus libraries for data processing, training, tuning, reinforcement learning and serving.",
+      "advanced": null
+    },
+    "why_it_matters": "Ray simplifies distributed data processing, training and serving.",
+    "role": {
+      "requires": [
+        "cluster nodes"
+      ],
+      "produces": [
+        "distributed applications"
+      ],
+      "enables": [
+        "scalable ML pipelines"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:ray"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "sw:mpi",
+    "slug": "mpi",
+    "kind": "Software",
+    "display_name": "MPI",
+    "aliases": [
+      "Message Passing Interface"
+    ],
+    "classifications": [
+      "O29",
+      "S28",
+      "S29"
+    ],
+    "descriptions": {
+      "beginner": "MPI is a standard way for programs running on many computers to send messages to each other, widely used in supercomputing.",
+      "intermediate": "MPI defines point-to-point and collective operations (e.g., allreduce); it is specified by the MPI Forum and implemented by libraries such as Open MPI and MPICH.",
+      "advanced": null
+    },
+    "why_it_matters": "Collective communication patterns from MPI underpin distributed training.",
+    "role": {
+      "requires": [
+        "interconnect"
+      ],
+      "produces": [
+        "parallel communication"
+      ],
+      "enables": [
+        "HPC and distributed training"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:mpi-forum"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "concept:etl",
+    "slug": "etl",
+    "kind": "TechnologyConcept",
+    "display_name": "ETL",
+    "aliases": [
+      "extract, transform, load",
+      "ELT"
+    ],
+    "classifications": [
+      "O17",
+      "S32"
+    ],
+    "descriptions": {
+      "beginner": "ETL stands for extract, transform, load: pulling data from sources, cleaning and reshaping it, and loading it into a place where it can be analyzed or used for AI.",
+      "intermediate": "ETL (or ELT, transforming after loading) pipelines handle schema mapping, deduplication, validation and incremental updates, in batch or streaming form.",
+      "advanced": null
+    },
+    "why_it_matters": "Clean, well-structured data is a prerequisite for useful AI.",
+    "role": {
+      "requires": [
+        "data sources"
+      ],
+      "produces": [
+        "analysis-ready data"
+      ],
+      "enables": [
+        "analytics",
+        "model training"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "unverified",
+    "source_ids": [],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "concept:data-pipeline",
+    "slug": "data-pipeline",
+    "kind": "TechnologyConcept",
+    "display_name": "Data pipeline",
+    "aliases": [
+      "data workflow"
+    ],
+    "classifications": [
+      "O17",
+      "S32"
+    ],
+    "descriptions": {
+      "beginner": "A data pipeline is an automated series of steps that moves data from where it is created to where it is used, transforming it along the way.",
+      "intermediate": "Pipelines combine ingestion, transformation, validation and delivery, orchestrated by workflow tools, with batch or streaming processing.",
+      "advanced": null
+    },
+    "why_it_matters": "Training and serving AI both depend on reliable data pipelines.",
+    "role": {
+      "requires": [
+        "data sources",
+        "compute"
+      ],
+      "produces": [
+        "delivered datasets"
+      ],
+      "enables": [
+        "training data",
+        "features"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "unverified",
+    "source_ids": [],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "concept:data-quality",
+    "slug": "data-quality",
+    "kind": "TechnologyConcept",
+    "display_name": "Data quality",
+    "aliases": [
+      "data validation"
+    ],
+    "classifications": [
+      "O17",
+      "S32",
+      "O28"
+    ],
+    "descriptions": {
+      "beginner": "Data quality describes how accurate, complete, consistent and up to date data is. Poor data leads to poor AI results.",
+      "intermediate": "Dimensions include accuracy, completeness, consistency, timeliness, validity and uniqueness; practices include validation rules, profiling and lineage tracking.",
+      "advanced": null
+    },
+    "why_it_matters": "Model quality is bounded by data quality.",
+    "role": {
+      "requires": [
+        "validation rules",
+        "monitoring"
+      ],
+      "produces": [
+        "trustworthy data"
+      ],
+      "enables": [
+        "reliable models"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "unverified",
+    "source_ids": [],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "concept:stream-processing",
+    "slug": "stream-processing",
+    "kind": "TechnologyConcept",
+    "display_name": "Stream processing",
+    "aliases": [
+      "streaming data",
+      "real-time data processing"
+    ],
+    "classifications": [
+      "O17",
+      "S32"
+    ],
+    "descriptions": {
+      "beginner": "Stream processing handles data continuously as it arrives, such as sensor readings or clicks, rather than waiting to process it in batches.",
+      "intermediate": "Streaming systems use event logs and processing engines with windowing, state and exactly-once semantics.",
+      "advanced": null
+    },
+    "why_it_matters": "Real-time AI features need streaming data.",
+    "role": {
+      "requires": [
+        "event sources"
+      ],
+      "produces": [
+        "real-time results"
+      ],
+      "enables": [
+        "online features",
+        "monitoring"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "unverified",
+    "source_ids": [],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "concept:object-storage",
+    "slug": "object-storage",
+    "kind": "TechnologyConcept",
+    "display_name": "Object storage",
+    "aliases": [
+      "blob storage"
+    ],
+    "classifications": [
+      "O17",
+      "S33",
+      "O10"
+    ],
+    "descriptions": {
+      "beginner": "Object storage keeps files as \"objects\" in a huge, flat store reached over the network. It is how clouds store massive amounts of data cheaply.",
+      "intermediate": "Objects have IDs and metadata and are accessed via HTTP APIs; object stores scale to exabytes and commonly hold datasets and model checkpoints.",
+      "advanced": null
+    },
+    "why_it_matters": "Training datasets and model weights are commonly stored in object storage.",
+    "role": {
+      "requires": [
+        "storage hardware"
+      ],
+      "produces": [
+        "scalable storage"
+      ],
+      "enables": [
+        "data lakes",
+        "checkpoints"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "unverified",
+    "source_ids": [],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "concept:data-warehouse",
+    "slug": "data-warehouse",
+    "kind": "TechnologyConcept",
+    "display_name": "Data warehouse",
+    "aliases": [
+      "analytical database",
+      "lakehouse"
+    ],
+    "classifications": [
+      "O17",
+      "S33"
+    ],
+    "descriptions": {
+      "beginner": "A data warehouse is a database designed for analyzing large amounts of organized business data with queries.",
+      "intermediate": "Warehouses use columnar storage and SQL; lakehouse designs add table formats on top of object storage.",
+      "advanced": null
+    },
+    "why_it_matters": "Enterprise AI often draws on data in warehouses.",
+    "role": {
+      "requires": [
+        "ETL"
+      ],
+      "produces": [
+        "queryable data"
+      ],
+      "enables": [
+        "analytics",
+        "enterprise AI"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "unverified",
+    "source_ids": [],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "concept:sql-database",
+    "slug": "sql-database",
+    "kind": "TechnologyConcept",
+    "display_name": "SQL database",
+    "aliases": [
+      "relational database",
+      "RDBMS"
+    ],
+    "classifications": [
+      "O17",
+      "S33"
+    ],
+    "descriptions": {
+      "beginner": "A SQL database stores data in tables with rows and columns and lets you ask questions using the SQL language.",
+      "intermediate": "Relational databases provide schemas, transactions (ACID) and declarative queries; they hold much of the operational data used by enterprise applications.",
+      "advanced": null
+    },
+    "why_it_matters": "Many AI applications retrieve facts from relational databases.",
+    "role": {
+      "requires": [],
+      "produces": [
+        "structured data"
+      ],
+      "enables": [
+        "applications",
+        "analytics"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "unverified",
+    "source_ids": [],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "concept:embedding",
+    "slug": "embedding",
+    "kind": "TechnologyConcept",
+    "display_name": "Embedding",
+    "aliases": [
+      "vector embedding",
+      "embeddings"
+    ],
+    "classifications": [
+      "O18",
+      "S34"
+    ],
+    "descriptions": {
+      "beginner": "An embedding turns a word, image or document into a list of numbers so that similar things end up close together, like placing items on a map of meaning.",
+      "intermediate": "Embeddings are dense vectors produced by trained models; similarity is measured with cosine similarity or dot product. They power semantic search, recommendation and RAG.",
+      "advanced": "Classic word embeddings (word2vec) were learned from co-occurrence; modern embeddings come from transformer encoders or contrastive training (e.g., CLIP for image–text)."
+    },
+    "why_it_matters": "Embeddings let computers compare meaning, not just matching words.",
+    "role": {
+      "requires": [
+        "trained models"
+      ],
+      "produces": [
+        "vectors"
+      ],
+      "enables": [
+        "semantic search",
+        "RAG"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:word2vec"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "concept:vector-database",
+    "slug": "vector-database",
+    "kind": "TechnologyConcept",
+    "display_name": "Vector database",
+    "aliases": [
+      "vector store",
+      "vector search engine"
+    ],
+    "classifications": [
+      "O18",
+      "S34",
+      "O17"
+    ],
+    "descriptions": {
+      "beginner": "A vector database stores embeddings and quickly finds the ones most similar to a query, like finding the closest points on a map.",
+      "intermediate": "Vector databases combine ANN indexes, metadata filtering and persistence; they are a common component of RAG systems.",
+      "advanced": null
+    },
+    "why_it_matters": "Vector search is how many AI assistants find relevant documents.",
+    "role": {
+      "requires": [
+        "embeddings",
+        "ANN index"
+      ],
+      "produces": [
+        "similarity search"
+      ],
+      "enables": [
+        "RAG"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "unverified",
+    "source_ids": [],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "concept:ann-index",
+    "slug": "ann-index",
+    "kind": "TechnologyConcept",
+    "display_name": "Approximate nearest neighbor index",
+    "aliases": [
+      "ANN index",
+      "ANN search",
+      "HNSW"
+    ],
+    "classifications": [
+      "O18",
+      "S34"
+    ],
+    "descriptions": {
+      "beginner": "An approximate nearest neighbor index is a data structure that finds similar vectors very quickly by accepting tiny chances of missing the exact best match.",
+      "intermediate": "Common methods include graph-based HNSW, inverted-file (IVF) and product quantization, trading recall, latency and memory.",
+      "advanced": null
+    },
+    "why_it_matters": "Exact search over billions of vectors is too slow; ANN makes it practical.",
+    "role": {
+      "requires": [
+        "vectors"
+      ],
+      "produces": [
+        "fast similarity search"
+      ],
+      "enables": [
+        "vector databases"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:hnsw"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "concept:knowledge-graph",
+    "slug": "knowledge-graph",
+    "kind": "TechnologyConcept",
+    "display_name": "Knowledge graph",
+    "aliases": [
+      "KG",
+      "semantic graph"
+    ],
+    "classifications": [
+      "O18",
+      "S35"
+    ],
+    "descriptions": {
+      "beginner": "A knowledge graph stores facts as a network of things (nodes) and their relationships (edges), like a map of how ideas and objects are connected.",
+      "intermediate": "Knowledge graphs are often modeled with RDF triples or property graphs and governed by ontologies; they support search, reasoning and GraphRAG.",
+      "advanced": null
+    },
+    "why_it_matters": "Knowledge graphs make relationships explicit and queryable, complementing statistical AI.",
+    "role": {
+      "requires": [
+        "ontology",
+        "data"
+      ],
+      "produces": [
+        "connected facts"
+      ],
+      "enables": [
+        "search",
+        "GraphRAG"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:w3c-rdf"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "concept:ontology",
+    "slug": "ontology",
+    "kind": "TechnologyConcept",
+    "display_name": "Ontology",
+    "aliases": [
+      "ontology (information science)",
+      "schema vocabulary"
+    ],
+    "classifications": [
+      "O18",
+      "S35"
+    ],
+    "descriptions": {
+      "beginner": "An ontology is a formal description of the kinds of things in a domain and how they relate, like an agreed dictionary plus rules.",
+      "intermediate": "Ontologies define classes, properties and constraints (e.g., in OWL) so that data from different sources can be integrated and reasoned over.",
+      "advanced": null
+    },
+    "why_it_matters": "Ontologies keep knowledge graphs consistent and interoperable.",
+    "role": {
+      "requires": [
+        "domain expertise"
+      ],
+      "produces": [
+        "shared vocabulary"
+      ],
+      "enables": [
+        "knowledge graphs",
+        "data integration"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:w3c-owl"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "std:rdf",
+    "slug": "rdf",
+    "kind": "Standard",
+    "display_name": "RDF",
+    "aliases": [
+      "Resource Description Framework"
+    ],
+    "classifications": [
+      "O18",
+      "S35"
+    ],
+    "descriptions": {
+      "beginner": "RDF is a W3C standard for describing data as simple statements of subject, predicate and object, so data can be linked across the web.",
+      "intermediate": "RDF graphs use IRIs for identifiers and have several serializations (Turtle, JSON-LD); SPARQL is the query language.",
+      "advanced": null
+    },
+    "why_it_matters": "RDF is the base format of many open knowledge graphs.",
+    "role": {
+      "requires": [],
+      "produces": [
+        "linked data"
+      ],
+      "enables": [
+        "knowledge graphs"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:w3c-rdf"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "std:owl",
+    "slug": "owl",
+    "kind": "Standard",
+    "display_name": "OWL",
+    "aliases": [
+      "Web Ontology Language",
+      "OWL 2"
+    ],
+    "classifications": [
+      "O18",
+      "S35"
+    ],
+    "descriptions": {
+      "beginner": "OWL is a W3C standard language for writing ontologies so computers can reason about classes and relationships.",
+      "intermediate": "OWL 2 builds on RDF and description logics, supporting automated reasoning about class membership and consistency.",
+      "advanced": null
+    },
+    "why_it_matters": "OWL enables formal, machine-checkable domain models.",
+    "role": {
+      "requires": [
+        "RDF"
+      ],
+      "produces": [
+        "formal ontologies"
+      ],
+      "enables": [
+        "semantic reasoning"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:w3c-owl"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  }
+]

@@ -1,0 +1,1007 @@
+{
+  "stages": [
+    {
+      "id": "st:resources-minerals",
+      "name": "Natural resources and minerals",
+      "order": 1,
+      "lane": "materials",
+      "domains": [
+        "O01"
+      ],
+      "description": "Mining and extraction of the raw materials the whole chain starts from: silicon-bearing quartz, copper, gallium, germanium, rare earth elements and other critical minerals. Many of these are by-products of mining other metals.",
+      "inputs": [
+        "Ore deposits",
+        "Mining and extraction equipment",
+        "Energy and water"
+      ],
+      "outputs": [
+        "Silicon-bearing quartz",
+        "Metal ores and concentrates",
+        "By-product minerals (e.g. gallium, germanium)"
+      ],
+      "example_entity_ids": [
+        "mat:silicon",
+        "mat:copper",
+        "mat:gallium",
+        "mat:germanium",
+        "mat:rare-earth-elements",
+        "org:usgs"
+      ]
+    },
+    {
+      "id": "st:materials-wafers",
+      "name": "Materials refining and wafers",
+      "order": 2,
+      "lane": "materials",
+      "domains": [
+        "O02"
+      ],
+      "description": "Raw materials are purified into ultra-pure polysilicon, grown into single-crystal ingots and sliced and polished into wafers. Compound-semiconductor substrates such as silicon carbide and gallium nitride are also produced at this stage.",
+      "inputs": [
+        "Silicon-bearing feedstock",
+        "Refining energy",
+        "Crystal-growth and polishing equipment"
+      ],
+      "outputs": [
+        "Polysilicon",
+        "Polished silicon wafers",
+        "Compound-semiconductor substrates"
+      ],
+      "example_entity_ids": [
+        "mat:polysilicon",
+        "mat:silicon-wafer",
+        "mat:silicon-carbide",
+        "mat:gallium-nitride",
+        "org:shin-etsu-chemical",
+        "org:sumco"
+      ]
+    },
+    {
+      "id": "st:specialty-chemicals",
+      "name": "Specialty chemicals and gases",
+      "order": 2,
+      "lane": "materials",
+      "domains": [
+        "O02"
+      ],
+      "description": "Production of the high-purity chemicals used inside fabs: photoresists that capture patterns during lithography, specialty process gases for deposition and etch, and wet chemicals for cleaning.",
+      "inputs": [
+        "Chemical feedstocks",
+        "Purification processes"
+      ],
+      "outputs": [
+        "Photoresists",
+        "Specialty process gases",
+        "High-purity wet chemicals"
+      ],
+      "example_entity_ids": [
+        "chem:photoresist",
+        "chem:specialty-gases",
+        "org:jsr",
+        "org:shin-etsu-chemical"
+      ]
+    },
+    {
+      "id": "st:semiconductor-equipment",
+      "name": "Semiconductor equipment",
+      "order": 3,
+      "lane": "equipment",
+      "domains": [
+        "O05"
+      ],
+      "description": "Companies design and build the tools used to make chips: lithography scanners that print patterns, deposition and etch tools that add and remove material, inspection and metrology tools that measure results, and automation that moves wafers between steps.",
+      "inputs": [
+        "Precision optics and mechanics",
+        "Control software",
+        "Specialty components"
+      ],
+      "outputs": [
+        "Lithography scanners",
+        "Deposition and etch tools",
+        "Inspection and metrology tools",
+        "Wafer handling automation"
+      ],
+      "example_entity_ids": [
+        "equip:euv-scanner",
+        "equip:duv-scanner",
+        "equip:deposition-tool",
+        "equip:etch-tool",
+        "equip:inspection-metrology-tool",
+        "equip:wafer-handling-automation",
+        "org:asml",
+        "org:carl-zeiss-smt",
+        "org:applied-materials",
+        "org:lam-research",
+        "org:tokyo-electron",
+        "org:kla"
+      ]
+    },
+    {
+      "id": "st:chip-design",
+      "name": "Chip design (EDA and IP)",
+      "order": 3,
+      "lane": "design",
+      "domains": [
+        "O06"
+      ],
+      "description": "Engineers specify and verify a chip's architecture and logic using electronic design automation (EDA) software, often licensing reusable IP blocks and an instruction set architecture. The output is design data that a fab can manufacture, not a physical product.",
+      "inputs": [
+        "EDA software",
+        "Licensed IP blocks",
+        "Instruction set architectures",
+        "Process design kits from foundries"
+      ],
+      "outputs": [
+        "Verified chip layouts (design data)",
+        "Processor and accelerator architectures"
+      ],
+      "example_entity_ids": [
+        "tech:eda",
+        "tech:semiconductor-ip",
+        "tech:x86",
+        "tech:arm-architecture",
+        "tech:risc-v",
+        "org:synopsys",
+        "org:cadence",
+        "org:arm",
+        "org:riscv-international"
+      ]
+    },
+    {
+      "id": "st:logic-fabrication",
+      "name": "Logic fabrication (foundry)",
+      "order": 4,
+      "lane": "manufacturing",
+      "domains": [
+        "O07"
+      ],
+      "description": "Wafers move through hundreds of repeated steps of lithography, deposition, etch, cleaning and measurement to build transistors and wiring. Foundries manufacture chips designed by other companies; some firms design and manufacture their own.",
+      "inputs": [
+        "Polished wafers",
+        "Photoresists and process gases",
+        "Semiconductor equipment",
+        "Chip design data"
+      ],
+      "outputs": [
+        "Processed logic wafers"
+      ],
+      "example_entity_ids": [
+        "proc:wafer-fabrication",
+        "proc:euv-lithography",
+        "proc:duv-lithography",
+        "proc:cvd",
+        "proc:ald",
+        "proc:pvd",
+        "proc:plasma-etch",
+        "proc:wafer-cleaning",
+        "tech:process-node",
+        "org:tsmc",
+        "org:samsung-electronics",
+        "org:intel"
+      ]
+    },
+    {
+      "id": "st:memory-fabrication",
+      "name": "Memory fabrication",
+      "order": 4,
+      "lane": "manufacturing",
+      "domains": [
+        "O07",
+        "O10"
+      ],
+      "description": "Specialized fabs manufacture memory chips such as DRAM and NAND flash. High-bandwidth memory (HBM) is built by stacking DRAM dies vertically so that a processor can read data very quickly.",
+      "inputs": [
+        "Polished wafers",
+        "Process chemicals and gases",
+        "Semiconductor equipment"
+      ],
+      "outputs": [
+        "DRAM dies",
+        "HBM stacks",
+        "NAND flash dies"
+      ],
+      "example_entity_ids": [
+        "mem:dram",
+        "mem:hbm",
+        "mem:nand-flash",
+        "org:sk-hynix",
+        "org:samsung-electronics",
+        "org:micron"
+      ]
+    },
+    {
+      "id": "st:advanced-packaging-test",
+      "name": "Advanced packaging and test",
+      "order": 5,
+      "lane": "manufacturing",
+      "domains": [
+        "O08"
+      ],
+      "description": "Individual dies are cut from wafers, tested, and assembled into packages. Advanced packaging places several chiplets, such as logic dies and HBM stacks, side by side or stacked on a shared substrate or interposer so they behave like one larger chip.",
+      "inputs": [
+        "Logic dies",
+        "Memory dies and HBM stacks",
+        "Substrates and interposers",
+        "Packaging and test equipment"
+      ],
+      "outputs": [
+        "Packaged and tested chips",
+        "Multi-die (chiplet) packages"
+      ],
+      "example_entity_ids": [
+        "proc:advanced-packaging",
+        "tech:chiplets",
+        "org:ase-group",
+        "org:amkor",
+        "org:tsmc"
+      ]
+    },
+    {
+      "id": "st:accelerators",
+      "name": "Accelerators and processors (GPU, CPU, ASIC)",
+      "order": 6,
+      "lane": "hardware",
+      "domains": [
+        "O09"
+      ],
+      "description": "Packaged chips become the processors that run AI: host CPUs, GPUs, TPUs and other AI ASICs, NPUs for edge devices, and reconfigurable FPGAs. Each class trades flexibility against efficiency for particular workloads.",
+      "inputs": [
+        "Packaged chips",
+        "Processor architectures",
+        "Low-level software stacks"
+      ],
+      "outputs": [
+        "Accelerator modules and boards",
+        "Host processors"
+      ],
+      "example_entity_ids": [
+        "hw:cpu",
+        "hw:gpu",
+        "hw:tpu",
+        "hw:npu",
+        "hw:fpga",
+        "hw:ai-asic",
+        "org:nvidia",
+        "org:amd",
+        "org:intel",
+        "org:google",
+        "org:broadcom"
+      ]
+    },
+    {
+      "id": "st:servers-systems",
+      "name": "Servers and systems",
+      "order": 7,
+      "lane": "hardware",
+      "domains": [
+        "O09",
+        "O10"
+      ],
+      "description": "Accelerators, host CPUs, memory, storage, power supplies and network cards are integrated into servers and racks designed to work together as a system.",
+      "inputs": [
+        "Accelerators and CPUs",
+        "DRAM modules and SSDs",
+        "Network interface cards",
+        "Power and thermal components"
+      ],
+      "outputs": [
+        "AI servers",
+        "Rack-scale systems"
+      ],
+      "example_entity_ids": [
+        "hw:ai-server",
+        "hw:ssd",
+        "mem:dram",
+        "hw:cpu",
+        "hw:gpu"
+      ]
+    },
+    {
+      "id": "st:networking",
+      "name": "Networking and interconnect",
+      "order": 7,
+      "lane": "hardware",
+      "domains": [
+        "O11"
+      ],
+      "description": "Switches, network interface cards, optical transceivers and fiber connect servers to each other and to the outside world. Large training jobs depend on fast, low-latency links between many accelerators.",
+      "inputs": [
+        "Switch and NIC chips",
+        "Optical components",
+        "Cabling and fiber"
+      ],
+      "outputs": [
+        "Network switches",
+        "NICs",
+        "Optical links",
+        "Cluster fabrics"
+      ],
+      "example_entity_ids": [
+        "net:ethernet",
+        "net:infiniband",
+        "net:optical-transceiver",
+        "net:network-switch",
+        "net:nic",
+        "net:fiber-optic-network"
+      ]
+    },
+    {
+      "id": "st:energy-electrical",
+      "name": "Energy and electrical infrastructure",
+      "order": 7,
+      "lane": "infrastructure",
+      "domains": [
+        "O03"
+      ],
+      "description": "Electricity is generated (from renewables, nuclear, natural gas and other sources), carried over the grid, and stepped down through transformers. Inside facilities, UPS systems and batteries keep power steady.",
+      "inputs": [
+        "Generation sources",
+        "Copper and electrical equipment",
+        "Grid interconnection"
+      ],
+      "outputs": [
+        "Grid electricity",
+        "Backup and conditioned power"
+      ],
+      "example_entity_ids": [
+        "infra:electric-grid",
+        "infra:power-transformer",
+        "infra:ups",
+        "infra:battery-storage",
+        "tech:renewable-energy",
+        "tech:nuclear-power",
+        "tech:natural-gas-generation",
+        "org:iea"
+      ]
+    },
+    {
+      "id": "st:cooling-water",
+      "name": "Cooling and water",
+      "order": 7,
+      "lane": "infrastructure",
+      "domains": [
+        "O04"
+      ],
+      "description": "Almost all electricity used by computers becomes heat that must be removed. Facilities use air cooling, direct-to-chip liquid cooling or immersion cooling, and reject heat to the outdoors through systems that may or may not consume water.",
+      "inputs": [
+        "Electricity for fans, pumps and chillers",
+        "Coolants and water (design-dependent)",
+        "Heat-rejection equipment"
+      ],
+      "outputs": [
+        "Heat removal from IT equipment"
+      ],
+      "example_entity_ids": [
+        "infra:air-cooling",
+        "infra:direct-to-chip-liquid-cooling",
+        "infra:immersion-cooling"
+      ]
+    },
+    {
+      "id": "st:data-centers",
+      "name": "Data centers",
+      "order": 8,
+      "lane": "infrastructure",
+      "domains": [
+        "O12"
+      ],
+      "description": "Buildings that bring servers, networking, power and cooling together. Hyperscale facilities are run by large cloud operators; colocation facilities rent space and power to many tenants. GPU clusters are large groups of accelerators wired together inside them.",
+      "inputs": [
+        "Servers and racks",
+        "Network equipment",
+        "Electric power",
+        "Cooling systems",
+        "Land and permits"
+      ],
+      "outputs": [
+        "Hosted compute capacity",
+        "GPU clusters"
+      ],
+      "example_entity_ids": [
+        "infra:hyperscale-data-center",
+        "infra:colocation-data-center",
+        "infra:gpu-cluster",
+        "concept:pue"
+      ]
+    },
+    {
+      "id": "st:cloud-platforms",
+      "name": "Cloud platforms",
+      "order": 9,
+      "lane": "infrastructure",
+      "domains": [
+        "O13"
+      ],
+      "description": "Cloud providers turn data center hardware into services that customers rent on demand: virtual machines and GPU instances (IaaS), managed platforms (PaaS), managed AI services and finished software (SaaS).",
+      "inputs": [
+        "Data center capacity",
+        "Cluster orchestration software"
+      ],
+      "outputs": [
+        "On-demand compute and storage",
+        "GPU cloud instances",
+        "Managed AI services"
+      ],
+      "example_entity_ids": [
+        "cloud:iaas",
+        "cloud:paas",
+        "cloud:saas",
+        "cloud:gpu-cloud",
+        "cloud:sovereign-cloud",
+        "cloud:managed-ai-service",
+        "sw:kubernetes",
+        "sw:slurm",
+        "org:amazon-web-services",
+        "org:microsoft",
+        "org:google",
+        "org:coreweave"
+      ]
+    },
+    {
+      "id": "st:data-datasets",
+      "name": "Data and datasets",
+      "order": 9,
+      "lane": "software",
+      "domains": [
+        "O16",
+        "O17",
+        "O18"
+      ],
+      "description": "Text, images, code, sensor and enterprise data are collected, cleaned, deduplicated, labeled and stored. Data pipelines, warehouses, object storage, embeddings and knowledge graphs organize data so models can learn from it or retrieve it.",
+      "inputs": [
+        "Raw data sources",
+        "Storage",
+        "Data engineering tools"
+      ],
+      "outputs": [
+        "Curated training datasets",
+        "Evaluation sets",
+        "Indexed knowledge sources"
+      ],
+      "example_entity_ids": [
+        "concept:etl",
+        "concept:data-pipeline",
+        "concept:data-quality",
+        "concept:object-storage",
+        "concept:data-warehouse",
+        "concept:embedding",
+        "concept:vector-database",
+        "concept:knowledge-graph"
+      ]
+    },
+    {
+      "id": "st:algorithms-research",
+      "name": "Algorithms and model research",
+      "order": 9,
+      "lane": "software",
+      "domains": [
+        "O19",
+        "O21",
+        "O22",
+        "O23"
+      ],
+      "description": "Mathematics and research produce the methods that make learning possible: optimization by gradient descent and backpropagation, and architectures such as CNNs, Transformers and diffusion models. Ideas spread mainly through research publications.",
+      "inputs": [
+        "Mathematical foundations",
+        "Research publications",
+        "Experimental compute"
+      ],
+      "outputs": [
+        "Model architectures",
+        "Training objectives",
+        "Optimization methods"
+      ],
+      "example_entity_ids": [
+        "algo:gradient-descent",
+        "algo:backpropagation",
+        "arch:transformer",
+        "arch:cnn",
+        "arch:diffusion-model",
+        "concept:attention-mechanism",
+        "concept:research-publication"
+      ]
+    },
+    {
+      "id": "st:model-training",
+      "name": "Model training",
+      "order": 10,
+      "lane": "software",
+      "domains": [
+        "O26",
+        "O29"
+      ],
+      "description": "Data, algorithms and compute converge: a model's parameters are adjusted over many passes through data on large accelerator clusters, followed by fine-tuning and alignment. Frameworks and compilers translate model code into work the hardware can run.",
+      "inputs": [
+        "Curated datasets",
+        "Model architectures and objectives",
+        "Accelerator clusters",
+        "Training frameworks"
+      ],
+      "outputs": [
+        "Trained model weights",
+        "Evaluation results"
+      ],
+      "example_entity_ids": [
+        "concept:pretraining",
+        "concept:fine-tuning",
+        "concept:alignment",
+        "concept:distributed-training",
+        "sw:pytorch",
+        "sw:jax",
+        "sw:cuda",
+        "sw:rocm",
+        "sw:xla",
+        "concept:large-language-model",
+        "org:openai",
+        "org:anthropic",
+        "org:meta",
+        "org:google"
+      ]
+    },
+    {
+      "id": "st:inference-deployment",
+      "name": "Inference and deployment",
+      "order": 11,
+      "lane": "software",
+      "domains": [
+        "O27",
+        "O28"
+      ],
+      "description": "Trained models are packaged, optimized (for example by quantization or distillation), evaluated and served to users. Serving systems batch requests and cache intermediate results to respond quickly and efficiently.",
+      "inputs": [
+        "Trained model weights",
+        "Serving hardware",
+        "Inference runtimes",
+        "Evaluation benchmarks"
+      ],
+      "outputs": [
+        "Model APIs and endpoints",
+        "On-device models"
+      ],
+      "example_entity_ids": [
+        "concept:quantization",
+        "concept:distillation",
+        "concept:kv-cache",
+        "concept:batching",
+        "concept:model-serving",
+        "sw:tensorrt",
+        "sw:triton",
+        "bench:mlperf",
+        "org:mlcommons"
+      ]
+    },
+    {
+      "id": "st:agents-applications",
+      "name": "Agents and applications",
+      "order": 12,
+      "lane": "applications",
+      "domains": [
+        "O30",
+        "O34"
+      ],
+      "description": "Models are built into products: assistants, retrieval-augmented systems, and agents that plan and call tools. Protocols such as MCP and A2A standardize how agents connect to tools, data and each other.",
+      "inputs": [
+        "Model APIs",
+        "Enterprise data and tools",
+        "Integration protocols"
+      ],
+      "outputs": [
+        "AI assistants",
+        "Agentic workflows",
+        "Domain applications"
+      ],
+      "example_entity_ids": [
+        "concept:ai-agent",
+        "concept:rag",
+        "concept:tool-use",
+        "concept:agent-orchestration",
+        "proto:mcp",
+        "proto:a2a",
+        "app:enterprise-assistant",
+        "app:drug-discovery"
+      ]
+    },
+    {
+      "id": "st:robotics-autonomy",
+      "name": "Robotics and autonomous systems",
+      "order": 12,
+      "lane": "applications",
+      "domains": [
+        "O31",
+        "O32",
+        "O15",
+        "O14"
+      ],
+      "description": "AI meets the physical world: robots and autonomous vehicles combine sensors (cameras, radar, LiDAR, GNSS, IMUs), on-board processors and trained perception and control models to sense, decide and act.",
+      "inputs": [
+        "Sensors",
+        "Edge processors",
+        "Perception and control models"
+      ],
+      "outputs": [
+        "Industrial and service robots",
+        "Autonomous vehicles and drones"
+      ],
+      "example_entity_ids": [
+        "robot:industrial-robot",
+        "robot:humanoid-robot",
+        "auto:autonomous-vehicle",
+        "auto:drone",
+        "sensor:camera",
+        "sensor:lidar",
+        "sensor:radar",
+        "sensor:gnss",
+        "sensor:imu",
+        "concept:sensor-fusion"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "st:resources-minerals",
+      "to": "st:materials-wafers",
+      "kind": "material_flow",
+      "label": "Silicon-bearing feedstock and metals for refining",
+      "evidence_status": "unverified"
+    },
+    {
+      "from": "st:resources-minerals",
+      "to": "st:specialty-chemicals",
+      "kind": "material_flow",
+      "label": "Mineral and chemical feedstocks",
+      "evidence_status": "unverified"
+    },
+    {
+      "from": "st:resources-minerals",
+      "to": "st:energy-electrical",
+      "kind": "material_flow",
+      "label": "Copper and other metals for electrical equipment",
+      "evidence_status": "unverified"
+    },
+    {
+      "from": "st:materials-wafers",
+      "to": "st:logic-fabrication",
+      "kind": "material_flow",
+      "label": "Polished silicon wafers",
+      "evidence_status": "unverified"
+    },
+    {
+      "from": "st:materials-wafers",
+      "to": "st:memory-fabrication",
+      "kind": "material_flow",
+      "label": "Polished silicon wafers",
+      "evidence_status": "unverified"
+    },
+    {
+      "from": "st:specialty-chemicals",
+      "to": "st:logic-fabrication",
+      "kind": "material_flow",
+      "label": "Photoresists, process gases and wet chemicals",
+      "evidence_status": "unverified"
+    },
+    {
+      "from": "st:specialty-chemicals",
+      "to": "st:memory-fabrication",
+      "kind": "material_flow",
+      "label": "Photoresists, process gases and wet chemicals",
+      "evidence_status": "unverified"
+    },
+    {
+      "from": "st:semiconductor-equipment",
+      "to": "st:logic-fabrication",
+      "kind": "material_flow",
+      "label": "Lithography, deposition, etch and metrology tools",
+      "evidence_status": "unverified"
+    },
+    {
+      "from": "st:semiconductor-equipment",
+      "to": "st:memory-fabrication",
+      "kind": "material_flow",
+      "label": "Lithography, deposition, etch and metrology tools",
+      "evidence_status": "unverified"
+    },
+    {
+      "from": "st:semiconductor-equipment",
+      "to": "st:advanced-packaging-test",
+      "kind": "material_flow",
+      "label": "Assembly and test equipment",
+      "evidence_status": "unverified"
+    },
+    {
+      "from": "st:chip-design",
+      "to": "st:logic-fabrication",
+      "kind": "conceptual_dependency",
+      "label": "Verified design data handed to the fab (converges with equipment at manufacturing)",
+      "evidence_status": "unverified"
+    },
+    {
+      "from": "st:chip-design",
+      "to": "st:accelerators",
+      "kind": "conceptual_dependency",
+      "label": "Processor architectures and IP blocks",
+      "evidence_status": "unverified"
+    },
+    {
+      "from": "st:logic-fabrication",
+      "to": "st:advanced-packaging-test",
+      "kind": "material_flow",
+      "label": "Processed logic wafers and dies",
+      "evidence_status": "unverified"
+    },
+    {
+      "from": "st:memory-fabrication",
+      "to": "st:advanced-packaging-test",
+      "kind": "material_flow",
+      "label": "DRAM dies and HBM stacks (converge with logic at packaging)",
+      "evidence_status": "unverified"
+    },
+    {
+      "from": "st:memory-fabrication",
+      "to": "st:servers-systems",
+      "kind": "material_flow",
+      "label": "DRAM modules and flash storage",
+      "evidence_status": "unverified"
+    },
+    {
+      "from": "st:advanced-packaging-test",
+      "to": "st:accelerators",
+      "kind": "material_flow",
+      "label": "Packaged and tested chips",
+      "evidence_status": "unverified"
+    },
+    {
+      "from": "st:advanced-packaging-test",
+      "to": "st:networking",
+      "kind": "material_flow",
+      "label": "Packaged switch, NIC and optical chips",
+      "evidence_status": "unverified"
+    },
+    {
+      "from": "st:accelerators",
+      "to": "st:servers-systems",
+      "kind": "material_flow",
+      "label": "Accelerators and host CPUs",
+      "evidence_status": "unverified"
+    },
+    {
+      "from": "st:networking",
+      "to": "st:servers-systems",
+      "kind": "material_flow",
+      "label": "Network interface cards",
+      "evidence_status": "unverified"
+    },
+    {
+      "from": "st:servers-systems",
+      "to": "st:data-centers",
+      "kind": "material_flow",
+      "label": "Servers and racks",
+      "evidence_status": "unverified"
+    },
+    {
+      "from": "st:networking",
+      "to": "st:data-centers",
+      "kind": "material_flow",
+      "label": "Switches, optics and cabling",
+      "evidence_status": "unverified"
+    },
+    {
+      "from": "st:energy-electrical",
+      "to": "st:data-centers",
+      "kind": "service_dependency",
+      "label": "Electric power (independent support path)",
+      "evidence_status": "unverified"
+    },
+    {
+      "from": "st:cooling-water",
+      "to": "st:data-centers",
+      "kind": "service_dependency",
+      "label": "Heat removal (independent support path)",
+      "evidence_status": "unverified"
+    },
+    {
+      "from": "st:energy-electrical",
+      "to": "st:cooling-water",
+      "kind": "service_dependency",
+      "label": "Power for fans, pumps and chillers",
+      "evidence_status": "unverified"
+    },
+    {
+      "from": "st:data-centers",
+      "to": "st:cloud-platforms",
+      "kind": "service_dependency",
+      "label": "Hosted compute capacity",
+      "evidence_status": "unverified"
+    },
+    {
+      "from": "st:cloud-platforms",
+      "to": "st:model-training",
+      "kind": "service_dependency",
+      "label": "Rented accelerator clusters and storage",
+      "evidence_status": "unverified"
+    },
+    {
+      "from": "st:data-datasets",
+      "to": "st:model-training",
+      "kind": "conceptual_dependency",
+      "label": "Training and evaluation data",
+      "evidence_status": "unverified"
+    },
+    {
+      "from": "st:algorithms-research",
+      "to": "st:model-training",
+      "kind": "conceptual_dependency",
+      "label": "Architectures, objectives and optimization methods",
+      "evidence_status": "unverified"
+    },
+    {
+      "from": "st:model-training",
+      "to": "st:inference-deployment",
+      "kind": "conceptual_dependency",
+      "label": "Trained model weights",
+      "evidence_status": "unverified"
+    },
+    {
+      "from": "st:cloud-platforms",
+      "to": "st:inference-deployment",
+      "kind": "service_dependency",
+      "label": "Serving infrastructure",
+      "evidence_status": "unverified"
+    },
+    {
+      "from": "st:inference-deployment",
+      "to": "st:agents-applications",
+      "kind": "service_dependency",
+      "label": "Model APIs and endpoints",
+      "evidence_status": "unverified"
+    },
+    {
+      "from": "st:data-datasets",
+      "to": "st:agents-applications",
+      "kind": "conceptual_dependency",
+      "label": "Retrieval sources and enterprise knowledge",
+      "evidence_status": "unverified"
+    },
+    {
+      "from": "st:inference-deployment",
+      "to": "st:robotics-autonomy",
+      "kind": "conceptual_dependency",
+      "label": "Deployed perception and control models",
+      "evidence_status": "unverified"
+    },
+    {
+      "from": "st:accelerators",
+      "to": "st:robotics-autonomy",
+      "kind": "material_flow",
+      "label": "Edge and embedded processors",
+      "evidence_status": "unverified"
+    }
+  ],
+  "categories": [
+    {
+      "id": "gpu",
+      "name": "GPU (graphics processing unit)",
+      "summary": "Follow a data center GPU from design through fabrication and advanced packaging until it becomes an accelerator inside a server.",
+      "stages": [
+        "st:chip-design",
+        "st:logic-fabrication",
+        "st:advanced-packaging-test",
+        "st:accelerators",
+        "st:servers-systems"
+      ],
+      "upstream": [
+        "st:resources-minerals",
+        "st:materials-wafers",
+        "st:specialty-chemicals",
+        "st:semiconductor-equipment",
+        "st:memory-fabrication"
+      ],
+      "downstream": [
+        "st:data-centers",
+        "st:cloud-platforms",
+        "st:model-training",
+        "st:inference-deployment"
+      ],
+      "convergence_note": "Design data and fabrication equipment converge at the fab; the GPU logic die then converges with HBM stacks from memory fabs at advanced packaging."
+    },
+    {
+      "id": "hbm",
+      "name": "HBM (high-bandwidth memory)",
+      "summary": "Follow high-bandwidth memory from wafers through DRAM fabrication and die stacking to its placement next to a processor in an advanced package.",
+      "stages": [
+        "st:materials-wafers",
+        "st:memory-fabrication",
+        "st:advanced-packaging-test",
+        "st:accelerators"
+      ],
+      "upstream": [
+        "st:resources-minerals",
+        "st:specialty-chemicals",
+        "st:semiconductor-equipment"
+      ],
+      "downstream": [
+        "st:servers-systems",
+        "st:data-centers"
+      ],
+      "convergence_note": "HBM is made on a separate memory path and only meets the logic die at advanced packaging, where both are placed on a shared interposer or substrate."
+    },
+    {
+      "id": "cloud-inference",
+      "name": "Cloud inference",
+      "summary": "Follow how a trained model is served to users from cloud data centers.",
+      "stages": [
+        "st:data-centers",
+        "st:cloud-platforms",
+        "st:inference-deployment",
+        "st:agents-applications"
+      ],
+      "upstream": [
+        "st:servers-systems",
+        "st:networking",
+        "st:energy-electrical",
+        "st:cooling-water",
+        "st:model-training"
+      ],
+      "downstream": [],
+      "convergence_note": "Hardware, power and cooling converge at the data center; trained weights from model training converge with cloud serving infrastructure at inference."
+    },
+    {
+      "id": "advanced-lithography",
+      "name": "Advanced lithography",
+      "summary": "Follow the lithography step that prints the smallest chip features, from photoresists and scanners to patterned wafers.",
+      "stages": [
+        "st:specialty-chemicals",
+        "st:semiconductor-equipment",
+        "st:logic-fabrication"
+      ],
+      "upstream": [
+        "st:resources-minerals",
+        "st:materials-wafers",
+        "st:chip-design"
+      ],
+      "downstream": [
+        "st:memory-fabrication",
+        "st:advanced-packaging-test",
+        "st:accelerators"
+      ],
+      "convergence_note": "Scanners, photoresists, wafers and the chip's design (via photomasks) all have to come together at the fab for a pattern to be printed."
+    },
+    {
+      "id": "ai-agent",
+      "name": "AI agent",
+      "summary": "Follow an AI agent from the data and model research behind it to the tools and protocols it uses in an application.",
+      "stages": [
+        "st:data-datasets",
+        "st:model-training",
+        "st:inference-deployment",
+        "st:agents-applications"
+      ],
+      "upstream": [
+        "st:algorithms-research",
+        "st:cloud-platforms",
+        "st:accelerators"
+      ],
+      "downstream": [],
+      "convergence_note": "Datasets, algorithms and compute converge at training; the deployed model then converges with enterprise data and tools at the application layer."
+    },
+    {
+      "id": "autonomous-vehicle",
+      "name": "Autonomous vehicle",
+      "summary": "Follow an autonomous vehicle from edge processors and trained perception models to a system that senses and acts on the road.",
+      "stages": [
+        "st:accelerators",
+        "st:model-training",
+        "st:inference-deployment",
+        "st:robotics-autonomy"
+      ],
+      "upstream": [
+        "st:chip-design",
+        "st:advanced-packaging-test",
+        "st:data-datasets",
+        "st:algorithms-research",
+        "st:cloud-platforms"
+      ],
+      "downstream": [],
+      "convergence_note": "On-board processors (a hardware path) and trained perception and control models (a data and training path) converge inside the vehicle, together with its sensors."
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+[
+  {
+    "slug": "data-acquisition",
+    "title": "Data acquisition: where AI's data comes from",
+    "domain_id": "O16",
+    "subdomain_ids": ["S31"],
+    "level": "beginner",
+    "estimated_minutes": 9,
+    "prerequisites": ["end-to-end-overview"],
+    "status": "published_draft",
+    "hook": "A model can only learn patterns that exist in its data. Where that data comes from, and with what permission and quality, shapes everything the model can and cannot do.",
+    "objectives": [
+      "List the main sources of AI data: web, sensors, scientific instruments and enterprise systems",
+      "Explain why provenance, licensing and consent matter",
+      "Estimate raw data rates from sensors"
+    ],
+    "explanation": [
+      "AI systems draw on several broad kinds of data. Public web text, code and images are used to pretrain large language and image models. Sensor data from cameras, LiDAR, microphones and GNSS feeds robotics, autonomous vehicles and industrial monitoring. Scientific instruments produce data on molecules, materials, astronomy, climate and biology. Enterprise systems hold records such as documents, transactions, support tickets and logs that are used to build domain-specific applications.",
+      "Data is acquired through many channels: web crawling, public datasets, application programming interfaces (APIs), licensing agreements, instrument pipelines and direct collection from devices and users. Each channel comes with obligations. Copyright and licenses determine what may be used and how. Privacy law and consent determine whether personal data may be collected and processed. Website operators may signal crawling preferences. Responsible teams record these facts as metadata alongside the data.",
+      "Provenance, the record of where data came from and how it was processed, is essential. It lets teams audit a model's training data, remove data when required, explain unexpected behavior and avoid accidentally training on evaluation benchmarks. Without provenance, it is very hard to fix problems later.",
+      "Acquisition also has a physical cost. High-resolution sensors generate enormous data volumes that must be compressed, filtered, transmitted and stored. Deciding what to keep is itself an engineering problem, and it connects data acquisition to the networking, storage and energy layers you have met earlier."
+    ],
+    "worked_example": {
+      "title": "Raw data rate of one camera",
+      "body": "A camera captures 1920 × 1080 pixels, 3 bytes per pixel (red, green, blue), at 30 frames per second. Bytes per frame: 1,920 × 1,080 × 3 = 6,220,800 bytes ≈ 6.2 MB. Per second: 6,220,800 × 30 = 186,624,000 bytes ≈ 187 MB/s. Per hour: about 187 MB/s × 3,600 s ≈ 672 GB. A vehicle with several cameras would generate terabytes per hour uncompressed, which is why compression and on-device filtering are essential."
+    },
+    "recap": [
+      "Major data sources: web, sensors, scientific instruments, enterprise systems",
+      "Licensing, privacy and consent govern what data may be used",
+      "Provenance metadata makes audits, removals and fixes possible",
+      "Sensor data volumes are huge; compression and filtering are necessary"
+    ],
+    "glossary_terms": ["metadata", "data-quality", "lidar", "gnss"],
+    "related_entity_ids": [],
+    "source_ids": []
+  },
+  {
+    "slug": "data-engineering",
+    "title": "Data engineering: pipelines, quality and storage",
+    "domain_id": "O17",
+    "subdomain_ids": ["S32", "S33"],
+    "level": "beginner",
+    "estimated_minutes": 10,
+    "prerequisites": ["data-acquisition"],
+    "status": "published_draft",
+    "hook": "Raw data is messy: duplicated, inconsistent, mislabeled and scattered across systems. Data engineering is the unglamorous work that turns it into something a model can learn from.",
+    "objectives": [
+      "Describe ETL and streaming pipelines",
+      "Name common data quality checks and why they matter for AI",
+      "Compare databases, warehouses and object storage"
+    ],
+    "explanation": [
+      "A data pipeline moves data from where it is produced to where it is used, transforming it along the way. The classic pattern is ETL: extract data from sources, transform it (clean, standardize, join, filter) and load it into a destination. A variant, ELT, loads raw data first and transforms it inside a powerful warehouse. Batch pipelines run on a schedule; streaming pipelines process events continuously as they arrive, which suits real-time applications such as fraud detection or sensor monitoring.",
+      "For AI, the transform step does a lot of heavy lifting. Text corpora are deduplicated (repeated documents distort training), filtered for quality, stripped of personal information where required, and checked against evaluation sets to avoid contamination. Labeled datasets need checks for label errors and class balance. Every check is an investment in model quality: the familiar phrase is 'garbage in, garbage out'.",
+      "Data has to live somewhere. Relational (SQL) databases are ideal for structured records and transactions. Data warehouses are optimized for analytical queries over large structured datasets. Object storage holds huge amounts of unstructured data such as text shards, images, video and model checkpoints cheaply and durably. Training clusters typically read from object storage or high-performance file systems that can stream data fast enough to keep accelerators busy.",
+      "Good data engineering also tracks versions and lineage: which exact dataset version trained which model, and which transformations produced it. That makes results reproducible, and it makes it possible to retrain a model without a problematic data source if issues are discovered."
+    ],
+    "worked_example": {
+      "title": "How deduplication changes a dataset",
+      "body": "A team collects 10 million documents. A deduplication pass finds that 1.5 million are exact or near duplicates of other documents. Remaining: 10,000,000 − 1,500,000 = 8,500,000 documents, a 15% reduction. A quality filter then removes 20% of what remains: 8,500,000 × 0.20 = 1,700,000, leaving 6,800,000 documents (68% of the original). The dataset is smaller, but each training step now sees more diverse, higher-quality examples."
+    },
+    "recap": [
+      "ETL/ELT and streaming pipelines move and transform data",
+      "Deduplication, filtering, PII handling and contamination checks protect model quality",
+      "Databases, warehouses and object storage serve different needs",
+      "Versioning and lineage make training reproducible and correctable"
+    ],
+    "glossary_terms": ["etl", "data-pipeline", "data-quality", "object-storage", "data-contamination"],
+    "related_entity_ids": [],
+    "source_ids": []
+  },
+  {
+    "slug": "knowledge-representation",
+    "title": "Knowledge representation: graphs, ontologies and embeddings",
+    "domain_id": "O18",
+    "subdomain_ids": ["S34", "S35"],
+    "level": "intermediate",
+    "estimated_minutes": 11,
+    "prerequisites": ["data-engineering", "math-foundations"],
+    "status": "published_draft",
+    "hook": "There are two very different ways to tell a computer that a cat is like a dog: write down the rule explicitly, or let it discover that their vectors point in similar directions. Modern AI uses both.",
+    "objectives": [
+      "Explain ontologies and knowledge graphs as explicit representations",
+      "Explain embeddings as learned numerical representations",
+      "Compute a cosine similarity between two small vectors"
+    ],
+    "explanation": [
+      "Explicit knowledge representation writes facts and categories down in a structured way. An ontology defines the kinds of things in a domain (Company, Chip, Factory) and the relationships allowed between them (a Company designs a Chip; a Factory is located in a Country). A knowledge graph stores actual facts as triples of subject, predicate and object, such as (Foundry X, manufactures, Chip Y). Standards such as RDF and OWL support this, and the atlas you are using is itself built on a knowledge graph.",
+      "Explicit representations are precise, auditable and easy to query: you can ask 'which chips depend on this material?' and trace the answer. But they are laborious to build and struggle with fuzzy concepts like similarity or tone.",
+      "Embeddings take the opposite approach. A neural network maps each item (a word, sentence, image or product) to a list of numbers, a vector, such that similar items end up close together. Embeddings are learned from data rather than written by hand, so they capture subtle, fuzzy relationships. Similarity is measured with a vector calculation such as cosine similarity.",
+      "Vector databases store millions of embeddings and quickly find the nearest neighbors to a query, which powers semantic search and retrieval-augmented generation (RAG). Increasingly, systems combine both approaches, for example retrieving with embeddings and then reasoning over a knowledge graph (sometimes called GraphRAG), getting the flexibility of vectors and the precision of explicit structure."
+    ],
+    "worked_example": {
+      "title": "Cosine similarity of two embeddings",
+      "body": "Let a = (1, 2, 2) and b = (2, 1, 2). Dot product: 1×2 + 2×1 + 2×2 = 2 + 2 + 4 = 8. Lengths: |a| = √(1 + 4 + 4) = 3 and |b| = √(4 + 1 + 4) = 3. Cosine similarity = 8 / (3 × 3) = 8/9 ≈ 0.89. A value near 1 means the vectors point in nearly the same direction (similar meaning); 0 means unrelated; −1 means opposite."
+    },
+    "interaction": "network-centrality",
+    "recap": [
+      "Ontologies define kinds and allowed relationships; knowledge graphs store facts as triples",
+      "Explicit representations are precise and auditable but laborious",
+      "Embeddings are learned vectors where similar items are close",
+      "Vector databases enable semantic search and RAG; hybrids combine both approaches"
+    ],
+    "glossary_terms": ["ontology", "knowledge-graph", "embedding", "vector-database", "rag"],
+    "related_entity_ids": [],
+    "source_ids": []
+  }
+]

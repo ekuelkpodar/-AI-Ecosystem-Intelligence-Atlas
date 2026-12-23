@@ -1,0 +1,287 @@
+[
+  {
+    "slug": "end-to-end-overview",
+    "title": "From sand to intelligence: the AI value chain in one lesson",
+    "domain_id": "O38",
+    "subdomain_ids": ["S50", "S13", "S23", "S41"],
+    "level": "beginner",
+    "estimated_minutes": 12,
+    "prerequisites": [],
+    "status": "published_draft",
+    "hook": "When you ask an AI assistant a question, you are using the final link of a chain that stretches back through data centers, chip factories and chemical plants to mines. This lesson walks the whole chain once, so every later lesson has a place to fit.",
+    "objectives": [
+      "Name the eight layers of the AI ecosystem in order",
+      "Describe what flows from each layer to the next",
+      "Explain why a constraint at one layer can limit the whole system"
+    ],
+    "explanation": [
+      "Start at the bottom with physical foundations (layer 1). Minerals such as quartz and copper are mined and refined into ultra-pure materials. Energy systems generate the electricity everything else will consume, and water and cooling systems carry away the heat. Next comes the semiconductor ecosystem (layer 2): equipment makers build machines for lithography, deposition, etch and inspection; chip designers create blueprints with design software; foundries combine machines, materials and designs to manufacture chips on wafers; and packaging companies assemble dies into finished processors, often stacked with high-bandwidth memory.",
+      "Computing infrastructure (layer 3) turns chips into usable computers. Accelerators such as GPUs, memory and storage, networking gear and power and cooling systems are installed in data centers, and cloud providers rent this capacity to customers. Edge devices and sensors bring computing to phones, cars and factories. Data and knowledge (layer 4) supplies the raw material for learning: data is acquired from the web, sensors, science and enterprises, cleaned by data pipelines and organized into knowledge graphs and embeddings.",
+      "Computational intelligence (layer 5) is the science of learning: mathematics, optimization, machine learning, deep learning, generative models, reasoning and reinforcement learning. AI engineering (layer 6) puts that science to work at scale: training models on clusters, evaluating them, serving them efficiently, and building the software tools that make all of it possible. Intelligent systems (layer 7) are what users meet: agents that use tools, robots and autonomous vehicles, interfaces and applications in healthcare, finance, science and industry.",
+      "Wrapping everything is the institutional and societal layer (layer 8): companies and markets that fund the chain, research institutions that advance it, governments that regulate it and trade policy that shapes where each step happens, plus security and the effects on jobs, education and society. The layers are interdependent. A shortage of packaging capacity, a delayed grid connection, a lack of quality data or an immature software stack can each limit what AI can do, which is why the atlas maps the whole chain rather than any single part."
+    ],
+    "worked_example": {
+      "title": "One question, traced down the stack",
+      "body": "You ask a chatbot 'Why is the sky blue?' (L7: an application). Your text is split into tokens and run through a trained Transformer model (L5 science, L6 serving software) on accelerators with HBM memory in a server (L3), inside a data center connected to the grid and cooled by liquid or air (L1, L3), rented from a cloud provider (L3). The model learned from a large dataset assembled by data pipelines (L4). The accelerator was designed by a chip company, manufactured by a foundry using lithography machines and specialty materials, and assembled with advanced packaging (L2, L1). The companies involved operate under market forces, research progress, trade rules and regulations (L8). One answer touches all eight layers."
+    },
+    "diagram": "value-chain",
+    "recap": [
+      "Eight layers: physical foundations, semiconductors, computing infrastructure, data, computational intelligence, AI engineering, intelligent systems, institutions and society",
+      "Each layer supplies inputs to the layers above it",
+      "Real-world AI depends on every layer working together",
+      "A bottleneck at any layer can limit the whole system"
+    ],
+    "glossary_terms": ["value-chain", "foundry", "hbm", "data-center", "foundation-model", "token"],
+    "related_entity_ids": [],
+    "source_ids": []
+  },
+  {
+    "slug": "company-roles-explained",
+    "title": "Who does what? ASML, TSMC, chip designers, HBM makers, clouds and model developers",
+    "domain_id": "O38",
+    "subdomain_ids": ["S50", "S06", "S11", "S13", "S15", "S26", "S41"],
+    "level": "beginner",
+    "estimated_minutes": 13,
+    "prerequisites": ["end-to-end-overview"],
+    "status": "published_draft",
+    "hook": "News stories mention ASML, TSMC, NVIDIA, SK hynix, AWS and OpenAI as if they were all 'AI companies'. They are, but each does something completely different, and the AI industry only works because they depend on each other.",
+    "objectives": [
+      "Explain the distinct roles of an equipment maker (ASML), a foundry (TSMC), fabless chip designers, HBM manufacturers, cloud service providers and foundation model developers",
+      "Trace how these roles hand work to one another to produce an AI service",
+      "Recognize that some companies play several roles at once"
+    ],
+    "explanation": [
+      "Equipment makers build the machines that make chips. ASML, based in the Netherlands, develops and manufactures lithography systems, the machines that print circuit patterns onto wafers; it is currently the only commercial supplier of EUV lithography systems used for the most advanced chips. ASML does not make chips. It sells machines to chipmakers. Other equipment companies specialize in deposition, etch, inspection and metrology. Think of them as the makers of the printing presses.",
+      "Foundries manufacture chips that other companies design. TSMC, headquartered in Taiwan, is the largest pure-play foundry: it buys equipment from companies like ASML, buys materials from chemical suppliers, receives design files from customers and manufactures their chips, and it also offers advanced packaging. TSMC does not sell its own branded processors. Chip designers create the blueprints. Fabless companies such as NVIDIA, AMD and Qualcomm design chips and pay foundries to make them. Large cloud companies, including Google, Amazon and Microsoft, also design custom AI chips. Designers rely on EDA software and licensed IP.",
+      "HBM manufacturers make the high-bandwidth memory that sits beside AI processors. A small number of memory companies, notably SK hynix, Samsung and Micron, manufacture HBM in their own memory fabs; the finished memory stacks are then packaged together with the processor. Without enough HBM, accelerators cannot be built, no matter how many processor dies exist.",
+      "Cloud service providers, such as Amazon Web Services, Microsoft Azure, Google Cloud and specialized GPU clouds, buy servers built around accelerators, install them in data centers with power, cooling and networking, and rent the capacity to customers. Foundation model developers, such as OpenAI, Anthropic, Google DeepMind and Meta, use that compute (rented or owned) together with large datasets to train models, then offer them through apps and APIs. Roles overlap: Samsung designs chips, runs foundry fabs and makes memory; Intel designs and manufactures its own chips; Google designs TPUs, operates a cloud and develops models. The key is to separate the role from the company name."
+    ],
+    "worked_example": {
+      "title": "Following one AI accelerator through the companies",
+      "body": "(1) A fabless designer uses EDA software to design an accelerator and sends the design to a foundry. (2) The foundry's fabs use lithography scanners bought from ASML (and many other tools) to manufacture the processor dies on wafers. (3) Memory makers such as SK hynix, Samsung or Micron manufacture HBM stacks. (4) Advanced packaging joins the processor die and HBM stacks on an interposer. (5) Server makers build systems around the finished accelerators. (6) A cloud provider installs them in a data center and rents them out. (7) A foundation model developer rents thousands of them to train a model, then serves it to users. Each company is essential, and none could deliver the final AI service alone."
+    },
+    "diagram": "value-chain",
+    "recap": [
+      "ASML: lithography equipment maker; sells machines, does not make chips",
+      "TSMC: pure-play foundry; manufactures chips others design and offers advanced packaging",
+      "Fabless designers (e.g., NVIDIA, AMD) design chips; HBM makers (SK hynix, Samsung, Micron) supply stacked memory",
+      "Cloud providers rent compute; foundation model developers train and serve models on it",
+      "Some companies play several roles; separate the role from the name"
+    ],
+    "glossary_terms": ["euv", "lithography", "foundry", "fabless", "idm", "hbm", "hyperscaler", "foundation-model", "advanced-packaging", "eda"],
+    "related_entity_ids": [],
+    "source_ids": []
+  },
+  {
+    "slug": "ai-cybersecurity",
+    "title": "AI cybersecurity: threats, defenses and privacy",
+    "domain_id": "O35",
+    "subdomain_ids": ["S49"],
+    "level": "intermediate",
+    "estimated_minutes": 11,
+    "prerequisites": ["agentic-ai"],
+    "status": "published_draft",
+    "hook": "AI systems are software, so they inherit all the usual security problems, and they add new ones: models can be tricked by text, leak what they memorized, or be handed tools they should not have.",
+    "objectives": [
+      "Name major classes of AI-specific security risk at a conceptual level",
+      "Describe layered defensive controls for AI systems",
+      "Explain privacy concerns across the AI lifecycle"
+    ],
+    "explanation": [
+      "AI security covers the whole lifecycle. During data collection and training, risks include data poisoning (corrupted training data that changes model behavior) and supply-chain risks in downloaded models, datasets and software packages. During deployment, risks include prompt injection (untrusted text trying to override instructions), jailbreaks (attempts to bypass safety behavior), sensitive information disclosure and excessive agency, where an agent has permissions that turn a mistake into real damage. Models and weights themselves are valuable assets that must be protected from theft.",
+      "Defense is layered, because no single control is perfect. Typical layers include: validating and tracking the provenance of data and model artifacts; separating trusted instructions from untrusted content; filtering inputs and outputs; giving agents least-privilege tools and requiring human approval for sensitive actions; isolating code execution in sandboxes; rate limiting; logging and monitoring for abuse; and red-team testing before release. Traditional security practices such as access control, patching and encryption still apply.",
+      "Privacy runs through every stage. Training data may contain personal information that a model could memorize and reproduce. Users may share sensitive details in prompts. Good practice includes data minimization, removing personal data where possible, clear retention policies, access controls on logs, and techniques such as differential privacy where appropriate.",
+      "AI also strengthens defenders: models help triage alerts, analyze malware behavior, review code for vulnerabilities and summarize incidents. Frameworks such as the NIST AI Risk Management Framework and community resources on AI application risks help organizations organize these practices systematically."
+    ],
+    "worked_example": {
+      "title": "A defensive threat model for a document assistant",
+      "body": "System: an assistant that answers employee questions from internal documents and can send email. Step 1, assets: internal documents, employee data, the email capability. Step 2, entry points for untrusted content: uploaded documents and retrieved web pages. Step 3, risk: a document containing hidden instructions could try to make the assistant email confidential data externally. Step 4, controls: treat document text as data, not instructions; restrict email to internal recipients; require user confirmation before any email is sent; log all tool calls; respect document access permissions in retrieval. Step 5, test: red-team with benign test documents and confirm each control holds."
+    },
+    "recap": [
+      "Risks span data poisoning, supply chain, prompt injection, data leakage, excessive agency and model theft",
+      "Use layered defenses: provenance, separation of untrusted content, least privilege, approvals, sandboxing, monitoring",
+      "Privacy must be protected in training data, prompts and logs",
+      "AI also helps defenders; risk frameworks organize the practice"
+    ],
+    "glossary_terms": ["prompt-injection", "least-privilege", "nist-ai-rmf", "human-in-the-loop"],
+    "related_entity_ids": [],
+    "source_ids": ["src:edu-nist-ai-rmf"]
+  },
+  {
+    "slug": "governance-and-regulation",
+    "title": "Governance and regulation: standards, law and responsible AI",
+    "domain_id": "O36",
+    "subdomain_ids": ["S49", "S50"],
+    "level": "beginner",
+    "estimated_minutes": 11,
+    "prerequisites": ["ai-evaluation"],
+    "status": "published_draft",
+    "hook": "Societies have rules for medicines, cars and bridges. AI is getting its own mix of laws, standards and internal practices, designed to capture benefits while managing risks.",
+    "objectives": [
+      "Distinguish laws, standards, frameworks and internal governance",
+      "Describe risk-based approaches to AI regulation",
+      "Name the four functions of the NIST AI Risk Management Framework"
+    ],
+    "explanation": [
+      "AI governance happens at several levels. Laws and regulations are binding rules set by governments, such as data protection laws and AI-specific legislation. Standards, developed by standards bodies, define shared technical and management practices that organizations can adopt and certify against. Voluntary frameworks offer structured guidance. And organizations set their own internal policies, review boards and processes for developing and deploying AI responsibly.",
+      "Many regulatory approaches are risk-based: the stricter the potential harm, the stricter the obligations. The European Union's AI Act, for example, sorts AI uses into risk categories, prohibiting some practices outright, placing substantial requirements on high-risk uses such as certain hiring or critical-infrastructure applications, and applying lighter transparency obligations to others. Existing laws on consumer protection, discrimination, product safety and privacy also apply to AI.",
+      "The NIST AI Risk Management Framework, published by the US National Institute of Standards and Technology, is a widely referenced voluntary framework. It organizes AI risk management into four functions: Govern (build a culture and structure for managing risk), Map (understand the context and identify risks), Measure (assess and track risks with appropriate methods) and Manage (prioritize and act on risks). It emphasizes trustworthiness characteristics such as validity, safety, security, accountability, transparency, privacy and fairness.",
+      "In practice, responsible AI turns these principles into concrete steps: documenting models and datasets, evaluating for bias and robustness, keeping humans in the loop for consequential decisions, providing ways to contest outcomes, and monitoring after deployment. Governance connects directly to every other layer, from evaluation methods to security controls to the economics of compliance."
+    ],
+    "worked_example": {
+      "title": "Applying Govern-Map-Measure-Manage to a hiring screener",
+      "body": "A company plans an AI tool that ranks job applications. Govern: assign an accountable owner and set a policy that humans make final hiring decisions. Map: identify affected people (applicants), the context (employment, a high-stakes domain in many jurisdictions) and risks such as unfair bias and lack of explanation. Measure: test ranking quality and compare outcomes across applicant groups on a representative evaluation set; check that it is robust to irrelevant changes in formatting. Manage: fix identified issues, document limitations, give applicants a contact for questions, and monitor results after launch, revisiting the decision if problems appear."
+    },
+    "recap": [
+      "Governance spans laws, standards, voluntary frameworks and internal policies",
+      "Risk-based regulation scales obligations to potential harm",
+      "NIST AI RMF functions: Govern, Map, Measure, Manage",
+      "Responsible AI practice turns principles into documentation, testing, oversight and monitoring"
+    ],
+    "glossary_terms": ["nist-ai-rmf", "human-in-the-loop", "benchmark"],
+    "related_entity_ids": [],
+    "source_ids": ["src:edu-nist-ai-rmf"]
+  },
+  {
+    "slug": "research-and-innovation",
+    "title": "Research and innovation: from paper to product",
+    "domain_id": "O37",
+    "subdomain_ids": ["S47"],
+    "level": "beginner",
+    "estimated_minutes": 9,
+    "prerequisites": ["end-to-end-overview"],
+    "status": "published_draft",
+    "hook": "The Transformer started as a single conference paper. Within a few years it was running in products used by hundreds of millions of people. Understanding how research flows into industry explains much of AI's speed.",
+    "objectives": [
+      "Describe the roles of universities, industry labs and government labs",
+      "Explain preprints, peer review, open-source releases and patents",
+      "Trace how a research idea becomes infrastructure and products"
+    ],
+    "explanation": [
+      "AI research happens in universities, corporate research labs, government laboratories and independent institutes. Universities train researchers and pursue long-term questions; industry labs often have the large compute budgets that frontier experiments require; government labs run major supercomputers and fund basic research. Researchers move between these settings, carrying ideas with them.",
+      "Results are shared in several ways. Preprints, especially on arXiv, make papers public immediately, before peer review. Major machine-learning conferences provide peer review and a venue for discussion. Open-source code, datasets and model weights let others reproduce and build on work quickly. Patents protect specific inventions, especially in hardware and semiconductors, where research and development costs are huge.",
+      "A typical path from idea to impact runs: a paper proposes a method; others replicate and improve it; open-source libraries make it easy to use; hardware and compilers adapt to it; companies build it into products. The Transformer, introduced in the 2017 paper 'Attention Is All You Need', followed this path and now shapes not only software but also accelerator design and data center planning.",
+      "Research also flows in the other direction: AI is increasingly a tool for science itself, helping with protein structure, materials discovery, mathematics and simulation. Measuring research activity through publications, citations and patents is useful but imperfect; counts do not capture quality or real-world impact on their own."
+    ],
+    "worked_example": {
+      "title": "Reading a research timeline",
+      "body": "Trace the idea of attention-based models: (1) 2017: the Transformer paper is posted as a preprint and presented at a conference. (2) Researchers worldwide reproduce it using released code and extend it to new tasks. (3) Open-source libraries package Transformer implementations so anyone can use them. (4) Hardware and compiler teams optimize attention and matrix operations. (5) Companies train large Transformer-based models and release products built on them. Each step depended on the previous one being shared openly enough for others to build upon."
+    },
+    "recap": [
+      "Universities, industry labs and government labs play complementary roles",
+      "Preprints, peer review, open source and patents are different ways of sharing and protecting results",
+      "Ideas travel from paper to replication to libraries to hardware to products",
+      "AI is also becoming a tool for scientific discovery"
+    ],
+    "glossary_terms": ["preprint", "peer-review", "transformer-model"],
+    "related_entity_ids": [],
+    "source_ids": ["src:edu-attention-paper"]
+  },
+  {
+    "slug": "economic-ecosystem",
+    "title": "The economics of AI: companies, capital and costs",
+    "domain_id": "O38",
+    "subdomain_ids": ["S50"],
+    "level": "intermediate",
+    "estimated_minutes": 11,
+    "prerequisites": ["company-roles-explained"],
+    "status": "published_draft",
+    "hook": "AI runs on electricity and silicon, but it is paid for with capital. Who invests, who earns and what each token costs to produce shape how fast and where AI spreads.",
+    "objectives": [
+      "Describe how value and costs flow along the AI value chain",
+      "Distinguish capital expenditure from operating costs",
+      "Compute an illustrative cost per million tokens"
+    ],
+    "explanation": [
+      "The AI value chain is a chain of businesses. Equipment makers sell to chipmakers; chipmakers sell to server makers and cloud providers; cloud providers rent compute to model developers and enterprises; model developers sell access to models; application companies sell solutions to end users. Each step has its own economics: some are dominated by enormous fixed investment, others by software with low marginal cost.",
+      "Capital expenditure (capex) is spending on long-lived assets: fabs, lithography machines, data centers, power infrastructure and accelerators. Operating expenditure covers ongoing costs such as electricity, staff, maintenance and rented compute. Semiconductor manufacturing and data centers are extremely capital-intensive, so companies need confidence in future demand before building, and capacity can lag demand by years.",
+      "For AI services, a key metric is the cost to produce tokens. It depends on hardware cost and its useful life, electricity, data center overhead, utilization and inference efficiency. Better batching, quantization or newer hardware can lower costs substantially, which tends to lower prices and widen adoption. Labor markets matter too: specialized skills in chip design, fab operations, AI research and data center construction are scarce.",
+      "Markets in the AI chain vary in structure. Some stages have many competitors; others are concentrated among a few firms because of high entry costs, deep expertise or network effects in software ecosystems. Understanding market structure helps explain pricing, investment cycles and why some stages of the chain receive so much attention from investors and policymakers."
+    ],
+    "worked_example": {
+      "title": "Illustrative cost per million tokens",
+      "body": "Using made-up round numbers: an accelerator costs $2.00 per hour to operate (hardware amortization, power and facility combined) and, with good batching, produces 1,000 output tokens per second across all users. Tokens per hour = 1,000 × 3,600 = 3,600,000. Cost per million tokens = $2.00 / 3.6 ≈ $0.56. If utilization falls so that it averages only 500 tokens per second, the cost doubles to about $1.11 per million tokens: idle hardware is expensive."
+    },
+    "recap": [
+      "The value chain is a chain of businesses with very different economics",
+      "Capex builds fabs and data centers; opex runs them",
+      "Cost per token depends on hardware, energy, overhead, utilization and efficiency",
+      "Market structure varies by stage, shaping pricing and investment"
+    ],
+    "glossary_terms": ["value-chain", "capex", "throughput", "batching"],
+    "related_entity_ids": [],
+    "source_ids": []
+  },
+  {
+    "slug": "geopolitics-and-supply-chains",
+    "title": "Geopolitics: trade, export controls and sovereignty",
+    "domain_id": "O39",
+    "subdomain_ids": ["S50"],
+    "level": "intermediate",
+    "estimated_minutes": 11,
+    "prerequisites": ["company-roles-explained"],
+    "status": "published_draft",
+    "hook": "A single advanced chip may cross many borders before it is finished. That global specialization made chips cheaper and better, and it also made them a subject of national strategy.",
+    "objectives": [
+      "Explain geographic specialization in the semiconductor and AI supply chain",
+      "Describe what export controls are and what they aim to do",
+      "Explain the idea of technological sovereignty and its trade-offs"
+    ],
+    "explanation": [
+      "The AI supply chain is globally specialized. Different countries host strengths in different stages: mineral processing, specialty chemicals, equipment, chip design, manufacturing, packaging, memory, cloud infrastructure and model development. This specialization grew because each stage requires enormous expertise and investment, so it was efficient to concentrate it where capabilities already existed. Note the difference between where a company is headquartered and where its production happens: they are often different countries.",
+      "Specialization creates interdependence. A disruption at one stage, whether from a natural disaster, a pandemic, a trade dispute or a capacity shortage, can affect the whole chain, because many stages have few alternative suppliers and new capacity takes years to build. Companies manage this with inventory, multiple suppliers and long-term contracts.",
+      "Governments increasingly treat advanced chips and AI as strategic. Export controls are rules restricting the export of certain items, including some advanced chips, chipmaking equipment and related technology, to certain destinations or users, typically justified on national-security grounds. Governments also offer subsidies and incentives to build domestic fabs and data centers, and some pursue 'sovereign AI': domestic compute, data and models under national jurisdiction.",
+      "These policies involve trade-offs. They can strengthen security and resilience but raise costs, fragment markets and slow the diffusion of technology. Analysts debate their effectiveness and side effects. The atlas presents country-level patterns and policy concepts rather than facility-level detail, because the goal is understanding how the system works, not mapping its weak points."
+    ],
+    "worked_example": {
+      "title": "A toy model of buffering a supply disruption",
+      "body": "A synthetic scenario for teaching (not based on any real company): a packaging stage normally supplies 100 units per week, and the downstream assembler holds 4 weeks of inventory (400 units). A disruption cuts supply to 60 units per week for 8 weeks. Weekly shortfall: 100 − 60 = 40 units. Total shortfall: 40 × 8 = 320 units. Inventory covers it (400 > 320) with 80 units to spare. If the disruption lasted 12 weeks, the shortfall would be 480 units, exceeding inventory by 80, and output would drop. Buffers buy time, but only time."
+    },
+    "interaction": "supply-sim",
+    "recap": [
+      "The AI supply chain is geographically specialized and interdependent",
+      "Headquarters location and production location are different things",
+      "Export controls restrict certain technologies to certain destinations; subsidies and sovereign AI programs pursue domestic capacity",
+      "Resilience policies trade off security against cost and diffusion"
+    ],
+    "glossary_terms": ["export-controls", "value-chain", "foundry"],
+    "related_entity_ids": [],
+    "source_ids": []
+  },
+  {
+    "slug": "societal-transformation",
+    "title": "Societal transformation: work, education and productivity",
+    "domain_id": "O40",
+    "subdomain_ids": ["S50"],
+    "level": "beginner",
+    "estimated_minutes": 10,
+    "prerequisites": ["ai-applications"],
+    "status": "published_draft",
+    "hook": "Every general-purpose technology, from electricity to the internet, reshaped work and daily life over decades. AI is the latest candidate, and how it changes society depends on choices people make, not only on the technology.",
+    "objectives": [
+      "Explain the task-based view of AI's effect on jobs",
+      "Describe why productivity gains from new technologies often arrive slowly",
+      "Discuss impacts on education and access"
+    ],
+    "explanation": [
+      "Most jobs are bundles of tasks. A task-based view asks which tasks AI can assist with or perform, rather than whether whole jobs disappear. In many jobs, AI may handle some tasks (drafting, summarizing, searching) while people focus on others (judgment, relationships, physical work, accountability). Effects vary: AI can augment workers and raise output, substitute for some tasks, and create new roles that did not exist before.",
+      "Economic history suggests productivity gains from general-purpose technologies often arrive slowly, because organizations must reinvent processes, train people and build complementary infrastructure before benefits show up in the statistics. Adoption tends to follow an S-curve. Measured effects in early studies of AI assistants are often task-specific and vary by worker experience, so care is needed when generalizing from them.",
+      "Education is affected on two fronts: AI tools change how students learn and are assessed, and workers need new skills throughout their careers. AI tutors and accessibility tools could widen access to learning, but uneven access to devices, connectivity and training could also widen gaps between and within countries.",
+      "Collective effects matter too: how information is produced and trusted, how decisions are made in organizations and governments, and how benefits and costs are distributed. Policies on education, social protection, competition and access, plus choices by companies about how they deploy AI, will shape outcomes as much as the technology itself."
+    ],
+    "worked_example": {
+      "title": "A task-based look at one job",
+      "body": "An illustrative office role has 10 weekly task types, each taking 4 hours (40 hours total). Suppose AI can speed up 3 of them by 50% and 2 others by 25%, and the remaining 5 are unchanged. Time saved = 3 × 4 × 0.5 + 2 × 4 × 0.25 = 6 + 2 = 8 hours, or 20% of the week. The job is not eliminated; its mix changes. What happens to those 8 hours (more output, new tasks, shorter hours) depends on the organization, not on the AI."
+    },
+    "interaction": "adoption-curve",
+    "recap": [
+      "Jobs are bundles of tasks; AI changes task mixes more often than it removes whole jobs",
+      "Productivity gains from general-purpose technologies tend to arrive with a lag",
+      "AI could widen or narrow educational and economic gaps depending on access and policy",
+      "Societal outcomes depend on human choices as much as on technology"
+    ],
+    "glossary_terms": ["task-exposure", "llm"],
+    "related_entity_ids": [],
+    "source_ids": []
+  }
+]

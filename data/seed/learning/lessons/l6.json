@@ -1,0 +1,145 @@
+[
+  {
+    "slug": "model-training",
+    "title": "Model training: pretraining, fine-tuning and scale",
+    "domain_id": "O26",
+    "subdomain_ids": ["S28", "S41"],
+    "level": "intermediate",
+    "estimated_minutes": 14,
+    "prerequisites": ["deep-learning", "cloud-computing", "networking-for-ai"],
+    "status": "published_draft",
+    "hook": "Training a frontier model is one of the largest computations ever run: thousands of accelerators working in lockstep for weeks or months. Behind it is the same simple loop you saw on a hillside, repeated at enormous scale.",
+    "objectives": [
+      "Describe the stages of building a foundation model: pretraining, fine-tuning and alignment",
+      "Estimate training compute with the 6·N·D rule of thumb",
+      "Explain data, tensor and pipeline parallelism and why training needs so much memory"
+    ],
+    "explanation": [
+      "Building a modern foundation model happens in stages. Pretraining trains a large network on a huge, broad dataset with a self-supervised objective such as next-token prediction; this is where most compute is spent and most general capability comes from. Fine-tuning then continues training on smaller, curated datasets, for example demonstrations of following instructions. Alignment or preference training, such as reinforcement learning from human feedback (RLHF), steers the model toward responses people judge helpful, honest and harmless.",
+      "The core loop is the same throughout: take a batch of data, run the forward pass, compute the loss, backpropagate gradients and update the weights with an optimizer. What makes it hard is scale. A widely used rule of thumb says training a dense Transformer takes roughly 6 × N × D floating-point operations, where N is the number of parameters and D is the number of training tokens. Training also needs far more memory than inference: besides the weights, it stores gradients, optimizer state and intermediate activations.",
+      "Because no single accelerator has enough memory or speed, training is distributed. In data parallelism, every accelerator holds a copy of the model and processes different data, and gradients are averaged across all of them each step. In tensor parallelism, individual layers are split across accelerators. In pipeline parallelism, different layers live on different accelerators and batches flow through them like an assembly line. Large runs combine all three, plus techniques that shard optimizer state, and depend on very fast networks.",
+      "Large training runs must also cope with failures: with thousands of chips, some hardware will fail during a run, so training saves checkpoints regularly and restarts from them. Teams monitor loss curves for instabilities and evaluate checkpoints continuously. Training thus brings together every layer of the atlas: chips, memory, networking, data centers, power, data pipelines, algorithms and software."
+    ],
+    "worked_example": {
+      "title": "Estimating training compute and time",
+      "body": "Train a 1-billion-parameter model (N = 10⁹) on 20 billion tokens (D = 2 × 10¹⁰). Compute ≈ 6 × N × D = 6 × 10⁹ × 2 × 10¹⁰ = 1.2 × 10²⁰ FLOPs. If the cluster sustains an effective 10¹⁵ FLOP/s (after accounting for real utilization), time = 1.2 × 10²⁰ / 10¹⁵ = 1.2 × 10⁵ seconds ≈ 33 hours. Memory check: with mixed-precision training and the Adam optimizer, a common estimate is about 16 bytes per parameter for weights, gradients and optimizer state, so 10⁹ × 16 = 16 GB before activations."
+    },
+    "diagram": "training-vs-inference",
+    "interaction": "gradient-descent",
+    "recap": [
+      "Pretraining builds general capability; fine-tuning and preference training shape behavior",
+      "Training compute ≈ 6 × parameters × tokens (dense Transformers, rule of thumb)",
+      "Training memory includes weights, gradients, optimizer state and activations (~16 bytes/parameter with Adam, before activations)",
+      "Data, tensor and pipeline parallelism spread work across many accelerators over fast networks"
+    ],
+    "glossary_terms": ["pretraining", "fine-tuning", "rlhf", "distributed-training", "flops", "parameter", "foundation-model"],
+    "related_entity_ids": [],
+    "source_ids": ["src:edu-instructgpt-paper"]
+  },
+  {
+    "slug": "inference-engineering",
+    "title": "Inference engineering: serving models fast and cheaply",
+    "domain_id": "O27",
+    "subdomain_ids": ["S30", "S42"],
+    "level": "intermediate",
+    "estimated_minutes": 14,
+    "prerequisites": ["generative-ai", "memory-and-storage"],
+    "status": "published_draft",
+    "hook": "A model is trained once but may answer billions of requests. Over its lifetime, serving it can cost more than training it, so squeezing out every millisecond and byte matters enormously.",
+    "objectives": [
+      "Explain the prefill and decode phases of LLM inference and the latency/throughput trade-off",
+      "Describe quantization, distillation, batching and caching",
+      "Calculate the size of a KV cache"
+    ],
+    "explanation": [
+      "LLM inference has two phases. In prefill, the model processes the whole prompt at once; this is compute-heavy and parallel. In decode, it generates output tokens one at a time, each depending on the previous ones; for a single request this is limited by memory bandwidth because all weights must be read for each token. Two key metrics follow: latency (how long a user waits, often measured as time to first token and time per output token) and throughput (total tokens per second across all users). Improving one often costs the other.",
+      "Batching processes many requests together so each weight read from memory is reused for many users, dramatically raising throughput. Modern servers use continuous batching, adding and removing requests from the batch as they start and finish. Caching avoids repeated work: the KV cache stores attention keys and values for tokens already processed, and prompt caching reuses the processed form of common prefixes such as long system instructions.",
+      "Shrinking the model helps everything. Quantization stores weights (and sometimes activations) in fewer bits, for example 8 or 4 instead of 16, cutting memory and bandwidth needs; it must be validated because it can reduce accuracy. Distillation trains a smaller student model to imitate a large teacher. Other techniques include speculative decoding, in which a small model drafts several tokens and the large model verifies them in one pass.",
+      "Serving software ties it together: inference runtimes and compilers turn the model into efficient kernels for the target hardware, servers schedule requests and manage memory for KV caches, and routers spread load across many machines. The result is that the same model on the same hardware can be several times cheaper to serve with good inference engineering."
+    ],
+    "worked_example": {
+      "title": "How big is the KV cache?",
+      "body": "For a standard Transformer, KV cache bytes per token = 2 (keys and values) × layers × hidden size × bytes per value. Take 32 layers, hidden size 4,096, 16-bit values (2 bytes): 2 × 32 × 4,096 × 2 = 524,288 bytes = 0.5 MiB per token. A 4,096-token conversation needs 4,096 × 0.5 MiB = 2,048 MiB = 2 GiB. Serving 16 such conversations at once needs 32 GiB just for KV cache, in addition to the weights. (Techniques such as grouped-query attention reduce this.)"
+    },
+    "interaction": "throughput-latency",
+    "recap": [
+      "Prefill is compute-heavy; decode is usually memory-bandwidth bound",
+      "Latency and throughput trade off; batching raises throughput",
+      "KV caching and prompt caching avoid recomputation",
+      "Quantization, distillation and speculative decoding make serving cheaper"
+    ],
+    "glossary_terms": ["inference", "quantization", "distillation", "batching", "kv-cache", "latency", "throughput"],
+    "related_entity_ids": [],
+    "source_ids": []
+  },
+  {
+    "slug": "ai-evaluation",
+    "title": "AI evaluation: measuring what models can really do",
+    "domain_id": "O28",
+    "subdomain_ids": ["S41", "S49"],
+    "level": "intermediate",
+    "estimated_minutes": 11,
+    "prerequisites": ["machine-learning-basics"],
+    "status": "published_draft",
+    "hook": "A model that scores 99% accuracy might still be useless. Evaluation is about asking the right question, with the right data, and reading the numbers honestly.",
+    "objectives": [
+      "Compute accuracy, precision and recall",
+      "Explain benchmarks and their limitations, including contamination",
+      "Describe robustness, reliability and safety evaluations"
+    ],
+    "explanation": [
+      "Evaluation starts by defining what success means for the intended use. For classification, accuracy (fraction correct) can be misleading when classes are imbalanced: if 1% of transactions are fraudulent, a model that always says 'not fraud' is 99% accurate and catches nothing. Precision (of the items flagged, how many were right) and recall (of the true items, how many were found) tell a fuller story, and the right balance depends on the cost of each kind of error.",
+      "Benchmarks are standardized test sets that let researchers compare models on tasks such as question answering, coding or math. They are invaluable but imperfect. Models can be tuned to a benchmark without improving in general. Test questions can leak into training data (contamination), inflating scores. Popular benchmarks saturate as models approach top scores. Good practice combines multiple benchmarks, fresh held-out tests and task-specific evaluations that mirror real use.",
+      "Beyond average accuracy, evaluation looks at robustness (does performance hold under typos, new phrasing or shifted conditions?), reliability (are results consistent across runs?), calibration (does stated confidence match actual accuracy?) and fairness (does performance differ across groups?). For generative models, human evaluation and model-graded evaluation are often used, each with known biases that must be controlled.",
+      "Safety evaluations test whether a system can be misused or behaves dangerously, and red-teaming probes for failures before deployment. Evaluation is not a one-time gate: deployed systems need ongoing monitoring because inputs and usage change over time."
+    ],
+    "worked_example": {
+      "title": "Precision and recall for a spam filter",
+      "body": "Out of 1,000 emails, 50 are spam. The filter flags 60 emails, of which 40 are actually spam. True positives = 40; false positives = 60 − 40 = 20; false negatives = 50 − 40 = 10. Precision = 40 / 60 ≈ 0.667. Recall = 40 / 50 = 0.80. Accuracy = (correct flags 40 + correct passes (950 − 20) = 930) / 1,000 = 970 / 1,000 = 0.97. The 97% accuracy hides that one in three flagged emails is a false alarm."
+    },
+    "recap": [
+      "Accuracy can mislead on imbalanced data; use precision and recall",
+      "Benchmarks enable comparison but suffer from overfitting, contamination and saturation",
+      "Evaluate robustness, reliability, calibration and fairness, not just averages",
+      "Safety evaluations and ongoing monitoring are part of responsible deployment"
+    ],
+    "glossary_terms": ["benchmark", "data-contamination", "overfitting"],
+    "related_entity_ids": [],
+    "source_ids": []
+  },
+  {
+    "slug": "ai-dev-tools",
+    "title": "AI development tools: frameworks, compilers and runtimes",
+    "domain_id": "O29",
+    "subdomain_ids": ["S28", "S30", "S43"],
+    "level": "intermediate",
+    "estimated_minutes": 11,
+    "prerequisites": ["ai-accelerators", "deep-learning"],
+    "status": "published_draft",
+    "hook": "A researcher writes a few lines of Python, and moments later thousands of GPU cores spring into action. A deep stack of software makes that leap possible, and it is one of the most strategic layers in AI.",
+    "objectives": [
+      "Trace how model code becomes work on an accelerator",
+      "Explain the roles of frameworks, compilers, kernels and runtimes",
+      "Describe orchestration tools for distributed training and AI applications"
+    ],
+    "explanation": [
+      "At the top of the stack are machine-learning frameworks such as PyTorch and JAX. They provide tensors (multi-dimensional arrays), automatic differentiation (computing gradients for you) and building blocks for layers and optimizers. Researchers express models in ordinary Python, and the framework handles the mathematics of backpropagation.",
+      "Below the framework, each operation must run efficiently on specific hardware. Hardware vendors provide platforms such as NVIDIA's CUDA and AMD's ROCm, with libraries of highly optimized kernels for operations like matrix multiplication and attention. ML compilers such as XLA, and kernel languages such as Triton, analyze a model's operations, fuse them together to avoid unnecessary memory traffic, and generate optimized kernels. Inference runtimes, such as TensorRT, specialize models for fast serving.",
+      "This software layer is a major reason some hardware platforms dominate: a chip's peak performance only matters if mature, well-tested software can use it. Porting models to new hardware means rebuilding much of this stack, which is why accelerator companies invest heavily in compilers and libraries.",
+      "Above single machines, orchestration tools coordinate work. Schedulers like Slurm and Kubernetes allocate cluster resources; distributed frameworks such as Ray coordinate many workers; communication libraries handle the collective operations of distributed training. For applications, SDKs and middleware connect models to data and tools, including retrieval pipelines and protocols like the Model Context Protocol. Together they turn raw hardware into a usable AI platform."
+    ],
+    "worked_example": {
+      "title": "Following one line of model code down the stack",
+      "body": "A researcher writes y = layer(x) in PyTorch, where layer is a linear layer followed by an activation. (1) The framework records the operations: a matrix multiply, a bias add and an activation. (2) A compiler may fuse the bias add and activation into the matrix-multiply kernel so the intermediate result never makes an extra round trip to memory. (3) The runtime selects a kernel tuned for this accelerator and matrix shape. (4) The host CPU launches the kernel; thousands of GPU threads compute tiles of the output in parallel using matrix units. (5) During training, automatic differentiation later launches the matching backward kernels to compute gradients."
+    },
+    "recap": [
+      "Frameworks provide tensors and automatic differentiation in Python",
+      "Vendor platforms, kernel libraries and ML compilers make operations fast on specific hardware",
+      "Software maturity strongly shapes which hardware wins",
+      "Schedulers, distributed frameworks and SDKs orchestrate clusters and applications"
+    ],
+    "glossary_terms": ["ml-framework", "ml-compiler", "cuda", "kernel-gpu", "mcp"],
+    "related_entity_ids": [],
+    "source_ids": []
+  }
+]

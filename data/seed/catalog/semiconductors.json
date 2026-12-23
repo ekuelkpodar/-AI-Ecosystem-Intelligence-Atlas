@@ -1,0 +1,1336 @@
+[
+  {
+    "id": "mat:silicon",
+    "slug": "silicon",
+    "kind": "Material",
+    "display_name": "Silicon",
+    "aliases": [
+      "Si",
+      "elemental silicon"
+    ],
+    "classifications": [
+      "O01",
+      "S01",
+      "O02",
+      "S03"
+    ],
+    "descriptions": {
+      "beginner": "Silicon is the chemical element that most computer chips are made from. It comes from common minerals like quartz sand, but must be purified enormously before it is useful.",
+      "intermediate": "Silicon is a semiconductor: its conductivity can be controlled by adding tiny amounts of other elements (doping). Metallurgical-grade silicon is produced from quartz in furnaces and refined further into electronic-grade polysilicon.",
+      "advanced": "Crystalline silicon has a band gap of about 1.12 eV at room temperature and a stable native oxide (SiO2), properties that made it the dominant platform for CMOS integrated circuits."
+    },
+    "why_it_matters": "Almost every logic and memory chip used for AI is built on silicon.",
+    "role": {
+      "requires": [
+        "quartz",
+        "carbon reductants",
+        "electricity"
+      ],
+      "produces": [
+        "metallurgical-grade silicon"
+      ],
+      "enables": [
+        "polysilicon",
+        "wafers"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:usgs-mcs"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "mat:polysilicon",
+    "slug": "polysilicon",
+    "kind": "Material",
+    "display_name": "Polysilicon",
+    "aliases": [
+      "polycrystalline silicon",
+      "electronic-grade polysilicon"
+    ],
+    "classifications": [
+      "O02",
+      "S03"
+    ],
+    "descriptions": {
+      "beginner": "Polysilicon is ultra-pure silicon made of many small crystals. It is the feedstock that gets melted and grown into the single large crystals that are sliced into wafers.",
+      "intermediate": "Electronic-grade polysilicon is refined (commonly via chemical vapor processes on silicon-bearing gases) to extremely high purity, then melted and pulled into single-crystal ingots.",
+      "advanced": null
+    },
+    "why_it_matters": "Wafer quality starts with feedstock purity; impurities in silicon degrade transistor behavior.",
+    "role": {
+      "requires": [
+        "metallurgical-grade silicon",
+        "process gases",
+        "energy"
+      ],
+      "produces": [
+        "high-purity polysilicon"
+      ],
+      "enables": [
+        "silicon crystal growth"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "unverified",
+    "source_ids": [],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "mat:silicon-wafer",
+    "slug": "silicon-wafer",
+    "kind": "Material",
+    "display_name": "Silicon wafer",
+    "aliases": [
+      "wafer",
+      "silicon substrate"
+    ],
+    "classifications": [
+      "O02",
+      "S03",
+      "O07",
+      "S13"
+    ],
+    "descriptions": {
+      "beginner": "A silicon wafer is a thin, mirror-polished disc of single-crystal silicon. Chip factories build thousands of tiny circuits on each wafer, then cut it into individual chips.",
+      "intermediate": "Wafers are sliced from single-crystal ingots (typically grown by the Czochralski method), then lapped, polished and cleaned. Leading-edge fabs use 300 mm wafers; epitaxial layers may be added.",
+      "advanced": null
+    },
+    "why_it_matters": "The wafer is the physical canvas for every chip; its flatness and purity affect yield.",
+    "role": {
+      "requires": [
+        "polysilicon",
+        "crystal growth",
+        "slicing and polishing"
+      ],
+      "produces": [
+        "polished wafers"
+      ],
+      "enables": [
+        "wafer fabrication"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:shin-etsu",
+      "src:sumco"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "mat:copper",
+    "slug": "copper",
+    "kind": "Material",
+    "display_name": "Copper",
+    "aliases": [
+      "Cu"
+    ],
+    "classifications": [
+      "O01",
+      "S01"
+    ],
+    "descriptions": {
+      "beginner": "Copper is a metal that conducts electricity very well. It is used for the tiny wires inside chips and for power cables, busbars and transformers in data centers.",
+      "intermediate": "In chips, copper interconnects (formed by damascene processes) replaced aluminum in the late 1990s. In infrastructure, copper is used in power distribution and, over short distances, in electrical data links.",
+      "advanced": null
+    },
+    "why_it_matters": "Copper links the whole stack, from on-chip wiring to grid connections.",
+    "role": {
+      "requires": [
+        "mining",
+        "refining"
+      ],
+      "produces": [
+        "refined copper"
+      ],
+      "enables": [
+        "chip interconnects",
+        "power distribution"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:usgs-mcs"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "mat:gallium",
+    "slug": "gallium",
+    "kind": "Material",
+    "display_name": "Gallium",
+    "aliases": [
+      "Ga"
+    ],
+    "classifications": [
+      "O01",
+      "S02"
+    ],
+    "descriptions": {
+      "beginner": "Gallium is a soft metal mostly recovered as a by-product of processing bauxite (aluminum ore). It is used to make compound semiconductors such as gallium nitride and gallium arsenide.",
+      "intermediate": "Gallium is a critical mineral used in GaN power and RF devices, GaAs chips, LEDs and some lasers. Primary production is geographically concentrated, as documented in USGS summaries.",
+      "advanced": null
+    },
+    "why_it_matters": "Gallium-based semiconductors are used in power electronics, radio-frequency parts and optoelectronics.",
+    "role": {
+      "requires": [
+        "bauxite or zinc ore processing"
+      ],
+      "produces": [
+        "refined gallium"
+      ],
+      "enables": [
+        "GaN and GaAs devices"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:usgs-mcs"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "mat:germanium",
+    "slug": "germanium",
+    "kind": "Material",
+    "display_name": "Germanium",
+    "aliases": [
+      "Ge"
+    ],
+    "classifications": [
+      "O01",
+      "S02"
+    ],
+    "descriptions": {
+      "beginner": "Germanium is a semiconductor element used in fiber-optic systems, infrared optics and some high-speed chips (often as silicon-germanium).",
+      "intermediate": "Germanium is typically recovered as a by-product of zinc processing or from coal fly ash. Uses include fiber-optic preform doping, infrared optics and SiGe transistors.",
+      "advanced": null
+    },
+    "why_it_matters": "Germanium supports fiber optics and certain high-speed electronics used in networking.",
+    "role": {
+      "requires": [
+        "zinc ore processing"
+      ],
+      "produces": [
+        "refined germanium"
+      ],
+      "enables": [
+        "fiber optics",
+        "SiGe devices"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:usgs-mcs"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "mat:rare-earth-elements",
+    "slug": "rare-earth-elements",
+    "kind": "Material",
+    "display_name": "Rare earth elements",
+    "aliases": [
+      "REE",
+      "rare earths"
+    ],
+    "classifications": [
+      "O01",
+      "S02"
+    ],
+    "descriptions": {
+      "beginner": "Rare earth elements are a group of 17 metals used in strong magnets, lasers and phosphors. Their magnets are found in motors, robots, drones and hard drives.",
+      "intermediate": "The group comprises the 15 lanthanides plus scandium and yttrium. Neodymium-iron-boron magnets (often with dysprosium) are essential for compact electric motors and actuators.",
+      "advanced": null
+    },
+    "why_it_matters": "Robots, drones, cooling fans and electric motors depend on rare-earth permanent magnets.",
+    "role": {
+      "requires": [
+        "mining",
+        "separation and refining"
+      ],
+      "produces": [
+        "rare earth oxides and metals",
+        "permanent magnets"
+      ],
+      "enables": [
+        "motors",
+        "actuators"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:usgs-mcs"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "mat:silicon-carbide",
+    "slug": "silicon-carbide",
+    "kind": "Material",
+    "display_name": "Silicon carbide",
+    "aliases": [
+      "SiC"
+    ],
+    "classifications": [
+      "O02",
+      "S05"
+    ],
+    "descriptions": {
+      "beginner": "Silicon carbide is a hard compound of silicon and carbon used to make power chips that handle high voltages efficiently, for example in electric vehicles and power supplies.",
+      "intermediate": "SiC is a wide-bandgap semiconductor (about 3.2 eV for 4H-SiC) that supports higher breakdown voltages, temperatures and switching efficiency than silicon in power electronics.",
+      "advanced": null
+    },
+    "why_it_matters": "More efficient power conversion reduces energy losses in data-center power supplies and vehicles.",
+    "role": {
+      "requires": [
+        "silicon",
+        "carbon",
+        "crystal growth"
+      ],
+      "produces": [
+        "SiC wafers",
+        "SiC power devices"
+      ],
+      "enables": [
+        "efficient power conversion"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "unverified",
+    "source_ids": [],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "mat:gallium-nitride",
+    "slug": "gallium-nitride",
+    "kind": "Material",
+    "display_name": "Gallium nitride",
+    "aliases": [
+      "GaN"
+    ],
+    "classifications": [
+      "O02",
+      "S05"
+    ],
+    "descriptions": {
+      "beginner": "Gallium nitride is a semiconductor material used for fast, efficient power chips (like compact chargers), radio-frequency amplifiers and blue/white LEDs.",
+      "intermediate": "GaN is a wide-bandgap semiconductor (about 3.4 eV) often grown as thin films on silicon, SiC or sapphire substrates; GaN transistors switch quickly with low losses.",
+      "advanced": null
+    },
+    "why_it_matters": "GaN power stages can improve efficiency and density in server power supplies.",
+    "role": {
+      "requires": [
+        "gallium",
+        "nitrogen precursors",
+        "substrates"
+      ],
+      "produces": [
+        "GaN devices"
+      ],
+      "enables": [
+        "efficient power electronics",
+        "RF systems"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "unverified",
+    "source_ids": [],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "chem:photoresist",
+    "slug": "photoresist",
+    "kind": "Chemical",
+    "display_name": "Photoresist",
+    "aliases": [
+      "resist",
+      "photo-resist"
+    ],
+    "classifications": [
+      "O02",
+      "S04",
+      "S06"
+    ],
+    "descriptions": {
+      "beginner": "Photoresist is a light-sensitive coating spread on a wafer. When light shines through a pattern, the exposed parts change chemically so they can be washed away, leaving a stencil for the next step.",
+      "intermediate": "Resists are formulated for specific wavelengths (i-line, KrF 248 nm, ArF 193 nm, EUV 13.5 nm). Chemically amplified resists use photo-generated acid; metal-oxide resists are being developed for EUV.",
+      "advanced": null
+    },
+    "why_it_matters": "Without resist, lithography could not transfer a design onto silicon.",
+    "role": {
+      "requires": [
+        "specialty chemistry"
+      ],
+      "produces": [
+        "patterned resist layers"
+      ],
+      "enables": [
+        "lithography"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:jsr"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "chem:specialty-gases",
+    "slug": "specialty-gases",
+    "kind": "Chemical",
+    "display_name": "Specialty gases",
+    "aliases": [
+      "electronic specialty gases",
+      "process gases"
+    ],
+    "classifications": [
+      "O02",
+      "S04"
+    ],
+    "descriptions": {
+      "beginner": "Specialty gases are ultra-pure gases used in chip factories to deposit films, etch patterns and create controlled atmospheres. Some, like neon, are used in lasers for lithography.",
+      "intermediate": "Examples include fluorine-based etchants (e.g., NF3, CF4), precursors for deposition (e.g., silane), dopant gases, and rare gases such as neon used in excimer lasers.",
+      "advanced": null
+    },
+    "why_it_matters": "Many deposition and etch steps depend on reliable supplies of high-purity gases.",
+    "role": {
+      "requires": [
+        "gas production and purification"
+      ],
+      "produces": [
+        "process gases"
+      ],
+      "enables": [
+        "deposition",
+        "etch",
+        "lithography light sources"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "unverified",
+    "source_ids": [],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "equip:euv-scanner",
+    "slug": "euv-scanner",
+    "kind": "Equipment",
+    "display_name": "EUV scanner",
+    "aliases": [
+      "EUV lithography system",
+      "extreme ultraviolet scanner"
+    ],
+    "classifications": [
+      "O05",
+      "S06"
+    ],
+    "descriptions": {
+      "beginner": "An EUV scanner is a giant machine that prints the tiniest chip patterns using extreme ultraviolet light. It is like an ultra-precise slide projector that shrinks a pattern from a mask onto a wafer.",
+      "intermediate": "EUV scanners generate 13.5 nm light from a tin plasma, reflect it from a patterned reflective mask through mirror optics in vacuum, and expose photoresist on wafers moved by high-precision stages.",
+      "advanced": "Resolution follows the Rayleigh criterion CD = k1 · λ / NA; EUV's short wavelength enables smaller critical dimensions than 193 nm immersion without as much multi-patterning. High-NA EUV raises NA from 0.33 to 0.55."
+    },
+    "why_it_matters": "EUV scanners are required to manufacture the most advanced logic chips and are increasingly used for advanced DRAM.",
+    "role": {
+      "requires": [
+        "precision optics",
+        "EUV light source",
+        "photomasks",
+        "photoresist"
+      ],
+      "produces": [
+        "exposed wafers"
+      ],
+      "enables": [
+        "advanced process nodes"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:asml"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "equip:duv-scanner",
+    "slug": "duv-scanner",
+    "kind": "Equipment",
+    "display_name": "DUV scanner",
+    "aliases": [
+      "DUV lithography system",
+      "deep ultraviolet scanner",
+      "immersion scanner"
+    ],
+    "classifications": [
+      "O05",
+      "S06"
+    ],
+    "descriptions": {
+      "beginner": "A DUV scanner prints chip patterns using deep ultraviolet laser light. It is older than EUV but still does most of the patterning work in chip factories.",
+      "intermediate": "DUV systems use KrF (248 nm) or ArF (193 nm) excimer lasers; ArF immersion places water between lens and wafer to increase numerical aperture. Multi-patterning extends DUV to smaller features.",
+      "advanced": null
+    },
+    "why_it_matters": "DUV tools pattern the majority of layers in most chips, including many layers in advanced chips.",
+    "role": {
+      "requires": [
+        "excimer lasers",
+        "lens optics",
+        "photomasks",
+        "photoresist"
+      ],
+      "produces": [
+        "exposed wafers"
+      ],
+      "enables": [
+        "mature and advanced process nodes"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:asml"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "equip:deposition-tool",
+    "slug": "deposition-tool",
+    "kind": "Equipment",
+    "display_name": "Deposition tool",
+    "aliases": [
+      "thin-film deposition equipment",
+      "deposition equipment"
+    ],
+    "classifications": [
+      "O05",
+      "S07"
+    ],
+    "descriptions": {
+      "beginner": "A deposition tool adds ultra-thin layers of material (insulators, metals, semiconductors) onto a wafer, sometimes just a few atoms thick.",
+      "intermediate": "Deposition equipment families include CVD, PECVD, ALD, PVD (sputtering) and epitaxy reactors, each suited to different films, conformality and temperature budgets.",
+      "advanced": null
+    },
+    "why_it_matters": "Chips are stacks of dozens of layers; each one has to be deposited precisely.",
+    "role": {
+      "requires": [
+        "precursors and targets",
+        "vacuum systems"
+      ],
+      "produces": [
+        "thin films"
+      ],
+      "enables": [
+        "transistor and interconnect structures"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:applied-materials",
+      "src:lam-research"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "equip:etch-tool",
+    "slug": "etch-tool",
+    "kind": "Equipment",
+    "display_name": "Etch tool",
+    "aliases": [
+      "etch equipment",
+      "plasma etcher"
+    ],
+    "classifications": [
+      "O05",
+      "S08"
+    ],
+    "descriptions": {
+      "beginner": "An etch tool removes material from a wafer in exactly the shape defined by lithography, like carving along the lines of a stencil.",
+      "intermediate": "Most critical etch is dry plasma etch, using reactive ions to remove material anisotropically; wet etch uses liquid chemistries. High aspect-ratio etch is crucial for 3D NAND.",
+      "advanced": null
+    },
+    "why_it_matters": "Etching turns printed patterns into real three-dimensional structures.",
+    "role": {
+      "requires": [
+        "etchant gases",
+        "plasma sources",
+        "vacuum systems"
+      ],
+      "produces": [
+        "patterned structures"
+      ],
+      "enables": [
+        "transistors",
+        "3D memory"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:lam-research",
+      "src:tokyo-electron"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "equip:inspection-metrology-tool",
+    "slug": "inspection-metrology-tool",
+    "kind": "Equipment",
+    "display_name": "Inspection and metrology tool",
+    "aliases": [
+      "metrology tool",
+      "wafer inspection system"
+    ],
+    "classifications": [
+      "O05",
+      "S09"
+    ],
+    "descriptions": {
+      "beginner": "Inspection tools hunt for tiny defects on wafers and masks, while metrology tools measure dimensions and layer thicknesses to make sure each step worked.",
+      "intermediate": "Techniques include optical brightfield/darkfield inspection, e-beam inspection and review, scatterometry (OCD), CD-SEM and overlay metrology, feeding statistical process control.",
+      "advanced": null
+    },
+    "why_it_matters": "Measurement and defect control are how fabs reach profitable yields.",
+    "role": {
+      "requires": [
+        "optics",
+        "electron beams",
+        "analytics software"
+      ],
+      "produces": [
+        "defect and measurement data"
+      ],
+      "enables": [
+        "yield improvement"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:kla"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "equip:wafer-handling-automation",
+    "slug": "wafer-handling-automation",
+    "kind": "Equipment",
+    "display_name": "Wafer handling automation",
+    "aliases": [
+      "fab automation",
+      "automated material handling system",
+      "AMHS"
+    ],
+    "classifications": [
+      "O05",
+      "S10"
+    ],
+    "descriptions": {
+      "beginner": "Modern chip factories move wafers between machines automatically in sealed pods carried by overhead robots, so people rarely touch wafers.",
+      "intermediate": "Automation covers front-opening unified pods (FOUPs), overhead hoist transport, equipment front-end modules, and manufacturing execution systems that schedule and track lots.",
+      "advanced": null
+    },
+    "why_it_matters": "Automation protects wafers from contamination and keeps hundreds of process steps flowing.",
+    "role": {
+      "requires": [
+        "robotics",
+        "factory software"
+      ],
+      "produces": [
+        "wafer movement and tracking"
+      ],
+      "enables": [
+        "high-volume fabrication"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "unverified",
+    "source_ids": [],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "proc:euv-lithography",
+    "slug": "euv-lithography",
+    "kind": "ManufacturingProcess",
+    "display_name": "EUV lithography",
+    "aliases": [
+      "extreme ultraviolet lithography",
+      "EUVL"
+    ],
+    "classifications": [
+      "O05",
+      "S06",
+      "O07"
+    ],
+    "descriptions": {
+      "beginner": "EUV lithography is the step that prints the smallest features of advanced chips using extreme ultraviolet light with a wavelength of 13.5 nanometers.",
+      "intermediate": "Because EUV is absorbed by almost everything, the process runs in vacuum with reflective masks and mirrors; it reduces the need for multi-patterning at advanced nodes.",
+      "advanced": "Key challenges include source power and throughput, stochastic defects in resist, mask defectivity and pellicles; High-NA EUV increases numerical aperture to 0.55 with anamorphic optics."
+    },
+    "why_it_matters": "EUV lithography enabled continued scaling of logic below the limits of practical DUV multi-patterning.",
+    "role": {
+      "requires": [
+        "EUV scanners",
+        "EUV photoresist",
+        "reflective masks"
+      ],
+      "produces": [
+        "patterned resist"
+      ],
+      "enables": [
+        "advanced process nodes"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:asml"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "proc:duv-lithography",
+    "slug": "duv-lithography",
+    "kind": "ManufacturingProcess",
+    "display_name": "DUV lithography",
+    "aliases": [
+      "deep ultraviolet lithography",
+      "193i lithography"
+    ],
+    "classifications": [
+      "O05",
+      "S06"
+    ],
+    "descriptions": {
+      "beginner": "DUV lithography prints chip patterns using deep ultraviolet laser light (248 or 193 nanometers). It remains the workhorse for most chip layers.",
+      "intermediate": "ArF immersion lithography combined with multi-patterning (e.g., SADP, SAQP) extends DUV to small pitches, at the cost of more process steps.",
+      "advanced": null
+    },
+    "why_it_matters": "Most layers on most chips are patterned by DUV lithography.",
+    "role": {
+      "requires": [
+        "DUV scanners",
+        "photoresist",
+        "photomasks"
+      ],
+      "produces": [
+        "patterned resist"
+      ],
+      "enables": [
+        "wafer fabrication"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:asml"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "proc:cvd",
+    "slug": "cvd",
+    "kind": "ManufacturingProcess",
+    "display_name": "Chemical vapor deposition",
+    "aliases": [
+      "CVD",
+      "PECVD"
+    ],
+    "classifications": [
+      "O05",
+      "S07"
+    ],
+    "descriptions": {
+      "beginner": "Chemical vapor deposition grows a thin film on a wafer by letting gases react on its hot surface, like frost forming on a window but controlled atom by atom.",
+      "intermediate": "Variants include LPCVD, PECVD (plasma-enhanced, lower temperature) and MOCVD; CVD deposits dielectrics, polysilicon, tungsten and other films.",
+      "advanced": null
+    },
+    "why_it_matters": "CVD is used throughout chipmaking for insulating and conducting layers.",
+    "role": {
+      "requires": [
+        "precursor gases",
+        "deposition tools"
+      ],
+      "produces": [
+        "thin films"
+      ],
+      "enables": [
+        "device structures"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "unverified",
+    "source_ids": [],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "proc:ald",
+    "slug": "ald",
+    "kind": "ManufacturingProcess",
+    "display_name": "Atomic layer deposition",
+    "aliases": [
+      "ALD"
+    ],
+    "classifications": [
+      "O05",
+      "S07"
+    ],
+    "descriptions": {
+      "beginner": "Atomic layer deposition builds films one atomic layer at a time by alternating two chemical pulses, giving extremely even coatings even inside deep holes.",
+      "intermediate": "ALD relies on self-limiting surface reactions, giving precise thickness control and excellent conformality; it is used for high-k gate dielectrics and in 3D structures.",
+      "advanced": null
+    },
+    "why_it_matters": "Advanced transistors and 3D memory need ultra-thin, uniform films that ALD provides.",
+    "role": {
+      "requires": [
+        "precursors",
+        "deposition tools"
+      ],
+      "produces": [
+        "conformal ultra-thin films"
+      ],
+      "enables": [
+        "advanced transistors",
+        "3D NAND"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "unverified",
+    "source_ids": [],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "proc:pvd",
+    "slug": "pvd",
+    "kind": "ManufacturingProcess",
+    "display_name": "Physical vapor deposition",
+    "aliases": [
+      "PVD",
+      "sputtering"
+    ],
+    "classifications": [
+      "O05",
+      "S07"
+    ],
+    "descriptions": {
+      "beginner": "Physical vapor deposition coats a wafer with metal by knocking atoms off a solid target (sputtering) so they land on the wafer surface.",
+      "intermediate": "PVD deposits metal barrier, liner and seed layers (e.g., for copper interconnects) and other metal films in vacuum chambers.",
+      "advanced": null
+    },
+    "why_it_matters": "Metal wiring layers depend on PVD for barriers and seed films.",
+    "role": {
+      "requires": [
+        "sputtering targets",
+        "vacuum tools"
+      ],
+      "produces": [
+        "metal films"
+      ],
+      "enables": [
+        "interconnects"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "unverified",
+    "source_ids": [],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "proc:plasma-etch",
+    "slug": "plasma-etch",
+    "kind": "ManufacturingProcess",
+    "display_name": "Plasma etching",
+    "aliases": [
+      "dry etch",
+      "reactive ion etching",
+      "RIE"
+    ],
+    "classifications": [
+      "O05",
+      "S08"
+    ],
+    "descriptions": {
+      "beginner": "Plasma etching uses an electrically charged gas to carve material away from a wafer in straight, vertical walls.",
+      "intermediate": "Reactive ion etching combines chemical reaction and ion bombardment for anisotropic profiles; atomic layer etching gives finer control.",
+      "advanced": null
+    },
+    "why_it_matters": "Precise vertical etching creates the dense structures in logic and memory.",
+    "role": {
+      "requires": [
+        "etch tools",
+        "specialty gases"
+      ],
+      "produces": [
+        "patterned structures"
+      ],
+      "enables": [
+        "device formation"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "unverified",
+    "source_ids": [],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "proc:wafer-cleaning",
+    "slug": "wafer-cleaning",
+    "kind": "ManufacturingProcess",
+    "display_name": "Wafer cleaning",
+    "aliases": [
+      "wet clean",
+      "wafer clean"
+    ],
+    "classifications": [
+      "O05",
+      "S08"
+    ],
+    "descriptions": {
+      "beginner": "Wafer cleaning removes particles, residues and contaminants between process steps. It happens many times while a chip is being made.",
+      "intermediate": "Cleaning uses wet chemistries (e.g., the RCA clean family), megasonic agitation, single-wafer spray tools and drying methods designed not to damage fragile structures.",
+      "advanced": null
+    },
+    "why_it_matters": "A single particle can ruin a chip, so cleaning is one of the most frequent steps in a fab.",
+    "role": {
+      "requires": [
+        "ultrapure water",
+        "cleaning chemicals"
+      ],
+      "produces": [
+        "clean wafer surfaces"
+      ],
+      "enables": [
+        "high yield"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "unverified",
+    "source_ids": [],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "proc:wafer-fabrication",
+    "slug": "wafer-fabrication",
+    "kind": "ManufacturingProcess",
+    "display_name": "Wafer fabrication",
+    "aliases": [
+      "front-end-of-line processing",
+      "chip fabrication",
+      "fab process"
+    ],
+    "classifications": [
+      "O07",
+      "S13"
+    ],
+    "descriptions": {
+      "beginner": "Wafer fabrication is the whole sequence of steps that turns a blank silicon wafer into a wafer full of working circuits: patterning, depositing, etching, doping, and cleaning, repeated many times.",
+      "intermediate": "A process flow contains hundreds to over a thousand steps, organized into front-end-of-line (transistors) and back-end-of-line (interconnect wiring) modules, followed by wafer test.",
+      "advanced": "Process integration balances lithography, deposition, etch, implant, anneal, CMP and metrology, with yield modeled from defect density and die area (e.g., Poisson or negative binomial yield models)."
+    },
+    "why_it_matters": "This is where chip designs become physical reality; every AI chip passes through it.",
+    "role": {
+      "requires": [
+        "wafers",
+        "equipment",
+        "chemicals",
+        "designs",
+        "ultrapure water",
+        "electricity"
+      ],
+      "produces": [
+        "processed wafers"
+      ],
+      "enables": [
+        "packaging",
+        "chips"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:tsmc"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "proc:advanced-packaging",
+    "slug": "advanced-packaging",
+    "kind": "ManufacturingProcess",
+    "display_name": "Advanced packaging",
+    "aliases": [
+      "2.5D packaging",
+      "3D packaging",
+      "heterogeneous integration"
+    ],
+    "classifications": [
+      "O08",
+      "S14"
+    ],
+    "descriptions": {
+      "beginner": "Advanced packaging places several chips very close together in one package (side by side or stacked) so they can exchange data quickly, like moving teammates into the same room.",
+      "intermediate": "Approaches include 2.5D integration on silicon interposers or bridges, fan-out packaging, and 3D stacking with through-silicon vias and hybrid bonding. AI accelerators commonly place HBM stacks beside the logic die.",
+      "advanced": "Packaging density is driven by interconnect pitch (microbumps vs hybrid bonding), bandwidth per millimeter of die edge, power delivery and thermal dissipation, plus known-good-die test strategies."
+    },
+    "why_it_matters": "Modern AI accelerators depend on advanced packaging to connect compute dies to high-bandwidth memory.",
+    "role": {
+      "requires": [
+        "logic dies",
+        "HBM stacks",
+        "interposers or substrates",
+        "bonding equipment"
+      ],
+      "produces": [
+        "multi-die packages"
+      ],
+      "enables": [
+        "AI accelerators"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:tsmc",
+      "src:ase"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "tech:chiplets",
+    "slug": "chiplets",
+    "kind": "TechnologyConcept",
+    "display_name": "Chiplets",
+    "aliases": [
+      "chiplet",
+      "chiplet architecture"
+    ],
+    "classifications": [
+      "O08",
+      "S14",
+      "O06"
+    ],
+    "descriptions": {
+      "beginner": "Chiplets are smaller chips that are designed to be combined in one package to act like a single bigger chip. It is like building with LEGO bricks instead of carving one huge block.",
+      "intermediate": "Splitting a design into chiplets can improve yield, mix process nodes, and reuse dies; die-to-die interfaces (e.g., the UCIe standard) connect them.",
+      "advanced": null
+    },
+    "why_it_matters": "Many large processors and accelerators are now built from chiplets to overcome size and yield limits.",
+    "role": {
+      "requires": [
+        "advanced packaging",
+        "die-to-die interfaces"
+      ],
+      "produces": [
+        "modular chip designs"
+      ],
+      "enables": [
+        "larger effective chips"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "unverified",
+    "source_ids": [],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "tech:process-node",
+    "slug": "process-node",
+    "kind": "TechnologyConcept",
+    "display_name": "Process node",
+    "aliases": [
+      "technology node",
+      "node"
+    ],
+    "classifications": [
+      "O07",
+      "S13"
+    ],
+    "descriptions": {
+      "beginner": "A process node is a name for a generation of chip manufacturing technology (like \"5 nm\" or \"3 nm\"). Newer nodes pack more transistors into the same space.",
+      "intermediate": "Node names are now marketing labels rather than a physical gate length; comparisons use metrics such as transistor density, performance and power at a given node.",
+      "advanced": null
+    },
+    "why_it_matters": "Advanced nodes improve energy efficiency and density, which matters for AI chips.",
+    "role": {
+      "requires": [
+        "lithography",
+        "process integration"
+      ],
+      "produces": [
+        "denser, more efficient transistors"
+      ],
+      "enables": [
+        "more capable chips"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "unverified",
+    "source_ids": [],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "tech:eda",
+    "slug": "eda",
+    "kind": "TechnologyConcept",
+    "display_name": "Electronic design automation",
+    "aliases": [
+      "EDA",
+      "chip design software"
+    ],
+    "classifications": [
+      "O06",
+      "S11"
+    ],
+    "descriptions": {
+      "beginner": "Electronic design automation is the software engineers use to design chips, from describing circuits in code to checking that billions of transistors will work.",
+      "intermediate": "The EDA flow spans RTL design, logic synthesis, simulation and formal verification, place-and-route, timing/power analysis, and physical verification (DRC/LVS) against foundry rules.",
+      "advanced": null
+    },
+    "why_it_matters": "No modern chip can be designed or verified without EDA tools.",
+    "role": {
+      "requires": [
+        "foundry PDKs",
+        "compute"
+      ],
+      "produces": [
+        "verified chip layouts (GDSII/OASIS)"
+      ],
+      "enables": [
+        "wafer fabrication"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:synopsys",
+      "src:cadence"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "tech:semiconductor-ip",
+    "slug": "semiconductor-ip",
+    "kind": "TechnologyConcept",
+    "display_name": "Semiconductor IP",
+    "aliases": [
+      "IP cores",
+      "silicon IP",
+      "SIP"
+    ],
+    "classifications": [
+      "O06",
+      "S12"
+    ],
+    "descriptions": {
+      "beginner": "Semiconductor IP is a pre-designed building block (like a CPU core or memory interface) that chip designers license and drop into their own chips instead of designing it from scratch.",
+      "intermediate": "IP ranges from processor cores and instruction-set licenses to interface IP (PCIe, DDR/HBM PHYs, Ethernet SerDes) and foundation IP (standard cells, memories).",
+      "advanced": null
+    },
+    "why_it_matters": "Licensed IP speeds up chip design and lets small teams build complex chips.",
+    "role": {
+      "requires": [
+        "design teams",
+        "EDA"
+      ],
+      "produces": [
+        "licensable design blocks"
+      ],
+      "enables": [
+        "faster chip design"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:arm",
+      "src:synopsys"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "infra:semiconductor-fab",
+    "slug": "semiconductor-fab",
+    "kind": "FacilityCategory",
+    "display_name": "Semiconductor fab",
+    "aliases": [
+      "fab",
+      "wafer fab",
+      "semiconductor fabrication plant"
+    ],
+    "classifications": [
+      "O07",
+      "S13"
+    ],
+    "descriptions": {
+      "beginner": "A semiconductor fab is a factory where chips are manufactured on wafers. Its cleanrooms are far cleaner than hospital operating rooms.",
+      "intermediate": "Fabs combine cleanrooms, hundreds of process tools, ultrapure water and chemical systems, automated wafer transport and large, stable power supplies.",
+      "advanced": null
+    },
+    "why_it_matters": "Fabs are among the most complex and expensive factories ever built.",
+    "role": {
+      "requires": [
+        "equipment",
+        "materials",
+        "water",
+        "electricity",
+        "skilled staff"
+      ],
+      "produces": [
+        "processed wafers"
+      ],
+      "enables": [
+        "chips"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:tsmc"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "tech:interposer",
+    "slug": "interposer",
+    "kind": "Component",
+    "display_name": "Interposer",
+    "aliases": [
+      "silicon interposer"
+    ],
+    "classifications": [
+      "O08",
+      "S14"
+    ],
+    "descriptions": {
+      "beginner": "An interposer is a thin layer, often of silicon, that sits under several chips and carries thousands of fine wires between them.",
+      "intermediate": "Silicon interposers with through-silicon vias provide dense routing for 2.5D packages, for example linking a GPU die with neighbouring HBM stacks; organic interposers and silicon bridges are alternatives.",
+      "advanced": null
+    },
+    "why_it_matters": "Interposers make the very wide memory connections of AI accelerators possible.",
+    "role": {
+      "requires": [
+        "silicon wafers",
+        "TSV process"
+      ],
+      "produces": [
+        "dense die-to-die wiring"
+      ],
+      "enables": [
+        "2.5D packaging"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "unverified",
+    "source_ids": [],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "concept:yield",
+    "slug": "yield",
+    "kind": "TechnologyConcept",
+    "display_name": "Yield",
+    "aliases": [
+      "manufacturing yield",
+      "die yield"
+    ],
+    "classifications": [
+      "O07",
+      "S13",
+      "S09"
+    ],
+    "descriptions": {
+      "beginner": "Yield is the share of chips on a wafer that actually work. Higher yield means less waste and cheaper chips.",
+      "intermediate": "Yield depends on defect density, die size and process maturity; fabs improve it through inspection, metrology and process control.",
+      "advanced": "A simple Poisson model estimates die yield as Y = exp(−A·D0) where A is die area and D0 the defect density; larger dies yield worse, which motivates chiplets."
+    },
+    "why_it_matters": "Yield strongly affects the cost and availability of large AI chips.",
+    "role": {
+      "requires": [
+        "process control",
+        "inspection"
+      ],
+      "produces": [],
+      "enables": [
+        "affordable chips"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "unverified",
+    "source_ids": [],
+    "last_reviewed": null,
+    "version": 1
+  }
+]

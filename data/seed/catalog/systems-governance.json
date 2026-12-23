@@ -1,0 +1,1653 @@
+[
+  {
+    "id": "concept:rag",
+    "slug": "rag",
+    "kind": "TechnologyConcept",
+    "display_name": "Retrieval-augmented generation",
+    "aliases": [
+      "RAG",
+      "retrieval augmented generation"
+    ],
+    "classifications": [
+      "O30",
+      "S43",
+      "O18",
+      "S34"
+    ],
+    "descriptions": {
+      "beginner": "Retrieval-augmented generation lets an AI look things up before answering: it searches a document collection, then writes an answer using what it found, like an open-book exam.",
+      "intermediate": "A RAG pipeline embeds documents into a vector index, retrieves relevant passages for a query, and passes them to an LLM as context; quality depends on chunking, retrieval and citation handling.",
+      "advanced": "RAG combines parametric memory (model weights) with non-parametric memory (an index); failure modes include retrieval misses, context dilution and prompt injection via retrieved content."
+    },
+    "why_it_matters": "RAG grounds answers in current, private or authoritative sources without retraining the model.",
+    "role": {
+      "requires": [
+        "embeddings",
+        "vector database",
+        "LLM"
+      ],
+      "produces": [
+        "grounded answers"
+      ],
+      "enables": [
+        "enterprise assistants"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:rag-paper"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "concept:graphrag",
+    "slug": "graphrag",
+    "kind": "TechnologyConcept",
+    "display_name": "GraphRAG",
+    "aliases": [
+      "graph RAG",
+      "knowledge-graph RAG"
+    ],
+    "classifications": [
+      "O30",
+      "S43",
+      "O18",
+      "S35"
+    ],
+    "descriptions": {
+      "beginner": "GraphRAG is a version of retrieval-augmented generation that uses a knowledge graph, so the AI can follow connections between facts instead of only finding similar text.",
+      "intermediate": "GraphRAG approaches extract entities and relations into a graph, then use graph traversal or community summaries to retrieve context for an LLM.",
+      "advanced": null
+    },
+    "why_it_matters": "Graph structure helps answer questions that span many documents or relationships.",
+    "role": {
+      "requires": [
+        "knowledge graph",
+        "LLM"
+      ],
+      "produces": [
+        "relationship-aware answers"
+      ],
+      "enables": [
+        "complex question answering"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:graphrag"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "proto:mcp",
+    "slug": "mcp",
+    "kind": "Protocol",
+    "display_name": "Model Context Protocol",
+    "aliases": [
+      "MCP"
+    ],
+    "classifications": [
+      "O30",
+      "S43"
+    ],
+    "descriptions": {
+      "beginner": "The Model Context Protocol (MCP) is an open standard that lets AI applications connect to tools and data sources in a consistent way, like a universal adapter plug for AI.",
+      "intermediate": "MCP defines a client–server protocol in which servers expose tools, resources and prompts that AI host applications can discover and call. It was introduced by Anthropic in 2024 as an open protocol.",
+      "advanced": "MCP messages are based on JSON-RPC 2.0 over transports such as stdio and HTTP; security depends on host-side permissioning, authentication and careful handling of untrusted tool outputs."
+    },
+    "why_it_matters": "A shared protocol avoids building a custom integration for every pair of AI app and tool.",
+    "role": {
+      "requires": [
+        "AI host application",
+        "tool servers"
+      ],
+      "produces": [
+        "standardized tool and data access"
+      ],
+      "enables": [
+        "AI agents",
+        "tool use"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:mcp"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "proto:a2a",
+    "slug": "a2a",
+    "kind": "Protocol",
+    "display_name": "Agent2Agent protocol",
+    "aliases": [
+      "A2A",
+      "Agent-to-Agent protocol"
+    ],
+    "classifications": [
+      "O30",
+      "S43",
+      "S44"
+    ],
+    "descriptions": {
+      "beginner": "The Agent2Agent (A2A) protocol is an open standard for AI agents built by different vendors to discover each other and work together on tasks.",
+      "intermediate": "A2A defines agent descriptions (\"agent cards\"), task lifecycle and message exchange between agents; it was introduced by Google in 2025 and is developed as an open-source project.",
+      "advanced": null
+    },
+    "why_it_matters": "Interoperability between agents enables multi-agent workflows across organizations and tools.",
+    "role": {
+      "requires": [
+        "agents"
+      ],
+      "produces": [
+        "agent interoperability"
+      ],
+      "enables": [
+        "multi-agent systems"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:a2a"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "concept:ai-agent",
+    "slug": "ai-agent",
+    "kind": "TechnologyConcept",
+    "display_name": "AI agent",
+    "aliases": [
+      "agent",
+      "agentic AI",
+      "LLM agent"
+    ],
+    "classifications": [
+      "O30",
+      "S44"
+    ],
+    "descriptions": {
+      "beginner": "An AI agent is an AI system that can take actions toward a goal, not just answer questions: it plans steps, uses tools, checks results and keeps going.",
+      "intermediate": "LLM-based agents loop through reasoning, tool calls and observation, with memory and guardrails; reliability, cost and security are the main engineering challenges.",
+      "advanced": null
+    },
+    "why_it_matters": "Agents move AI from conversation to doing work in software and the physical world.",
+    "role": {
+      "requires": [
+        "LLM",
+        "tools",
+        "memory",
+        "orchestration"
+      ],
+      "produces": [
+        "completed tasks"
+      ],
+      "enables": [
+        "workflow automation"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:react"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "concept:agent-memory",
+    "slug": "agent-memory",
+    "kind": "TechnologyConcept",
+    "display_name": "Agent memory",
+    "aliases": [
+      "long-term memory for agents"
+    ],
+    "classifications": [
+      "O30",
+      "S44"
+    ],
+    "descriptions": {
+      "beginner": "Agent memory lets an AI agent remember things across steps or sessions, such as user preferences or what it already tried.",
+      "intermediate": "Memory designs range from conversation buffers to summaries and vector or graph stores retrieved when relevant.",
+      "advanced": null
+    },
+    "why_it_matters": "Memory makes agents consistent over long tasks.",
+    "role": {
+      "requires": [
+        "storage",
+        "retrieval"
+      ],
+      "produces": [
+        "persistent context"
+      ],
+      "enables": [
+        "long-horizon tasks"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "unverified",
+    "source_ids": [],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "concept:tool-use",
+    "slug": "tool-use",
+    "kind": "TechnologyConcept",
+    "display_name": "Tool use",
+    "aliases": [
+      "function calling",
+      "tool calling"
+    ],
+    "classifications": [
+      "O30",
+      "S43",
+      "S44"
+    ],
+    "descriptions": {
+      "beginner": "Tool use means an AI model can call outside tools, like a calculator, search engine or database, to get information or take actions.",
+      "intermediate": "Models emit structured calls (e.g., JSON arguments) that a host executes, returning results to the model; protocols like MCP standardize tool access.",
+      "advanced": null
+    },
+    "why_it_matters": "Tools extend models beyond their training data and let them act.",
+    "role": {
+      "requires": [
+        "LLM",
+        "tool APIs"
+      ],
+      "produces": [
+        "actions and fresh information"
+      ],
+      "enables": [
+        "agents"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:toolformer"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "concept:agent-orchestration",
+    "slug": "agent-orchestration",
+    "kind": "TechnologyConcept",
+    "display_name": "Agent orchestration",
+    "aliases": [
+      "multi-agent orchestration",
+      "agent workflow"
+    ],
+    "classifications": [
+      "O30",
+      "S44",
+      "O29"
+    ],
+    "descriptions": {
+      "beginner": "Agent orchestration coordinates one or more AI agents and tools, deciding who does what and in what order.",
+      "intermediate": "Orchestration covers planning, routing, parallel sub-agents, state management, retries and human approval steps.",
+      "advanced": null
+    },
+    "why_it_matters": "Complex work usually needs multiple coordinated steps or agents.",
+    "role": {
+      "requires": [
+        "agents",
+        "workflow engine"
+      ],
+      "produces": [
+        "coordinated execution"
+      ],
+      "enables": [
+        "complex automation"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "unverified",
+    "source_ids": [],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "sensor:gnss",
+    "slug": "gnss",
+    "kind": "Device",
+    "display_name": "GNSS receiver",
+    "aliases": [
+      "GPS",
+      "GNSS",
+      "Global Navigation Satellite System",
+      "satellite navigation"
+    ],
+    "classifications": [
+      "O15",
+      "S31"
+    ],
+    "descriptions": {
+      "beginner": "A GNSS receiver works out where it is on Earth by listening to signals from navigation satellites such as GPS. Phones, cars and drones use it.",
+      "intermediate": "GNSS constellations include GPS (US), Galileo (EU), GLONASS (Russia) and BeiDou (China); receivers compute position from signal travel times from at least four satellites.",
+      "advanced": "Position is solved from pseudoranges ρ_i = |s_i − r| + c·δt; accuracy improves with multi-frequency signals, RTK corrections and fusion with inertial sensors."
+    },
+    "why_it_matters": "Satellite positioning and timing support navigation, logistics and network synchronization.",
+    "role": {
+      "requires": [
+        "satellite signals"
+      ],
+      "produces": [
+        "position",
+        "time"
+      ],
+      "enables": [
+        "navigation",
+        "localization"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:gps-gov"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "sensor:lidar",
+    "slug": "lidar",
+    "kind": "Device",
+    "display_name": "LiDAR",
+    "aliases": [
+      "lidar",
+      "light detection and ranging"
+    ],
+    "classifications": [
+      "O15",
+      "S31"
+    ],
+    "descriptions": {
+      "beginner": "LiDAR measures distance by firing laser pulses and timing their reflections, building a 3D point map of the surroundings.",
+      "intermediate": "LiDAR types include mechanical spinning, solid-state and FMCW sensors; outputs are point clouds used for mapping, detection and localization.",
+      "advanced": null
+    },
+    "why_it_matters": "Many autonomous vehicles and robots use LiDAR for precise 3D perception.",
+    "role": {
+      "requires": [
+        "lasers",
+        "photodetectors"
+      ],
+      "produces": [
+        "3D point clouds"
+      ],
+      "enables": [
+        "perception",
+        "mapping"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "unverified",
+    "source_ids": [],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "sensor:camera",
+    "slug": "camera",
+    "kind": "Device",
+    "display_name": "Camera (image sensor)",
+    "aliases": [
+      "image sensor",
+      "CMOS image sensor",
+      "camera sensor"
+    ],
+    "classifications": [
+      "O15",
+      "S31",
+      "O16"
+    ],
+    "descriptions": {
+      "beginner": "A camera captures images using an image sensor chip. Combined with AI vision models, it lets machines recognize objects, read signs and see people.",
+      "intermediate": "CMOS image sensors convert light to electrical signals per pixel; computer vision models interpret the images.",
+      "advanced": null
+    },
+    "why_it_matters": "Cameras are the cheapest rich sensor for AI perception.",
+    "role": {
+      "requires": [
+        "image sensor chips",
+        "optics"
+      ],
+      "produces": [
+        "images and video"
+      ],
+      "enables": [
+        "computer vision"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "unverified",
+    "source_ids": [],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "sensor:radar",
+    "slug": "radar",
+    "kind": "Device",
+    "display_name": "Radar",
+    "aliases": [
+      "automotive radar",
+      "mmWave radar"
+    ],
+    "classifications": [
+      "O15",
+      "S31"
+    ],
+    "descriptions": {
+      "beginner": "Radar uses radio waves to detect objects and measure their distance and speed, and works well in rain, fog and darkness.",
+      "intermediate": "Automotive radar commonly operates near 77 GHz; imaging radar adds resolution; Doppler gives relative velocity.",
+      "advanced": null
+    },
+    "why_it_matters": "Radar complements cameras and LiDAR in bad weather.",
+    "role": {
+      "requires": [
+        "RF chips",
+        "antennas"
+      ],
+      "produces": [
+        "range and velocity data"
+      ],
+      "enables": [
+        "driver assistance",
+        "perception"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "unverified",
+    "source_ids": [],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "sensor:imu",
+    "slug": "imu",
+    "kind": "Device",
+    "display_name": "Inertial measurement unit",
+    "aliases": [
+      "IMU",
+      "accelerometer and gyroscope"
+    ],
+    "classifications": [
+      "O15",
+      "S31"
+    ],
+    "descriptions": {
+      "beginner": "An IMU measures motion and rotation using accelerometers and gyroscopes. It helps devices know how they are moving, even without GPS.",
+      "intermediate": "MEMS IMUs provide high-rate acceleration and angular velocity; integrating them yields position estimates that drift and are corrected by fusion with GNSS or vision.",
+      "advanced": null
+    },
+    "why_it_matters": "IMUs keep navigation working when satellite signals drop out.",
+    "role": {
+      "requires": [
+        "MEMS sensors"
+      ],
+      "produces": [
+        "motion measurements"
+      ],
+      "enables": [
+        "navigation",
+        "stabilization"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "unverified",
+    "source_ids": [],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "concept:sensor-fusion",
+    "slug": "sensor-fusion",
+    "kind": "TechnologyConcept",
+    "display_name": "Sensor fusion",
+    "aliases": [
+      "multi-sensor fusion"
+    ],
+    "classifications": [
+      "O15",
+      "S31",
+      "S45"
+    ],
+    "descriptions": {
+      "beginner": "Sensor fusion combines information from several sensors, such as cameras, radar, LiDAR and GPS, to get a more accurate and reliable picture than any one sensor alone.",
+      "intermediate": "Fusion can happen at raw-data, feature or object level, using Kalman filters, factor graphs or learned networks.",
+      "advanced": "The Kalman filter recursively combines a motion-model prediction with measurements weighted by their covariances; extended/unscented variants and factor-graph smoothing handle non-linear systems."
+    },
+    "why_it_matters": "Robust autonomy depends on fusing complementary sensors.",
+    "role": {
+      "requires": [
+        "multiple sensors",
+        "time synchronization"
+      ],
+      "produces": [
+        "fused state estimate"
+      ],
+      "enables": [
+        "localization",
+        "perception"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "unverified",
+    "source_ids": [],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "concept:localization",
+    "slug": "localization",
+    "kind": "TechnologyConcept",
+    "display_name": "Localization",
+    "aliases": [
+      "positioning",
+      "robot localization",
+      "SLAM"
+    ],
+    "classifications": [
+      "O15",
+      "S31",
+      "S45"
+    ],
+    "descriptions": {
+      "beginner": "Localization is how a robot or vehicle figures out exactly where it is, using sensors and maps.",
+      "intermediate": "Methods include GNSS/INS fusion, map matching, and simultaneous localization and mapping (SLAM) with LiDAR or cameras.",
+      "advanced": null
+    },
+    "why_it_matters": "A machine cannot navigate safely without knowing where it is.",
+    "role": {
+      "requires": [
+        "sensor fusion",
+        "maps"
+      ],
+      "produces": [
+        "pose estimate"
+      ],
+      "enables": [
+        "navigation",
+        "autonomy"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "unverified",
+    "source_ids": [],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "robot:industrial-robot",
+    "slug": "industrial-robot",
+    "kind": "Robot",
+    "display_name": "Industrial robot",
+    "aliases": [
+      "robot arm",
+      "manipulator"
+    ],
+    "classifications": [
+      "O31",
+      "S45",
+      "S48"
+    ],
+    "descriptions": {
+      "beginner": "An industrial robot is a programmable machine, usually an arm, that welds, paints, assembles or moves parts in factories.",
+      "intermediate": "Industrial robots are multi-axis manipulators with controllers and end-effectors; AI adds vision-guided picking and adaptive control.",
+      "advanced": null
+    },
+    "why_it_matters": "Robots automate manufacturing, including electronics and semiconductor production.",
+    "role": {
+      "requires": [
+        "actuators",
+        "controllers",
+        "sensors"
+      ],
+      "produces": [
+        "automated physical work"
+      ],
+      "enables": [
+        "manufacturing automation"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:ifr"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "robot:humanoid-robot",
+    "slug": "humanoid-robot",
+    "kind": "Robot",
+    "display_name": "Humanoid robot",
+    "aliases": [
+      "humanoid"
+    ],
+    "classifications": [
+      "O31",
+      "S45"
+    ],
+    "descriptions": {
+      "beginner": "A humanoid robot has a body shaped like a person, with legs or wheels, arms and hands, so it can work in spaces designed for humans.",
+      "intermediate": "Humanoids combine locomotion, manipulation, perception and increasingly learned policies and foundation models; most remain in development or pilot deployment.",
+      "advanced": null
+    },
+    "why_it_matters": "Humanoids are a prominent testbed for embodied AI.",
+    "role": {
+      "requires": [
+        "actuators",
+        "sensors",
+        "AI models",
+        "batteries"
+      ],
+      "produces": [
+        "general-purpose physical work"
+      ],
+      "enables": [
+        "embodied AI research"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "unverified",
+    "source_ids": [],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "auto:autonomous-vehicle",
+    "slug": "autonomous-vehicle",
+    "kind": "AutonomousSystem",
+    "display_name": "Autonomous vehicle",
+    "aliases": [
+      "self-driving car",
+      "AV",
+      "driverless vehicle"
+    ],
+    "classifications": [
+      "O32",
+      "S45"
+    ],
+    "descriptions": {
+      "beginner": "An autonomous vehicle drives itself using sensors, maps and AI to perceive the road, plan a path and control steering and speed.",
+      "intermediate": "Driving automation is described in levels 0–5 (SAE J3016); systems combine perception, prediction, planning and control with redundancy and safety validation.",
+      "advanced": null
+    },
+    "why_it_matters": "Autonomous driving is one of the most demanding real-world AI applications.",
+    "role": {
+      "requires": [
+        "sensors",
+        "sensor fusion",
+        "compute",
+        "maps"
+      ],
+      "produces": [
+        "automated driving"
+      ],
+      "enables": [
+        "mobility services"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:sae-j3016"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "auto:drone",
+    "slug": "drone",
+    "kind": "AutonomousSystem",
+    "display_name": "Drone",
+    "aliases": [
+      "UAV",
+      "unmanned aerial vehicle",
+      "UAS"
+    ],
+    "classifications": [
+      "O32",
+      "S45"
+    ],
+    "descriptions": {
+      "beginner": "A drone is an aircraft without a pilot on board, flown remotely or by its own software, used for photography, inspection, mapping and delivery.",
+      "intermediate": "Drones combine flight controllers, IMUs, GNSS, cameras and sometimes onboard AI for obstacle avoidance and autonomy; operations are regulated by aviation authorities.",
+      "advanced": null
+    },
+    "why_it_matters": "Drones bring sensing and AI to inspection, agriculture and logistics.",
+    "role": {
+      "requires": [
+        "batteries",
+        "motors",
+        "GNSS",
+        "IMU"
+      ],
+      "produces": [
+        "aerial sensing and transport"
+      ],
+      "enables": [
+        "inspection",
+        "mapping"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:faa-uas"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "concept:spatial-computing",
+    "slug": "spatial-computing",
+    "kind": "TechnologyConcept",
+    "display_name": "Spatial computing",
+    "aliases": [
+      "AR/VR",
+      "extended reality",
+      "XR"
+    ],
+    "classifications": [
+      "O33",
+      "S45",
+      "S46"
+    ],
+    "descriptions": {
+      "beginner": "Spatial computing blends digital content with the physical world, as in augmented and virtual reality headsets.",
+      "intermediate": "Spatial computing relies on tracking, mapping, scene understanding and rendering, often using on-device AI.",
+      "advanced": null
+    },
+    "why_it_matters": "AI makes spatial interfaces understand the world around the user.",
+    "role": {
+      "requires": [
+        "sensors",
+        "displays",
+        "edge compute"
+      ],
+      "produces": [
+        "immersive interfaces"
+      ],
+      "enables": [
+        "new human-computer interaction"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "unverified",
+    "source_ids": [],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "concept:voice-interface",
+    "slug": "voice-interface",
+    "kind": "TechnologyConcept",
+    "display_name": "Voice interface",
+    "aliases": [
+      "voice assistant",
+      "speech interface",
+      "speech recognition"
+    ],
+    "classifications": [
+      "O33",
+      "S46"
+    ],
+    "descriptions": {
+      "beginner": "A voice interface lets people talk to computers and hear spoken answers, using speech recognition and speech synthesis.",
+      "intermediate": "Pipelines combine automatic speech recognition, language understanding or LLMs, and text-to-speech; end-to-end speech models are emerging.",
+      "advanced": null
+    },
+    "why_it_matters": "Voice makes AI accessible hands-free and to people who cannot easily type.",
+    "role": {
+      "requires": [
+        "microphones",
+        "speech models"
+      ],
+      "produces": [
+        "spoken interaction"
+      ],
+      "enables": [
+        "assistants",
+        "accessibility"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "unverified",
+    "source_ids": [],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "concept:edge-inference",
+    "slug": "edge-inference",
+    "kind": "TechnologyConcept",
+    "display_name": "Edge inference",
+    "aliases": [
+      "edge AI",
+      "on-device AI",
+      "embedded AI"
+    ],
+    "classifications": [
+      "O14",
+      "S19"
+    ],
+    "descriptions": {
+      "beginner": "Edge inference means running AI models directly on devices such as phones, cameras, cars or factory machines instead of in a distant data center.",
+      "intermediate": "Edge deployments use compact or quantized models on NPUs, GPUs or microcontrollers, trading model size for latency, privacy and offline operation.",
+      "advanced": null
+    },
+    "why_it_matters": "Edge AI reduces latency and keeps sensitive data local.",
+    "role": {
+      "requires": [
+        "NPUs",
+        "quantized models"
+      ],
+      "produces": [
+        "local predictions"
+      ],
+      "enables": [
+        "robots",
+        "vehicles",
+        "IoT"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "unverified",
+    "source_ids": [],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "app:enterprise-assistant",
+    "slug": "enterprise-assistant",
+    "kind": "Application",
+    "display_name": "Enterprise AI assistant",
+    "aliases": [
+      "workplace assistant",
+      "copilot",
+      "enterprise chatbot"
+    ],
+    "classifications": [
+      "O34",
+      "S46"
+    ],
+    "descriptions": {
+      "beginner": "An enterprise AI assistant helps employees write, search company knowledge, summarize meetings and automate routine tasks.",
+      "intermediate": "Enterprise assistants combine LLMs with RAG over company data, permissions-aware retrieval, tool integrations and audit logging.",
+      "advanced": null
+    },
+    "why_it_matters": "Assistants are a leading way organizations adopt generative AI.",
+    "role": {
+      "requires": [
+        "LLM",
+        "RAG",
+        "access control"
+      ],
+      "produces": [
+        "productivity support"
+      ],
+      "enables": [
+        "knowledge work"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "unverified",
+    "source_ids": [],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "app:drug-discovery",
+    "slug": "drug-discovery",
+    "kind": "Application",
+    "display_name": "AI for drug discovery",
+    "aliases": [
+      "AI drug discovery",
+      "computational drug discovery"
+    ],
+    "classifications": [
+      "O34",
+      "S47"
+    ],
+    "descriptions": {
+      "beginner": "AI for drug discovery uses machine learning to find promising medicine candidates faster, for example by predicting how molecules bind to proteins.",
+      "intermediate": "Applications include protein structure prediction, molecular property prediction with GNNs, generative molecular design and trial optimization.",
+      "advanced": null
+    },
+    "why_it_matters": "AI may shorten the long, expensive path to new medicines.",
+    "role": {
+      "requires": [
+        "biological data",
+        "GNNs",
+        "HPC"
+      ],
+      "produces": [
+        "candidate molecules"
+      ],
+      "enables": [
+        "new therapeutics"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "unverified",
+    "source_ids": [],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "app:materials-discovery",
+    "slug": "materials-discovery",
+    "kind": "Application",
+    "display_name": "AI for materials discovery",
+    "aliases": [
+      "AI materials science"
+    ],
+    "classifications": [
+      "O34",
+      "S47"
+    ],
+    "descriptions": {
+      "beginner": "AI for materials discovery uses machine learning to predict the properties of new materials, such as better battery or semiconductor materials, before making them.",
+      "intermediate": "ML models trained on simulation (e.g., DFT) and experimental data screen candidate materials; GNNs model crystal structures.",
+      "advanced": null
+    },
+    "why_it_matters": "Better materials feed back into chips, batteries and energy systems.",
+    "role": {
+      "requires": [
+        "simulation data",
+        "GNNs"
+      ],
+      "produces": [
+        "candidate materials"
+      ],
+      "enables": [
+        "advanced materials"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "unverified",
+    "source_ids": [],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "app:predictive-maintenance",
+    "slug": "predictive-maintenance",
+    "kind": "Application",
+    "display_name": "Predictive maintenance",
+    "aliases": [
+      "condition monitoring"
+    ],
+    "classifications": [
+      "O34",
+      "S48"
+    ],
+    "descriptions": {
+      "beginner": "Predictive maintenance uses sensor data and AI to predict when a machine is likely to fail, so it can be fixed before it breaks.",
+      "intermediate": "Models detect anomalies and estimate remaining useful life from vibration, temperature and operational data.",
+      "advanced": null
+    },
+    "why_it_matters": "It reduces downtime in factories, power plants and data centers.",
+    "role": {
+      "requires": [
+        "sensor data",
+        "ML models"
+      ],
+      "produces": [
+        "failure predictions"
+      ],
+      "enables": [
+        "higher uptime"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "unverified",
+    "source_ids": [],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "app:ai-in-education",
+    "slug": "ai-in-education",
+    "kind": "Application",
+    "display_name": "AI in education",
+    "aliases": [
+      "AI tutoring",
+      "educational AI"
+    ],
+    "classifications": [
+      "O34",
+      "S46",
+      "O40",
+      "S50"
+    ],
+    "descriptions": {
+      "beginner": "AI in education includes tutoring systems, writing feedback and personalized practice that adapt to each learner.",
+      "intermediate": "Uses include intelligent tutoring, feedback generation and accessibility tools; concerns include accuracy, academic integrity and equity.",
+      "advanced": null
+    },
+    "why_it_matters": "AI could change how people learn, including how they learn about AI itself.",
+    "role": {
+      "requires": [
+        "LLMs",
+        "pedagogy"
+      ],
+      "produces": [
+        "personalized learning"
+      ],
+      "enables": [
+        "education outcomes"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "unverified",
+    "source_ids": [],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "std:nist-ai-rmf",
+    "slug": "nist-ai-rmf",
+    "kind": "Standard",
+    "display_name": "NIST AI Risk Management Framework",
+    "aliases": [
+      "AI RMF",
+      "NIST AI RMF"
+    ],
+    "classifications": [
+      "O36",
+      "S49"
+    ],
+    "descriptions": {
+      "beginner": "The NIST AI Risk Management Framework is free, voluntary guidance from the US government to help organizations identify and manage risks from AI systems.",
+      "intermediate": "AI RMF 1.0 (released January 2023) organizes practices into four functions, Govern, Map, Measure and Manage, and is accompanied by profiles such as a generative AI profile.",
+      "advanced": null
+    },
+    "why_it_matters": "It is a widely referenced reference point for AI governance programs.",
+    "role": {
+      "requires": [],
+      "produces": [
+        "risk management guidance"
+      ],
+      "enables": [
+        "trustworthy AI programs"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:nist-ai-rmf"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "std:iso-iec-42001",
+    "slug": "iso-iec-42001",
+    "kind": "Standard",
+    "display_name": "ISO/IEC 42001",
+    "aliases": [
+      "ISO 42001",
+      "AI management system standard"
+    ],
+    "classifications": [
+      "O36",
+      "S49"
+    ],
+    "descriptions": {
+      "beginner": "ISO/IEC 42001 is an international standard describing how an organization should set up a management system for responsible AI, similar to ISO standards for quality or security.",
+      "intermediate": "Published in 2023, ISO/IEC 42001 specifies requirements for establishing, implementing, maintaining and improving an AI management system; organizations can be certified against it.",
+      "advanced": null
+    },
+    "why_it_matters": "Certifiable standards give organizations a way to demonstrate AI governance.",
+    "role": {
+      "requires": [],
+      "produces": [
+        "management system requirements"
+      ],
+      "enables": [
+        "AI governance certification"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:iso-42001"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "reg:eu-ai-act",
+    "slug": "eu-ai-act",
+    "kind": "Regulation",
+    "display_name": "EU AI Act",
+    "aliases": [
+      "Artificial Intelligence Act",
+      "Regulation (EU) 2024/1689"
+    ],
+    "classifications": [
+      "O36",
+      "S49",
+      "S50"
+    ],
+    "descriptions": {
+      "beginner": "The EU AI Act is a European Union law that sets rules for AI systems based on their level of risk, banning some uses and adding requirements for high-risk systems and general-purpose AI models.",
+      "intermediate": "Regulation (EU) 2024/1689 entered into force in 2024 with obligations phasing in over several years; it defines prohibited practices, high-risk system requirements, transparency duties and obligations for general-purpose AI model providers.",
+      "advanced": null
+    },
+    "why_it_matters": "It is the first comprehensive horizontal AI law from a major jurisdiction.",
+    "role": {
+      "requires": [],
+      "produces": [
+        "legal obligations"
+      ],
+      "enables": [
+        "regulated AI market"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:eu-ai-act"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "risk:prompt-injection",
+    "slug": "prompt-injection",
+    "kind": "RiskCategory",
+    "display_name": "Prompt injection",
+    "aliases": [
+      "indirect prompt injection",
+      "jailbreak via injected instructions"
+    ],
+    "classifications": [
+      "O35",
+      "S49"
+    ],
+    "descriptions": {
+      "beginner": "Prompt injection is when someone hides instructions in text that an AI reads (like a web page or email), tricking it into ignoring its real instructions.",
+      "intermediate": "Direct injection comes from the user; indirect injection arrives via retrieved content or tool outputs, which is especially risky for agents with tools.",
+      "advanced": null
+    },
+    "why_it_matters": "It is a leading security risk for LLM applications and agents.",
+    "role": {
+      "requires": [],
+      "produces": [],
+      "enables": []
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:owasp-genai",
+      "src:indirect-prompt-injection"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "risk:data-poisoning",
+    "slug": "data-poisoning",
+    "kind": "RiskCategory",
+    "display_name": "Data poisoning",
+    "aliases": [
+      "training data poisoning"
+    ],
+    "classifications": [
+      "O35",
+      "S49"
+    ],
+    "descriptions": {
+      "beginner": "Data poisoning is when an attacker slips bad examples into the data a model learns from, so the model learns wrong or hidden behaviors.",
+      "intermediate": "Poisoning can target pretraining, fine-tuning or retrieval corpora; defenses include data provenance, filtering and evaluation.",
+      "advanced": null
+    },
+    "why_it_matters": "Models are only as trustworthy as their data supply chain.",
+    "role": {
+      "requires": [],
+      "produces": [],
+      "enables": []
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:owasp-genai"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "risk:model-theft",
+    "slug": "model-theft",
+    "kind": "RiskCategory",
+    "display_name": "Model theft",
+    "aliases": [
+      "model weight theft",
+      "model extraction"
+    ],
+    "classifications": [
+      "O35",
+      "S49"
+    ],
+    "descriptions": {
+      "beginner": "Model theft means stealing an AI model, either by taking its weight files or by copying its behavior through many queries.",
+      "intermediate": "Threats include weight exfiltration, insider access and extraction attacks via APIs; controls include access management and monitoring.",
+      "advanced": null
+    },
+    "why_it_matters": "Model weights are valuable and potentially dangerous assets.",
+    "role": {
+      "requires": [],
+      "produces": [],
+      "enables": []
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:owasp-genai"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "risk:privacy-leakage",
+    "slug": "privacy-leakage",
+    "kind": "RiskCategory",
+    "display_name": "Privacy leakage",
+    "aliases": [
+      "training data leakage",
+      "sensitive information disclosure"
+    ],
+    "classifications": [
+      "O35",
+      "S49"
+    ],
+    "descriptions": {
+      "beginner": "Privacy leakage happens when an AI reveals personal or confidential information, for example by repeating text from its training data.",
+      "intermediate": "Models can memorize and regurgitate training data; RAG systems can leak documents to unauthorized users if permissions are not enforced.",
+      "advanced": null
+    },
+    "why_it_matters": "Protecting personal data is a legal and ethical requirement.",
+    "role": {
+      "requires": [],
+      "produces": [],
+      "enables": []
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:extracting-training-data"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "ctrl:access-control",
+    "slug": "access-control",
+    "kind": "DefensiveControl",
+    "display_name": "Access control",
+    "aliases": [
+      "authorization",
+      "least privilege"
+    ],
+    "classifications": [
+      "O35",
+      "S49"
+    ],
+    "descriptions": {
+      "beginner": "Access control makes sure only the right people and systems can use data, tools or models, and only for what they are allowed to do.",
+      "intermediate": "Practices include authentication, role/attribute-based authorization, least privilege, permission-aware retrieval and audit logs.",
+      "advanced": null
+    },
+    "why_it_matters": "It limits damage from attacks, mistakes and over-capable agents.",
+    "role": {
+      "requires": [],
+      "produces": [
+        "enforced permissions"
+      ],
+      "enables": [
+        "secure AI systems"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:nist"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "ctrl:red-teaming",
+    "slug": "red-teaming",
+    "kind": "DefensiveControl",
+    "display_name": "AI red teaming",
+    "aliases": [
+      "red teaming",
+      "adversarial testing"
+    ],
+    "classifications": [
+      "O35",
+      "S49",
+      "O28"
+    ],
+    "descriptions": {
+      "beginner": "Red teaming means deliberately trying to make an AI system fail or misbehave, so problems can be found and fixed before release.",
+      "intermediate": "Red teams probe for harmful outputs, jailbreaks, prompt injection and misuse, combining manual expert testing with automated attacks.",
+      "advanced": null
+    },
+    "why_it_matters": "It surfaces risks that standard benchmarks miss.",
+    "role": {
+      "requires": [],
+      "produces": [
+        "discovered vulnerabilities"
+      ],
+      "enables": [
+        "safer deployment"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "unverified",
+    "source_ids": [],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "ctrl:input-validation",
+    "slug": "input-validation",
+    "kind": "DefensiveControl",
+    "display_name": "Input and output validation",
+    "aliases": [
+      "input validation",
+      "guardrails",
+      "content filtering"
+    ],
+    "classifications": [
+      "O35",
+      "S49"
+    ],
+    "descriptions": {
+      "beginner": "Input validation checks and filters what goes into and comes out of an AI system, blocking malicious instructions or unsafe content.",
+      "intermediate": "Controls include schema validation of tool arguments, content classifiers, isolation of untrusted content and human approval for sensitive actions.",
+      "advanced": null
+    },
+    "why_it_matters": "Layered validation reduces the impact of prompt injection and unsafe outputs.",
+    "role": {
+      "requires": [],
+      "produces": [
+        "filtered inputs and outputs"
+      ],
+      "enables": [
+        "safer AI applications"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:owasp-genai"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "concept:export-controls",
+    "slug": "export-controls",
+    "kind": "TechnologyConcept",
+    "display_name": "Export controls",
+    "aliases": [
+      "export restrictions",
+      "technology export controls"
+    ],
+    "classifications": [
+      "O39",
+      "S50"
+    ],
+    "descriptions": {
+      "beginner": "Export controls are government rules that limit selling certain technologies, such as advanced chips or chipmaking tools, to some countries or users.",
+      "intermediate": "Export control regimes classify items and require licenses for controlled destinations or end uses; semiconductor and AI compute controls have expanded in recent years.",
+      "advanced": null
+    },
+    "why_it_matters": "Export controls shape where advanced AI hardware can be sold and built.",
+    "role": {
+      "requires": [],
+      "produces": [],
+      "enables": []
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:bis"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "concept:supply-chain-sovereignty",
+    "slug": "supply-chain-sovereignty",
+    "kind": "TechnologyConcept",
+    "display_name": "Supply-chain sovereignty",
+    "aliases": [
+      "technological sovereignty",
+      "supply chain resilience"
+    ],
+    "classifications": [
+      "O39",
+      "S50"
+    ],
+    "descriptions": {
+      "beginner": "Supply-chain sovereignty is the goal of a country or region having secure access to critical technologies, by producing them locally or diversifying suppliers.",
+      "intermediate": "Policies include subsidies for domestic fabs, critical-mineral strategies, sovereign cloud and AI compute initiatives, and trade agreements.",
+      "advanced": null
+    },
+    "why_it_matters": "Concentrated supply chains make AI infrastructure sensitive to geopolitical shocks.",
+    "role": {
+      "requires": [],
+      "produces": [],
+      "enables": []
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "unverified",
+    "source_ids": [],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "concept:ai-productivity",
+    "slug": "ai-productivity",
+    "kind": "TechnologyConcept",
+    "display_name": "AI and productivity",
+    "aliases": [
+      "AI productivity",
+      "economic impact of AI"
+    ],
+    "classifications": [
+      "O38",
+      "S50",
+      "O40"
+    ],
+    "descriptions": {
+      "beginner": "AI and productivity is about how AI changes the amount of useful work people and organizations can get done.",
+      "intermediate": "Studies examine task-level productivity gains, adoption rates and the time needed for complementary investments; aggregate effects remain uncertain and debated.",
+      "advanced": null
+    },
+    "why_it_matters": "Productivity effects drive the economic case for AI investment.",
+    "role": {
+      "requires": [],
+      "produces": [],
+      "enables": []
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:oecd-ai"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "concept:ai-labor-impact",
+    "slug": "ai-labor-impact",
+    "kind": "TechnologyConcept",
+    "display_name": "AI and labor",
+    "aliases": [
+      "AI labor impact",
+      "AI and jobs",
+      "future of work"
+    ],
+    "classifications": [
+      "O40",
+      "S50",
+      "O38"
+    ],
+    "descriptions": {
+      "beginner": "AI and labor looks at how AI affects jobs: which tasks it automates, which it helps with, and what new work it creates.",
+      "intermediate": "Analyses distinguish automation from augmentation, measure task exposure, and study wages, skills and transitions; outcomes depend on policy and adoption choices.",
+      "advanced": null
+    },
+    "why_it_matters": "Understanding labor effects helps societies prepare for change.",
+    "role": {
+      "requires": [],
+      "produces": [],
+      "enables": []
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:oecd-ai"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "concept:research-publication",
+    "slug": "research-publication",
+    "kind": "TechnologyConcept",
+    "display_name": "Research publication",
+    "aliases": [
+      "scientific paper",
+      "preprint"
+    ],
+    "classifications": [
+      "O37",
+      "S47"
+    ],
+    "descriptions": {
+      "beginner": "A research publication is a paper that shares new scientific results. In AI, many important papers appear first as free preprints on arXiv.",
+      "intermediate": "Publications range from peer-reviewed journal and conference papers to non-peer-reviewed preprints; citation databases track influence.",
+      "advanced": null
+    },
+    "why_it_matters": "Publications are how new AI methods spread from labs to industry.",
+    "role": {
+      "requires": [],
+      "produces": [
+        "shared knowledge"
+      ],
+      "enables": [
+        "innovation"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:arxiv"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "concept:patent",
+    "slug": "patent",
+    "kind": "TechnologyConcept",
+    "display_name": "Patent",
+    "aliases": [
+      "patents",
+      "patent filing"
+    ],
+    "classifications": [
+      "O37",
+      "O38",
+      "S50"
+    ],
+    "descriptions": {
+      "beginner": "A patent is a legal right, granted by a government office, that lets an inventor stop others from using an invention for a limited time in exchange for publishing how it works.",
+      "intermediate": "Patent data (applications and grants) is used to study innovation trends in semiconductors and AI; filing counts are imperfect proxies for impact.",
+      "advanced": null
+    },
+    "why_it_matters": "Patents protect and document innovation across the AI value chain.",
+    "role": {
+      "requires": [],
+      "produces": [
+        "exclusive rights",
+        "public disclosure"
+      ],
+      "enables": [
+        "innovation incentives"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:uspto"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  }
+]

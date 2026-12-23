@@ -1,0 +1,871 @@
+# The 40 foundational ontology domains (AEIA spec §2.1). Stable IDs O01–O40.
+# id, layer, name and scope match the spec table exactly. Editorial draft content.
+
+# ---------------- L1 Physical foundations ----------------
+- id: O01
+  layer: L1
+  name: Natural resources
+  scope: Silicon-bearing minerals, copper, gallium, germanium, critical minerals
+  summary: The minerals and metals dug from the earth that eventually become chips, wires and electronic hardware.
+  why_it_matters: Every AI system depends on physical hardware, and the supply of key minerals can be concentrated, slow to expand and affected by trade policy.
+  analogy: Natural resources are the flour and sugar in the pantry; without them, no recipe can be made.
+  descriptions:
+    beginner: Computers are made from stuff found in the ground. Quartz-rich rock provides silicon, copper carries electricity, and small amounts of less common elements like gallium and germanium are used in special electronic parts.
+    intermediate: Raw materials move through exploration, mining, concentration and refining before they reach chip and hardware makers. Some elements, such as gallium and germanium, are mostly recovered as by-products of processing other ores (for example aluminium and zinc), so their supply depends on those primary industries. Governments publish lists of "critical minerals" based on economic importance and supply risk.
+    advanced: Analysis of mineral supply distinguishes reserves, resources and production, and separates mining from refining, which can be geographically concentrated in different places. By-product metals have inelastic supply because output is tied to host-metal production economics. Electronics use small mass fractions of many elements, so demand from AI hardware is often small relative to total demand, yet purity and qualification requirements can make substitution slow. Public statistics (for example national geological survey summaries) are typically annual, aggregated at country level and revised.
+  key_concepts:
+    - Reserves versus resources
+    - By-product metals
+    - Critical minerals lists
+    - Mining versus refining
+    - Supply concentration
+    - Responsible sourcing
+  equations: []
+- id: O02
+  layer: L1
+  name: Materials science
+  scope: Wafers, photoresists, substrates, chemicals, advanced materials
+  summary: The study and production of ultra-pure, precisely engineered materials such as silicon wafers and light-sensitive chemicals used to make chips.
+  why_it_matters: Chipmaking needs materials far purer and more uniform than almost any other industry, and new materials enable faster, more efficient devices.
+  analogy: If chips are detailed paintings, materials science supplies the perfectly smooth canvas and specially formulated paints.
+  descriptions:
+    beginner: Chips are built on thin, extremely flat discs of silicon called wafers. Making them also needs special liquids and gases, including light-sensitive coatings that let patterns be printed. Materials science figures out how to make these materials pure and reliable.
+    intermediate: Polysilicon is grown into single-crystal ingots, sliced and polished into wafers. Fabs consume photoresists, developers, etchants, solvents, slurries and specialty gases, each with tight impurity specifications. Packaging uses organic and glass substrates, underfills and bonding materials. Compound semiconductors such as silicon carbide (SiC) and gallium nitride (GaN) serve power and RF electronics. Tradeoffs include performance, cost, defectivity and process compatibility.
+    advanced: Electronic-grade silicon is purified to parts-per-billion impurity levels and grown as dislocation-free single crystals, commonly by the Czochralski method. Photoresists are engineered for sensitivity, resolution and line-edge roughness; chemically amplified resists use photoacid generation, while metal-oxide resists are researched for EUV. Wide-bandgap semiconductors (SiC, GaN) tolerate higher fields and temperatures, which suits power conversion in data-center electrical systems. Material qualification cycles in fabs are long, so new materials diffuse slowly even when superior.
+  key_concepts:
+    - Single-crystal silicon wafers
+    - Photoresists
+    - Specialty gases and wet chemicals
+    - Packaging substrates
+    - Wide-bandgap semiconductors
+    - Material purity and qualification
+  equations: []
+- id: O03
+  layer: L1
+  name: Energy systems
+  scope: Generation, power grids, nuclear, renewables, batteries, transformers
+  summary: How electricity is generated, stored and delivered through grids to the facilities that run AI.
+  why_it_matters: Electricity is a core operating input for AI computation, and grid capacity and connection timelines can limit where data centers can be built.
+  analogy: The power grid is like a city's water mains; a data center is a building that needs a very large pipe and constant pressure.
+  descriptions:
+    beginner: Computers run on electricity. Power plants make it from sources like gas, nuclear, wind, solar or water, and power lines carry it to buildings. Big AI data centers need a lot of steady electricity.
+    intermediate: Generation (thermal, nuclear, hydro, wind, solar) feeds transmission and distribution networks through substations and transformers. Batteries and other storage help balance variable generation. Large loads such as data centers need grid interconnection, on-site electrical equipment and backup power. Tradeoffs include cost, reliability, emissions, and how quickly new capacity and transmission can be built.
+    advanced: Energy is power integrated over time (E = P × t), so a facility drawing a constant load consumes energy proportional to operating hours; capacity factor relates actual output to nameplate capacity for generators. Grids must balance supply and demand in real time, keeping frequency within tight bounds, which makes large, fast-changing loads a planning concern. Carbon accounting distinguishes location-based from market-based emissions. Public statistics come from national energy agencies and are aggregated by region and period.
+  key_concepts:
+    - Power versus energy
+    - Capacity factor
+    - Transmission and distribution
+    - Grid interconnection
+    - Energy storage
+    - Transformers and substations
+    - Carbon intensity of electricity
+  equations:
+    - label: Energy from power and time
+      expression: E = P × t
+      note: For example, a 1 MW constant load running for 1 hour uses 1 MWh.
+    - label: Capacity factor
+      expression: capacity factor = actual energy produced / (nameplate power × hours in period)
+- id: O04
+  layer: L1
+  name: Water and cooling
+  scope: Water consumption, liquid/immersion cooling, heat transfer, water quality
+  summary: How the heat produced by computers is carried away, and how much water that can require.
+  why_it_matters: Nearly all electricity used by servers ends up as heat, so cooling design affects energy use, water use and how densely hardware can be packed.
+  analogy: Cooling a data center is like a car's radiator system, moving heat from the hot engine to the outside air.
+  descriptions:
+    beginner: Computers get hot when they work. Data centers use fans, cold liquid, or sometimes evaporating water to remove that heat. Some methods save electricity but use more water, and others do the opposite.
+    intermediate: Heat moves from chips to heat sinks or cold plates, into air or a liquid loop, and finally to the outdoors through chillers, dry coolers or evaporative cooling towers. Liquid cooling (direct-to-chip or immersion) handles higher rack densities than air. Water consumption depends heavily on climate and cooling design; water quality treatment prevents scaling and corrosion. Tradeoffs include energy versus water use and retrofit cost.
+    advanced: Coolant heat removal follows Q = ṁ × c_p × ΔT, so higher flow rates or temperature differences remove more heat; water's high specific heat and liquids' higher heat-transfer coefficients make liquid cooling efficient at high power density. Evaporative cooling exploits water's latent heat of vaporization, saving energy at the cost of consumed water. Metrics such as water usage effectiveness (WUE) normalize site water use by IT energy, but boundary choices (on-site versus water embedded in electricity generation) change comparisons substantially.
+  key_concepts:
+    - Heat transfer and heat rejection
+    - Air versus liquid cooling
+    - Direct-to-chip and immersion cooling
+    - Evaporative cooling
+    - Water usage effectiveness
+    - Water quality and treatment
+  equations:
+    - label: Heat carried by a coolant
+      expression: Q = ṁ × c_p × ΔT
+      note: Q is heat flow (W), ṁ mass flow rate (kg/s), c_p specific heat (J/kg·K), ΔT temperature rise (K).
+    - label: Water usage effectiveness
+      expression: WUE = site water use (L) / IT equipment energy (kWh)
+
+# ---------------- L2 Semiconductor ecosystem ----------------
+- id: O05
+  layer: L2
+  name: Semiconductor equipment
+  scope: Lithography, deposition, etching, inspection, metrology, automation
+  summary: The highly specialized machines that print, build up, carve and measure the microscopic structures on chips.
+  why_it_matters: Each process step needs precise tools, and progress in chipmaking depends heavily on advances in this equipment.
+  analogy: Semiconductor equipment is the set of ultra-precise printing presses, sculpting tools and microscopes in a nanoscale workshop.
+  descriptions:
+    beginner: Making a chip takes many machines. Some print patterns with light, some add extremely thin layers of material, some carve away material, and others inspect and measure the result to catch mistakes.
+    intermediate: Lithography scanners project mask patterns onto photoresist; deposition tools (CVD, PVD, ALD) add films; etch tools remove material selectively; cleaning tools remove residues; inspection and metrology tools detect defects and measure dimensions; automation moves wafers between tools. Each tool is optimized for precision, throughput and uptime, and processes are tuned together as integrated modules.
+    advanced: Lithographic resolution scales with the Rayleigh relation CD = k₁ × λ / NA, which drove the move from deep-ultraviolet (193 nm) to extreme-ultraviolet (13.5 nm) light and to higher numerical aperture optics, plus multi-patterning where single exposure is insufficient. Atomic layer deposition uses self-limiting surface reactions for conformal films, and plasma etching balances anisotropy and selectivity. Metrology and inspection face a tradeoff between sensitivity and throughput, and data from them feeds statistical process control.
+  key_concepts:
+    - Photolithography (DUV, EUV)
+    - Deposition (CVD, PVD, ALD)
+    - Plasma and wet etching
+    - Inspection and metrology
+    - Overlay and critical dimension
+    - Fab automation
+  equations:
+    - label: Lithographic resolution (Rayleigh criterion)
+      expression: CD = k₁ × λ / NA
+      note: CD is the minimum printable feature, λ the exposure wavelength, NA the numerical aperture, k₁ a process-dependent factor.
+- id: O06
+  layer: L2
+  name: Semiconductor design
+  scope: EDA, IP cores, ISAs, chip architecture, verification
+  summary: How engineers plan and verify a chip's logic and layout using specialized software before anything is manufactured.
+  why_it_matters: Design choices determine a chip's speed, power use and cost, and mistakes found after manufacturing are extremely expensive.
+  analogy: Chip design is like architectural drafting for a city of billions of switches, with software checking every blueprint before construction.
+  descriptions:
+    beginner: Before a chip is built, engineers design it on computers. They decide what it should do, write a description of its circuits, and use special software to check it works and to arrange its parts on the silicon.
+    intermediate: A typical flow moves from architecture and specification to register-transfer level (RTL) code, logic synthesis, verification, physical design (placement, routing, timing closure) and sign-off. Designers license reusable IP blocks such as CPU cores and interface controllers, and target an instruction set architecture (ISA) such as x86, Arm or RISC-V. Tradeoffs are summarized as power, performance and area (PPA).
+    advanced: Verification typically consumes a large share of design effort, using simulation, formal methods and hardware emulation. Static timing analysis checks setup and hold constraints across process, voltage and temperature corners. Dynamic power scales approximately as P = α × C × V² × f, motivating voltage scaling and clock gating. AI accelerator design emphasizes dataflow, on-chip memory hierarchy and numeric formats, and increasingly co-optimizes architecture with compilers and packaging.
+  key_concepts:
+    - Instruction set architecture
+    - RTL and logic synthesis
+    - Verification and sign-off
+    - Physical design and timing closure
+    - IP cores
+    - Power, performance, area (PPA)
+  equations:
+    - label: Dynamic switching power (approximate)
+      expression: P_dynamic ≈ α × C × V² × f
+      note: α activity factor, C switched capacitance, V supply voltage, f clock frequency.
+- id: O07
+  layer: L2
+  name: Semiconductor fabrication
+  scope: Foundries, fabs, process nodes, yields, wafer processing
+  summary: The manufacturing of chips in clean-room factories (fabs) by repeating hundreds of precise steps on silicon wafers.
+  why_it_matters: Leading-edge fabs are among the most complex and expensive factories ever built, and their output caps how many advanced chips exist.
+  analogy: A fab is like an extremely precise bakery that builds a many-layered cake hundreds of times, where a speck of dust can ruin a slice.
+  descriptions:
+    beginner: Chips are made in super-clean factories called fabs. A wafer goes through hundreds of steps of printing, adding and removing material until it holds many identical chips. Some chips have defects, and the share that work is called yield.
+    intermediate: Fabrication divides into front-end-of-line (transistors) and back-end-of-line (metal interconnect layers). Foundries manufacture chips designed by other companies, while integrated device manufacturers design and fabricate their own. Process "nodes" are generation labels rather than literal feature sizes. Yield learning, cycle time and capacity utilization drive cost.
+    advanced: Transistor architectures have evolved from planar MOSFETs to FinFETs and gate-all-around nanosheet devices to maintain electrostatic control at small dimensions, with backside power delivery as a further direction. Yield is often modeled with a Poisson approximation Y = e^(−A × D₀), showing why large dies are costly and why defect density reduction matters. Process integration must manage thermal budgets, contamination and variation across hundreds of steps; node names are marketing labels and are not directly comparable across companies.
+  key_concepts:
+    - Front-end and back-end of line
+    - Foundry versus integrated device manufacturer
+    - Process node naming
+    - Transistor architectures (FinFET, gate-all-around)
+    - Yield and defect density
+    - Clean rooms
+  equations:
+    - label: Poisson die-yield model
+      expression: Y = e^(−A × D₀)
+      note: A is die area, D₀ defect density; a simplified model, real yield models add clustering terms.
+- id: O08
+  layer: L2
+  name: Packaging and assembly
+  scope: Chiplets, bonding, advanced packaging, assembly, test
+  summary: How finished silicon dies are cut, connected, combined and protected in packages, then tested before use.
+  why_it_matters: AI accelerators increasingly rely on advanced packaging to place memory and multiple chiplets close together, so packaging has become a performance bottleneck and enabler.
+  analogy: Packaging is like wiring and housing several rooms into one apartment building so they can share hallways and utilities efficiently.
+  descriptions:
+    beginner: After a wafer is made, it is cut into individual chips. Each chip is put into a protective package with connections to the outside world, and then tested. Newer methods stack or place several chips side by side in one package.
+    intermediate: Steps include wafer test, dicing, die attach, wire bonding or flip-chip bumping, encapsulation and final test. Advanced packaging includes 2.5D integration (dies side by side on a silicon interposer or bridge), 3D stacking (dies stacked with through-silicon vias) and fan-out packaging. Chiplets split a large design into smaller dies that can be mixed and matched. Tradeoffs include bandwidth, thermal management, cost and yield.
+    advanced: Interconnect density, measured by bump or bond pitch, sets die-to-die bandwidth; hybrid bonding replaces solder bumps with direct copper-to-copper bonds for finer pitch. High-bandwidth memory stacks DRAM dies with through-silicon vias and connects them to processors via an interposer, delivering very wide interfaces. Known-good-die testing is essential because one faulty chiplet can scrap a whole package. Die-to-die interface standards such as UCIe aim to make chiplets from different sources interoperable.
+  key_concepts:
+    - Dicing and die attach
+    - Flip-chip and bumping
+    - 2.5D interposers and 3D stacking
+    - Through-silicon vias
+    - Hybrid bonding
+    - Chiplets and die-to-die interfaces
+    - Known-good die and final test
+  equations: []
+
+# ---------------- L3 Computing infrastructure ----------------
+- id: O09
+  layer: L3
+  name: AI accelerators
+  scope: CPUs as host processors, GPUs, TPUs, NPUs, ASICs, FPGAs
+  summary: The processors, especially GPUs and specialized chips, that perform the huge numbers of calculations AI models need.
+  why_it_matters: AI workloads are dominated by parallel arithmetic, so the throughput, memory bandwidth and efficiency of accelerators largely determine AI cost and speed.
+  analogy: A CPU is like a skilled chef cooking a few complex dishes, while a GPU is like a large kitchen brigade preparing thousands of simple plates at once.
+  descriptions:
+    beginner: AI needs to do billions of simple math problems very quickly. Regular computer processors (CPUs) can do them, but graphics chips (GPUs) and other special AI chips do many of them at the same time, which is much faster.
+    intermediate: Host CPUs run operating systems and coordinate work, while accelerators execute dense linear algebra. GPUs offer programmable massive parallelism; TPUs and other ASICs fix more of the dataflow in hardware for efficiency; NPUs target on-device inference; FPGAs are reconfigurable. Key specifications include throughput at given numeric precision, memory capacity and bandwidth, interconnect bandwidth and power.
+    advanced: Peak throughput equals processing units × operations per cycle per unit × clock frequency, but attainable performance is bounded by the roofline min(peak compute, arithmetic intensity × memory bandwidth). Matrix engines (tensor cores, systolic arrays) accelerate fused multiply-accumulate at low precision (FP16, BF16, FP8, INT8), exploiting the error tolerance of neural networks. Published peak figures often assume sparsity or specific precisions, so comparisons must normalize precision, sparsity assumptions and power envelope.
+  key_concepts:
+    - Host CPU versus accelerator
+    - Massive parallelism
+    - Systolic arrays and tensor cores
+    - Numeric precision formats
+    - Memory bandwidth
+    - Roofline model
+    - Performance per watt
+  equations:
+    - label: Peak throughput
+      expression: peak FLOP/s = number of units × FLOPs per cycle per unit × clock frequency
+    - label: Roofline bound
+      expression: attainable FLOP/s = min(peak FLOP/s, arithmetic intensity × memory bandwidth)
+      note: Arithmetic intensity is FLOPs performed per byte moved from memory.
+- id: O10
+  layer: L3
+  name: Memory and storage
+  scope: HBM, DRAM, SRAM, NAND, SSDs, storage subsystems
+  summary: The chips and systems that hold data and model weights, from tiny fast on-chip memory to large slow storage drives.
+  why_it_matters: AI models are large and data-hungry, so moving data in and out of memory is frequently the real performance limit, not arithmetic.
+  analogy: Memory is like a desk (fast, small), a bookshelf (larger, slower) and a warehouse (huge, slowest) for a worker who needs papers constantly.
+  descriptions:
+    beginner: Computers need places to keep information. Some memory is tiny and super fast and sits right on the chip; some is bigger and a bit slower; and storage drives hold huge amounts but are slower still. AI needs lots of all of them.
+    intermediate: The hierarchy runs from registers and SRAM caches to DRAM (including high-bandwidth memory stacked beside accelerators) to NAND flash SSDs and networked storage. HBM provides very wide interfaces for high bandwidth; DRAM offers capacity; NAND offers non-volatile, dense storage. Tradeoffs are among capacity, bandwidth, latency, cost per bit and power.
+    advanced: Bandwidth of a memory interface is approximately bus width × data transfer rate; HBM achieves high bandwidth with a very wide interface rather than extreme per-pin speed. SRAM uses six-transistor cells and scales poorly with logic, while DRAM stores charge in capacitors requiring refresh. For inference of large models, weights and KV caches must fit in accelerator memory or be sharded, and decoding is often memory-bandwidth bound. Storage subsystems feed training data and checkpoints, where parallel file systems and object stores matter.
+  key_concepts:
+    - Memory hierarchy
+    - SRAM, DRAM and HBM
+    - NAND flash and SSDs
+    - Bandwidth versus latency
+    - Volatile versus non-volatile
+    - Checkpoint and dataset storage
+  equations:
+    - label: Interface bandwidth
+      expression: bandwidth (bytes/s) = bus width (bits) × transfer rate (transfers/s) / 8
+- id: O11
+  layer: L3
+  name: Networking
+  scope: Ethernet, InfiniBand, optical networking, interconnects
+  summary: The links, switches and protocols that connect chips, servers and data centers so they can work together.
+  why_it_matters: Large AI models are trained across thousands of accelerators, and they spend significant time exchanging data, so network speed and design directly affect training time.
+  analogy: Networking is the road system between factories; even the fastest factories stall if trucks are stuck in traffic.
+  descriptions:
+    beginner: To train big AI models, many computers have to share results constantly. Networking is the cables, switches and rules that let them talk to each other quickly, sometimes using light through glass fibers.
+    intermediate: Interconnects operate at several scales, from chip-to-chip links inside a server, to rack-scale fabrics, to cluster networks using Ethernet or InfiniBand, to data-center interconnect over optical fiber. Remote direct memory access (RDMA) lets servers exchange data with low CPU overhead. Tradeoffs include bandwidth, latency, cost, power of optical transceivers and topology (fat-tree, torus, dragonfly).
+    advanced: A simple cost model for a transfer is time ≈ latency + message size / bandwidth (the alpha-beta model). Data-parallel training uses all-reduce collectives; in a ring all-reduce each participant sends about 2(N − 1)/N times the data size, so bandwidth rather than participant count dominates for large messages. Congestion control, adaptive routing and loss handling differ between InfiniBand and Ethernet-based RDMA (RoCE). Co-packaged optics and linear-drive optics are explored to reduce transceiver power.
+  key_concepts:
+    - Ethernet and InfiniBand
+    - RDMA
+    - Optical transceivers
+    - Network topology
+    - Collective communication (all-reduce)
+    - Scale-up versus scale-out
+  equations:
+    - label: Alpha-beta transfer time
+      expression: time ≈ α + n / β
+      note: α is latency, n message size, β bandwidth.
+    - label: Ring all-reduce data sent per participant
+      expression: data sent ≈ 2 × (N − 1) / N × message size
+- id: O12
+  layer: L3
+  name: Data centers
+  scope: Facilities, clusters, racks, electrical and cooling infrastructure
+  summary: The specialized buildings that house, power and cool large numbers of servers and AI clusters.
+  why_it_matters: AI compute has to live somewhere physical, and power delivery, cooling and construction timelines constrain how fast AI capacity can grow.
+  analogy: A data center is like a factory whose machines are computers and whose main raw material is electricity.
+  descriptions:
+    beginner: A data center is a large building full of computers stacked in racks. It has strong electrical systems, backup power, and cooling to keep everything running day and night.
+    intermediate: Facilities combine grid connection, substations, UPS and backup generation, power distribution to racks, cooling plants and networking. Hyperscale facilities are operated by large cloud providers; colocation providers lease space and power. AI clusters push rack power densities upward, accelerating the adoption of liquid cooling. Tradeoffs involve location (power, climate, latency, permitting), redundancy level and efficiency.
+    advanced: Power usage effectiveness, PUE = total facility energy / IT equipment energy, measures overhead; a PUE of 1.0 would mean no overhead, and the metric does not capture IT efficiency or water use. Redundancy architectures (N+1, 2N) trade cost against availability. High-density AI racks require changes to power distribution voltage, busways and cooling (direct-to-chip liquid, rear-door heat exchangers). Public data about specific facilities is limited; aggregate statistics are preferred for analysis.
+  key_concepts:
+    - Hyperscale versus colocation
+    - Rack power density
+    - UPS and backup power
+    - Redundancy (N+1, 2N)
+    - Power usage effectiveness
+    - Cooling plant
+  equations:
+    - label: Power usage effectiveness
+      expression: PUE = total facility energy / IT equipment energy
+      note: Always ≥ 1; lower means less overhead for cooling, power conversion and lighting.
+- id: O13
+  layer: L3
+  name: Cloud computing
+  scope: IaaS, PaaS, SaaS, GPU clouds, sovereign clouds, HPC
+  summary: Renting computing, storage and software over the internet instead of owning the hardware.
+  why_it_matters: Most organizations access AI compute through cloud services, so their offerings, pricing models and locations shape who can build and deploy AI.
+  analogy: Cloud computing is like using an electricity utility instead of running your own generator.
+  descriptions:
+    beginner: Instead of buying their own computers, companies can rent them over the internet from cloud providers and pay for what they use. This includes renting powerful GPU machines for AI.
+    intermediate: Service models include infrastructure (IaaS virtual machines, storage, networks), platforms (PaaS managed databases, ML platforms) and software (SaaS). GPU clouds specialize in accelerator capacity, sovereign clouds address data-residency and jurisdiction requirements, and HPC services provide tightly coupled clusters. Pricing models include on-demand, reserved and spot or preemptible capacity. Tradeoffs include flexibility versus cost and lock-in.
+    advanced: Clouds rely on virtualization, containerization and multi-tenant scheduling, with isolation enforced by hypervisors and hardware features. Accelerator instances are often provisioned as bare-metal or whole-node allocations with high-speed interconnect to support distributed training. The shared-responsibility model divides security duties between provider and customer. Published pricing varies by region, term and date, so comparisons must state all three and avoid assuming availability.
+  key_concepts:
+    - IaaS, PaaS, SaaS
+    - Virtualization and containers
+    - GPU instances
+    - Sovereign cloud and data residency
+    - Pricing models (on-demand, reserved, spot)
+    - Shared-responsibility model
+  equations: []
+- id: O14
+  layer: L3
+  name: Edge computing
+  scope: Embedded AI, mobile, IoT, edge inference
+  summary: Running AI directly on phones, cameras, cars and other devices instead of in a distant data center.
+  why_it_matters: On-device AI can respond faster, work offline, use less network bandwidth and keep personal data local.
+  analogy: Edge computing is like keeping a first-aid kit at home instead of driving to the hospital for every small cut.
+  descriptions:
+    beginner: Some AI runs right on your phone, smart speaker or car rather than on the internet. This makes it faster and more private, but the devices are small and run on batteries, so the AI has to be efficient.
+    intermediate: Edge inference runs compact or compressed models on mobile systems-on-chip, microcontrollers and embedded modules, often using NPUs. Workloads include vision, speech and sensor analytics. Hybrid designs split work between device and cloud. Tradeoffs include accuracy versus model size, latency, energy per inference and update management.
+    advanced: Edge deployment relies on quantization (e.g., INT8 or lower), pruning, distillation and operator fusion to fit memory and energy budgets measured in milliwatts to a few watts. Memory bandwidth and SRAM capacity often dominate energy cost, motivating dataflow and in-memory computing research. Neuromorphic approaches use event-driven spiking networks for very low-power sensing. Federated learning trains across devices without centralizing raw data, with its own privacy and statistical-heterogeneity challenges.
+  key_concepts:
+    - On-device inference
+    - NPUs in mobile systems-on-chip
+    - TinyML and microcontrollers
+    - Model compression
+    - Energy per inference
+    - Federated learning
+  equations: []
+- id: O15
+  layer: L3
+  name: Sensors and navigation
+  scope: GPS/GNSS, cameras, radar, LiDAR, localization and sensor fusion
+  summary: The devices and methods that let machines see their surroundings and know where they are.
+  why_it_matters: Robots, vehicles and drones can only act intelligently if they perceive the world and locate themselves accurately.
+  analogy: Sensors are a machine's eyes and ears, and navigation is its sense of direction and map reading.
+  descriptions:
+    beginner: Machines use sensors to sense the world. Cameras see, radar and LiDAR measure distances, and satellite navigation (GPS) tells a device where it is on Earth. Combining them gives a clearer picture.
+    intermediate: GNSS receivers compute position from satellite signals; cameras provide rich images; radar measures range and velocity and works in bad weather; LiDAR builds 3D point clouds with laser pulses; inertial measurement units track motion. Sensor fusion combines these to estimate position and surroundings more robustly than any single sensor. Tradeoffs include cost, range, resolution, weather robustness and compute load.
+    advanced: GNSS positioning solves for receiver position and clock bias from at least four pseudoranges, ρ = ‖r_sat − r_rx‖ + c × δt + errors. Sensor fusion commonly uses Bayesian filters such as the Kalman filter and its extended or unscented variants, or factor-graph optimization in SLAM (simultaneous localization and mapping). Calibration, time synchronization and failure detection are critical. Learned perception models (e.g., for object detection on camera and LiDAR data) are combined with geometric estimation.
+  key_concepts:
+    - GNSS positioning
+    - Cameras, radar and LiDAR
+    - Inertial measurement units
+    - Sensor fusion
+    - Kalman filtering
+    - SLAM
+  equations:
+    - label: GNSS pseudorange
+      expression: ρ = ‖r_sat − r_rx‖ + c × δt + ε
+      note: Four or more satellites are needed to solve for 3D position and receiver clock bias δt.
+    - label: Kalman filter update
+      expression: x̂ = x̂⁻ + K × (z − H × x̂⁻)
+      note: Corrects the predicted state x̂⁻ using measurement z weighted by the Kalman gain K.
+
+# ---------------- L4 Data and knowledge ----------------
+- id: O16
+  layer: L4
+  name: Data acquisition
+  scope: Web, sensors, scientific and enterprise data
+  summary: How data is gathered from websites, sensors, scientific instruments and business systems.
+  why_it_matters: What data is collected, and under what rights and conditions, sets the upper bound on what AI systems can learn.
+  analogy: Data acquisition is like a museum's collecting department, deciding what objects to bring in and recording where each came from.
+  descriptions:
+    beginner: AI learns from data, so first the data has to be collected. It can come from public websites, sensors like cameras and thermometers, science experiments, or company records.
+    intermediate: Sources include web crawls and public APIs, IoT and industrial sensors, scientific instruments and repositories, and enterprise systems such as transaction and operational databases. Acquisition involves sampling choices, consent and licensing, metadata capture and initial validation. Tradeoffs include coverage versus quality, cost of labeling, and legal or ethical constraints.
+    advanced: Sampling bias at acquisition propagates into models and is difficult to correct later. Web-scale corpora require deduplication, language identification, filtering and respect for access controls and robots directives. Sensor data needs calibration, timestamps and provenance; scientific data increasingly follows FAIR principles (findable, accessible, interoperable, reusable). Synthetic data can augment scarce data but risks distribution mismatch and feedback loops when models train on model outputs.
+  key_concepts:
+    - Data sources and provenance
+    - Web crawling and APIs
+    - Sensor and instrument data
+    - Consent and licensing
+    - Sampling bias
+    - FAIR data principles
+  equations: []
+- id: O17
+  layer: L4
+  name: Data engineering
+  scope: ETL, pipelines, streaming, storage, data quality
+  summary: The work of moving, cleaning, transforming and storing data so it is reliable and ready to use.
+  why_it_matters: Most practical AI effort goes into getting data right, and poor data pipelines silently degrade model quality.
+  analogy: Data engineering is the plumbing and water-treatment plant that turns raw water into clean water at the tap.
+  descriptions:
+    beginner: Raw data is messy. Data engineers build automated pipelines that collect it, fix errors, put it in a consistent format and store it so analysts and AI systems can use it.
+    intermediate: Pipelines extract, transform and load data (ETL or ELT) in batch or streaming mode, orchestrated by workflow tools. Storage options include relational databases, data warehouses, data lakes and object storage with open table formats. Data quality checks validate schemas, completeness and freshness. Tradeoffs include latency versus cost and flexibility versus governance.
+    advanced: Streaming systems reason about event time versus processing time, windowing and exactly-once semantics. Columnar formats and partitioning dramatically reduce scan costs for analytical queries. Lineage tracking and data contracts make dependencies explicit, enabling reproducibility of training datasets. For ML, feature stores and dataset versioning address training-serving skew, and data validation catches distribution drift before it reaches models.
+  key_concepts:
+    - ETL and ELT
+    - Batch versus streaming
+    - Workflow orchestration
+    - Data warehouses and lakes
+    - Data quality and validation
+    - Lineage and versioning
+  equations: []
+- id: O18
+  layer: L4
+  name: Knowledge representation
+  scope: Ontologies, graphs, embeddings, semantic networks
+  summary: Ways of organizing facts and meaning so computers can store, connect and reason about them.
+  why_it_matters: Structured knowledge lets AI systems retrieve accurate facts, explain connections and combine learned patterns with explicit rules.
+  analogy: Knowledge representation is like a library catalog plus a map of how every book relates to every other.
+  descriptions:
+    beginner: Computers need organized ways to store what they know. One way is a network of facts, such as "a GPU is a kind of processor." Another is turning words into lists of numbers so similar ideas end up close together.
+    intermediate: Symbolic approaches include ontologies, taxonomies and knowledge graphs, often expressed with standards like RDF and OWL and queried with SPARQL or graph query languages. Sub-symbolic approaches use embeddings, dense vectors learned by models, indexed for similarity search. Hybrid systems such as retrieval-augmented generation combine both. Tradeoffs include precision and explainability versus coverage and flexibility.
+    advanced: RDF represents knowledge as subject–predicate–object triples, and OWL adds description-logic semantics enabling automated classification and consistency checking, with decidability-expressivity tradeoffs. Embeddings map items into ℝ^d where similarity is typically cosine similarity; approximate nearest neighbor indexes (e.g., graph-based or inverted-file methods) trade recall for latency. Knowledge graph embeddings and GraphRAG attempt to unify graph structure with neural retrieval.
+  key_concepts:
+    - Ontologies and taxonomies
+    - Knowledge graphs
+    - RDF, OWL and SPARQL
+    - Embeddings
+    - Vector similarity search
+    - Semantic reasoning
+  equations:
+    - label: Cosine similarity
+      expression: cos(u, v) = (u · v) / (‖u‖ × ‖v‖)
+
+# ---------------- L5 Computational intelligence ----------------
+- id: O19
+  layer: L5
+  name: Mathematical foundations
+  scope: Statistics, linear algebra, probability, information theory
+  summary: The core mathematics, especially linear algebra, probability and statistics, that underlies how AI systems represent data and learn.
+  why_it_matters: Nearly every AI computation is a matrix operation or a probabilistic estimate, so this math explains what models do and why hardware is built as it is.
+  analogy: Mathematics is the grammar of AI; without it, the sentences of algorithms would not make sense.
+  descriptions:
+    beginner: AI is built on math. Data is stored as tables of numbers, models multiply those tables together, and probability helps a model say how likely an answer is.
+    intermediate: Linear algebra (vectors, matrices, matrix multiplication, decompositions) represents data and model parameters. Calculus provides gradients for learning. Probability and statistics model uncertainty, estimation and hypothesis testing. Information theory quantifies uncertainty and underpins loss functions such as cross-entropy.
+    advanced: Neural network layers are affine maps followed by nonlinearities, so forward passes are dominated by matrix multiplication with O(n³) naive cost for square matrices. Maximum likelihood estimation connects probability to loss minimization, and minimizing cross-entropy is equivalent to minimizing KL divergence to the data distribution up to a constant. Bayes' theorem P(A | B) = P(B | A) P(A) / P(B) underlies probabilistic inference. Concentration inequalities and high-dimensional geometry inform generalization theory.
+  key_concepts:
+    - Vectors and matrices
+    - Matrix multiplication
+    - Derivatives and gradients
+    - Probability distributions
+    - Statistical estimation
+    - Entropy and cross-entropy
+  equations:
+    - label: Matrix multiplication
+      expression: C_ij = Σ_k A_ik × B_kj
+    - label: Bayes' theorem
+      expression: P(A | B) = P(B | A) × P(A) / P(B)
+    - label: Shannon entropy
+      expression: H(X) = −Σ_x p(x) × log p(x)
+- id: O20
+  layer: L5
+  name: Computational methods
+  scope: Numerical analysis, simulation, optimization
+  summary: Techniques for solving mathematical problems on computers, including optimization and simulation of physical systems.
+  why_it_matters: Training a model is an optimization problem, and scientific AI often combines learning with numerical simulation.
+  analogy: Computational methods are like a hiker's techniques for finding the lowest valley in fog by feeling the slope underfoot.
+  descriptions:
+    beginner: Computers solve hard math problems step by step. Optimization means adjusting settings a little at a time to make something better, such as making an AI model's mistakes smaller. Simulation means using math to imitate the real world.
+    intermediate: Numerical analysis studies accuracy and stability of algorithms with finite-precision arithmetic. Optimization methods include gradient descent and its variants, constrained and convex optimization and combinatorial methods from operations research. Simulation solves differential equations to model physics, chemistry or systems. Tradeoffs include speed, accuracy, stability and memory.
+    advanced: First-order methods update θ ← θ − η ∇f(θ); stochastic variants use minibatch gradient estimates, and adaptive methods such as Adam rescale steps with running moment estimates. Convex problems have guarantees of global optimality, while deep learning is non-convex yet trains well in practice. Floating-point rounding, conditioning and the choice of numeric precision affect stability, which matters as hardware moves to lower precision. Simulation uses discretizations (finite differences, finite elements) with error depending on step size.
+  key_concepts:
+    - Gradient descent
+    - Stochastic optimization
+    - Convex optimization
+    - Numerical stability and conditioning
+    - Floating-point arithmetic
+    - Simulation and differential equations
+  equations:
+    - label: Gradient descent step
+      expression: θ_(t+1) = θ_t − η × ∇f(θ_t)
+      note: η is the learning rate.
+    - label: Forward Euler step
+      expression: x_(n+1) = x_n + h × f(x_n)
+      note: A simple simulation step with step size h for dx/dt = f(x).
+- id: O21
+  layer: L5
+  name: Machine learning
+  scope: Supervised, unsupervised, self-supervised learning
+  summary: Methods that let computers learn patterns from examples instead of being explicitly programmed with rules.
+  why_it_matters: Machine learning is the main approach behind modern AI, from spam filters to large language models.
+  analogy: Machine learning is like learning to recognize birds by seeing many labeled photos rather than memorizing a rulebook.
+  descriptions:
+    beginner: Instead of writing every rule by hand, we show the computer many examples and it figures out the pattern. With labeled examples it learns to predict answers; without labels it can still find groups and structure.
+    intermediate: Supervised learning fits a model to input-label pairs (classification, regression); unsupervised learning finds structure without labels (clustering, dimensionality reduction); self-supervised learning creates its own targets from the data, such as predicting masked or next tokens. Workflow involves splitting data, training, validation and testing. Tradeoffs include bias versus variance and model complexity versus data size.
+    advanced: Learning is commonly framed as empirical risk minimization, choosing f to minimize (1/n) Σ L(f(x_i), y_i) as a proxy for expected risk, with regularization controlling overfitting. Generalization is studied through capacity measures and, empirically, through held-out evaluation. Classical methods include linear and logistic regression, decision trees and ensembles, support vector machines and k-means. Self-supervised pretraining on large unlabeled corpora followed by adaptation is the dominant paradigm for foundation models.
+  key_concepts:
+    - Supervised learning
+    - Unsupervised learning
+    - Self-supervised learning
+    - Loss functions
+    - Overfitting and regularization
+    - Train, validation and test splits
+  equations:
+    - label: Empirical risk
+      expression: R̂(f) = (1/n) × Σ_i L(f(x_i), y_i)
+    - label: Cross-entropy loss (classification)
+      expression: L = −Σ_c y_c × log p_c
+- id: O22
+  layer: L5
+  name: Deep learning
+  scope: Transformers, CNNs, RNNs, GNNs, state-space models
+  summary: Machine learning with many-layered neural networks that learn their own features from raw data.
+  why_it_matters: Deep learning powers today's breakthroughs in language, vision, speech and science.
+  analogy: A deep network is like an assembly line where each station refines the product a little more, from raw pixels to a recognized face.
+  descriptions:
+    beginner: Deep learning uses "neural networks" with many layers of simple math units. Each layer picks out more complex patterns, such as edges, then shapes, then objects, without people having to describe them.
+    intermediate: Architectures are matched to data structure. CNNs share filters across images; RNNs process sequences step by step; transformers use attention to relate all positions in parallel; GNNs pass messages along graph edges; state-space models process long sequences with linear-time recurrences. Networks are trained by backpropagation and gradient-based optimization. Tradeoffs include compute cost, data needs and interpretability.
+    advanced: Backpropagation applies the chain rule to compute gradients of the loss with respect to all parameters. Transformers compute scaled dot-product attention softmax(QKᵀ / √d_k) V, whose cost grows quadratically with sequence length, motivating efficient attention variants and state-space alternatives. Residual connections and normalization layers enable very deep networks. Empirical scaling laws relate loss to parameters, data and compute, informing training budgets, though they do not predict all capabilities.
+  key_concepts:
+    - Neural networks and backpropagation
+    - Convolutional networks
+    - Recurrent networks
+    - Transformers and attention
+    - Graph neural networks
+    - State-space models
+    - Residual connections
+  equations:
+    - label: Scaled dot-product attention
+      expression: Attention(Q, K, V) = softmax(Q × Kᵀ / √d_k) × V
+    - label: Softmax
+      expression: softmax(z)_i = e^(z_i) / Σ_j e^(z_j)
+- id: O23
+  layer: L5
+  name: Generative AI
+  scope: Diffusion, LLMs, multimodal generation
+  summary: AI models that create new text, images, audio, video or code based on patterns learned from large datasets.
+  why_it_matters: Generative models have made AI directly usable by the public and are reshaping software, media and knowledge work.
+  analogy: A generative model is like an improvising musician who has absorbed thousands of songs and can play something new in a familiar style.
+  descriptions:
+    beginner: Generative AI makes new things. A chatbot writes sentences one word-piece at a time, and image generators turn random noise into a picture step by step, guided by your description.
+    intermediate: Large language models are transformers trained to predict the next token, then adapted with instruction tuning and preference-based alignment. Diffusion models learn to reverse a gradual noising process to generate images, audio or video. Multimodal models connect text with images, audio and other modalities. Tradeoffs include quality, controllability, cost and the risk of fabricated outputs.
+    advanced: Autoregressive models factorize p(x) = Π_t p(x_t | x_<t) and generate by sampling with strategies such as temperature or nucleus sampling. Diffusion models define a forward process x_t = √ᾱ_t x_0 + √(1 − ᾱ_t) ε and train a network to predict the noise ε, generating by iterative denoising. Known limitations include hallucination, sensitivity to prompts, memorization of training data and difficulty evaluating open-ended output.
+  key_concepts:
+    - Large language models
+    - Tokens and next-token prediction
+    - Diffusion models
+    - Multimodal models
+    - Sampling and decoding
+    - Hallucination
+  equations:
+    - label: Autoregressive factorization
+      expression: p(x_1, …, x_T) = Π_t p(x_t | x_1, …, x_(t−1))
+    - label: Diffusion forward process (DDPM form)
+      expression: x_t = √ᾱ_t × x_0 + √(1 − ᾱ_t) × ε, ε ~ N(0, I)
+- id: O24
+  layer: L5
+  name: Reasoning and cognition
+  scope: Symbolic reasoning, causal inference, neuro-symbolic AI
+  summary: Approaches that aim for AI to reason logically, understand cause and effect, and combine learning with explicit knowledge.
+  why_it_matters: Pattern-matching alone can fail on new situations; reasoning and causal methods aim for more reliable, explainable conclusions.
+  analogy: Reasoning is the difference between a student who memorized answers and one who can explain why the answer must be true.
+  descriptions:
+    beginner: Some AI tries to think step by step using rules and logic, like solving a puzzle. Causal reasoning asks "what would happen if we changed this?" rather than just "what usually goes together?"
+    intermediate: Symbolic AI uses logic, rules, search and planning over explicit representations. Causal inference distinguishes correlation from causation using causal graphs, experiments and counterfactuals. Neuro-symbolic AI combines neural networks' perception and flexibility with symbolic structure and constraints. Tradeoffs include rigor and explainability versus robustness to noisy, unstructured data.
+    advanced: Classical reasoning includes propositional and first-order logic, theorem proving, constraint satisfaction and heuristic search (e.g., A*). Causal inference uses structural causal models and the do-operator; under the backdoor criterion, P(y | do(x)) = Σ_z P(y | x, z) P(z). Large language models exhibit some multi-step reasoning, often improved by intermediate reasoning steps, but reliability and faithfulness of stated reasoning remain open research questions.
+  key_concepts:
+    - Logic and inference
+    - Search and planning
+    - Causal graphs
+    - Interventions and counterfactuals
+    - Neuro-symbolic integration
+    - Explainability
+  equations:
+    - label: Backdoor adjustment
+      expression: P(y | do(x)) = Σ_z P(y | x, z) × P(z)
+      note: Valid when the set Z satisfies the backdoor criterion relative to X and Y.
+- id: O25
+  layer: L5
+  name: Reinforcement learning
+  scope: Rewards, policies, environments, multi-agent learning
+  summary: Learning by trial and error, where an agent takes actions in an environment and improves based on rewards.
+  why_it_matters: Reinforcement learning drives game-playing AI, robotics control and the preference-tuning used to align language models.
+  analogy: Reinforcement learning is like training a dog with treats; behaviors that earn rewards become more likely.
+  descriptions:
+    beginner: In reinforcement learning, an AI tries actions, sees what happens, and gets a reward or penalty. Over many tries it learns which actions lead to the best results, like learning a video game by playing it.
+    intermediate: An agent observes states, chooses actions according to a policy, and receives rewards from an environment. Value-based methods estimate how good states or actions are; policy-gradient methods directly improve the policy; model-based methods learn a model of the environment to plan. Multi-agent RL studies cooperation and competition. Tradeoffs include exploration versus exploitation and sample efficiency.
+    advanced: Problems are formalized as Markov decision processes with discount factor γ. Optimal values satisfy the Bellman optimality equation V*(s) = max_a [R(s, a) + γ Σ_s' P(s' | s, a) V*(s')]. Q-learning updates Q(s, a) ← Q(s, a) + α [r + γ max_a' Q(s', a') − Q(s, a)]. Deep RL uses neural function approximators, introducing instability addressed by techniques such as target networks and clipped policy updates. Reward misspecification can lead to unintended behavior (reward hacking).
+  key_concepts:
+    - Agent, environment, state, action, reward
+    - Policies and value functions
+    - Markov decision processes
+    - Exploration versus exploitation
+    - Policy gradients
+    - Reinforcement learning from human feedback
+  equations:
+    - label: Bellman optimality equation
+      expression: V*(s) = max_a [ R(s, a) + γ × Σ_s' P(s' | s, a) × V*(s') ]
+    - label: Q-learning update
+      expression: Q(s, a) ← Q(s, a) + α × [ r + γ × max_a' Q(s', a') − Q(s, a) ]
+
+# ---------------- L6 AI engineering ----------------
+- id: O26
+  layer: L6
+  name: Model training
+  scope: Pretraining, fine-tuning, alignment, distributed training
+  summary: The process of teaching a model by adjusting its parameters on data, from large-scale pretraining to targeted fine-tuning.
+  why_it_matters: Training is where most compute, data and engineering effort go for frontier models, and it shapes a model's capabilities and behavior.
+  analogy: Pretraining is like a broad general education, and fine-tuning is like specialized professional training afterwards.
+  descriptions:
+    beginner: Training means showing a model huge amounts of data and nudging its internal numbers to make fewer mistakes. Big models are first trained broadly, then adjusted for specific jobs and to behave helpfully and safely.
+    intermediate: Pretraining uses self-supervised objectives on large corpora; fine-tuning adapts models with task data, sometimes with parameter-efficient methods like low-rank adapters; alignment uses human or AI feedback and preference optimization. Large runs use distributed training across many accelerators with checkpointing and fault tolerance. Tradeoffs include compute budget, data quality, stability and cost.
+    advanced: Distributed training combines data parallelism, tensor (intra-layer) parallelism, pipeline parallelism and sharded optimizer states to fit models across devices. A widely used approximation for dense transformer training compute is C ≈ 6 × N × D FLOPs, with N parameters and D training tokens. Mixed precision (BF16, FP8) with loss scaling improves throughput. Compute-optimal scaling studies relate the best allocation of N and D to a compute budget; alignment methods include RLHF and direct preference optimization.
+  key_concepts:
+    - Pretraining
+    - Fine-tuning and adapters
+    - Alignment and preference optimization
+    - Data, tensor and pipeline parallelism
+    - Mixed-precision training
+    - Checkpointing
+  equations:
+    - label: Approximate training compute (dense transformer)
+      expression: C ≈ 6 × N × D
+      note: Rule-of-thumb FLOPs for N parameters trained on D tokens; ignores attention and other overheads.
+- id: O27
+  layer: L6
+  name: Inference engineering
+  scope: Quantization, distillation, serving, batching, caching
+  summary: Making trained models answer requests quickly, reliably and cheaply in production.
+  why_it_matters: Once a model is deployed, inference runs continuously for every user, so its efficiency drives ongoing cost, latency and energy use.
+  analogy: Inference engineering is like running a busy restaurant kitchen efficiently after the menu has been designed.
+  descriptions:
+    beginner: After a model is trained, it has to answer people's questions. Inference engineering makes that fast and affordable by shrinking the model, handling many requests together, and reusing work where possible.
+    intermediate: Techniques include quantization (lower-precision weights and activations), distillation (training a smaller student model), pruning, request batching, caching (including key-value caches for transformers), speculative decoding and optimized serving systems. Metrics include latency (time to first token, tokens per second), throughput and cost per request. Tradeoffs pit quality against speed and cost.
+    advanced: Memory for model weights is approximately parameters × bytes per parameter, so quantizing from 16-bit to 8-bit or 4-bit roughly halves or quarters weight memory. Autoregressive decoding is typically memory-bandwidth bound because weights are read for each generated token, which batching amortizes. The KV cache grows with layers, sequence length and batch size, motivating paged memory management, grouped-query attention and cache compression. Speculative decoding uses a draft model to propose tokens verified in parallel by the target model.
+  key_concepts:
+    - Quantization
+    - Distillation and pruning
+    - Batching (static and continuous)
+    - KV caching
+    - Latency and throughput
+    - Speculative decoding
+    - Model serving
+  equations:
+    - label: Memory for model weights
+      expression: weight memory = parameters × bytes per parameter
+      note: e.g., 7 × 10⁹ parameters × 2 bytes (FP16/BF16) ≈ 14 GB, before KV cache and activations.
+    - label: KV cache size
+      expression: KV bytes = 2 × layers × KV heads × head dimension × sequence length × batch size × bytes per value
+- id: O28
+  layer: L6
+  name: AI evaluation
+  scope: Benchmarks, reliability, accuracy, robustness
+  summary: Measuring how well AI systems perform, how reliable they are, and where they fail.
+  why_it_matters: Without careful evaluation, claims about AI capability and safety cannot be compared or trusted.
+  analogy: AI evaluation is like standardized exams plus road tests; a good score on one does not guarantee good performance on the other.
+  descriptions:
+    beginner: To know if an AI is good, we test it. Benchmarks are standard tests with known answers. We also check whether it stays reliable when questions are tricky or different from what it has seen.
+    intermediate: Evaluation includes benchmark suites, task-specific metrics (accuracy, F1, BLEU, pass rates), human evaluation, robustness and out-of-distribution testing, calibration and red-teaming for safety. Results depend on prompt format, sampling settings and dataset version, so reproducible reporting is essential. Tradeoffs include cost of human evaluation versus the limitations of automatic metrics.
+    advanced: Key threats to validity include benchmark contamination (test data present in training data), saturation, overfitting to leaderboards and construct validity gaps between benchmarks and real tasks. Metrics such as precision, recall and F1 = 2PR / (P + R) summarize classification behavior; calibration measures whether predicted confidence matches observed accuracy. Statistical uncertainty (confidence intervals, multiple comparisons) is often under-reported. Dated, condition-specified results are required for fair comparison.
+  key_concepts:
+    - Benchmarks
+    - Accuracy, precision, recall, F1
+    - Robustness and distribution shift
+    - Calibration
+    - Contamination
+    - Human evaluation and red-teaming
+  equations:
+    - label: F1 score
+      expression: F1 = 2 × P × R / (P + R)
+      note: P is precision, R is recall.
+- id: O29
+  layer: L6
+  name: AI development tools
+  scope: Frameworks, SDKs, compilers, orchestration, runtimes
+  summary: The software libraries, compilers and platforms developers use to build, train and run AI models.
+  why_it_matters: Tools determine how easily models can be built and which hardware they can run on, shaping productivity and hardware competition.
+  analogy: AI development tools are the power tools and workbench of a carpenter; good tools make complex work feasible.
+  descriptions:
+    beginner: Programmers use ready-made software toolkits to build AI instead of starting from scratch. These toolkits handle the hard math, talk to the GPUs and help run many experiments.
+    intermediate: The stack includes deep learning frameworks (e.g., PyTorch, JAX, TensorFlow), model libraries and SDKs, compilers and runtimes that map models to hardware (e.g., XLA, Triton, TensorRT), low-level programming platforms (CUDA, ROCm), and orchestration for experiments, pipelines and deployment. Tradeoffs include flexibility versus performance and portability versus hardware-specific optimization.
+    advanced: Frameworks build computation graphs (eagerly or traced) and use automatic differentiation to compute gradients. ML compilers perform operator fusion, layout transformation, memory planning and kernel generation, lowering from high-level graphs through intermediate representations to device code. Kernel languages expose tiling and memory hierarchy to approach roofline limits. Software ecosystems create switching costs, so portability layers and open intermediate representations are strategically important.
+  key_concepts:
+    - Deep learning frameworks
+    - Automatic differentiation
+    - ML compilers and IRs
+    - GPU programming platforms
+    - Kernels and operator fusion
+    - Experiment and pipeline orchestration
+  equations: []
+
+# ---------------- L7 Intelligent systems ----------------
+- id: O30
+  layer: L7
+  name: Agentic AI
+  scope: Agents, memory, planning, tool use, MCP, A2A
+  summary: AI systems that pursue goals over multiple steps by planning, remembering context and using external tools.
+  why_it_matters: Agents move AI from answering questions to taking actions, which raises both productivity potential and new reliability and security risks.
+  analogy: An AI agent is like a capable assistant who can not only answer questions but also look things up, use software and complete errands.
+  descriptions:
+    beginner: An AI agent does tasks, not just conversations. You give it a goal, and it breaks the goal into steps, uses tools like search or a calculator, remembers what it has done, and keeps going until it finishes.
+    intermediate: Agent systems wrap a model in a loop that plans, calls tools, observes results and updates memory. Protocols standardize connections, for example the Model Context Protocol (MCP) for connecting models to tools and data, and agent-to-agent protocols (A2A) for inter-agent communication. Multi-agent designs split roles. Tradeoffs include autonomy versus human oversight and capability versus cost and latency.
+    advanced: Agent loops interleave reasoning and acting; errors compound across steps, so overall success can fall quickly with task length if per-step reliability is imperfect. Memory may include short-term context, retrieved long-term stores and structured state. Security concerns include prompt injection through tool outputs, excessive permissions and data exfiltration, addressed by least privilege, sandboxing, confirmation for consequential actions and audit logging. Evaluation uses task-based environments rather than single-turn benchmarks.
+  key_concepts:
+    - Planning and task decomposition
+    - Tool use and function calling
+    - Agent memory
+    - Model Context Protocol (MCP)
+    - Agent-to-agent communication (A2A)
+    - Human oversight and permissions
+  equations: []
+- id: O31
+  layer: L7
+  name: Robotics
+  scope: Manipulation, locomotion, industrial and humanoid robots
+  summary: Machines that sense, decide and physically act in the world, from factory arms to walking robots.
+  why_it_matters: Robotics brings AI into physical work such as manufacturing, logistics and care, where safety and reliability are critical.
+  analogy: A robot combines a body (motors and joints), senses (sensors) and a brain (control software), much like an animal.
+  descriptions:
+    beginner: Robots are machines that can move and do physical tasks. Some are arms in factories that weld or pick up parts; others walk or roll around. AI helps them see objects and decide how to move.
+    intermediate: Robotics integrates mechanics, actuators, sensors, perception, motion planning and control. Manipulation covers grasping and handling objects; locomotion covers wheeled, legged and humanoid movement. Industrial robots work in structured settings, while newer systems use learning to handle variability. Tradeoffs include precision, speed, safety, cost and generality.
+    advanced: Robot control uses kinematics and dynamics models, feedback controllers (e.g., PID and model-predictive control) and motion planning in configuration space. Learning-based approaches include imitation learning from demonstrations, reinforcement learning in simulation with sim-to-real transfer, and vision-language-action models that map instructions and images to actions. Safety standards govern human-robot interaction, and data scarcity for physical tasks remains a key bottleneck.
+  key_concepts:
+    - Manipulation and grasping
+    - Locomotion
+    - Kinematics and dynamics
+    - Feedback control
+    - Imitation learning
+    - Sim-to-real transfer
+  equations:
+    - label: PID control law
+      expression: u(t) = K_p × e(t) + K_i × ∫ e(τ) dτ + K_d × de(t)/dt
+- id: O32
+  layer: L7
+  name: Autonomous systems
+  scope: Vehicles, drones, industrial automation
+  summary: Systems such as self-driving vehicles, drones and automated plants that operate with limited or no human control.
+  why_it_matters: Autonomy can improve safety and efficiency but requires very high reliability in open, unpredictable environments.
+  analogy: An autonomous system is like an autopilot that must handle not only cruising but also every surprise along the route.
+  descriptions:
+    beginner: Autonomous systems can run themselves. Examples are cars that drive with less help from a person, drones that fly a route, and factories where machines adjust automatically.
+    intermediate: A typical autonomy stack includes perception, localization, prediction, planning and control, plus safety monitoring. Levels of driving automation describe how responsibility is shared between system and human. Industrial automation uses programmable controllers and supervisory systems, increasingly with AI. Tradeoffs include operational domain restrictions versus capability and redundancy versus cost.
+    advanced: Safety assurance combines functional safety standards, safety-of-the-intended-functionality analysis and scenario-based testing, because rare edge cases dominate risk and cannot all be tested on roads. Architectures range from modular pipelines to end-to-end learned policies, each with different verification challenges. Operational design domains bound where autonomy is valid. Drones face airspace integration and communication-loss constraints.
+  key_concepts:
+    - Perception, prediction, planning, control
+    - Levels of driving automation
+    - Operational design domain
+    - Functional safety
+    - Scenario-based testing
+    - Industrial control systems
+  equations: []
+- id: O33
+  layer: L7
+  name: Human-computer interaction
+  scope: Voice, vision, interfaces, spatial computing
+  summary: How people and AI systems communicate, through speech, images, screens and immersive interfaces.
+  why_it_matters: Good interaction design determines whether AI is understandable, accessible, trustworthy and actually useful to people.
+  analogy: HCI is the steering wheel and dashboard of AI; the engine may be powerful, but people need a usable way to control it.
+  descriptions:
+    beginner: This is about how people talk to and use AI, such as speaking to a voice assistant, typing to a chatbot, pointing a phone camera at something, or wearing a headset that mixes digital objects with the real world.
+    intermediate: Modalities include natural language, speech recognition and synthesis, computer vision for gestures and scenes, and spatial computing in augmented and virtual reality. Design concerns include feedback, error recovery, transparency about AI involvement, accessibility and appropriate reliance. Tradeoffs involve convenience, privacy, cognitive load and trust.
+    advanced: Speech pipelines combine automatic speech recognition, language understanding and text-to-speech, increasingly replaced by end-to-end multimodal models with low-latency streaming. Human-AI interaction research studies calibration of trust, automation bias and explanation design. Evaluation uses user studies with task performance and subjective measures. Spatial computing requires real-time tracking and rendering within tight motion-to-photon latency budgets.
+  key_concepts:
+    - Conversational interfaces
+    - Speech recognition and synthesis
+    - Multimodal interaction
+    - Spatial computing (AR/VR)
+    - Trust and automation bias
+    - Accessibility
+  equations: []
+- id: O34
+  layer: L7
+  name: AI applications
+  scope: Healthcare, finance, education, manufacturing, science
+  summary: How AI is applied to real problems in sectors such as healthcare, finance, education, manufacturing and science.
+  why_it_matters: Applications are where AI creates value or harm for people, and each sector has its own data, risks and rules.
+  analogy: If AI models are engines, applications are the different vehicles built around them, from ambulances to tractors.
+  descriptions:
+    beginner: AI is used in many fields. It can help doctors read medical images, help banks spot fraud, give students practice and feedback, help factories catch defects, and help scientists find new materials or medicines.
+    intermediate: Applications combine models with domain data, workflows and regulation. Examples include clinical decision support, fraud detection and risk modeling, tutoring systems, predictive maintenance and quality inspection, and scientific discovery such as protein structure prediction. Tradeoffs include accuracy versus explainability, automation versus human review, and sector compliance requirements.
+    advanced: Deployment success depends on integration with workflows, data availability, validation in the target setting and monitoring for drift. Regulated sectors require evidence of safety and effectiveness, documentation and accountability. Scientific AI couples learned models with simulation and experiment in closed loops. Measured productivity effects vary by task and worker, and early-stage evidence should not be overgeneralized.
+  key_concepts:
+    - Healthcare AI
+    - Financial AI
+    - Educational AI
+    - Industrial AI
+    - Scientific discovery
+    - Validation and monitoring in deployment
+  equations: []
+
+# ---------------- L8 Institutional and societal systems ----------------
+- id: O35
+  layer: L8
+  name: AI cybersecurity
+  scope: Threat classes, defensive controls, privacy, AI safety
+  summary: Protecting AI systems and the people who use them from misuse, attacks, privacy breaches and unsafe behavior.
+  why_it_matters: AI introduces new attack surfaces and failure modes, and AI is also used to defend and to attack other systems.
+  analogy: AI security is like building safety codes plus locks and alarms for a new kind of building.
+  descriptions:
+    beginner: AI systems can be tricked, leak private information, or be misused. AI security is about understanding those risks at a high level and putting protections in place, like access controls, testing and monitoring.
+    intermediate: Threat classes include data poisoning, adversarial examples, prompt injection, model extraction, privacy leakage and supply-chain compromise of models or dependencies. Defensive controls include secure development, access control, input and output filtering, red-teaming, monitoring and incident response. AI safety more broadly addresses harmful outputs and unintended behavior. Tradeoffs involve usability, openness and robustness.
+    advanced: Frameworks such as the NIST AI Risk Management Framework and public adversarial threat taxonomies organize risks and mitigations. Privacy techniques include differential privacy, which bounds the effect of any single record on outputs, and federated learning. Robustness research studies certified defenses and adversarial training, which often trade off with clean accuracy. Agentic systems require defense in depth because instructions embedded in data can steer model behavior. This atlas covers defensive concepts only.
+  key_concepts:
+    - Threat classes
+    - Prompt injection
+    - Data poisoning
+    - Privacy and differential privacy
+    - Red-teaming
+    - Defense in depth
+  equations: []
+- id: O36
+  layer: L8
+  name: Governance and regulation
+  scope: Standards, law, compliance, responsible AI
+  summary: The laws, standards and organizational practices that set rules for how AI is developed and used.
+  why_it_matters: Governance determines accountability, protects rights and shapes which AI products can be offered in which markets.
+  analogy: Governance is like the building code and inspection system that lets cities grow without houses falling down.
+  descriptions:
+    beginner: Governments and organizations make rules about AI so that it is safe and fair. Some rules are laws; others are voluntary standards and company policies about using AI responsibly.
+    intermediate: Instruments include legislation (often risk-based), sector regulation, voluntary frameworks, technical standards from standards bodies and internal governance (policies, impact assessments, documentation). Compliance activities include risk classification, transparency notices, testing and record-keeping. Tradeoffs include innovation versus precaution and harmonization across jurisdictions.
+    advanced: Risk-based regulatory approaches tier obligations by use case, imposing stricter requirements on high-risk applications. Management-system standards (e.g., ISO/IEC 42001) and risk frameworks (e.g., NIST AI RMF) translate principles into processes. Effective dates, phase-ins and guidance documents change over time, so records must track jurisdiction and date. Measurement of compliance and enforcement outcomes is still developing.
+  key_concepts:
+    - Risk-based regulation
+    - Technical standards
+    - Compliance and documentation
+    - Responsible AI principles
+    - Impact assessments
+    - Jurisdiction and effective dates
+  equations: []
+- id: O37
+  layer: L8
+  name: Research and innovation
+  scope: Universities, laboratories, publications, patents
+  summary: The universities, labs, papers and patents through which new AI ideas are discovered and shared.
+  why_it_matters: Research produces the methods that later become products, and openness of publication shapes how fast the field advances.
+  analogy: Research is the seed bank of the AI ecosystem, storing and spreading ideas that later grow into technologies.
+  descriptions:
+    beginner: New AI ideas come from researchers at universities and companies. They share discoveries by publishing papers, and inventors can file patents to protect their inventions.
+    intermediate: Research outputs include peer-reviewed papers, preprints, datasets, code and patents. Conferences and preprint servers drive fast dissemination in AI. Bibliometric databases track publications, citations and institutional affiliations. Tradeoffs include openness versus competitive advantage and speed versus peer review rigor.
+    advanced: Bibliometric analysis uses citation graphs, co-authorship networks and topic classification, but citation counts are field-dependent, lagged and gameable. Preprints must be distinguished from peer-reviewed versions and retractions tracked. Patent data reflects legal strategy as much as invention, with differences across patent offices. Increasing compute requirements shift some frontier research toward well-resourced labs, which bibliometrics capture only partially.
+  key_concepts:
+    - Peer review and preprints
+    - Citations and bibliometrics
+    - Patents
+    - Research institutions
+    - Open science
+    - Reproducibility
+  equations: []
+- id: O38
+  layer: L8
+  name: Economic ecosystem
+  scope: Companies, markets, investment, pricing, labor
+  summary: The companies, markets, investments, prices and workers that make up the business side of AI.
+  why_it_matters: Economic incentives determine where money and talent flow, which technologies get built and who captures value.
+  analogy: The AI economy is like a food system with farmers, processors, wholesalers, restaurants and diners, each depending on the others.
+  descriptions:
+    beginner: Many companies make money from AI, from mining and chipmaking to cloud services and apps. Investors fund them, customers pay for products, and many people work in these jobs.
+    intermediate: The value chain includes upstream suppliers (materials, equipment, chips), infrastructure providers, model developers, platform and application companies and service firms. Economic concepts include market structure, economies of scale, network effects, pricing models (subscriptions, per-token or usage-based) and capital investment. Public analysis relies on filings and aggregate statistics.
+    advanced: AI exhibits high fixed costs and low marginal costs for software, but significant marginal compute costs for inference, influencing pricing. Capital intensity and scale economies in fabrication and infrastructure create concentration, while open models and competition push prices down. Measurement challenges include attributing revenue to AI, distinguishing announced from realized investment, and comparing reporting periods. This atlas provides general information, not investment advice.
+  key_concepts:
+    - Value chain
+    - Market structure and concentration
+    - Economies of scale
+    - Pricing models
+    - Capital investment
+    - AI and labor
+  equations: []
+- id: O39
+  layer: L8
+  name: Geopolitics
+  scope: Trade, export restrictions, supply chains, sovereignty
+  summary: How countries compete and cooperate over AI technology, trade, supply chains and control of critical capabilities.
+  why_it_matters: Chips and AI are treated as strategic technologies, so trade rules and national policies shape global access and supply chains.
+  analogy: Geopolitics in AI is like a chess game where the pieces are factories, trade routes and technology rules.
+  descriptions:
+    beginner: Countries see AI and chips as very important, so they make policies about who can buy or sell certain technologies, try to build their own factories, and form partnerships with allies.
+    intermediate: Instruments include export controls on advanced chips and equipment, investment screening, subsidies and industrial policy, tariffs, and data localization. Supply chains span many countries, with different stages concentrated in different regions. Sovereignty concerns cover compute, data and models. Tradeoffs include security versus efficiency and openness versus control.
+    advanced: Export control regimes define controlled items by technical parameters, end uses and end users, and are updated over time, so records must be dated and jurisdiction-specific. Policies can induce substitution, stockpiling and investment in domestic capacity with multi-year lags. Country-level trade statistics use commodity classification codes that do not map cleanly to AI-specific products. This atlas reports country-level aggregates and avoids facility-level vulnerability analysis.
+  key_concepts:
+    - Export controls
+    - Industrial policy and subsidies
+    - Supply-chain geography
+    - Technological sovereignty
+    - Trade classification codes
+    - Alliances and partnerships
+  equations: []
+- id: O40
+  layer: L8
+  name: Societal transformation
+  scope: Employment, education, productivity, collective intelligence
+  summary: How AI changes work, learning, productivity and the way people think and decide together.
+  why_it_matters: AI's ultimate significance lies in its effects on people's jobs, skills, opportunities and shared decision-making.
+  analogy: AI's societal impact is like the arrival of electricity, changing not just one industry but how daily life and work are organized.
+  descriptions:
+    beginner: AI is changing how people work and learn. It can help with some tasks, change some jobs, create new ones, and give students new ways to learn. Societies have to decide how to share the benefits.
+    intermediate: Topics include task automation and augmentation, shifts in skill demand, education and reskilling, productivity measurement, inequality and access, and collective intelligence (how groups use AI to deliberate and decide). Evidence comes from labor statistics, field experiments and surveys. Tradeoffs include efficiency versus distributional effects and short-term disruption versus long-term gains.
+    advanced: Economists analyze AI exposure at the task level, distinguishing substitution from complementarity; measured labor productivity is output per hour worked, and aggregate productivity effects of general-purpose technologies historically appeared with lags as complementary investments accumulated. Early experimental studies report task-specific gains that vary by worker experience and task type. Long-run outcomes depend on policy, institutions and adoption pace, and forecasts carry wide uncertainty.
+  key_concepts:
+    - Automation and augmentation
+    - Task-based exposure
+    - Skills and reskilling
+    - Productivity measurement
+    - Inequality and access
+    - Collective intelligence
+  equations:
+    - label: Labor productivity
+      expression: labor productivity = output / hours worked

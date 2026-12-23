@@ -1,0 +1,146 @@
+[
+  {
+    "slug": "semiconductor-equipment",
+    "title": "The machines that make chips: semiconductor equipment",
+    "domain_id": "O05",
+    "subdomain_ids": ["S06", "S07", "S08", "S09", "S10"],
+    "level": "beginner",
+    "estimated_minutes": 12,
+    "prerequisites": ["materials-for-semiconductors"],
+    "status": "published_draft",
+    "hook": "A modern fab is filled with hundreds of machines, some as large as a bus, each performing one kind of step with almost unimaginable precision. Chipmakers do not build most of these machines themselves; they buy them from specialized equipment companies.",
+    "objectives": [
+      "Name the main families of semiconductor equipment and what each does",
+      "Explain why lithography is often described as the pacing step",
+      "Describe how inspection, metrology and automation keep a fab running"
+    ],
+    "explanation": [
+      "Chips are built layer by layer, and each layer is made with a repeating set of steps performed by different machines. Lithography tools print a pattern onto light-sensitive photoresist. Deposition tools add thin films of material (families include chemical vapor deposition, physical vapor deposition and atomic layer deposition). Etch tools remove material where the pattern leaves it exposed. Cleaning tools remove residues. Polishing tools flatten the surface. Ion implantation tools change the electrical properties of selected regions. A wafer passes through these machines hundreds of times before it is finished.",
+      "Lithography sets the smallest features a fab can print, so it is often called the pacing step of the industry. Deep ultraviolet (DUV) tools use 193 nm or longer wavelengths and remain the workhorses for many layers. Extreme ultraviolet (EUV) tools use 13.5 nm light to print the finest features on leading-edge chips. EUV light is absorbed by air and glass, so EUV systems use precision mirrors inside a vacuum. ASML, a Dutch company, is currently the only commercial supplier of EUV lithography systems, which is why it features so prominently in discussions of advanced chipmaking.",
+      "You cannot fix what you cannot see. Inspection tools scan wafers for defects such as particles and pattern errors; metrology tools measure dimensions, film thicknesses and how well each layer lines up with the one beneath it. These measurements feed back into process control, so a drift in one machine is caught before it ruins thousands of chips. Many inspection tools now use machine learning to classify defects, an example of AI helping to build AI hardware.",
+      "Finally, automation ties everything together. Overhead transport systems carry sealed wafer containers between tools, robots load and unload wafers, and factory software schedules work and tracks every wafer's history. After fabrication, test equipment checks each die electrically. The equipment industry is therefore a whole ecosystem of specialists, and a fab's capability depends on combining many of their machines into one tightly controlled process."
+    ],
+    "worked_example": {
+      "title": "Tracing one patterned layer (conceptual)",
+      "body": "Here is the conceptual loop used to create one patterned layer, without any process recipe: (1) deposition adds a thin film of the material that will form this layer; (2) the wafer is coated with photoresist; (3) the lithography tool exposes the resist to the layer's pattern; (4) the exposed resist is developed, leaving a stencil; (5) etching removes the film wherever the stencil leaves it uncovered; (6) the remaining resist is stripped and the wafer is cleaned; (7) inspection and metrology check the result. Repeating this loop, with variations, dozens of times builds up transistors and many levels of wiring."
+    },
+    "diagram": "fab-process",
+    "recap": [
+      "Lithography, deposition, etch, clean, polish and implant are the main process steps, each with its own equipment",
+      "EUV uses 13.5 nm light in vacuum with mirrors; DUV uses longer wavelengths and remains widely used",
+      "Inspection and metrology catch defects and drift early",
+      "Automation and test equipment connect the machines into a controlled factory"
+    ],
+    "glossary_terms": ["lithography", "euv", "duv", "photomask", "deposition", "etching", "metrology", "photoresist"],
+    "related_entity_ids": [],
+    "source_ids": []
+  },
+  {
+    "slug": "chip-design",
+    "title": "Designing a chip: EDA, IP and architecture",
+    "domain_id": "O06",
+    "subdomain_ids": ["S11", "S12"],
+    "level": "beginner",
+    "estimated_minutes": 11,
+    "prerequisites": ["end-to-end-overview"],
+    "status": "published_draft",
+    "hook": "Before a single wafer is processed, a chip exists as billions of lines of description inside software. Designing it is one of the largest engineering projects people undertake.",
+    "objectives": [
+      "Describe the main stages of the chip design flow from specification to tape-out",
+      "Explain the roles of EDA software, IP cores and instruction set architectures",
+      "Distinguish fabless designers from foundries and IDMs"
+    ],
+    "explanation": [
+      "Chip design starts with an architecture: what the chip should do and how it will be organized. For an AI accelerator, architects decide how many compute units to include, how much on-chip memory, how it talks to external memory such as HBM, and how it connects to other chips. These choices balance performance, power, cost and how much silicon area the design will take.",
+      "Engineers then describe the logic in a hardware description language at the register-transfer level (RTL). Verification teams test this description exhaustively in simulation and emulation, because a bug found after manufacturing can cost months and a great deal of money. Synthesis tools convert RTL into a network of logic gates, and physical design tools place millions of cells and route the wires between them, checking timing, power and manufacturing rules. When everything passes signoff, the design is handed to the foundry: the milestone called tape-out.",
+      "None of this is possible without electronic design automation (EDA) software, supplied by specialized companies. Designers also rarely build everything from scratch. They license semiconductor intellectual property (IP) cores: pre-designed CPU cores, memory controllers, high-speed interfaces and more. An instruction set architecture (ISA) such as x86, Arm or RISC-V defines the instructions a processor understands, which lets software run across many chips that implement the same ISA.",
+      "Many of the best-known AI chip companies are fabless: they design chips but pay a foundry to manufacture them. Others are integrated device manufacturers (IDMs) that both design and fabricate. Large cloud companies increasingly design their own custom accelerators too. Design is where an idea about how to compute becomes something a factory can build, and it links the software world above to the manufacturing world below."
+    ],
+    "worked_example": {
+      "title": "From specification to tape-out, in order",
+      "body": "Follow a hypothetical small accelerator block through the design flow. (1) Specification: 'multiply two 16×16 matrices of 8-bit numbers each cycle.' (2) Architecture: choose a grid of 256 multiply-accumulate units fed by on-chip SRAM buffers. (3) RTL: describe the grid and its control logic in a hardware description language. (4) Verification: simulate thousands of random matrices and compare each result with a software reference. (5) Synthesis: turn the RTL into gates from the foundry's cell library. (6) Place and route: position the gates and draw the wires, then check timing and power. (7) Signoff and tape-out: run final checks and send the layout to be made into photomasks."
+    },
+    "diagram": "chip-anatomy",
+    "recap": [
+      "Design flow: architecture, RTL, verification, synthesis, physical design, signoff, tape-out",
+      "EDA software makes billion-transistor designs possible",
+      "IP cores and ISAs let designers reuse proven building blocks and software ecosystems",
+      "Fabless companies design; foundries manufacture; IDMs do both"
+    ],
+    "glossary_terms": ["eda", "rtl", "isa", "ip-core", "tape-out", "fabless", "idm", "transistor"],
+    "related_entity_ids": [],
+    "source_ids": []
+  },
+  {
+    "slug": "chip-fabrication",
+    "title": "Inside the fab: foundries, process nodes and yield",
+    "domain_id": "O07",
+    "subdomain_ids": ["S13"],
+    "level": "beginner",
+    "estimated_minutes": 12,
+    "prerequisites": ["semiconductor-equipment", "chip-design"],
+    "status": "published_draft",
+    "hook": "A leading-edge fab is a cleanroom factory where wafers spend months moving through hundreds of steps. At the end, the most important number is simple: how many of the chips actually work?",
+    "objectives": [
+      "Explain what a foundry does and how it differs from a chip designer and an equipment maker",
+      "Interpret what a 'process node' name does and does not mean",
+      "Calculate dies per wafer and estimate yield with a simple model"
+    ],
+    "explanation": [
+      "A fab is a factory that turns blank wafers into wafers covered with finished chips. It combines equipment from many suppliers, materials from many chemical companies and design data from customers into one tightly controlled process. Air in the cleanroom is filtered so thoroughly that a single dust particle is a serious event. A wafer may pass through hundreds of steps over a period of weeks to months before it is complete.",
+      "A foundry is a company that runs fabs to manufacture chips designed by others. TSMC, headquartered in Taiwan, is the largest and best-known pure-play foundry: it manufactures chips for many fabless designers but does not sell chips of its own design. Foundries invest enormous sums in fabs and process development, then offer that capability to many customers, which is why fabless companies can exist at all. Integrated device manufacturers such as Intel and Samsung also run fabs for their own products, and some also offer foundry services to others.",
+      "Manufacturing technologies are grouped into generations called process nodes, with names like '5 nm' or '3 nm'. These names once matched a physical feature size, but today they are labels for a generation of technology rather than a measurement of any one dimension. Each new node typically offers more transistors per area and better energy efficiency, but it requires new equipment, new materials and years of development.",
+      "Yield is the fraction of dies that work. Random defects land on the wafer, and any die hit by a killer defect fails. Bigger dies are more likely to be hit, so yield falls as die area grows. Yield improves as a process matures and engineers find and remove sources of defects. Because AI accelerators are among the largest chips made, yield has a large impact on their cost, which is one reason designers increasingly split big designs into chiplets."
+    ],
+    "worked_example": {
+      "title": "Good dies from one 300 mm wafer",
+      "body": "Use the common approximation: dies per wafer ≈ π·d²/(4·A) − π·d/√(2·A), with wafer diameter d = 300 mm and die area A = 100 mm². First term: π × 90,000 / 400 ≈ 706.9. Second term (edge loss): π × 300 / √200 ≈ 942.5 / 14.14 ≈ 66.6. So about 706.9 − 66.6 ≈ 640 dies fit. Now estimate yield with the simple Poisson model Y = e^(−D·A). With defect density D = 0.1 defects per cm² and A = 1 cm², Y = e^(−0.1) ≈ 0.905. Good dies ≈ 640 × 0.905 ≈ 579. If the die were 8 cm² instead, Y = e^(−0.8) ≈ 0.449: fewer than half would work."
+    },
+    "diagram": "fab-process",
+    "recap": [
+      "A fab combines equipment, materials and designs into one controlled process",
+      "Foundries such as TSMC manufacture chips designed by other companies",
+      "Process node names are generation labels, not literal dimensions",
+      "Yield falls as die area grows; a simple model is Y = e^(−D·A)"
+    ],
+    "glossary_terms": ["fab", "foundry", "idm", "process-node", "die", "yield", "cleanroom", "wafer"],
+    "related_entity_ids": [],
+    "source_ids": []
+  },
+  {
+    "slug": "packaging-and-chiplets",
+    "title": "Packaging and chiplets: putting the pieces together",
+    "domain_id": "O08",
+    "subdomain_ids": ["S10", "S14"],
+    "level": "intermediate",
+    "estimated_minutes": 11,
+    "prerequisites": ["chip-fabrication"],
+    "status": "published_draft",
+    "hook": "The chip you see in a photo of an AI accelerator is not one chip. It is often a small city of dies, including the processor and stacks of memory, wired together in a single package.",
+    "objectives": [
+      "Explain what packaging does for a chip",
+      "Describe 2.5D packaging with interposers and 3D stacking",
+      "Explain why chiplets improve yield and flexibility"
+    ],
+    "explanation": [
+      "After fabrication, a wafer is tested, cut into individual dies and each good die is packaged. The package protects the die, spreads its heat, and connects its microscopic pads to the much larger wiring on a circuit board. For decades packaging was seen as a cheaper back-end step. For AI hardware it has become one of the most important sources of performance, because how closely chips can be connected determines how fast data flows between them.",
+      "Advanced packaging places multiple dies very close together. In 2.5D packaging, dies sit side by side on an interposer, a thin layer with extremely fine wiring that provides thousands of short connections between them. AI accelerators commonly use this approach to place stacks of high-bandwidth memory (HBM) right next to the processor die. In 3D packaging, dies are stacked on top of each other and connected vertically, for example with through-silicon vias (TSVs). HBM itself is a 3D stack of DRAM dies.",
+      "Chiplets are smaller dies designed to work together in one package as if they were one large chip. Splitting a big design into chiplets helps yield, because a defect only ruins one small chiplet instead of an entire huge die. It also allows mixing: compute chiplets on the newest process node, input/output chiplets on an older, cheaper one, and memory from a specialist supplier. Industry efforts aim to standardize chiplet interfaces so that dies from different companies can be combined.",
+      "Packaging and test are carried out by foundries with advanced packaging lines, by integrated device manufacturers, and by outsourced semiconductor assembly and test (OSAT) companies. For leading AI accelerators, advanced packaging capacity has at times been a bottleneck in its own right, showing that the AI supply chain is only as fast as its slowest stage."
+    ],
+    "worked_example": {
+      "title": "Why four small dies can beat one big die",
+      "body": "Using the yield model Y = e^(−D·A) with D = 0.1 defects/cm²: one large 8 cm² die has Y = e^(−0.8) ≈ 0.449, so about 45% of large dies work. Split the same design into four 2 cm² chiplets: each has Y = e^(−0.2) ≈ 0.819. Because chiplets are tested before packaging, bad ones are discarded individually, so about 82% of the silicon area ends up in working parts instead of 45%. (Packaging adds its own costs and some yield loss, so the real benefit is smaller, but the direction is clear.)"
+    },
+    "diagram": "package-cutaway",
+    "recap": [
+      "Packaging protects dies, removes heat and connects them to the board and to each other",
+      "2.5D: dies side by side on an interposer; 3D: dies stacked and connected vertically",
+      "HBM is a 3D stack of DRAM placed next to the processor in the same package",
+      "Chiplets improve yield and let designers mix process nodes and suppliers"
+    ],
+    "glossary_terms": ["advanced-packaging", "chiplet", "interposer", "osat", "tsv", "hbm", "yield"],
+    "related_entity_ids": [],
+    "source_ids": []
+  }
+]

@@ -1,0 +1,585 @@
+[
+  {
+    "iso2": "US",
+    "name": "United States",
+    "centroid": [
+      -98.6,
+      39.8
+    ],
+    "summary": "Home to the headquarters of many chip designers, equipment and EDA vendors, cloud providers and AI labs, and to a large concentration of data centers.",
+    "roles": [
+      {
+        "overlay": "semiconductor",
+        "basis": "headquarters",
+        "description": "Many semiconductor design, equipment, memory and EDA companies are headquartered in the United States. Headquarters location does not mean their products are manufactured there; much fabrication and assembly happens in other countries.",
+        "example_entity_ids": [
+          "org:nvidia",
+          "org:amd",
+          "org:intel",
+          "org:micron",
+          "org:broadcom",
+          "org:applied-materials",
+          "org:lam-research",
+          "org:kla",
+          "org:synopsys",
+          "org:cadence"
+        ],
+        "evidence_status": "unverified",
+        "source_ids": []
+      },
+      {
+        "overlay": "cloud",
+        "basis": "headquarters",
+        "description": "The largest public cloud providers and several GPU cloud specialists are headquartered in the United States and operate regions in many countries.",
+        "example_entity_ids": [
+          "org:amazon-web-services",
+          "org:microsoft",
+          "org:google",
+          "org:coreweave"
+        ],
+        "evidence_status": "unverified",
+        "source_ids": []
+      },
+      {
+        "overlay": "datacenter",
+        "basis": "mixed",
+        "description": "The United States hosts many large data center campuses operated by cloud and colocation providers, and electricity supply for them is an active planning topic.",
+        "example_entity_ids": [
+          "infra:hyperscale-data-center",
+          "infra:colocation-data-center"
+        ],
+        "evidence_status": "unverified",
+        "source_ids": []
+      },
+      {
+        "overlay": "research",
+        "basis": "research",
+        "description": "Major AI research labs, universities and standards bodies (such as NIST, which published the AI Risk Management Framework) are based in the United States.",
+        "example_entity_ids": [
+          "org:openai",
+          "org:anthropic",
+          "org:meta",
+          "org:google",
+          "org:nist"
+        ],
+        "evidence_status": "unverified",
+        "source_ids": []
+      }
+    ],
+    "coverage_note": "Seed editorial summary of publicly well-known roles; no quantitative capacity, production or trade data yet. Headquarters roles do not imply where products are manufactured."
+  },
+  {
+    "iso2": "TW",
+    "name": "Taiwan",
+    "centroid": [
+      121.0,
+      23.7
+    ],
+    "summary": "A central location for contract manufacturing of advanced logic chips and for semiconductor packaging and test.",
+    "roles": [
+      {
+        "overlay": "semiconductor",
+        "basis": "production",
+        "description": "Taiwan is a well-established production location for advanced logic chips made by foundries, which manufacture chips designed by other companies.",
+        "example_entity_ids": [
+          "org:tsmc",
+          "proc:wafer-fabrication"
+        ],
+        "evidence_status": "unverified",
+        "source_ids": []
+      },
+      {
+        "overlay": "semiconductor",
+        "basis": "production",
+        "description": "Taiwan is also a major location for semiconductor assembly, packaging and test, including advanced multi-die packaging.",
+        "example_entity_ids": [
+          "org:ase-group",
+          "proc:advanced-packaging"
+        ],
+        "evidence_status": "unverified",
+        "source_ids": []
+      },
+      {
+        "overlay": "hardware",
+        "basis": "headquarters",
+        "description": "Many electronics contract manufacturers and server makers are headquartered in Taiwan; their assembly operations span several countries.",
+        "example_entity_ids": [
+          "hw:ai-server"
+        ],
+        "evidence_status": "unverified",
+        "source_ids": []
+      }
+    ],
+    "coverage_note": "Seed editorial summary of publicly well-known roles; no quantitative capacity, production or trade data yet. Headquarters roles do not imply where products are manufactured."
+  },
+  {
+    "iso2": "KR",
+    "name": "South Korea",
+    "centroid": [
+      127.8,
+      36.5
+    ],
+    "summary": "A leading production location for memory chips, including DRAM, HBM and NAND flash.",
+    "roles": [
+      {
+        "overlay": "semiconductor",
+        "basis": "production",
+        "description": "South Korea is a well-established production location for memory chips, including DRAM, high-bandwidth memory and NAND flash.",
+        "example_entity_ids": [
+          "org:samsung-electronics",
+          "org:sk-hynix",
+          "mem:dram",
+          "mem:hbm",
+          "mem:nand-flash"
+        ],
+        "evidence_status": "unverified",
+        "source_ids": []
+      },
+      {
+        "overlay": "semiconductor",
+        "basis": "headquarters",
+        "description": "South Korea is also headquarters to a company that operates both memory fabs and a logic foundry business.",
+        "example_entity_ids": [
+          "org:samsung-electronics"
+        ],
+        "evidence_status": "unverified",
+        "source_ids": []
+      }
+    ],
+    "coverage_note": "Seed editorial summary of publicly well-known roles; no quantitative capacity, production or trade data yet. Headquarters roles do not imply where products are manufactured."
+  },
+  {
+    "iso2": "JP",
+    "name": "Japan",
+    "centroid": [
+      138.3,
+      36.2
+    ],
+    "summary": "Prominent in semiconductor materials, specialty chemicals and semiconductor equipment.",
+    "roles": [
+      {
+        "overlay": "materials",
+        "basis": "mixed",
+        "description": "Japanese companies are prominent suppliers of silicon wafers, photoresists and other specialty chemicals, with production in Japan and in other countries.",
+        "example_entity_ids": [
+          "org:shin-etsu-chemical",
+          "org:sumco",
+          "org:jsr",
+          "mat:silicon-wafer",
+          "chem:photoresist"
+        ],
+        "evidence_status": "unverified",
+        "source_ids": []
+      },
+      {
+        "overlay": "semiconductor",
+        "basis": "headquarters",
+        "description": "Japan is headquarters to major semiconductor equipment makers, for example in deposition, etch and wafer-cleaning tools.",
+        "example_entity_ids": [
+          "org:tokyo-electron",
+          "equip:deposition-tool",
+          "equip:etch-tool"
+        ],
+        "evidence_status": "unverified",
+        "source_ids": []
+      }
+    ],
+    "coverage_note": "Seed editorial summary of publicly well-known roles; no quantitative capacity, production or trade data yet. Headquarters roles do not imply where products are manufactured."
+  },
+  {
+    "iso2": "NL",
+    "name": "Netherlands",
+    "centroid": [
+      5.3,
+      52.1
+    ],
+    "summary": "Home to the leading developer and manufacturer of lithography systems, including EUV scanners.",
+    "roles": [
+      {
+        "overlay": "semiconductor",
+        "basis": "production",
+        "description": "The Netherlands is a well-established production location for lithography equipment; ASML develops and manufactures DUV and EUV lithography systems.",
+        "example_entity_ids": [
+          "org:asml",
+          "equip:euv-scanner",
+          "equip:duv-scanner"
+        ],
+        "evidence_status": "unverified",
+        "source_ids": [
+          "src:atlas-asml-euv"
+        ]
+      }
+    ],
+    "coverage_note": "Seed editorial summary of publicly well-known roles; no quantitative capacity, production or trade data yet. Headquarters roles do not imply where products are manufactured."
+  },
+  {
+    "iso2": "DE",
+    "name": "Germany",
+    "centroid": [
+      10.4,
+      51.1
+    ],
+    "summary": "Contributes precision optics for lithography and broad industrial and research capabilities.",
+    "roles": [
+      {
+        "overlay": "semiconductor",
+        "basis": "mixed",
+        "description": "Germany is home to Carl Zeiss SMT, which develops the precision optics used in lithography systems.",
+        "example_entity_ids": [
+          "org:carl-zeiss-smt",
+          "equip:euv-scanner"
+        ],
+        "evidence_status": "unverified",
+        "source_ids": []
+      },
+      {
+        "overlay": "research",
+        "basis": "research",
+        "description": "Germany has a large public research system active in AI, robotics and semiconductor research.",
+        "example_entity_ids": [
+          "robot:industrial-robot"
+        ],
+        "evidence_status": "unverified",
+        "source_ids": []
+      }
+    ],
+    "coverage_note": "Seed editorial summary of publicly well-known roles; no quantitative capacity, production or trade data yet. Headquarters roles do not imply where products are manufactured."
+  },
+  {
+    "iso2": "CN",
+    "name": "China",
+    "centroid": [
+      104.2,
+      35.9
+    ],
+    "summary": "A major producer and processor of several critical minerals, a large semiconductor market and manufacturing base, and a large AI research community.",
+    "roles": [
+      {
+        "overlay": "materials",
+        "basis": "production",
+        "description": "China is a major producer and processor of several critical minerals used in electronics, including rare earth elements and gallium.",
+        "example_entity_ids": [
+          "mat:rare-earth-elements",
+          "mat:gallium",
+          "mat:germanium"
+        ],
+        "evidence_status": "single_source",
+        "source_ids": [
+          "src:atlas-usgs-mcs"
+        ]
+      },
+      {
+        "overlay": "semiconductor",
+        "basis": "mixed",
+        "description": "China is a large consumer of semiconductors and has significant domestic chip manufacturing and assembly activity; access to some advanced equipment is shaped by export controls.",
+        "example_entity_ids": [
+          "concept:export-controls"
+        ],
+        "evidence_status": "unverified",
+        "source_ids": []
+      },
+      {
+        "overlay": "research",
+        "basis": "research",
+        "description": "China has a large AI research community with a high volume of AI publications and patents.",
+        "example_entity_ids": [
+          "concept:research-publication",
+          "concept:patent"
+        ],
+        "evidence_status": "unverified",
+        "source_ids": []
+      }
+    ],
+    "coverage_note": "Seed editorial summary of publicly well-known roles; no quantitative capacity, production or trade data yet. Headquarters roles do not imply where products are manufactured. Domestic firms are not yet in the catalog, so no company examples are listed."
+  },
+  {
+    "iso2": "GB",
+    "name": "United Kingdom",
+    "centroid": [
+      -2.0,
+      54.0
+    ],
+    "summary": "Home to a leading processor-architecture licensor and to strong AI research.",
+    "roles": [
+      {
+        "overlay": "semiconductor",
+        "basis": "headquarters",
+        "description": "Arm is headquartered in the United Kingdom. It licenses processor architectures and IP to chip designers and does not manufacture chips itself.",
+        "example_entity_ids": [
+          "org:arm",
+          "tech:arm-architecture",
+          "tech:semiconductor-ip"
+        ],
+        "evidence_status": "unverified",
+        "source_ids": []
+      },
+      {
+        "overlay": "research",
+        "basis": "research",
+        "description": "The United Kingdom has prominent university and industry AI research groups.",
+        "example_entity_ids": [],
+        "evidence_status": "unverified",
+        "source_ids": []
+      }
+    ],
+    "coverage_note": "Seed editorial summary of publicly well-known roles; no quantitative capacity, production or trade data yet. Headquarters roles do not imply where products are manufactured."
+  },
+  {
+    "iso2": "FR",
+    "name": "France",
+    "centroid": [
+      2.2,
+      46.2
+    ],
+    "summary": "Active in AI research and home to the International Energy Agency, which analyzes energy demand including from data centers.",
+    "roles": [
+      {
+        "overlay": "research",
+        "basis": "research",
+        "description": "France has an active AI research ecosystem of public institutes, universities and companies.",
+        "example_entity_ids": [],
+        "evidence_status": "unverified",
+        "source_ids": []
+      },
+      {
+        "overlay": "datacenter",
+        "basis": "research",
+        "description": "The International Energy Agency, headquartered in Paris, publishes analysis of electricity demand from data centers and AI.",
+        "example_entity_ids": [
+          "org:iea"
+        ],
+        "evidence_status": "unverified",
+        "source_ids": []
+      }
+    ],
+    "coverage_note": "Seed editorial summary of publicly well-known roles; no quantitative capacity, production or trade data yet. Headquarters roles do not imply where products are manufactured."
+  },
+  {
+    "iso2": "IL",
+    "name": "Israel",
+    "centroid": [
+      34.9,
+      31.0
+    ],
+    "summary": "A center for semiconductor, networking and AI research and development.",
+    "roles": [
+      {
+        "overlay": "research",
+        "basis": "research",
+        "description": "Several multinational semiconductor and networking companies operate research and development centers in Israel.",
+        "example_entity_ids": [
+          "org:intel",
+          "org:nvidia"
+        ],
+        "evidence_status": "unverified",
+        "source_ids": []
+      }
+    ],
+    "coverage_note": "Seed editorial summary of publicly well-known roles; no quantitative capacity, production or trade data yet. Headquarters roles do not imply where products are manufactured."
+  },
+  {
+    "iso2": "IN",
+    "name": "India",
+    "centroid": [
+      78.9,
+      22.0
+    ],
+    "summary": "A large engineering workforce in chip design and software, including design centers of multinational companies.",
+    "roles": [
+      {
+        "overlay": "semiconductor",
+        "basis": "research",
+        "description": "India hosts many chip design and verification teams, including design centers of multinational semiconductor and EDA companies.",
+        "example_entity_ids": [
+          "tech:eda"
+        ],
+        "evidence_status": "unverified",
+        "source_ids": []
+      },
+      {
+        "overlay": "research",
+        "basis": "research",
+        "description": "India has a large and growing AI research and software engineering community.",
+        "example_entity_ids": [],
+        "evidence_status": "unverified",
+        "source_ids": []
+      }
+    ],
+    "coverage_note": "Seed editorial summary of publicly well-known roles; no quantitative capacity, production or trade data yet. Headquarters roles do not imply where products are manufactured."
+  },
+  {
+    "iso2": "SG",
+    "name": "Singapore",
+    "centroid": [
+      103.8,
+      1.35
+    ],
+    "summary": "A long-standing semiconductor manufacturing location and a regional data center hub in Southeast Asia.",
+    "roles": [
+      {
+        "overlay": "semiconductor",
+        "basis": "mixed",
+        "description": "Singapore hosts semiconductor manufacturing, including wafer fabrication and assembly and test operations of several international companies.",
+        "example_entity_ids": [],
+        "evidence_status": "unverified",
+        "source_ids": []
+      },
+      {
+        "overlay": "datacenter",
+        "basis": "mixed",
+        "description": "Singapore is an established data center and network interconnection hub in Southeast Asia, where land and power constraints shape new capacity.",
+        "example_entity_ids": [
+          "infra:colocation-data-center"
+        ],
+        "evidence_status": "unverified",
+        "source_ids": []
+      }
+    ],
+    "coverage_note": "Seed editorial summary of publicly well-known roles; no quantitative capacity, production or trade data yet. Headquarters roles do not imply where products are manufactured."
+  },
+  {
+    "iso2": "MY",
+    "name": "Malaysia",
+    "centroid": [
+      101.98,
+      4.21
+    ],
+    "summary": "A long-established center for semiconductor assembly, packaging and test, with growing data center activity.",
+    "roles": [
+      {
+        "overlay": "semiconductor",
+        "basis": "production",
+        "description": "Malaysia is a long-established production location for semiconductor assembly, packaging and test.",
+        "example_entity_ids": [
+          "proc:advanced-packaging"
+        ],
+        "evidence_status": "unverified",
+        "source_ids": []
+      },
+      {
+        "overlay": "datacenter",
+        "basis": "mixed",
+        "description": "Malaysia has seen growing data center construction activity in recent years.",
+        "example_entity_ids": [],
+        "evidence_status": "unverified",
+        "source_ids": []
+      }
+    ],
+    "coverage_note": "Seed editorial summary of publicly well-known roles; no quantitative capacity, production or trade data yet. Headquarters roles do not imply where products are manufactured."
+  },
+  {
+    "iso2": "CA",
+    "name": "Canada",
+    "centroid": [
+      -106.3,
+      56.1
+    ],
+    "summary": "Canadian universities and institutes have been central to the development of deep learning.",
+    "roles": [
+      {
+        "overlay": "research",
+        "basis": "research",
+        "description": "Canadian universities and research institutes have played a central role in deep learning research, and the country remains an active AI research location.",
+        "example_entity_ids": [
+          "algo:backpropagation"
+        ],
+        "evidence_status": "unverified",
+        "source_ids": []
+      }
+    ],
+    "coverage_note": "Seed editorial summary of publicly well-known roles; no quantitative capacity, production or trade data yet. Headquarters roles do not imply where products are manufactured."
+  },
+  {
+    "iso2": "CL",
+    "name": "Chile",
+    "centroid": [
+      -71.5,
+      -35.7
+    ],
+    "summary": "A major mining country for copper, a key metal for electrical and data center infrastructure.",
+    "roles": [
+      {
+        "overlay": "materials",
+        "basis": "production",
+        "description": "Chile is a major producer of mined copper, which is used in electrical wiring, power equipment and electronics.",
+        "example_entity_ids": [
+          "mat:copper"
+        ],
+        "evidence_status": "single_source",
+        "source_ids": [
+          "src:atlas-usgs-mcs"
+        ]
+      }
+    ],
+    "coverage_note": "Seed editorial summary of publicly well-known roles; no quantitative capacity, production or trade data yet. Headquarters roles do not imply where products are manufactured."
+  },
+  {
+    "iso2": "AU",
+    "name": "Australia",
+    "centroid": [
+      133.8,
+      -25.3
+    ],
+    "summary": "A major mining country for several critical minerals.",
+    "roles": [
+      {
+        "overlay": "materials",
+        "basis": "production",
+        "description": "Australia is a major producer of several mined critical minerals, including rare earth elements.",
+        "example_entity_ids": [
+          "mat:rare-earth-elements"
+        ],
+        "evidence_status": "single_source",
+        "source_ids": [
+          "src:atlas-usgs-mcs"
+        ]
+      }
+    ],
+    "coverage_note": "Seed editorial summary of publicly well-known roles; no quantitative capacity, production or trade data yet. Headquarters roles do not imply where products are manufactured."
+  },
+  {
+    "iso2": "IE",
+    "name": "Ireland",
+    "centroid": [
+      -8.2,
+      53.4
+    ],
+    "summary": "Hosts a significant cluster of data centers serving European cloud demand.",
+    "roles": [
+      {
+        "overlay": "datacenter",
+        "basis": "mixed",
+        "description": "Ireland hosts a significant cluster of cloud and colocation data centers, and their electricity use is a prominent national energy-policy topic.",
+        "example_entity_ids": [
+          "infra:hyperscale-data-center"
+        ],
+        "evidence_status": "unverified",
+        "source_ids": []
+      }
+    ],
+    "coverage_note": "Seed editorial summary of publicly well-known roles; no quantitative capacity, production or trade data yet. Headquarters roles do not imply where products are manufactured."
+  },
+  {
+    "iso2": "BE",
+    "name": "Belgium",
+    "centroid": [
+      4.5,
+      50.5
+    ],
+    "summary": "Seat of the European Commission, which proposed the EU AI Act, and a location for semiconductor research.",
+    "roles": [
+      {
+        "overlay": "research",
+        "basis": "mixed",
+        "description": "Brussels hosts the European Commission, which proposed the EU AI Act; Belgium is also home to semiconductor research activity.",
+        "example_entity_ids": [
+          "org:european-commission",
+          "reg:eu-ai-act"
+        ],
+        "evidence_status": "unverified",
+        "source_ids": []
+      }
+    ],
+    "coverage_note": "Seed editorial summary of publicly well-known roles; no quantitative capacity, production or trade data yet. Headquarters roles do not imply where products are manufactured."
+  }
+]

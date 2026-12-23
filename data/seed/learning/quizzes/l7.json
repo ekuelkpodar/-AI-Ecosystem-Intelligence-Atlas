@@ -1,0 +1,151 @@
+[
+  {
+    "id": "q:agentic-loop-order",
+    "type": "order",
+    "domain_id": "O30",
+    "lesson_slug": "agentic-ai",
+    "prompt": "Order one iteration of a basic agent loop.",
+    "items": [
+      {"id": "observe", "text": "Add the tool result to the context"},
+      {"id": "decide", "text": "Model decides the next action given goal and context"},
+      {"id": "execute", "text": "Application executes the tool call"},
+      {"id": "call", "text": "Model emits a structured tool call"}
+    ],
+    "answer": ["decide", "call", "execute", "observe"],
+    "explanation": "The model decides, expresses the action as a tool call, the application executes it, and the result is fed back into context for the next decision."
+  },
+  {
+    "id": "q:agentic-mcp",
+    "type": "mcq",
+    "domain_id": "O30",
+    "lesson_slug": "agentic-ai",
+    "prompt": "What does the Model Context Protocol (MCP) standardize?",
+    "options": [
+      {"id": "a", "text": "How AI applications connect to external tool and data servers", "why": "Correct. MCP defines a standard client-server interface for tools and context."},
+      {"id": "b", "text": "The voltage levels in data center racks", "why": "Incorrect. That is electrical engineering, unrelated to MCP."},
+      {"id": "c", "text": "The training data format for pretraining", "why": "Incorrect. MCP concerns runtime tool and data connections."},
+      {"id": "d", "text": "The lithography wavelength for AI chips", "why": "Incorrect. MCP is a software protocol."}
+    ],
+    "answer": "a"
+  },
+  {
+    "id": "q:rag-steps-order",
+    "type": "order",
+    "domain_id": "O30",
+    "lesson_slug": "rag-and-tool-use",
+    "prompt": "Order the online steps of answering a question with RAG.",
+    "items": [
+      {"id": "generate", "text": "Model generates an answer citing the chunks"},
+      {"id": "embed", "text": "Embed the user's question"},
+      {"id": "prompt", "text": "Insert retrieved chunks into the prompt"},
+      {"id": "retrieve", "text": "Retrieve the most similar chunks from the index"}
+    ],
+    "answer": ["embed", "retrieve", "prompt", "generate"],
+    "explanation": "The question is embedded, similar chunks are retrieved, they are inserted into the prompt, and the model generates a grounded answer."
+  },
+  {
+    "id": "q:rag-failure",
+    "type": "mcq",
+    "domain_id": "O30",
+    "lesson_slug": "rag-and-tool-use",
+    "prompt": "A RAG system gives a wrong answer even though the model faithfully used the passages it was given. Where is the most likely failure?",
+    "options": [
+      {"id": "a", "text": "Retrieval returned the wrong or incomplete passages", "why": "Correct. If the model used its context faithfully, the problem lies upstream in chunking or retrieval."},
+      {"id": "b", "text": "The GPU was too fast", "why": "Incorrect. Hardware speed does not cause wrong content."},
+      {"id": "c", "text": "The context window was too large", "why": "Incorrect. A large window does not by itself cause wrong answers when the model uses its context faithfully."},
+      {"id": "d", "text": "The answer was not tokenized", "why": "Incorrect. All model text is tokenized; this is not a failure mode."}
+    ],
+    "answer": "a"
+  },
+  {
+    "id": "q:agent-safety-stop",
+    "type": "mcq",
+    "domain_id": "O30",
+    "lesson_slug": "agent-safety-and-termination",
+    "prompt": "An agent's file read fails with 'permission denied' three times in a row. Under good runtime policy, what should it do?",
+    "options": [
+      {"id": "a", "text": "Keep retrying until the step budget is exhausted", "why": "Incorrect. Repeating a failing action wastes budget and indicates a loop."},
+      {"id": "b", "text": "Try to grant itself higher permissions", "why": "Incorrect. Agents should never escalate their own privileges."},
+      {"id": "c", "text": "Stop, report what was and was not completed, and ask a human to resolve the access issue", "why": "Correct. Safe termination with a clear report and escalation to a human is the right behavior."},
+      {"id": "d", "text": "Delete the file and recreate it", "why": "Incorrect. Destructive workarounds are unsafe and outside the task."}
+    ],
+    "answer": "c"
+  },
+  {
+    "id": "q:robotics-control-budget",
+    "type": "numeric",
+    "domain_id": "O31",
+    "lesson_slug": "robotics",
+    "prompt": "A joint controller runs at 1,000 Hz. How many milliseconds does each control cycle have?",
+    "answer": 1,
+    "tolerance": 0,
+    "unit": "ms",
+    "explanation": "Cycle time = 1 / 1,000 s = 0.001 s = 1 ms."
+  },
+  {
+    "id": "q:robotics-pipeline-order",
+    "type": "order",
+    "domain_id": "O31",
+    "lesson_slug": "robotics",
+    "prompt": "Order the stages of a robot's sense-plan-act pipeline.",
+    "items": [
+      {"id": "act", "text": "Actuators move joints or wheels"},
+      {"id": "sense", "text": "Sensors capture raw readings"},
+      {"id": "plan", "text": "Planner chooses a goal and motion"},
+      {"id": "perceive", "text": "Perception interprets readings into objects and position"},
+      {"id": "control", "text": "Controller converts the plan into motor commands"}
+    ],
+    "answer": ["sense", "perceive", "plan", "control", "act"],
+    "explanation": "Raw sensing feeds perception, which informs planning; control turns the plan into commands, and actuators execute them."
+  },
+  {
+    "id": "q:autonomy-stopping",
+    "type": "numeric",
+    "domain_id": "O32",
+    "lesson_slug": "autonomous-systems",
+    "prompt": "A vehicle at 20 m/s has 0.1 s of system latency, then brakes at 7 m/s². What is the total stopping distance in meters (reaction + braking)? Round to one decimal.",
+    "answer": 30.6,
+    "tolerance": 0.1,
+    "unit": "m",
+    "explanation": "Reaction distance = 20 × 0.1 = 2 m. Braking distance = v² / (2a) = 400 / 14 ≈ 28.6 m. Total ≈ 30.6 m."
+  },
+  {
+    "id": "q:autonomy-odd",
+    "type": "mcq",
+    "domain_id": "O32",
+    "lesson_slug": "autonomous-systems",
+    "prompt": "What is an operational design domain (ODD)?",
+    "options": [
+      {"id": "a", "text": "The set of conditions (such as roads, weather and speeds) under which an autonomous system is designed to operate", "why": "Correct. Defining the ODD bounds where safety claims apply."},
+      {"id": "b", "text": "The internet domain name of the vehicle maker", "why": "Incorrect. It has nothing to do with web domains."},
+      {"id": "c", "text": "The vehicle's onboard storage", "why": "Incorrect. Storage is hardware; the ODD is an operating envelope."},
+      {"id": "d", "text": "A type of LiDAR sensor", "why": "Incorrect. ODD is a safety-engineering concept."}
+    ],
+    "answer": "a"
+  },
+  {
+    "id": "q:hci-latency-budget",
+    "type": "numeric",
+    "domain_id": "O33",
+    "lesson_slug": "human-computer-interaction",
+    "prompt": "A voice assistant's stages take 200 ms (end-of-speech detection), 150 ms (recognition), 400 ms (model first token), 150 ms (speech synthesis) and 100 ms (network). What is the total delay in ms before it starts speaking?",
+    "answer": 1000,
+    "tolerance": 0,
+    "unit": "ms",
+    "explanation": "200 + 150 + 400 + 150 + 100 = 1,000 ms."
+  },
+  {
+    "id": "q:applications-success-factor",
+    "type": "mcq",
+    "domain_id": "O34",
+    "lesson_slug": "ai-applications",
+    "prompt": "A company's AI pilot works well in a demo but stalls when rolled out. Which explanation best reflects common causes?",
+    "options": [
+      {"id": "a", "text": "Missing data access, system integration, workflow redesign, training or monitoring", "why": "Correct. Many deployments fail on these surrounding factors rather than on the model itself."},
+      {"id": "b", "text": "The model has too few transistors", "why": "Incorrect. Models have parameters; transistors belong to chips."},
+      {"id": "c", "text": "AI applications can never move beyond demos", "why": "Incorrect. Many applications are in production use."},
+      {"id": "d", "text": "The demo used too much electricity", "why": "Incorrect. Demo energy use is rarely the reason rollouts stall."}
+    ],
+    "answer": "a"
+  }
+]
