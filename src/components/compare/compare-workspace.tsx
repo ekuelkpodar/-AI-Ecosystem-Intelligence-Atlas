@@ -37,7 +37,7 @@ export function CompareWorkspace({ profiles, entitySlugs }: { profiles: CompareP
         <p className="text-xs text-muted">Choose 2–4 items from one group. Selecting an item from another group starts a new comparison, because fields from different groups are not comparable.</p>
       </div>
       {chosen.length < 2 ? <p className="rounded-lg border border-dashed border-paper-3 p-4 text-sm text-muted">Select at least two items to compare.</p> : (
-        <div className="overflow-x-auto rounded-xl border border-paper-3 bg-white">
+        <div className="overflow-x-auto rounded-xl border border-paper-3 bg-white" tabIndex={0} role="region" aria-label="Comparison table">
           <table className="data min-w-[640px]">
             <caption className="p-3 text-left text-sm font-semibold text-navy">How do these {GROUP_LABEL[group].toLowerCase()} differ? <span className="font-normal text-muted">Qualitative, sourced where marked. No single performance score is computed.</span></caption>
             <thead><tr><th scope="col" className="w-44">Field</th>{chosen.map((c) => <th scope="col" key={c.id}>{c.entity_id && entitySlugs[c.entity_id] ? <Link className="link" href={`/entities/${entitySlugs[c.entity_id]}`}>{c.name}</Link> : c.name}</th>)}</tr></thead>

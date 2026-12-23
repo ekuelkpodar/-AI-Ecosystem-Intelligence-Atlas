@@ -203,6 +203,7 @@
       "title": "Fitting a model on a phone",
       "body": "A 3-billion-parameter model stored at 16-bit precision needs 3 × 10⁹ × 2 bytes = 6 GB for weights alone, too much for many phones once the operating system and apps are counted. Quantized to 4 bits (0.5 bytes per parameter) it needs 3 × 10⁹ × 0.5 = 1.5 GB, a quarter of the size. Smaller weights also mean fewer bytes to read per generated token, which saves both time and battery."
     },
+    "interaction": "quantization",
     "recap": [
       "Edge AI runs models on local devices for latency, privacy, connectivity and cost reasons",
       "Edge devices are constrained by power, heat, memory and cost",

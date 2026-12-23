@@ -108,7 +108,7 @@ export function SupplyExplorer({ data, entities, domainNames }: { data: SupplyCh
         <div className="min-w-0">
           <h2 className="mb-1 text-sm font-semibold text-navy">Which stages depend on which? <span className="font-normal text-muted">Conceptual dependency diagram — line widths and positions encode no quantities.</span></h2>
           {view === "diagram" ? (
-            <div className="overflow-x-auto rounded-xl border border-paper-3 bg-white">
+            <div className="overflow-x-auto rounded-xl border border-paper-3 bg-white" tabIndex={0} role="region" aria-label="Supply chain table">
               <svg width={pos.width} height={pos.height} role="img" aria-label="Conceptual supply chain diagram from natural resources to applications. Use the Text view for a full list." className="block">
                 <defs>{Object.entries(EDGE_STYLE).map(([k, v]) => <marker key={k} id={`arr-${k}`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill={v.color} /></marker>)}</defs>
                 {LANES.map((l, i) => <g key={l}><rect x={0} y={PADY + i * RH - 12} width={pos.width} height={RH} fill={i % 2 ? "#fbfaf6" : "#ffffff"} /><text x={6} y={PADY + i * RH - 1} fontSize="9" fill={LANE_COLOR[l]} fontWeight="700" style={{ textTransform: "uppercase" }}>{l}</text></g>)}

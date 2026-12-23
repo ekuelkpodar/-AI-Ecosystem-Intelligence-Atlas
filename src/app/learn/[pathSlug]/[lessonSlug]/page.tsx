@@ -7,6 +7,8 @@ import { CompleteButton, TrackLesson } from "@/components/learn/lesson-progress"
 import { publicQuiz } from "@/lib/public-quiz";
 import { DiagramSlot } from "@/components/diagrams/registry";
 import { BookmarkButton } from "@/components/bookmark";
+import { PrintButton } from "@/components/learn/print-button";
+import { PrintQuestions } from "@/components/learn/print-questions";
 
 export async function generateStaticParams() {
   const r = await repo();
@@ -38,7 +40,8 @@ export default async function LessonPage({ params }: { params: Promise<{ pathSlu
   return (
     <article>
       <TrackLesson path={pathKey} lesson={l.slug} />
-      <Breadcrumbs items={[{ href: "/learn", label: "Learn" }, ...(path ? [{ href: `/learn/${path.slug}`, label: path.title }] : []), { label: l.title }]} />
+      <p className="mb-4 hidden border-b border-paper-3 pb-2 text-xs print:block">AEIA · AI Ecosystem Intelligence Atlas · Editorial draft for learning, not professional advice · /learn/lesson/{l.slug}</p>
+      <div className="print:hidden"><Breadcrumbs items={[{ href: "/learn", label: "Learn" }, ...(path ? [{ href: `/learn/${path.slug}`, label: path.title }] : []), { label: l.title }]} /></div>
       <header className="mb-6">
         <div className="mb-1 text-xs font-semibold uppercase tracking-wider text-teal">{path ? `Lesson ${idx + 1} of ${path.lesson_slugs.length}` : "Lesson"} · <Link className="hover:underline" href={`/domains/${domain.id}`}>{domain.id} {domain.name}</Link></div>
         <h1 className="font-serif text-3xl font-semibold text-navy sm:text-4xl">{l.title}</h1>
@@ -47,21 +50,22 @@ export default async function LessonPage({ params }: { params: Promise<{ pathSlu
           <span className="chip bg-paper-2 text-muted">{l.level}</span>
           <span className="chip bg-paper-2 text-muted">≈ {l.estimated_minutes} min (estimate)</span>
           <ReviewBadge status={l.status} />
-          <BookmarkButton href={`/learn/lesson/${l.slug}`} title={`Lesson: ${l.title}`} />
+          <span className="contents print:hidden"><BookmarkButton href={`/learn/lesson/${l.slug}`} title={`Lesson: ${l.title}`} /><PrintButton /></span>
         </div>
         {prereqs.length > 0 && <p className="mt-3 text-sm text-muted">Recommended first (optional): {prereqs.map((p, i) => <span key={p!.slug}>{i > 0 && ", "}<Link className="link" href={`/learn/${pathKey}/${p!.slug}`}>{p!.title}</Link></span>)}</p>}
       </header>
 
-      <div className="grid gap-8 lg:grid-cols-[1fr_17rem]">
+      <div className="grid gap-8 lg:grid-cols-[1fr_17rem] print:block">
         <div className="min-w-0">
           <Section title="What you'll learn"><ul className="list-disc space-y-1 pl-5">{l.objectives.map((o) => <li key={o}>{o}</li>)}</ul></Section>
           <Section title="Explanation"><div className="prose-atlas max-w-prose">{l.explanation.map((p, i) => <p key={i}>{p}</p>)}</div></Section>
           {l.diagram && <Section title="Diagram"><DiagramSlot id={l.diagram} /></Section>}
           <Section title={`Worked example: ${l.worked_example.title}`}><div className="rounded-xl border-l-4 border-teal bg-white p-4 whitespace-pre-line leading-relaxed">{l.worked_example.body}</div></Section>
-          {l.interaction && <Section title="Try it"><DiagramSlot id={l.interaction} /></Section>}
+          {l.interaction && <div className="print:hidden"><Section title="Try it"><DiagramSlot id={l.interaction} /></Section></div>}
+          {l.interaction && <p className="hidden text-sm print:block">This lesson has an interactive exercise online at /lab/{l.interaction}.</p>}
           <Section title="Recap"><ul className="list-disc space-y-1 pl-5">{l.recap.map((x) => <li key={x}>{x}</li>)}</ul></Section>
-          <Section title="Check your understanding"><Quiz items={quiz} lessonSlug={l.slug} /></Section>
-          <div className="mt-8 border-t border-paper-3 pt-6"><CompleteButton lesson={l.slug} next={next ? { href: `/learn/${pathKey}/${next.slug}`, title: next.title } : undefined} /></div>
+          <Section title="Check your understanding"><div className="print:hidden"><Quiz items={quiz} lessonSlug={l.slug} /></div><PrintQuestions items={quiz} /></Section>
+          <div className="mt-8 border-t border-paper-3 pt-6 print:hidden"><CompleteButton lesson={l.slug} next={next ? { href: `/learn/${pathKey}/${next.slug}`, title: next.title } : undefined} /></div>
         </div>
         <aside className="space-y-5 text-sm">
           {glossary.length > 0 && (
@@ -73,7 +77,7 @@ export default async function LessonPage({ params }: { params: Promise<{ pathSlu
             <div className="mt-2 flex flex-wrap gap-1">{l.subdomain_ids.map((s) => <Link key={s} href={`/subdomains/${s}`} className="chip bg-paper-2 hover:bg-paper-3">{s}</Link>)}</div>
           </div>
           <div className="card p-4"><h2 className="mb-2 font-semibold text-navy">Evidence</h2>
-            {srcIds.length ? <ul className="space-y-1">{srcIds.map((s) => { const src = r.source(s); return src ? <li key={s}><Link className="link" href={`/sources/${s.slice(4)}`}>{src.title}</Link> <span className="text-xs text-muted">· {src.publisher}</span></li> : null; })}</ul> : <p className="italic text-muted">No sources linked yet.</p>}
+            {srcIds.length ? <ul className="space-y-1">{srcIds.map((s) => { const src = r.source(s); return src ? <li key={s}><Link className="link" href={`/sources/${s.slice(4)}`}>{src.title}</Link> <span className="text-xs text-muted">· {src.publisher}</span><span className="hidden break-all text-xs print:block">{src.uri}</span></li> : null; })}</ul> : <p className="italic text-muted">No sources linked yet.</p>}
             <p className="mt-2 text-xs text-muted">Lesson text is an editorial draft explaining well-established concepts; factual claims about specific organizations are cited on their entity pages.</p>
           </div>
         </aside>

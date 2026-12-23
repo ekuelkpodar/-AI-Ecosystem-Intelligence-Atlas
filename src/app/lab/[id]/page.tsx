@@ -14,13 +14,13 @@ export default async function LabItem({ params }: { params: Promise<{ id: string
   const { id } = await params;
   const l = LAB_PAGES.find((x) => x.id === id);
   if (!l) notFound();
-  const lessons = (await repo()).lessons().filter((x) => x.interaction === id || x.diagram === id);
+  const lessons = (await repo()).lessons().filter((x) => x.interaction === id || x.diagram === id || x.slug === l.lesson);
   return (
     <div>
       <Breadcrumbs items={[{ href: "/lab", label: "Lab" }, { label: l.title }]} />
       <PageHeader eyebrow={l.kind === "lab" ? "Classroom simulation" : "Explainer"} title={l.title} lead={l.question} />
       <DiagramSlot id={id} />
-      {lessons.length > 0 && <p className="mt-4 text-sm">Used in: {lessons.map((x, i) => <span key={x.slug}>{i > 0 && ", "}<Link className="link" href={`/learn/lesson/${x.slug}`}>{x.title}</Link></span>)}</p>}
+      {lessons.length > 0 && <p className="mt-4 text-sm">Related lessons: {lessons.map((x, i) => <span key={x.slug}>{i > 0 && ", "}<Link className="link" href={`/learn/lesson/${x.slug}`}>{x.title}</Link></span>)}</p>}
     </div>
   );
 }

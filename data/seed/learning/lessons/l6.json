@@ -62,6 +62,7 @@
       "body": "For a standard Transformer, KV cache bytes per token = 2 (keys and values) × layers × hidden size × bytes per value. Take 32 layers, hidden size 4,096, 16-bit values (2 bytes): 2 × 32 × 4,096 × 2 = 524,288 bytes = 0.5 MiB per token. A 4,096-token conversation needs 4,096 × 0.5 MiB = 2,048 MiB = 2 GiB. Serving 16 such conversations at once needs 32 GiB just for KV cache, in addition to the weights. (Techniques such as grouped-query attention reduce this.)"
     },
     "interaction": "throughput-latency",
+    "diagram": "kv-cache",
     "recap": [
       "Prefill is compute-heavy; decode is usually memory-bandwidth bound",
       "Latency and throughput trade off; batching raises throughput",

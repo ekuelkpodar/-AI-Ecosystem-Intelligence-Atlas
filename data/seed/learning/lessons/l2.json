@@ -25,6 +25,7 @@
       "body": "Here is the conceptual loop used to create one patterned layer, without any process recipe: (1) deposition adds a thin film of the material that will form this layer; (2) the wafer is coated with photoresist; (3) the lithography tool exposes the resist to the layer's pattern; (4) the exposed resist is developed, leaving a stencil; (5) etching removes the film wherever the stencil leaves it uncovered; (6) the remaining resist is stripped and the wafer is cleaned; (7) inspection and metrology check the result. Repeating this loop, with variations, dozens of times builds up transistors and many levels of wiring."
     },
     "diagram": "fab-process",
+    "interaction": "lithography-resolution",
     "recap": [
       "Lithography, deposition, etch, clean, polish and implant are the main process steps, each with its own equipment",
       "EUV uses 13.5 nm light in vacuum with mirrors; DUV uses longer wavelengths and remains widely used",
