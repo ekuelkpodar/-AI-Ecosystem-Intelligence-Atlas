@@ -171,7 +171,7 @@ export const Source = z.object({
   jurisdiction: z.string().optional(),
   access_method: z.enum(["link_only", "public_api", "bulk_download"]),
   published_at: IsoDate.nullable().default(null),
-  /** Date an editor last opened the source. null = registered but not re-checked. */
+  /** Date the source was last opened, by an editor or by software. It does not mean a reviewer checked it. null = registered only. */
   accessed_at: IsoDate.nullable().default(null),
   notes: z.string().optional(),
 });

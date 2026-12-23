@@ -32,7 +32,7 @@ export default async function SourcePage({ params }: { params: Promise<{ id: str
           <dt className="text-muted">Access</dt><dd>{s.access_method.replace("_", " ")}</dd>
           {s.jurisdiction && <><dt className="text-muted">Jurisdiction</dt><dd>{s.jurisdiction}</dd></>}
           <dt className="text-muted">Published</dt><dd>{s.published_at ?? "Unknown"}</dd>
-          <dt className="text-muted">Last accessed by reviewer</dt><dd>{s.accessed_at ?? "Not yet re-checked by a reviewer"}</dd>
+          <dt className="text-muted">Last opened</dt><dd>{s.accessed_at ?? "Not re-opened since it was registered"}</dd>
           {s.notes && <><dt className="text-muted">Notes</dt><dd>{s.notes}</dd></>}
         </dl>
       </div>

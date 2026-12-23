@@ -10,5 +10,11 @@
     "kind": "editorial_release",
     "title": "Seed catalog v0.1 (editorial draft)",
     "detail": "Initial curated catalog, relationships, lessons and quizzes. All records are editorial drafts: sources are registered as links but have not yet been re-verified by a human reviewer."
+  },
+  {
+    "date": "2026-12-23",
+    "kind": "editorial_release",
+    "title": "Sources for 192 relationships, and country statistics",
+    "detail": "192 relationships moved from unverified to single source. An AI assistant found each source and matched a passage to the claim; no person has reviewed them yet. 40 relationships remain unverified. The map gained nine 2024 statistics from USGS and EIA."
   }
 ]

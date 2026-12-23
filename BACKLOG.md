@@ -1,14 +1,16 @@
 # AEIA backlog
 
-Prioritised next steps (details in `docs/IMPLEMENTATION_ROADMAP.md`).
+M0–M10 are built. What is left (details in `docs/IMPLEMENTATION_ROADMAP.md`):
 
-1. Get a successful OpenAlex run and save its real response as the offline fixture.
-2. Build an editorial review screen.
-3. Have experts review the content and add corroborating sources.
-4. Run the source link check on a schedule.
-5. Add a Postgres database with semantic search.
-6. Add accounts.
-7. Add licensed country-level statistics.
-8. Add more connectors.
-9. Test in other browsers and do a screen-reader check.
-10. Package it with Docker; don't provision any hosting without authorization.
+**Needs a person**
+1. Have subject-matter experts review the content, using `/editorial`.
+2. Do a manual screen-reader pass.
+3. Run a usability study with learners.
+4. Try GitHub sign-in with a real OAuth app.
+5. Set a contact address and run the SEC EDGAR connector.
+6. Choose hosting. Nothing has been deployed or provisioned.
+
+**Can be built**
+1. Find sources for the 40 relationships still marked `unverified`, and second sources for the rest.
+2. Translations.
+3. Route selected ingested records into the editorial queue, on a schedule.

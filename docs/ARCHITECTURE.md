@@ -9,13 +9,14 @@ data/seed/**     ┘        (Zod)            (integrity rules)  │  (default)  
 ```
 
 - **Framework:** Next.js 16 App Router, React 19, TypeScript, Tailwind v4. Server components read through the repository; interactive visuals are client components loaded lazily (`next/dynamic`, dynamic `import()` for Cytoscape and MapLibre).
-- **Data contract:** `src/lib/schema.ts` (Zod, `SCHEMA_VERSION 1.1.0`) defines every record type: layers, domains, subdomains, mappings, modules, entities, assertions, sources, metrics, lessons, paths, quizzes, glossary, timeline, regions, compare profiles and supply chain.
+- **Data contract:** `src/lib/schema.ts` (Zod, `SCHEMA_VERSION 1.1.0`) defines every record type: layers, domains, subdomains, mappings, modules, entities, assertions, sources, metrics, lessons, paths, quizzes, glossary, timeline, regions, country statistics, compare profiles and supply chain.
 - **Repository interface:** `AtlasRepository` (`src/lib/data/repository.ts`) is the only way pages and routes read data. `await repo()` returns an immutable snapshot with in-memory indexes (by id, slug, alias, adjacency). See [Data access and Postgres](#data-access-and-postgres).
 - **Graph queries** are bounded: depth ≤ 3, ≤ 150 nodes, and typed predicates only. User input is never interpolated into queries.
 - **Search** (`src/lib/search.ts`): an in-process lexical index. Matches score exact > prefix > token, with alias awareness (HBM → High Bandwidth Memory, GPS → GNSS receiver) and a type boost. Queries are capped at 200 chars and 12 terms. `src/lib/search-service.ts` adds optional semantic search on top; see below.
 - **Simulations** (`src/lib/sim/*`): pure, deterministic functions validated with Zod. They are shared by the UI and `POST /api/v1/labs/{id}/run`, so the page and the API compute identical numbers. The supply sim uses a seeded RNG (mulberry32).
 - **Connectors** (`src/lib/connectors/*`): `Connector` interface (meta, fetchRaw, parse) and `fetchWithRetry` (timeout, backoff). OpenAlex, arXiv, Hugging Face Hub and SEC EDGAR each have an editorially fixed query allowlist. Runs are executed manually via `npm run ingest -- <connector>`, and each run is appended to `data/ingested/runs.json`, including failures. Ingested records are staged as unreviewed; they are never merged into the catalog automatically.
 - **Editorial workflow:** enabled only when `AEIA_EDITOR_TOKEN` is set. API clients submit proposals with the token; reviewers sign in at `/editorial`, compare each change with the current record, and approve or reject it with a reason. Approval applies the change to an in-memory copy of the seed files, validates the whole dataset, and stores a git patch that a person applies and merges. The app never edits seed files. `EditorialStore` (`src/lib/editorial/store.ts`) keeps proposals, decisions and the audit log in `data/editorial/*.jsonl`, or in Postgres when `DATABASE_URL` is set.
+- **Country statistics:** `scripts/update-statistics.ts` downloads two public-domain files from fixed URLs and writes `data/seed/atlas/statistics.json`; the parsers are in `src/lib/statistics.ts`. The app itself never contacts either source.
 - **Guest state:** progress, quiz attempts, flashcards, bookmarks, notes and depth mode live in localStorage (`aeia:v1:guest`) through `GuestStateProvider`.
 - **Accounts (optional):** Better Auth 1.7 with GitHub, on Postgres. Chosen over Auth.js because it has a stable release that supports Next.js 16, while Auth.js v5 is still in beta. `src/lib/accounts/` holds the configuration and per-user queries; `src/components/account-sync.ts` keeps a linked browser in step using a revision number.
 
@@ -51,7 +52,7 @@ UI pages:
 | Labs | `/lab`, `/lab/[id]` |
 | Sources and tools | `/sources`, `/sources/[id]`, `/workspace`, `/search`, `/editorial`, `/editorial/[id]` |
 
-API: `/api/v1/` exposes taxonomy, domains/{id}, subdomains/{id}, entities, entities/{id}, graph/neighborhood, search, supply-chain, map/aggregates, compare, lessons, lessons/{id}, quiz/grade, labs/{id}/run, modules, glossary, timeline, sources/{id}, updates, export, editorial/session, editorial/proposals (plus {id}/decision and {id}/patch), me, me/progress and me/export (501 unless accounts are configured) and openapi (OpenAPI 3.1).
+API: `/api/v1/` exposes taxonomy, domains/{id}, subdomains/{id}, entities, entities/{id}, graph/neighborhood, search, supply-chain, map/aggregates, compare, lessons, lessons/{id}, quiz/grade, labs/{id}/run, modules, glossary, timeline, sources/{id}, updates, export, editorial/session, editorial/proposals (plus {id}/decision and {id}/patch), me, me/progress and me/export (501 unless accounts are configured) and openapi (OpenAPI 3.1; a test checks it against the route files).
 
 **Conventions** (`src/lib/api.ts`):
 - Errors use `{ error: { code, message, details } }`.
@@ -69,10 +70,10 @@ API: `/api/v1/` exposes taxonomy, domains/{id}, subdomains/{id}, entities, entit
 | V1 value chain | `atlas/value-chain.tsx` | buttons and text panel; Escape closes |
 | V2 supply chain | `supply/supply-explorer.tsx` | text view, guided walkthrough |
 | V3 knowledge graph | `graph/graph-explorer.tsx` (Cytoscape) | table view, relation lists |
-| V4 map | `map/region-map.tsx` (MapLibre + SVG fallback) | table, offline SVG |
+| V4 map | `map/region-map.tsx` (MapLibre + SVG fallback) | tables of roles and statistics, offline SVG |
 | V5 chip anatomy | `diagrams/hardware-diagrams.tsx` | labelled parts list |
 | V6 infrastructure anatomy | `DatacenterAnatomy`, `CoolingCompare` | text descriptions |
-| V7 algorithm explainers | `diagrams/algorithm-toys.tsx` | step text, values shown |
+| V7 algorithm explainers | `diagrams/algorithm-toys.tsx`, `diagrams/explainers.tsx` (mixture-of-experts, quantization, KV cache, lithography) | step text, values and tables, stated assumptions |
 | V8 compare | `compare/compare-workspace.tsx` | native table |
 | V9 timeline | `timeline/timeline-view.tsx` | list |
 

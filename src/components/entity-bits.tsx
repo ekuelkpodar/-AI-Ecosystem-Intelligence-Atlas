@@ -38,7 +38,7 @@ export function RelationList({ title, items, entityName, direction }: { title: s
                   <EvidenceBadge status={a.evidence_status} compact />
                 </div>
                 <p className="mt-1 text-muted">{a.claim}</p>
-                {a.source_ids.length > 0 && <div className="mt-1 text-xs">Sources: {a.source_ids.map((s, i) => <span key={s}>{i > 0 && ", "}<Link className="link" href={`/sources/${s.slice(4)}`}>{s.slice(4)}</Link></span>)}</div>}
+                {a.source_ids.length > 0 && <div className="mt-1 text-xs">Sources: {a.source_ids.map((s, i) => <span key={s}>{i > 0 && ", "}<Link className="link" href={`/sources/${s.slice(4)}`}>{s.slice(4)}</Link></span>)}{a.evidence_pointer && <span className="text-muted"> · {a.evidence_pointer}</span>}</div>}
               </li>
             );
           })}
@@ -54,7 +54,7 @@ export function SourceList({ sources }: { sources: Source[] }) {
     <ul className="space-y-1.5 text-sm">
       {sources.map((s) => (
         <li key={s.id}>
-          <Link className="link" href={`/sources/${s.id.slice(4)}`}>{s.title}</Link> <span className="text-muted">· {s.publisher} · {s.content_type.replace(/_/g, " ")}{s.accessed_at ? ` · checked ${s.accessed_at}` : " · link registered, not re-checked"}</span>
+          <Link className="link" href={`/sources/${s.id.slice(4)}`}>{s.title}</Link> <span className="text-muted">· {s.publisher} · {s.content_type.replace(/_/g, " ")}{s.accessed_at ? ` · opened ${s.accessed_at}` : " · link registered, not re-opened"}</span>
         </li>
       ))}
     </ul>

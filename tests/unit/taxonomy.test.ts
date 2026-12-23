@@ -64,6 +64,15 @@ describe("validator detects defects", () => {
 });
 
 describe("seed data honesty", () => {
+  it("labels AI-found evidence as such, says where to look, and leaves it for a person to review", () => {
+    const found = ds.assertions.filter((a) => a.confidence_basis?.includes("AI assistant"));
+    expect(found.length).toBeGreaterThan(0);
+    for (const a of found) {
+      expect([a.evidence_status, a.review_status], a.assertion_id).toEqual(["single_source", "editorial_draft"]);
+      expect(a.source_ids.length && a.evidence_pointer, a.assertion_id).toBeTruthy();
+      expect(a.confidence_basis).toContain("not reviewed by a person");
+    }
+  });
   it("never claims reviewer-verified evidence in the seed release", () => {
     expect(ds.entities.filter((e) => e.evidence_status === "verified" || e.evidence_status === "corroborated")).toHaveLength(0);
     expect(ds.assertions.filter((a) => a.evidence_status === "verified" || a.evidence_status === "corroborated")).toHaveLength(0);
