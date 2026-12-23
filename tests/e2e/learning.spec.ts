@@ -11,15 +11,16 @@ const EXPLAINERS = [
 for (const x of EXPLAINERS) {
   test(`explainer ${x.id}: keyboard control, units, assumptions, table and accessibility`, async ({ page }) => {
     await page.goto(`/lab/${x.id}`);
-    const stat = page.locator("#main").getByText(x.stat, { exact: true }).locator("..");
+    const main = page.locator("#main"); // while React streams a page in, a second hidden copy can exist outside main
+    const stat = main.getByText(x.stat, { exact: true }).locator("..");
     await expect(stat).toContainText(x.before);
-    await page.getByLabel(x.slider, { exact: false }).first().focus();
+    await main.getByLabel(x.slider, { exact: false }).first().focus();
     await page.keyboard.press(x.key);
     await expect(stat).toContainText(x.after);
-    await expect(page.getByText("Assumptions & limitations")).toBeVisible();
-    const details = page.getByText(/^Data table/).first();
+    await expect(main.getByText("Assumptions & limitations")).toBeVisible();
+    const details = main.getByText(/^Data table/).first();
     if (await details.count()) await details.click();
-    await expect(page.getByRole("table").first()).toBeVisible();
+    await expect(main.getByRole("table").first()).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
     const axe = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
     expect(axe.violations.filter((v) => v.impact === "serious" || v.impact === "critical").map((v) => `${v.id}: ${v.nodes[0].target}`)).toEqual([]);
