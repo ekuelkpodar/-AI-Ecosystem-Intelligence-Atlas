@@ -7,7 +7,7 @@
  */
 import { z } from "zod";
 
-export const SCHEMA_VERSION = "1.0.0";
+export const SCHEMA_VERSION = "1.1.0";
 
 // ---------- shared enums ----------
 
@@ -249,6 +249,7 @@ export const Assertion = z.object({
   valid_to: IsoDate.nullable().default(null),
   confidence_basis: z.string().optional(),
   reviewer_notes: z.string().optional(),
+  review_status: ReviewStatus.default("editorial_draft"),
   revision: z.number().int().positive().default(1),
   supersedes: z.string().nullable().default(null),
 });

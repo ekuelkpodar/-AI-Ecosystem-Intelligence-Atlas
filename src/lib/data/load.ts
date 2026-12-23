@@ -17,28 +17,31 @@ export const ROOT = path.resolve(/* turbopackIgnore: true */ process.env.AEIA_DA
 
 export interface LoadIssue { file: string; index?: number; message: string }
 
-function parseFile(file: string): unknown {
-  const raw = fs.readFileSync(file, "utf8");
+/** Replacement contents by path relative to ROOT, used to validate a proposed change without writing it. */
+export type Overrides = Record<string, string>;
+
+function parseFile(file: string, overrides: Overrides): unknown {
+  const raw = overrides[path.relative(ROOT, file)] ?? fs.readFileSync(file, "utf8");
   return file.endsWith(".json") ? JSON.parse(raw) : yamlLoad(raw);
 }
 
-function listFiles(rel: string): string[] {
+function listFiles(rel: string, overrides: Overrides): string[] {
   const abs = path.join(ROOT, rel);
-  if (!fs.existsSync(abs)) return [];
+  const added = Object.keys(overrides).filter((f) => path.dirname(f) === rel).map((f) => path.basename(f));
+  if (!fs.existsSync(abs)) return added.sort().map((f) => path.join(abs, f));
   if (fs.statSync(abs).isFile()) return [abs];
-  return fs
-    .readdirSync(abs)
+  return [...new Set([...fs.readdirSync(abs), ...added])]
     .filter((f) => /\.(json|ya?ml)$/.test(f))
     .sort()
     .map((f) => path.join(abs, f));
 }
 
-function loadArray<T>(rel: string, schema: z.ZodType<T>, issues: LoadIssue[]): T[] {
+function loadArray<T>(rel: string, schema: z.ZodType<T>, issues: LoadIssue[], overrides: Overrides): T[] {
   const out: T[] = [];
-  for (const file of listFiles(rel)) {
+  for (const file of listFiles(rel, overrides)) {
     let data: unknown;
     try {
-      data = parseFile(file);
+      data = parseFile(file, overrides);
     } catch (e) {
       issues.push({ file, message: `parse error: ${(e as Error).message}` });
       continue;
@@ -62,11 +65,11 @@ function loadArray<T>(rel: string, schema: z.ZodType<T>, issues: LoadIssue[]): T
   return out;
 }
 
-function loadObject<T>(rel: string, schema: z.ZodType<T>, issues: LoadIssue[], fallback: T): T {
-  const files = listFiles(rel);
+function loadObject<T>(rel: string, schema: z.ZodType<T>, issues: LoadIssue[], fallback: T, overrides: Overrides): T {
+  const files = listFiles(rel, overrides);
   if (!files.length) return fallback;
   try {
-    const r = schema.safeParse(parseFile(files[0]));
+    const r = schema.safeParse(parseFile(files[0], overrides));
     if (r.success) return r.data;
     issues.push({ file: rel, message: r.error.issues.slice(0, 10).map((i) => `${i.path.join(".")}: ${i.message}`).join("; ") });
   } catch (e) {
@@ -95,25 +98,25 @@ export interface RawDataset {
   issues: LoadIssue[];
 }
 
-export function loadRawDataset(): RawDataset {
+export function loadRawDataset(overrides: Overrides = {}): RawDataset {
   const issues: LoadIssue[] = [];
   return {
-    layers: loadArray("taxonomy/layers.yaml", Layer, issues),
-    domains: loadArray("taxonomy/domains.yaml", Domain, issues),
-    subdomains: loadArray("taxonomy/subdomains.yaml", Subdomain, issues),
-    mappings: loadArray("taxonomy/mappings.yaml", Mapping, issues),
-    modules: loadArray("taxonomy/modules.yaml", IntelligenceModule, issues),
-    entities: loadArray("data/seed/catalog", Entity, issues),
-    assertions: loadArray("data/seed/assertions", Assertion, issues),
-    sources: loadArray("data/seed/sources", Source, issues),
-    lessons: loadArray("data/seed/learning/lessons", Lesson, issues),
-    paths: loadArray("data/seed/learning/paths", LearningPath, issues),
-    quizzes: loadArray("data/seed/learning/quizzes", QuizItem, issues),
-    glossary: loadArray("data/seed/learning/glossary", GlossaryTerm, issues),
-    timeline: loadArray("data/seed/atlas/timeline.json", TimelineEvent, issues),
-    regions: loadArray("data/seed/atlas/regions.json", Region, issues),
-    compare: loadArray("data/seed/atlas/compare.json", CompareProfile, issues),
-    supplyChain: loadObject("data/seed/atlas/supply-chain.json", SupplyChain, issues, { stages: [], edges: [], categories: [] }),
+    layers: loadArray("taxonomy/layers.yaml", Layer, issues, overrides),
+    domains: loadArray("taxonomy/domains.yaml", Domain, issues, overrides),
+    subdomains: loadArray("taxonomy/subdomains.yaml", Subdomain, issues, overrides),
+    mappings: loadArray("taxonomy/mappings.yaml", Mapping, issues, overrides),
+    modules: loadArray("taxonomy/modules.yaml", IntelligenceModule, issues, overrides),
+    entities: loadArray("data/seed/catalog", Entity, issues, overrides),
+    assertions: loadArray("data/seed/assertions", Assertion, issues, overrides),
+    sources: loadArray("data/seed/sources", Source, issues, overrides),
+    lessons: loadArray("data/seed/learning/lessons", Lesson, issues, overrides),
+    paths: loadArray("data/seed/learning/paths", LearningPath, issues, overrides),
+    quizzes: loadArray("data/seed/learning/quizzes", QuizItem, issues, overrides),
+    glossary: loadArray("data/seed/learning/glossary", GlossaryTerm, issues, overrides),
+    timeline: loadArray("data/seed/atlas/timeline.json", TimelineEvent, issues, overrides),
+    regions: loadArray("data/seed/atlas/regions.json", Region, issues, overrides),
+    compare: loadArray("data/seed/atlas/compare.json", CompareProfile, issues, overrides),
+    supplyChain: loadObject("data/seed/atlas/supply-chain.json", SupplyChain, issues, { stages: [], edges: [], categories: [] }, overrides),
     issues,
   };
 }

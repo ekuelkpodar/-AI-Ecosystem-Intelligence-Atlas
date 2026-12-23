@@ -1,6 +1,19 @@
+import os from "node:os";
+import path from "node:path";
 import { defineConfig, devices } from "@playwright/test";
 
 const PORT = Number(process.env.E2E_PORT ?? 3200);
+/** Second server with the optional features on. The first has none, which is how the app ships. */
+export const CONFIGURED_URL = `http://localhost:${PORT + 1}`;
+export const E2E_EDITOR_TOKEN = "e2e-only-editor-token"; // not a secret: exists only for the test server
+
+/** For machines that already have a Chromium other than the one this Playwright version downloads. */
+const launchOptions = process.env.PLAYWRIGHT_CHROMIUM_PATH ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_PATH } : {};
+
+const server = (port: number, env: Record<string, string>) => ({
+  command: `npx next start --port ${port}`, url: `http://localhost:${port}`, reuseExistingServer: !process.env.CI, timeout: 120_000, env,
+});
+
 export default defineConfig({
   testDir: "tests/e2e",
   timeout: 45_000,
@@ -9,8 +22,11 @@ export default defineConfig({
   reporter: [["list"], ["html", { open: "never" }]],
   use: { baseURL: `http://localhost:${PORT}`, trace: "retain-on-failure" },
   projects: [
-    { name: "desktop", use: { ...devices["Desktop Chrome"], viewport: { width: 1366, height: 900 } } },
-    { name: "mobile", use: { ...devices["Pixel 7"] } },
+    { name: "desktop", use: { ...devices["Desktop Chrome"], viewport: { width: 1366, height: 900 }, launchOptions } },
+    { name: "mobile", use: { ...devices["Pixel 7"], launchOptions } },
   ],
-  webServer: { command: `npx next start --port ${PORT}`, url: `http://localhost:${PORT}`, reuseExistingServer: true, timeout: 120_000 },
+  webServer: [
+    server(PORT, {}),
+    server(PORT + 1, { AEIA_EDITOR_TOKEN: E2E_EDITOR_TOKEN, AEIA_EDITORIAL_DIR: path.join(os.tmpdir(), "aeia-e2e-editorial") }),
+  ],
 });
