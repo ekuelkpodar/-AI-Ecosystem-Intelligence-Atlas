@@ -33,7 +33,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Build both compose stacks' images and start the Postgres one
+      - name: Build the images and start the app with Postgres
         run: docker compose -f compose.yaml -f compose.postgres.yaml up --build --detach --wait --wait-timeout 180 app
       - run: curl --fail --silent --output /dev/null http://localhost:3000/entities/asml
       - if: always()

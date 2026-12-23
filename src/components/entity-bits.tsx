@@ -21,7 +21,7 @@ export function EntityGrid({ entities, empty = "No entities classified here yet.
 
 const human = (p: string) => p.toLowerCase().replace(/_/g, " ");
 
-export function RelationList({ title, items, entityName, direction }: { title: string; items: Assertion[]; entityName: (id: string) => { name: string; slug: string } | undefined; direction: "out" | "in" }) {
+export function RelationList({ title, items, entityName, sourceTitle, direction }: { title: string; items: Assertion[]; entityName: (id: string) => { name: string; slug: string } | undefined; sourceTitle: (id: string) => string; direction: "out" | "in" }) {
   return (
     <div>
       <h3 className="mb-2 text-sm font-semibold text-navy">{title} <span className="font-normal text-muted">({items.length})</span></h3>
@@ -38,7 +38,7 @@ export function RelationList({ title, items, entityName, direction }: { title: s
                   <EvidenceBadge status={a.evidence_status} compact />
                 </div>
                 <p className="mt-1 text-muted">{a.claim}</p>
-                {a.source_ids.length > 0 && <div className="mt-1 text-xs">Sources: {a.source_ids.map((s, i) => <span key={s}>{i > 0 && ", "}<Link className="link" href={`/sources/${s.slice(4)}`}>{s.slice(4)}</Link></span>)}{a.evidence_pointer && <span className="text-muted"> · {a.evidence_pointer}</span>}</div>}
+                {a.source_ids.length > 0 && <div className="mt-1 text-xs">Sources: {a.source_ids.map((s, i) => <span key={s}>{i > 0 && ", "}<Link className="link" href={`/sources/${s.slice(4)}`}>{sourceTitle(s)}</Link></span>)}{a.evidence_pointer && <span className="text-muted"> · {a.evidence_pointer}</span>}</div>}
               </li>
             );
           })}

@@ -61,8 +61,8 @@ export default async function EntityPage({ params }: { params: Promise<{ slug: s
           </Section>
           <Section title="Typed relationships">
             <div className="grid gap-5 md:grid-cols-2">
-              <RelationList title="Outbound" items={rel.outbound} entityName={name} direction="out" />
-              <RelationList title="Inbound" items={rel.inbound} entityName={name} direction="in" />
+              <RelationList title="Outbound" items={rel.outbound} entityName={name} sourceTitle={(id) => r.source(id)?.title ?? id} direction="out" />
+              <RelationList title="Inbound" items={rel.inbound} entityName={name} sourceTitle={(id) => r.source(id)?.title ?? id} direction="in" />
             </div>
             <Link className="link mt-3 inline-block text-sm" href={`/graph?focus=${encodeURIComponent(e.id)}`}>Explore neighborhood in the knowledge graph →</Link>
           </Section>

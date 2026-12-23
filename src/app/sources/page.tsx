@@ -34,8 +34,9 @@ export default async function SourcesPage() {
       <Section title="Methodology & limitations">
         <ul className="list-disc space-y-1 pl-5 text-sm">
           <li>Seed content was drafted editorially (with AI assistance) and has not yet been reviewed by a domain expert. Treat it as a well-structured draft.</li>
-          <li>Sources are linked, not republished. Registration means the link was chosen by an editor; “accessed” dates are blank until a reviewer re-checks them. Link reachability (if checked) is not claim verification.</li>
-          <li>Country summaries are aggregate and editorial; headquarters ≠ production geography. No facility-level or capacity data is included by design.</li>
+          <li>Sources are linked, not republished. “Last opened” is the date a person or software last opened a source, not a review. A link that opens is not evidence that a claim is true.</li>
+          <li>Some sources were found by an AI assistant, which matched a passage to the claim. Those relationships say where in the source to look. No person has reviewed the matches yet.</li>
+          <li>Country summaries are aggregate and editorial; headquarters ≠ production geography. Country statistics come from USGS and EIA, each with its unit, year and licence. No facility-level or capacity data is included by design.</li>
           <li>No market shares, prices or financial metrics are shown. Nothing here is investment, legal or engineering advice.</li>
           <li>Simulations are educational models with stated assumptions; they are not forecasts or benchmarks.</li>
         </ul>
