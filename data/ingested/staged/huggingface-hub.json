@@ -1,0 +1,581 @@
+{
+  "connector": {
+    "id": "huggingface-hub",
+    "name": "Hugging Face Hub model listings",
+    "publisher": "Hugging Face",
+    "endpoint": "https://huggingface.co/api/models",
+    "terms_url": "https://huggingface.co/terms-of-service",
+    "license": "No open licence for listing metadata; factual fields only, under the Hub terms. Models keep their own licences",
+    "auth": "none",
+    "rate_limit": "500 anonymous API requests per 5 minutes per IP",
+    "modules": [
+      "I11",
+      "I13"
+    ]
+  },
+  "mode": "live",
+  "retrieved_at": "2026-12-23T18:12:17.704Z",
+  "review_status": "unreviewed",
+  "records": [
+    {
+      "record_id": "openai-community/gpt2",
+      "title": "openai-community/gpt2",
+      "url": "https://huggingface.co/openai-community/gpt2",
+      "date": "2022-03-02",
+      "type": "text-generation",
+      "facts": [
+        "Licence tag: mit",
+        "Library: transformers",
+        "Recent downloads: 27,619,073"
+      ],
+      "flags": [],
+      "query": "text-generation",
+      "taxonomy": [
+        "O22",
+        "S39"
+      ]
+    },
+    {
+      "record_id": "deepseek-ai/DeepSeek-V3.2",
+      "title": "deepseek-ai/DeepSeek-V3.2",
+      "url": "https://huggingface.co/deepseek-ai/DeepSeek-V3.2",
+      "date": "2025-12-01",
+      "type": "text-generation",
+      "facts": [
+        "Licence tag: mit",
+        "Library: transformers",
+        "Recent downloads: 14,072,859"
+      ],
+      "flags": [],
+      "query": "text-generation",
+      "taxonomy": [
+        "O22",
+        "S39"
+      ]
+    },
+    {
+      "record_id": "Qwen/Qwen3-14B",
+      "title": "Qwen/Qwen3-14B",
+      "url": "https://huggingface.co/Qwen/Qwen3-14B",
+      "date": "2025-04-27",
+      "type": "text-generation",
+      "facts": [
+        "Licence tag: apache-2.0",
+        "Library: transformers",
+        "Recent downloads: 11,286,470"
+      ],
+      "flags": [],
+      "query": "text-generation",
+      "taxonomy": [
+        "O22",
+        "S39"
+      ]
+    },
+    {
+      "record_id": "Qwen/Qwen3-0.6B",
+      "title": "Qwen/Qwen3-0.6B",
+      "url": "https://huggingface.co/Qwen/Qwen3-0.6B",
+      "date": "2025-04-27",
+      "type": "text-generation",
+      "facts": [
+        "Licence tag: apache-2.0",
+        "Library: transformers",
+        "Recent downloads: 10,088,572"
+      ],
+      "flags": [],
+      "query": "text-generation",
+      "taxonomy": [
+        "O22",
+        "S39"
+      ]
+    },
+    {
+      "record_id": "Qwen/Qwen3-4B-Instruct-2507",
+      "title": "Qwen/Qwen3-4B-Instruct-2507",
+      "url": "https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507",
+      "date": "2025-08-05",
+      "type": "text-generation",
+      "facts": [
+        "Licence tag: apache-2.0",
+        "Library: transformers",
+        "Recent downloads: 7,700,249"
+      ],
+      "flags": [],
+      "query": "text-generation",
+      "taxonomy": [
+        "O22",
+        "S39"
+      ]
+    },
+    {
+      "record_id": "0bserverx/Qwen3.8-27B-Heretic-Abliterated-Uncensored-GGUF",
+      "title": "0bserverx/Qwen3.8-27B-Heretic-Abliterated-Uncensored-GGUF",
+      "url": "https://huggingface.co/0bserverx/Qwen3.8-27B-Heretic-Abliterated-Uncensored-GGUF",
+      "date": "2026-08-14",
+      "type": "text-generation",
+      "facts": [
+        "Licence tag: apache-2.0",
+        "Library: transformers",
+        "Recent downloads: 5,797,519"
+      ],
+      "flags": [],
+      "query": "text-generation",
+      "taxonomy": [
+        "O22",
+        "S39"
+      ]
+    },
+    {
+      "record_id": "ornith-ai/Ornith-1.5-9B-GGUF",
+      "title": "ornith-ai/Ornith-1.5-9B-GGUF",
+      "url": "https://huggingface.co/ornith-ai/Ornith-1.5-9B-GGUF",
+      "date": "2026-08-19",
+      "type": "text-generation",
+      "facts": [
+        "Licence tag: mit",
+        "Library: transformers",
+        "Recent downloads: 5,686,591"
+      ],
+      "flags": [],
+      "query": "text-generation",
+      "taxonomy": [
+        "O22",
+        "S39"
+      ]
+    },
+    {
+      "record_id": "facebook/opt-125m",
+      "title": "facebook/opt-125m",
+      "url": "https://huggingface.co/facebook/opt-125m",
+      "date": "2022-05-11",
+      "type": "text-generation",
+      "facts": [
+        "Licence tag: other",
+        "Library: transformers",
+        "Recent downloads: 5,482,138"
+      ],
+      "flags": [],
+      "query": "text-generation",
+      "taxonomy": [
+        "O22",
+        "S39"
+      ]
+    },
+    {
+      "record_id": "BAAI/bge-small-en-v1.5",
+      "title": "BAAI/bge-small-en-v1.5",
+      "url": "https://huggingface.co/BAAI/bge-small-en-v1.5",
+      "date": "2023-09-12",
+      "type": "feature-extraction",
+      "facts": [
+        "Licence tag: mit",
+        "Library: sentence-transformers",
+        "Recent downloads: 37,144,735"
+      ],
+      "flags": [],
+      "query": "feature-extraction",
+      "taxonomy": [
+        "O18",
+        "S34"
+      ]
+    },
+    {
+      "record_id": "BAAI/bge-large-en-v1.5",
+      "title": "BAAI/bge-large-en-v1.5",
+      "url": "https://huggingface.co/BAAI/bge-large-en-v1.5",
+      "date": "2023-09-12",
+      "type": "feature-extraction",
+      "facts": [
+        "Licence tag: mit",
+        "Library: sentence-transformers",
+        "Recent downloads: 15,556,108"
+      ],
+      "flags": [],
+      "query": "feature-extraction",
+      "taxonomy": [
+        "O18",
+        "S34"
+      ]
+    },
+    {
+      "record_id": "ibm-granite/granite-embedding-small-english-r2",
+      "title": "ibm-granite/granite-embedding-small-english-r2",
+      "url": "https://huggingface.co/ibm-granite/granite-embedding-small-english-r2",
+      "date": "2025-07-17",
+      "type": "feature-extraction",
+      "facts": [
+        "Licence tag: apache-2.0",
+        "Library: sentence-transformers",
+        "Recent downloads: 9,685,424"
+      ],
+      "flags": [],
+      "query": "feature-extraction",
+      "taxonomy": [
+        "O18",
+        "S34"
+      ]
+    },
+    {
+      "record_id": "BAAI/bge-base-en-v1.5",
+      "title": "BAAI/bge-base-en-v1.5",
+      "url": "https://huggingface.co/BAAI/bge-base-en-v1.5",
+      "date": "2023-09-11",
+      "type": "feature-extraction",
+      "facts": [
+        "Licence tag: mit",
+        "Library: sentence-transformers",
+        "Recent downloads: 8,002,502"
+      ],
+      "flags": [],
+      "query": "feature-extraction",
+      "taxonomy": [
+        "O18",
+        "S34"
+      ]
+    },
+    {
+      "record_id": "intfloat/multilingual-e5-large",
+      "title": "intfloat/multilingual-e5-large",
+      "url": "https://huggingface.co/intfloat/multilingual-e5-large",
+      "date": "2023-06-30",
+      "type": "feature-extraction",
+      "facts": [
+        "Licence tag: mit",
+        "Library: sentence-transformers",
+        "Recent downloads: 7,771,226"
+      ],
+      "flags": [],
+      "query": "feature-extraction",
+      "taxonomy": [
+        "O18",
+        "S34"
+      ]
+    },
+    {
+      "record_id": "Xenova/all-MiniLM-L6-v2",
+      "title": "Xenova/all-MiniLM-L6-v2",
+      "url": "https://huggingface.co/Xenova/all-MiniLM-L6-v2",
+      "date": "2023-05-02",
+      "type": "feature-extraction",
+      "facts": [
+        "Licence tag: apache-2.0",
+        "Library: transformers.js",
+        "Recent downloads: 7,692,996"
+      ],
+      "flags": [],
+      "query": "feature-extraction",
+      "taxonomy": [
+        "O18",
+        "S34"
+      ]
+    },
+    {
+      "record_id": "Qwen/Qwen3-Embedding-0.6B",
+      "title": "Qwen/Qwen3-Embedding-0.6B",
+      "url": "https://huggingface.co/Qwen/Qwen3-Embedding-0.6B",
+      "date": "2025-06-03",
+      "type": "feature-extraction",
+      "facts": [
+        "Licence tag: apache-2.0",
+        "Library: sentence-transformers",
+        "Recent downloads: 4,546,922"
+      ],
+      "flags": [],
+      "query": "feature-extraction",
+      "taxonomy": [
+        "O18",
+        "S34"
+      ]
+    },
+    {
+      "record_id": "Xenova/bge-base-en-v1.5",
+      "title": "Xenova/bge-base-en-v1.5",
+      "url": "https://huggingface.co/Xenova/bge-base-en-v1.5",
+      "date": "2023-09-13",
+      "type": "feature-extraction",
+      "facts": [
+        "Licence tag: mit",
+        "Library: transformers.js",
+        "Recent downloads: 2,762,464"
+      ],
+      "flags": [],
+      "query": "feature-extraction",
+      "taxonomy": [
+        "O18",
+        "S34"
+      ]
+    },
+    {
+      "record_id": "argmaxinc/whisperkit-coreml",
+      "title": "argmaxinc/whisperkit-coreml",
+      "url": "https://huggingface.co/argmaxinc/whisperkit-coreml",
+      "date": "2024-02-28",
+      "type": "automatic-speech-recognition",
+      "facts": [
+        "Licence tag: mit",
+        "Library: whisperkit",
+        "Recent downloads: 102,817,368"
+      ],
+      "flags": [],
+      "query": "automatic-speech-recognition",
+      "taxonomy": [
+        "O22"
+      ]
+    },
+    {
+      "record_id": "jonatasgrosman/wav2vec2-large-xlsr-53-japanese",
+      "title": "jonatasgrosman/wav2vec2-large-xlsr-53-japanese",
+      "url": "https://huggingface.co/jonatasgrosman/wav2vec2-large-xlsr-53-japanese",
+      "date": "2022-03-02",
+      "type": "automatic-speech-recognition",
+      "facts": [
+        "Licence tag: apache-2.0",
+        "Library: transformers",
+        "Recent downloads: 16,968,038"
+      ],
+      "flags": [],
+      "query": "automatic-speech-recognition",
+      "taxonomy": [
+        "O22"
+      ]
+    },
+    {
+      "record_id": "Systran/faster-whisper-small",
+      "title": "Systran/faster-whisper-small",
+      "url": "https://huggingface.co/Systran/faster-whisper-small",
+      "date": "2023-11-23",
+      "type": "automatic-speech-recognition",
+      "facts": [
+        "Licence tag: mit",
+        "Library: ctranslate2",
+        "Recent downloads: 11,482,489"
+      ],
+      "flags": [],
+      "query": "automatic-speech-recognition",
+      "taxonomy": [
+        "O22"
+      ]
+    },
+    {
+      "record_id": "openai/whisper-small",
+      "title": "openai/whisper-small",
+      "url": "https://huggingface.co/openai/whisper-small",
+      "date": "2022-09-26",
+      "type": "automatic-speech-recognition",
+      "facts": [
+        "Licence tag: apache-2.0",
+        "Library: transformers",
+        "Recent downloads: 5,684,519"
+      ],
+      "flags": [],
+      "query": "automatic-speech-recognition",
+      "taxonomy": [
+        "O22"
+      ]
+    },
+    {
+      "record_id": "pyannote/speaker-diarization-3.1",
+      "title": "pyannote/speaker-diarization-3.1",
+      "url": "https://huggingface.co/pyannote/speaker-diarization-3.1",
+      "date": "2023-11-16",
+      "type": "automatic-speech-recognition",
+      "facts": [
+        "Licence tag: mit",
+        "Library: pyannote-audio",
+        "Recent downloads: 5,563,144"
+      ],
+      "flags": [],
+      "query": "automatic-speech-recognition",
+      "taxonomy": [
+        "O22"
+      ]
+    },
+    {
+      "record_id": "pyannote/speaker-diarization-community-1",
+      "title": "pyannote/speaker-diarization-community-1",
+      "url": "https://huggingface.co/pyannote/speaker-diarization-community-1",
+      "date": "2025-04-15",
+      "type": "automatic-speech-recognition",
+      "facts": [
+        "Licence tag: cc-by-4.0",
+        "Library: pyannote-audio",
+        "Recent downloads: 4,960,444"
+      ],
+      "flags": [],
+      "query": "automatic-speech-recognition",
+      "taxonomy": [
+        "O22"
+      ]
+    },
+    {
+      "record_id": "openai/whisper-base",
+      "title": "openai/whisper-base",
+      "url": "https://huggingface.co/openai/whisper-base",
+      "date": "2022-09-26",
+      "type": "automatic-speech-recognition",
+      "facts": [
+        "Licence tag: apache-2.0",
+        "Library: transformers",
+        "Recent downloads: 4,863,844"
+      ],
+      "flags": [],
+      "query": "automatic-speech-recognition",
+      "taxonomy": [
+        "O22"
+      ]
+    },
+    {
+      "record_id": "openai/whisper-large-v3-turbo",
+      "title": "openai/whisper-large-v3-turbo",
+      "url": "https://huggingface.co/openai/whisper-large-v3-turbo",
+      "date": "2024-10-01",
+      "type": "automatic-speech-recognition",
+      "facts": [
+        "Licence tag: mit",
+        "Library: transformers",
+        "Recent downloads: 4,491,079"
+      ],
+      "flags": [],
+      "query": "automatic-speech-recognition",
+      "taxonomy": [
+        "O22"
+      ]
+    },
+    {
+      "record_id": "bageldotcom/worlddit",
+      "title": "bageldotcom/worlddit",
+      "url": "https://huggingface.co/bageldotcom/worlddit",
+      "date": "2026-07-15",
+      "type": "robotics",
+      "facts": [
+        "Licence tag: cc-by-4.0",
+        "Library: pytorch",
+        "Recent downloads: 785,347"
+      ],
+      "flags": [],
+      "query": "robotics",
+      "taxonomy": [
+        "O31"
+      ]
+    },
+    {
+      "record_id": "WitneyWW/acts-sensoronly-ablation",
+      "title": "WitneyWW/acts-sensoronly-ablation",
+      "url": "https://huggingface.co/WitneyWW/acts-sensoronly-ablation",
+      "date": "2026-11-13",
+      "type": "robotics",
+      "facts": [
+        "Licence tag: other",
+        "Library: cosmos",
+        "Recent downloads: 259,582"
+      ],
+      "flags": [],
+      "query": "robotics",
+      "taxonomy": [
+        "O31"
+      ]
+    },
+    {
+      "record_id": "lerobot/smolvla_base",
+      "title": "lerobot/smolvla_base",
+      "url": "https://huggingface.co/lerobot/smolvla_base",
+      "date": "2025-06-01",
+      "type": "robotics",
+      "facts": [
+        "Licence tag: apache-2.0",
+        "Library: lerobot",
+        "Recent downloads: 74,963"
+      ],
+      "flags": [],
+      "query": "robotics",
+      "taxonomy": [
+        "O31"
+      ]
+    },
+    {
+      "record_id": "lerobot/smolvla_libero",
+      "title": "lerobot/smolvla_libero",
+      "url": "https://huggingface.co/lerobot/smolvla_libero",
+      "date": "2026-03-24",
+      "type": "robotics",
+      "facts": [
+        "Licence tag: apache-2.0",
+        "Library: lerobot",
+        "Recent downloads: 61,527"
+      ],
+      "flags": [],
+      "query": "robotics",
+      "taxonomy": [
+        "O31"
+      ]
+    },
+    {
+      "record_id": "pollen-robotics/microduck-policies",
+      "title": "pollen-robotics/microduck-policies",
+      "url": "https://huggingface.co/pollen-robotics/microduck-policies",
+      "date": "2026-08-31",
+      "type": "robotics",
+      "facts": [
+        "Licence tag: apache-2.0",
+        "Library: microduck",
+        "Recent downloads: 58,235"
+      ],
+      "flags": [],
+      "query": "robotics",
+      "taxonomy": [
+        "O31"
+      ]
+    },
+    {
+      "record_id": "lerobot/pi05_libero_finetuned_v044",
+      "title": "lerobot/pi05_libero_finetuned_v044",
+      "url": "https://huggingface.co/lerobot/pi05_libero_finetuned_v044",
+      "date": "2025-10-01",
+      "type": "robotics",
+      "facts": [
+        "Licence tag: gemma",
+        "Library: lerobot",
+        "Recent downloads: 50,629"
+      ],
+      "flags": [],
+      "query": "robotics",
+      "taxonomy": [
+        "O31"
+      ]
+    },
+    {
+      "record_id": "openvla/openvla-7b",
+      "title": "openvla/openvla-7b",
+      "url": "https://huggingface.co/openvla/openvla-7b",
+      "date": "2024-06-10",
+      "type": "robotics",
+      "facts": [
+        "Licence tag: mit",
+        "Library: transformers",
+        "Recent downloads: 50,587"
+      ],
+      "flags": [],
+      "query": "robotics",
+      "taxonomy": [
+        "O31"
+      ]
+    },
+    {
+      "record_id": "MangoGoes/libero4in1_wan2.2vae_latent_cosmos_style",
+      "title": "MangoGoes/libero4in1_wan2.2vae_latent_cosmos_style",
+      "url": "https://huggingface.co/MangoGoes/libero4in1_wan2.2vae_latent_cosmos_style",
+      "date": "2026-08-25",
+      "type": "robotics",
+      "facts": [
+        "Licence tag: other",
+        "Library: cosmos",
+        "Recent downloads: 44,168"
+      ],
+      "flags": [],
+      "query": "robotics",
+      "taxonomy": [
+        "O31"
+      ]
+    }
+  ]
+}

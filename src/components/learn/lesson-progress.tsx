@@ -32,7 +32,7 @@ export function PathProgress({ slugs, path }: { slugs: string[]; path: string })
       <div className="mb-1 flex justify-between text-sm"><span className="font-semibold text-navy">Your progress</span><span className="text-muted">{ready ? `${done}/${slugs.length}` : "…"}</span></div>
       <div className="h-2 overflow-hidden rounded-full bg-paper-2" role="progressbar" aria-valuemin={0} aria-valuemax={slugs.length} aria-valuenow={done} aria-label="Lessons completed"><div className="h-full bg-teal" style={{ width: `${(done / slugs.length) * 100}%` }} /></div>
       <Link className="btn btn-primary mt-3 w-full justify-center" href={`/learn/${path}/${nextSlug}`}>{done === 0 ? "Start path" : done === slugs.length ? "Review from start" : "Continue"}</Link>
-      <p className="mt-2 text-xs text-muted">Stored only in this browser. Lessons are never locked — skip around freely.</p>
+      <p className="mt-2 text-xs text-muted">Stored in this browser. Lessons are never locked — skip around freely.</p>
     </div>
   );
 }

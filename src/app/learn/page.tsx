@@ -5,8 +5,8 @@ import { LessonStatusDot } from "@/components/learn/lesson-progress";
 import { ResumeLearning } from "@/components/learn/resume";
 
 export const metadata = { title: "Learn" };
-export default function LearnPage() {
-  const r = repo();
+export default async function LearnPage() {
+  const r = await repo();
   const paths = r.paths();
   const journeys = paths.filter((p) => p.journey).sort((a, b) => (a.journey! < b.journey! ? -1 : 1));
   const layerPaths = paths.filter((p) => p.layer).sort((a, b) => (a.layer! < b.layer! ? -1 : 1));
@@ -30,7 +30,7 @@ export default function LearnPage() {
       <Section title="Guided journeys"><div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{[...journeys, ...other].map(card)}</div></Section>
       <Section title="One path per layer"><div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{layerPaths.map(card)}</div></Section>
       <Section title={`All lessons (${r.lessons().length})`}>
-        <div className="overflow-x-auto rounded-xl border border-paper-3 bg-white">
+        <div className="overflow-x-auto rounded-xl border border-paper-3 bg-white" tabIndex={0} role="region" aria-label="Lesson table">
           <table className="data">
             <thead><tr><th scope="col"><span className="sr-only">Done</span></th><th>Lesson</th><th>Domain</th><th>Level</th><th>Est. time*</th></tr></thead>
             <tbody>{r.lessons().map((l) => (

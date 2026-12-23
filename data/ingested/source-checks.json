@@ -1,0 +1,1935 @@
+{
+  "src:atlas-chm-transistor": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://www.computerhistory.org/siliconengine/invention-of-the-point-contact-transistor/",
+    "checked_at": "2026-12-23T19:00:14.099Z"
+  },
+  "src:atlas-chm-solid-circuit": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://www.computerhistory.org/siliconengine/all-semiconductor-solid-circuit-is-demonstrated/",
+    "checked_at": "2026-12-23T19:00:14.601Z"
+  },
+  "src:atlas-chm-monolithic-ic": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://www.computerhistory.org/siliconengine/practical-monolithic-integrated-circuit-concept-patented/",
+    "checked_at": "2026-12-23T19:00:14.983Z"
+  },
+  "src:atlas-chm-moores-law": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://www.computerhistory.org/siliconengine/moores-law-predicts-the-future-of-integrated-circuits/",
+    "checked_at": "2026-12-23T19:00:15.296Z"
+  },
+  "src:atlas-chm-microprocessor": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://www.computerhistory.org/siliconengine/microprocessor-integrates-cpu-function-onto-a-single-chip/",
+    "checked_at": "2026-12-23T19:00:15.953Z"
+  },
+  "src:atlas-shannon-1948": {
+    "outcome": "reachable",
+    "status": 202,
+    "uri": "https://doi.org/10.1002/j.1538-7305.1948.tb01338.x",
+    "checked_at": "2026-12-23T19:00:14.126Z",
+    "final_uri": "https://ieeexplore.ieee.org/document/6773024"
+  },
+  "src:atlas-turing-1950": {
+    "outcome": "blocked",
+    "status": 403,
+    "uri": "https://doi.org/10.1093/mind/LIX.236.433",
+    "checked_at": "2026-12-23T19:00:14.571Z",
+    "final_uri": "https://academic.oup.com/mind/article/LIX/236/433/986238"
+  },
+  "src:atlas-rosenblatt-1958": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://doi.org/10.1037/h0042519",
+    "checked_at": "2026-12-23T19:00:14.748Z",
+    "final_uri": "https://psycnet.apa.org/doiLanding?doi=10.1037/h0042519"
+  },
+  "src:atlas-rumelhart-1986": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://www.nature.com/articles/323533a0",
+    "checked_at": "2026-12-23T19:00:14.127Z",
+    "final_uri": "https://www.nature.com/articles/323533a0?error=cookies_not_supported&code=b52bdda8-a81a-42e0-b743-cd6a7d30e89f"
+  },
+  "src:atlas-tsmc-profile": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://www.tsmc.com/english/aboutTSMC/company_profile",
+    "checked_at": "2026-12-23T19:00:14.128Z"
+  },
+  "src:atlas-lecun-1989": {
+    "outcome": "blocked",
+    "status": 403,
+    "uri": "https://doi.org/10.1162/neco.1989.1.4.541",
+    "checked_at": "2026-12-23T19:00:15.484Z",
+    "final_uri": "https://direct.mit.edu/neco/article/1/4/541-551/5515"
+  },
+  "src:atlas-hochreiter-1997": {
+    "outcome": "blocked",
+    "status": 403,
+    "uri": "https://doi.org/10.1162/neco.1997.9.8.1735",
+    "checked_at": "2026-12-23T19:00:15.755Z",
+    "final_uri": "https://direct.mit.edu/neco/article/9/8/1735-1780/6109"
+  },
+  "src:atlas-aws-ec2-beta": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://aws.amazon.com/about-aws/whats-new/2006/08/24/announcing-amazon-elastic-compute-cloud-amazon-ec2---beta/",
+    "checked_at": "2026-12-23T19:00:14.129Z"
+  },
+  "src:atlas-nvidia-cuda-zone": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://developer.nvidia.com/cuda-zone",
+    "checked_at": "2026-12-23T19:00:14.130Z",
+    "final_uri": "https://developer.nvidia.com/cuda"
+  },
+  "src:atlas-deng-2009-imagenet": {
+    "outcome": "reachable",
+    "status": 202,
+    "uri": "https://doi.org/10.1109/CVPR.2009.5206848",
+    "checked_at": "2026-12-23T19:00:15.921Z",
+    "final_uri": "https://ieeexplore.ieee.org/document/5206848/"
+  },
+  "src:atlas-krizhevsky-2012": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://papers.nips.cc/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html",
+    "checked_at": "2026-12-23T19:00:14.131Z"
+  },
+  "src:atlas-mikolov-2013": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://arxiv.org/abs/1301.3781",
+    "checked_at": "2026-12-23T19:00:14.132Z"
+  },
+  "src:atlas-goodfellow-2014": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://arxiv.org/abs/1406.2661",
+    "checked_at": "2026-12-23T19:00:14.207Z"
+  },
+  "src:atlas-kingma-2014": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://arxiv.org/abs/1412.6980",
+    "checked_at": "2026-12-23T19:00:14.267Z"
+  },
+  "src:atlas-mnih-2015-dqn": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://www.nature.com/articles/nature14236",
+    "checked_at": "2026-12-23T19:00:15.297Z",
+    "final_uri": "https://www.nature.com/articles/nature14236?error=cookies_not_supported&code=cf5c0de0-0225-4502-badc-24b5f8494239"
+  },
+  "src:atlas-sohl-dickstein-2015": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://arxiv.org/abs/1503.03585",
+    "checked_at": "2026-12-23T19:00:14.325Z"
+  },
+  "src:atlas-he-2015-resnet": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://arxiv.org/abs/1512.03385",
+    "checked_at": "2026-12-23T19:00:14.381Z"
+  },
+  "src:atlas-silver-2016-alphago": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://www.nature.com/articles/nature16961",
+    "checked_at": "2026-12-23T19:00:16.466Z",
+    "final_uri": "https://www.nature.com/articles/nature16961?error=cookies_not_supported&code=6d61b2af-b2b2-43d9-8e96-e1d7548bf3fd"
+  },
+  "src:atlas-google-tpu-2016": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://cloud.google.com/blog/products/gcp/google-supercharges-machine-learning-tasks-with-custom-chip",
+    "checked_at": "2026-12-23T19:00:14.132Z",
+    "final_uri": "https://cloud.google.com/blog/products/ai-machine-learning/google-supercharges-machine-learning-tasks-with-custom-chip"
+  },
+  "src:atlas-jouppi-2017-tpu": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://arxiv.org/abs/1704.04760",
+    "checked_at": "2026-12-23T19:00:14.436Z"
+  },
+  "src:atlas-kipf-2016-gcn": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://arxiv.org/abs/1609.02907",
+    "checked_at": "2026-12-23T19:00:14.494Z"
+  },
+  "src:atlas-vaswani-2017": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://arxiv.org/abs/1706.03762",
+    "checked_at": "2026-12-23T19:00:14.548Z"
+  },
+  "src:atlas-devlin-2018-bert": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://arxiv.org/abs/1810.04805",
+    "checked_at": "2026-12-23T19:00:14.600Z"
+  },
+  "src:atlas-brown-2020-gpt3": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://arxiv.org/abs/2005.14165",
+    "checked_at": "2026-12-23T19:00:14.654Z"
+  },
+  "src:atlas-lewis-2020-rag": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://arxiv.org/abs/2005.11401",
+    "checked_at": "2026-12-23T19:00:14.714Z"
+  },
+  "src:atlas-ho-2020-ddpm": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://arxiv.org/abs/2006.11239",
+    "checked_at": "2026-12-23T19:00:14.770Z"
+  },
+  "src:atlas-gu-2021-s4": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://arxiv.org/abs/2111.00396",
+    "checked_at": "2026-12-23T19:00:14.827Z"
+  },
+  "src:atlas-ouyang-2022": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://arxiv.org/abs/2203.02155",
+    "checked_at": "2026-12-23T19:00:14.888Z"
+  },
+  "src:atlas-openai-chatgpt": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://openai.com/index/chatgpt/",
+    "checked_at": "2026-12-23T19:00:14.134Z"
+  },
+  "src:atlas-nist-ai-rmf-page": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://www.nist.gov/itl/ai-risk-management-framework",
+    "checked_at": "2026-12-23T19:00:14.134Z"
+  },
+  "src:atlas-nist-ai-100-1": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://doi.org/10.6028/NIST.AI.100-1",
+    "checked_at": "2026-12-23T19:00:21.812Z",
+    "final_uri": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf"
+  },
+  "src:atlas-gu-2023-mamba": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://arxiv.org/abs/2312.00752",
+    "checked_at": "2026-12-23T19:00:14.941Z"
+  },
+  "src:atlas-iso-iec-42001": {
+    "outcome": "blocked",
+    "status": 403,
+    "uri": "https://www.iso.org/standard/81230.html",
+    "checked_at": "2026-12-23T19:00:14.239Z"
+  },
+  "src:atlas-eurlex-ai-act": {
+    "outcome": "reachable",
+    "status": 202,
+    "uri": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
+    "checked_at": "2026-12-23T19:00:14.136Z"
+  },
+  "src:atlas-anthropic-mcp": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://www.anthropic.com/news/model-context-protocol",
+    "checked_at": "2026-12-23T19:00:14.136Z"
+  },
+  "src:atlas-google-a2a": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://developers.googleblog.com/en/a2a-a-new-era-of-agent-interoperability/",
+    "checked_at": "2026-12-23T19:00:14.137Z"
+  },
+  "src:atlas-thrun-2006-stanley": {
+    "outcome": "blocked",
+    "status": 403,
+    "uri": "https://doi.org/10.1002/rob.20147",
+    "checked_at": "2026-12-23T19:00:27.715Z",
+    "final_uri": "https://onlinelibrary.wiley.com/doi/10.1002/rob.20147"
+  },
+  "src:atlas-asml-euv": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://www.asml.com/en/products/euv-lithography-systems",
+    "checked_at": "2026-12-23T19:00:14.137Z"
+  },
+  "src:atlas-asml-duv": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://www.asml.com/en/products/duv-lithography-systems",
+    "checked_at": "2026-12-23T19:00:14.565Z"
+  },
+  "src:atlas-usgs-mcs": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://www.usgs.gov/centers/national-minerals-information-center/mineral-commodity-summaries",
+    "checked_at": "2026-12-23T19:00:14.243Z"
+  },
+  "src:usgs-mcs-2026-data": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://doi.org/10.5066/P1WKQ63T",
+    "checked_at": "2026-12-23T19:00:27.891Z",
+    "final_uri": "https://www.sciencebase.gov/catalog/item/696a75d5d4be0228872d3bf8"
+  },
+  "src:eia-international": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://www.eia.gov/opendata/bulkfiles.php",
+    "checked_at": "2026-12-23T19:00:14.361Z",
+    "final_uri": "https://www.eia.gov/opendata/index.php"
+  },
+  "src:asml": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://www.asml.com/en",
+    "checked_at": "2026-12-23T19:00:14.945Z"
+  },
+  "src:zeiss-smt": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://www.zeiss.com/semiconductor-manufacturing-technology",
+    "checked_at": "2026-12-23T19:00:14.271Z",
+    "final_uri": "https://www.zeiss.com/semiconductor-manufacturing-technology/home.html?vaURL=www.zeiss.com/semiconductor-manufacturing-technology"
+  },
+  "src:tsmc": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://www.tsmc.com/english",
+    "checked_at": "2026-12-23T19:00:14.645Z"
+  },
+  "src:samsung-semiconductor": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://semiconductor.samsung.com",
+    "checked_at": "2026-12-23T19:00:14.342Z",
+    "final_uri": "https://semiconductor.samsung.com/"
+  },
+  "src:intel": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://www.intel.com",
+    "checked_at": "2026-12-23T19:00:14.429Z",
+    "final_uri": "https://www.intel.com/content/www/us/en/homepage.html"
+  },
+  "src:nvidia": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://www.nvidia.com",
+    "checked_at": "2026-12-23T19:00:14.353Z",
+    "final_uri": "https://www.nvidia.com/en-us/"
+  },
+  "src:amd": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://www.amd.com",
+    "checked_at": "2026-12-23T19:00:14.373Z",
+    "final_uri": "https://www.amd.com/en.html"
+  },
+  "src:sk-hynix": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://www.skhynix.com",
+    "checked_at": "2026-12-23T19:00:14.379Z",
+    "final_uri": "https://www.skhynix.com/"
+  },
+  "src:micron": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://www.micron.com",
+    "checked_at": "2026-12-23T19:00:14.513Z",
+    "final_uri": "https://www.micron.com/"
+  },
+  "src:arm": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://www.arm.com",
+    "checked_at": "2026-12-23T19:00:14.597Z",
+    "final_uri": "https://www.arm.com/"
+  },
+  "src:applied-materials": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://www.appliedmaterials.com",
+    "checked_at": "2026-12-23T19:00:14.939Z",
+    "final_uri": "https://www.appliedmaterials.com/"
+  },
+  "src:lam-research": {
+    "outcome": "blocked",
+    "status": 403,
+    "uri": "https://www.lamresearch.com",
+    "checked_at": "2026-12-23T19:00:14.707Z",
+    "final_uri": "https://www.lamresearch.com/"
+  },
+  "src:tokyo-electron": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://www.tel.com",
+    "checked_at": "2026-12-23T19:00:14.648Z",
+    "final_uri": "https://www.tel.com/"
+  },
+  "src:kla": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://www.kla.com",
+    "checked_at": "2026-12-23T19:00:14.685Z",
+    "final_uri": "https://www.kla.com/"
+  },
+  "src:synopsys": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://www.synopsys.com",
+    "checked_at": "2026-12-23T19:00:14.719Z",
+    "final_uri": "https://www.synopsys.com/"
+  },
+  "src:cadence": {
+    "outcome": "blocked",
+    "status": 403,
+    "uri": "https://www.cadence.com",
+    "checked_at": "2026-12-23T19:00:14.900Z",
+    "final_uri": "https://www.cadence.com/"
+  },
+  "src:shin-etsu": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://www.shinetsu.co.jp/en/",
+    "checked_at": "2026-12-23T19:00:14.771Z"
+  },
+  "src:sumco": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://www.sumcosi.com/english/",
+    "checked_at": "2026-12-23T19:00:14.836Z"
+  },
+  "src:jsr": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://www.jsr.co.jp/jsr_e/",
+    "checked_at": "2026-12-23T19:00:14.903Z"
+  },
+  "src:ase": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://www.aseglobal.com",
+    "checked_at": "2026-12-23T19:00:14.910Z",
+    "final_uri": "https://www.aseglobal.com/"
+  },
+  "src:amkor": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://amkor.com",
+    "checked_at": "2026-12-23T19:00:14.993Z",
+    "final_uri": "https://amkor.com/"
+  },
+  "src:broadcom": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://www.broadcom.com",
+    "checked_at": "2026-12-23T19:00:15.000Z",
+    "final_uri": "https://www.broadcom.com/"
+  },
+  "src:google-cloud": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://cloud.google.com",
+    "checked_at": "2026-12-23T19:00:15.046Z",
+    "final_uri": "https://cloud.google.com/"
+  },
+  "src:google-cloud-tpu": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://cloud.google.com/tpu",
+    "checked_at": "2026-12-23T19:00:15.175Z"
+  },
+  "src:google-datacenters": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://www.google.com/about/datacenters/",
+    "checked_at": "2026-12-23T19:00:15.102Z",
+    "final_uri": "https://datacenters.google/"
+  },
+  "src:azure": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://azure.microsoft.com",
+    "checked_at": "2026-12-23T19:00:30.111Z",
+    "final_uri": "https://azure.microsoft.com/en-us"
+  },
+  "src:aws": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://aws.amazon.com",
+    "checked_at": "2026-12-23T19:00:15.137Z",
+    "final_uri": "https://aws.amazon.com/"
+  },
+  "src:aws-global-infrastructure": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://aws.amazon.com/about-aws/global-infrastructure/",
+    "checked_at": "2026-12-23T19:00:15.267Z"
+  },
+  "src:openai": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://openai.com",
+    "checked_at": "2026-12-23T19:00:15.173Z",
+    "final_uri": "https://openai.com/"
+  },
+  "src:anthropic": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://www.anthropic.com",
+    "checked_at": "2026-12-23T19:00:15.181Z",
+    "final_uri": "https://www.anthropic.com/"
+  },
+  "src:meta-ai": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://ai.meta.com",
+    "checked_at": "2026-12-23T19:00:15.182Z",
+    "final_uri": "https://ai.meta.com/"
+  },
+  "src:coreweave": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://www.coreweave.com",
+    "checked_at": "2026-12-23T19:00:15.198Z",
+    "final_uri": "https://www.coreweave.com/"
+  },
+  "src:mlcommons": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://mlcommons.org",
+    "checked_at": "2026-12-23T19:00:15.284Z",
+    "final_uri": "https://mlcommons.org/"
+  },
+  "src:mlperf": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://mlcommons.org/benchmarks/",
+    "checked_at": "2026-12-23T19:00:15.398Z"
+  },
+  "src:riscv": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://riscv.org",
+    "checked_at": "2026-12-23T19:00:15.291Z",
+    "final_uri": "https://riscv.org/"
+  },
+  "src:linux-foundation": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://www.linuxfoundation.org",
+    "checked_at": "2026-12-23T19:00:15.293Z",
+    "final_uri": "https://www.linuxfoundation.org/"
+  },
+  "src:iso": {
+    "outcome": "blocked",
+    "status": 403,
+    "uri": "https://www.iso.org",
+    "checked_at": "2026-12-23T19:00:15.389Z",
+    "final_uri": "https://www.iso.org/"
+  },
+  "src:w3c": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://www.w3.org",
+    "checked_at": "2026-12-23T19:00:15.328Z",
+    "final_uri": "https://www.w3.org/"
+  },
+  "src:european-commission": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://commission.europa.eu",
+    "checked_at": "2026-12-23T19:00:15.391Z",
+    "final_uri": "https://commission.europa.eu/select-language?destination=/node/1"
+  },
+  "src:usgs-mcs": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://www.usgs.gov/centers/national-minerals-information-center/mineral-commodity-summaries",
+    "checked_at": "2026-12-23T19:00:15.412Z"
+  },
+  "src:nist": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://www.nist.gov",
+    "checked_at": "2026-12-23T19:00:15.414Z",
+    "final_uri": "https://www.nist.gov/"
+  },
+  "src:nist-ai-rmf": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://www.nist.gov/itl/ai-risk-management-framework",
+    "checked_at": "2026-12-23T19:00:15.519Z"
+  },
+  "src:iea": {
+    "outcome": "blocked",
+    "status": 403,
+    "uri": "https://www.iea.org",
+    "checked_at": "2026-12-23T19:00:15.538Z",
+    "final_uri": "https://www.iea.org/"
+  },
+  "src:eia": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://www.eia.gov",
+    "checked_at": "2026-12-23T19:00:15.515Z",
+    "final_uri": "https://www.eia.gov/"
+  },
+  "src:iso-42001": {
+    "outcome": "blocked",
+    "status": 403,
+    "uri": "https://www.iso.org/standard/81230.html",
+    "checked_at": "2026-12-23T19:00:15.516Z"
+  },
+  "src:eu-ai-act": {
+    "outcome": "reachable",
+    "status": 202,
+    "uri": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
+    "checked_at": "2026-12-23T19:00:15.478Z"
+  },
+  "src:bis": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://www.bis.gov",
+    "checked_at": "2026-12-23T19:00:15.499Z",
+    "final_uri": "https://www.bis.gov/"
+  },
+  "src:gps-gov": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://www.gps.gov",
+    "checked_at": "2026-12-23T19:00:15.502Z",
+    "final_uri": "https://www.gps.gov/"
+  },
+  "src:green-grid": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://www.thegreengrid.org",
+    "checked_at": "2026-12-23T19:00:15.521Z",
+    "final_uri": "https://www.thegreengrid.org/"
+  },
+  "src:jedec": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://www.jedec.org",
+    "checked_at": "2026-12-23T19:00:15.544Z",
+    "final_uri": "https://www.jedec.org/"
+  },
+  "src:ieee-802-3": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://www.ieee802.org/3/",
+    "checked_at": "2026-12-23T19:00:15.547Z"
+  },
+  "src:infiniband-ta": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://www.infinibandta.org",
+    "checked_at": "2026-12-23T19:00:15.555Z",
+    "final_uri": "https://infinibandta.org/"
+  },
+  "src:3gpp": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://www.3gpp.org",
+    "checked_at": "2026-12-23T19:00:15.565Z",
+    "final_uri": "https://www.3gpp.org/"
+  },
+  "src:owasp-genai": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://genai.owasp.org",
+    "checked_at": "2026-12-23T19:00:15.603Z",
+    "final_uri": "https://genai.owasp.org/"
+  },
+  "src:sae-j3016": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://www.sae.org/standards/content/j3016_202104/",
+    "checked_at": "2026-12-23T19:00:15.628Z"
+  },
+  "src:ifr": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://ifr.org",
+    "checked_at": "2026-12-23T19:00:15.634Z",
+    "final_uri": "https://ifr.org/"
+  },
+  "src:faa-uas": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://www.faa.gov/uas",
+    "checked_at": "2026-12-23T19:00:15.641Z"
+  },
+  "src:uspto": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://www.uspto.gov",
+    "checked_at": "2026-12-23T19:00:15.650Z",
+    "final_uri": "https://www.uspto.gov/"
+  },
+  "src:arxiv": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://arxiv.org",
+    "checked_at": "2026-12-23T19:00:15.700Z",
+    "final_uri": "https://arxiv.org/"
+  },
+  "src:oecd-ai": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://oecd.ai",
+    "checked_at": "2026-12-23T19:00:15.708Z",
+    "final_uri": "https://oecd.ai/en/"
+  },
+  "src:cuda-docs": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://docs.nvidia.com/cuda/",
+    "checked_at": "2026-12-23T19:00:15.721Z"
+  },
+  "src:tensorrt": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://developer.nvidia.com/tensorrt",
+    "checked_at": "2026-12-23T19:00:15.723Z"
+  },
+  "src:rocm-docs": {
+    "outcome": "blocked",
+    "status": 429,
+    "uri": "https://rocm.docs.amd.com",
+    "checked_at": "2026-12-23T19:00:15.882Z",
+    "final_uri": "https://rocm.docs.amd.com/"
+  },
+  "src:triton-lang": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://triton-lang.org",
+    "checked_at": "2026-12-23T19:00:15.754Z",
+    "final_uri": "https://triton-lang.org/"
+  },
+  "src:openxla": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://openxla.org",
+    "checked_at": "2026-12-23T19:00:15.801Z",
+    "final_uri": "https://openxla.org/"
+  },
+  "src:pytorch": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://pytorch.org",
+    "checked_at": "2026-12-23T19:00:15.840Z",
+    "final_uri": "https://pytorch.org/"
+  },
+  "src:jax": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://github.com/jax-ml/jax",
+    "checked_at": "2026-12-23T19:00:15.907Z"
+  },
+  "src:tensorflow": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://www.tensorflow.org",
+    "checked_at": "2026-12-23T19:00:15.910Z",
+    "final_uri": "https://www.tensorflow.org/"
+  },
+  "src:kubernetes": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://kubernetes.io",
+    "checked_at": "2026-12-23T19:00:15.975Z",
+    "final_uri": "https://kubernetes.io/"
+  },
+  "src:slurm": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://slurm.schedmd.com",
+    "checked_at": "2026-12-23T19:00:16.002Z",
+    "final_uri": "https://slurm.schedmd.com/"
+  },
+  "src:ray": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://www.ray.io",
+    "checked_at": "2026-12-23T19:00:16.032Z",
+    "final_uri": "https://www.ray.io/"
+  },
+  "src:mpi-forum": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://www.mpi-forum.org",
+    "checked_at": "2026-12-23T19:00:16.062Z",
+    "final_uri": "https://www.mpi-forum.org/"
+  },
+  "src:mcp": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://modelcontextprotocol.io",
+    "checked_at": "2026-12-23T19:00:16.088Z",
+    "final_uri": "https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro"
+  },
+  "src:a2a": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://github.com/a2aproject/A2A",
+    "checked_at": "2026-12-23T19:00:16.306Z"
+  },
+  "src:w3c-rdf": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://www.w3.org/RDF/",
+    "checked_at": "2026-12-23T19:00:16.121Z"
+  },
+  "src:w3c-owl": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://www.w3.org/OWL/",
+    "checked_at": "2026-12-23T19:00:16.330Z"
+  },
+  "src:attention-is-all-you-need": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://arxiv.org/abs/1706.03762",
+    "checked_at": "2026-12-23T19:00:16.137Z"
+  },
+  "src:resnet": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://arxiv.org/abs/1512.03385",
+    "checked_at": "2026-12-23T19:00:16.190Z"
+  },
+  "src:ddpm": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://arxiv.org/abs/2006.11239",
+    "checked_at": "2026-12-23T19:00:16.244Z"
+  },
+  "src:rag-paper": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://arxiv.org/abs/2005.11401",
+    "checked_at": "2026-12-23T19:00:16.299Z"
+  },
+  "src:adam": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://arxiv.org/abs/1412.6980",
+    "checked_at": "2026-12-23T19:00:16.350Z"
+  },
+  "src:bert": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://arxiv.org/abs/1810.04805",
+    "checked_at": "2026-12-23T19:00:16.406Z"
+  },
+  "src:gpt3": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://arxiv.org/abs/2005.14165",
+    "checked_at": "2026-12-23T19:00:16.464Z"
+  },
+  "src:mamba": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://arxiv.org/abs/2312.00752",
+    "checked_at": "2026-12-23T19:00:16.520Z"
+  },
+  "src:gcn": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://arxiv.org/abs/1609.02907",
+    "checked_at": "2026-12-23T19:00:16.577Z"
+  },
+  "src:distillation": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://arxiv.org/abs/1503.02531",
+    "checked_at": "2026-12-23T19:00:16.637Z"
+  },
+  "src:paged-attention": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://arxiv.org/abs/2309.06180",
+    "checked_at": "2026-12-23T19:00:16.693Z"
+  },
+  "src:instructgpt": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://arxiv.org/abs/2203.02155",
+    "checked_at": "2026-12-23T19:00:16.750Z"
+  },
+  "src:lora": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://arxiv.org/abs/2106.09685",
+    "checked_at": "2026-12-23T19:00:16.810Z"
+  },
+  "src:graphrag": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://arxiv.org/abs/2404.16130",
+    "checked_at": "2026-12-23T19:00:16.867Z"
+  },
+  "src:react": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://arxiv.org/abs/2210.03629",
+    "checked_at": "2026-12-23T19:00:16.924Z"
+  },
+  "src:toolformer": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://arxiv.org/abs/2302.04761",
+    "checked_at": "2026-12-23T19:00:16.979Z"
+  },
+  "src:clip": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://arxiv.org/abs/2103.00020",
+    "checked_at": "2026-12-23T19:00:17.033Z"
+  },
+  "src:word2vec": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://arxiv.org/abs/1301.3781",
+    "checked_at": "2026-12-23T19:00:17.095Z"
+  },
+  "src:hnsw": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://arxiv.org/abs/1603.09320",
+    "checked_at": "2026-12-23T19:00:17.154Z"
+  },
+  "src:megatron-lm": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://arxiv.org/abs/1909.08053",
+    "checked_at": "2026-12-23T19:00:17.210Z"
+  },
+  "src:llm-int8": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://arxiv.org/abs/2208.07339",
+    "checked_at": "2026-12-23T19:00:17.262Z"
+  },
+  "src:constitutional-ai": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://arxiv.org/abs/2212.08073",
+    "checked_at": "2026-12-23T19:00:17.314Z"
+  },
+  "src:indirect-prompt-injection": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://arxiv.org/abs/2302.12173",
+    "checked_at": "2026-12-23T19:00:17.374Z"
+  },
+  "src:extracting-training-data": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://arxiv.org/abs/2012.07805",
+    "checked_at": "2026-12-23T19:00:17.433Z"
+  },
+  "src:world-models": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://arxiv.org/abs/1803.10122",
+    "checked_at": "2026-12-23T19:00:17.489Z"
+  },
+  "src:dqn-atari": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://arxiv.org/abs/1312.5602",
+    "checked_at": "2026-12-23T19:00:17.542Z"
+  },
+  "src:bpe-subword": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://arxiv.org/abs/1508.07909",
+    "checked_at": "2026-12-23T19:00:17.599Z"
+  },
+  "src:scaling-laws": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://arxiv.org/abs/2001.08361",
+    "checked_at": "2026-12-23T19:00:17.655Z"
+  },
+  "src:ev-1-4-support-vector-machines": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://scikit-learn.org/stable/modules/svm.html",
+    "checked_at": "2026-12-23T19:00:16.169Z"
+  },
+  "src:ev-23-3-convexity-dive-into-deep-learning": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://d2l.ai/chapter_optimization/convexity.html",
+    "checked_at": "2026-12-23T19:00:16.195Z",
+    "final_uri": "https://d2l.ai/chapter_mdl-optimization/mdl-convexity.html"
+  },
+  "src:ev-a-comparative-survey-of-pytorch-vs-tensorflow-for-deep-learn": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://arxiv.org/abs/2508.04035",
+    "checked_at": "2026-12-23T19:00:17.709Z"
+  },
+  "src:ev-a-survey-of-graph-neural-networks-for-drug-discovery-recent": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://arxiv.org/abs/2509.07887",
+    "checked_at": "2026-12-23T19:00:17.771Z"
+  },
+  "src:ev-a-survey-of-llm-data": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://arxiv.org/abs/2505.18458",
+    "checked_at": "2026-12-23T19:00:17.834Z"
+  },
+  "src:ev-a-survey-of-medical-drones-from-flight-dynamics-guidance-nav": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://arxiv.org/abs/2602.06969",
+    "checked_at": "2026-12-23T19:00:19.886Z"
+  },
+  "src:ev-a-survey-of-predictive-maintenance-methods-an-analysis-of-pr": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://arxiv.org/abs/2506.20090",
+    "checked_at": "2026-12-23T19:00:19.941Z"
+  },
+  "src:ev-a-survey-on-self-supervised-learning-algorithms-applications": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://arxiv.org/abs/2301.05712",
+    "checked_at": "2026-12-23T19:00:20.001Z"
+  },
+  "src:ev-about-ai-ml-model-inference-on-gke": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://cloud.google.com/kubernetes-engine/docs/concepts/machine-learning/inference",
+    "checked_at": "2026-12-23T19:00:16.218Z",
+    "final_uri": "https://docs.cloud.google.com/kubernetes-engine/docs/concepts/machine-learning/inference?hl=zh-cn"
+  },
+  "src:ev-about-storage-services-for-ai-and-ml-workloads": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://cloud.google.com/architecture/ai-ml/storage-for-ai-ml",
+    "checked_at": "2026-12-23T19:00:17.420Z",
+    "final_uri": "https://docs.cloud.google.com/ai-hypercomputer/docs/storage"
+  },
+  "src:ev-advanced-scientific-computing-research": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://www.energy.gov/science/ascr/advanced-scientific-computing-research",
+    "checked_at": "2026-12-23T19:00:16.233Z"
+  },
+  "src:ev-agentrim-tool-risk-mitigation-for-agentic-ai": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://arxiv.org/abs/2601.12449",
+    "checked_at": "2026-12-23T19:00:20.063Z"
+  },
+  "src:ev-ai-alignment-a-comprehensive-survey": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://arxiv.org/abs/2310.19852",
+    "checked_at": "2026-12-23T19:00:20.120Z"
+  },
+  "src:ev-ai-and-jobs-a-review-of-theory-estimates-and-evidence": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://arxiv.org/abs/2509.15265",
+    "checked_at": "2026-12-23T19:00:20.178Z"
+  },
+  "src:ev-ai-hardware-accelerators-for-large-language-models-architect": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://arxiv.org/abs/2608.28048",
+    "checked_at": "2026-12-23T19:00:20.242Z"
+  },
+  "src:ev-ald-atomic-layer-deposition": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://www.asm.com/our-technology-products/ald",
+    "checked_at": "2026-12-23T19:00:16.265Z"
+  },
+  "src:ev-amd-rocm-software": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://www.amd.com/en/products/software/rocm.html",
+    "checked_at": "2026-12-23T19:00:16.297Z"
+  },
+  "src:ev-artificial-intelligence-and-robotics-in-predictive-maintenan": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://www.frontiersin.org/journals/mechanical-engineering/articles/10.3389/fmech.2025.1722114/full",
+    "checked_at": "2026-12-23T19:00:16.320Z"
+  },
+  "src:ev-ascendra-dynamic-request-prioritization-for-efficient-llm-se": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://arxiv.org/abs/2504.20828",
+    "checked_at": "2026-12-23T19:00:20.297Z"
+  },
+  "src:ev-automatic-differentiation-with-torch-autograd": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://docs.pytorch.org/tutorials/beginner/basics/autogradqs_tutorial.html",
+    "checked_at": "2026-12-23T19:00:16.351Z"
+  },
+  "src:ev-autonomous-vehicles-nvidia-glossary": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://www.nvidia.com/en-us/glossary/autonomous-vehicles/",
+    "checked_at": "2026-12-23T19:00:16.397Z"
+  },
+  "src:ev-awq-activation-aware-weight-quantization-for-llm-compression": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://arxiv.org/abs/2306.00978",
+    "checked_at": "2026-12-23T19:00:20.356Z"
+  },
+  "src:ev-balancing-the-ledger-export-controls-on-u-s-chip-technology": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://www.csis.org/analysis/balancing-ledger-export-controls-us-chip-technology-china",
+    "checked_at": "2026-12-23T19:00:16.449Z"
+  },
+  "src:ev-baseline-microsoft-foundry-chat-reference-architecture": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://learn.microsoft.com/en-us/azure/architecture/ai-ml/architecture/baseline-microsoft-foundry-chat",
+    "checked_at": "2026-12-23T19:00:16.518Z"
+  },
+  "src:ev-best-practices-guide-for-energy-efficient-data-center-design": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://www.energy.gov/sites/default/files/2024-07/best-practice-guide-data-center-design.pdf",
+    "checked_at": "2026-12-23T19:00:16.525Z"
+  },
+  "src:ev-beyond-air-energy-performance-and-market-insights-for-data-c": {
+    "outcome": "blocked",
+    "status": 403,
+    "uri": "https://escholarship.org/content/qt12w2793d/qt12w2793d.pdf",
+    "checked_at": "2026-12-23T19:00:16.615Z"
+  },
+  "src:ev-bifrost-a-first-principles-model-of-polarization-mode-disper": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://arxiv.org/abs/2510.01212",
+    "checked_at": "2026-12-23T19:00:20.418Z"
+  },
+  "src:ev-boa-constrictor-squeezing-performance-out-of-gpus-in-the-clo": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://arxiv.org/abs/2602.01404",
+    "checked_at": "2026-12-23T19:00:20.477Z"
+  },
+  "src:ev-boulder-microfabrication-facility-tools-capabilities-and-inf": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://www.nist.gov/pml/boulder-microfabrication-facility-tools-capabilities-and-infrastructure",
+    "checked_at": "2026-12-23T19:00:16.559Z"
+  },
+  "src:ev-building-meta-s-genai-infrastructure": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://engineering.fb.com/2024/03/12/data-center-engineering/building-metas-genai-infrastructure/",
+    "checked_at": "2026-12-23T19:00:16.591Z"
+  },
+  "src:ev-building-resilient-supply-chains-revitalizing-american-manuf": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://bidenwhitehouse.archives.gov/wp-content/uploads/2021/06/100-day-supply-chain-review-report.pdf",
+    "checked_at": "2026-12-23T19:00:16.605Z"
+  },
+  "src:ev-building-the-future-of-transportation-a-comprehensive-survey": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11991209/",
+    "checked_at": "2026-12-23T19:00:16.608Z"
+  },
+  "src:ev-characterization-of-large-language-model-development-in-the": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://arxiv.org/abs/2403.07648",
+    "checked_at": "2026-12-23T19:00:20.535Z"
+  },
+  "src:ev-characterizing-cpu-induced-slowdowns-in-multi-gpu-llm-infere": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://arxiv.org/abs/2603.22774",
+    "checked_at": "2026-12-23T19:00:20.591Z"
+  },
+  "src:ev-china-s-localization-drive-in-semiconductors-gains-impetus-f": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://www.csis.org/analysis/chinas-localization-drive-semiconductors-gains-impetus-allied-chip-export-controls",
+    "checked_at": "2026-12-23T19:00:16.627Z"
+  },
+  "src:ev-chiplet-gym-optimizing-chiplet-based-ai-accelerator-design-w": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://arxiv.org/abs/2406.00858",
+    "checked_at": "2026-12-23T19:00:20.650Z"
+  },
+  "src:ev-choose-an-azure-platform-for-ai-model-training-and-fine-tuni": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://learn.microsoft.com/en-us/azure/high-performance-computing/performance-benchmarking/platform-selection-best-practices-for-hpc-ai-models",
+    "checked_at": "2026-12-23T19:00:16.713Z"
+  },
+  "src:ev-choose-your-agentic-ai-architecture-components": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://docs.cloud.google.com/architecture/choose-agentic-ai-architecture-components",
+    "checked_at": "2026-12-23T19:00:16.641Z",
+    "final_uri": "https://docs.cloud.google.com/architecture/choose-agentic-ai-architecture-components?hl=pt"
+  },
+  "src:ev-cloud-service-models": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://www.finra.org/rules-guidance/key-topics/fintech/report/cloud-computing/service-models",
+    "checked_at": "2026-12-23T19:00:16.674Z"
+  },
+  "src:ev-compare-declarative-and-custom-engine-agents": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://learn.microsoft.com/en-us/microsoft-365-copilot/extensibility/agents-overview",
+    "checked_at": "2026-12-23T19:00:17.010Z"
+  },
+  "src:ev-connecting-vehicles-today-and-in-the-5g-era-with-c-v2x": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://www.gsma.com/iot/resources/connecting-vehicles-today-and-in-the-5g-era-with-c-v2x/",
+    "checked_at": "2026-12-23T19:00:16.702Z",
+    "final_uri": "https://www.gsma.com/solutions-and-impact/technologies/internet-of-things/gsma_resources/connecting-vehicles-today-and-in-the-5g-era-with-c-v2x/"
+  },
+  "src:ev-cost-aware-chbm-array-accelerator-for-llm-decoding": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://arxiv.org/abs/2611.40808",
+    "checked_at": "2026-12-23T19:00:20.708Z"
+  },
+  "src:ev-cs-ece-752-caches-lecture-slides": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://pages.cs.wisc.edu/~david/courses/cs752/Fall2015/handouts/lecture/08_caches.pdf",
+    "checked_at": "2026-12-23T19:00:16.704Z"
+  },
+  "src:ev-data-centers-and-the-electricity-grid-frequently-asked-quest": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://www.congress.gov/crs_external_products/R/PDF/R49326/R49326.1.pdf",
+    "checked_at": "2026-12-23T19:00:16.710Z"
+  },
+  "src:ev-data-privacy-and-security-for-microsoft-copilot": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://learn.microsoft.com/en-us/copilot/microsoft-365/microsoft-365-copilot-privacy",
+    "checked_at": "2026-12-23T19:00:17.153Z"
+  },
+  "src:ev-daydreamer-world-models-for-physical-robot-learning": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://arxiv.org/abs/2206.14176",
+    "checked_at": "2026-12-23T19:00:20.796Z"
+  },
+  "src:ev-deep-learning-chapter-5-machine-learning-basics": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://www.deeplearningbook.org/contents/ml.html",
+    "checked_at": "2026-12-23T19:00:16.719Z"
+  },
+  "src:ev-deep-learning-chapter-6-deep-feedforward-networks": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://www.deeplearningbook.org/contents/mlp.html",
+    "checked_at": "2026-12-23T19:00:16.842Z"
+  },
+  "src:ev-demystifying-parallel-and-distributed-deep-learning-an-in-de": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://arxiv.org/abs/1802.09941",
+    "checked_at": "2026-12-23T19:00:20.856Z"
+  },
+  "src:ev-design-of-the-risc-v-instruction-set-architecture": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://www2.eecs.berkeley.edu/Pubs/TechRpts/2016/EECS-2016-1.pdf",
+    "checked_at": "2026-12-23T19:00:16.801Z",
+    "final_uri": "https://www2.eecs.berkeley.edu/Pubs/TechRpts/2016/Archive/EECS-2016-1.pdf"
+  },
+  "src:ev-device-fabrication-technology-chapter-3-modern-semiconductor": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://www.chu.berkeley.edu/wp-content/uploads/2020/01/Chenming-Hu_ch3.pdf",
+    "checked_at": "2026-12-23T19:00:16.803Z"
+  },
+  "src:ev-distilbert-a-distilled-version-of-bert-smaller-faster-cheape": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://arxiv.org/abs/1910.01108",
+    "checked_at": "2026-12-23T19:00:20.910Z"
+  },
+  "src:ev-edge-intelligence-with-spiking-neural-networks": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://arxiv.org/abs/2507.14069",
+    "checked_at": "2026-12-23T19:00:20.974Z"
+  },
+  "src:ev-efficient-federated-search-for-retrieval-augmented-generatio": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://arxiv.org/abs/2502.19280",
+    "checked_at": "2026-12-23T19:00:21.032Z"
+  },
+  "src:ev-efficient-large-scale-language-model-training-on-gpu-cluster": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://arxiv.org/abs/2104.04473",
+    "checked_at": "2026-12-23T19:00:21.082Z"
+  },
+  "src:ev-electric-power-sector-basics": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://www.epa.gov/power-sector/electric-power-sector-basics",
+    "checked_at": "2026-12-23T19:00:16.804Z"
+  },
+  "src:ev-electricity-demand-and-grid-impacts-of-ai-data-centers-chall": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://arxiv.org/abs/2509.07218",
+    "checked_at": "2026-12-23T19:00:21.140Z"
+  },
+  "src:ev-end-to-end-architecture-for-real-time-iot-analytics-and-pred": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12074242/",
+    "checked_at": "2026-12-23T19:00:16.808Z"
+  },
+  "src:ev-enough-hot-air-the-role-of-immersion-cooling": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://arxiv.org/abs/2205.04257",
+    "checked_at": "2026-12-23T19:00:21.199Z"
+  },
+  "src:ev-european-chips-act": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://digital-strategy.ec.europa.eu/en/policies/european-chips-act",
+    "checked_at": "2026-12-23T19:00:16.817Z"
+  },
+  "src:ev-european-software-and-cyber-dependencies": {
+    "outcome": "blocked",
+    "status": 403,
+    "uri": "https://www.europarl.europa.eu/RegData/etudes/STUD/2025/778576/ECTI_STU(2025)778576_EN.pdf",
+    "checked_at": "2026-12-23T19:00:16.961Z"
+  },
+  "src:ev-evaluating-large-language-models-a-comprehensive-survey": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://arxiv.org/abs/2310.19736",
+    "checked_at": "2026-12-23T19:00:21.259Z"
+  },
+  "src:ev-final-programmatic-environmental-assessment-for-modernizatio": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://www.nist.gov/system/files/documents/2024/06/28/Final%20PEA%20for%20Modernization%20and%20Expansion%20of%20Semiconductor%20Fabs%206-28-2024%20-%20OGC-508C.pdf",
+    "checked_at": "2026-12-23T19:00:16.923Z"
+  },
+  "src:ev-fpga-or-gpu-analyzing-comparative-research-for-application-s": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://arxiv.org/abs/2511.06565",
+    "checked_at": "2026-12-23T19:00:21.321Z"
+  },
+  "src:ev-fundamental-concepts-arcore": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://developers.google.com/ar/develop/fundamentals",
+    "checked_at": "2026-12-23T19:00:16.970Z"
+  },
+  "src:ev-global-trends-in-innovation-patterns-a-complexity-approach": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://www.wipo.int/edocs/pubdocs/en/wipo-pub-econstat-wp-80-en-global-trends-in-innovation-patterns-a-complexity-approach.pdf",
+    "checked_at": "2026-12-23T19:00:17.030Z"
+  },
+  "src:ev-graph-based-agent-memory-taxonomy-techniques-and-application": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://arxiv.org/abs/2602.05665",
+    "checked_at": "2026-12-23T19:00:21.378Z"
+  },
+  "src:ev-graph-neural-networks-for-materials-science-and-chemistry": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://arxiv.org/abs/2208.09481",
+    "checked_at": "2026-12-23T19:00:21.433Z"
+  },
+  "src:ev-graviton-instance-migration-aws-prescriptive-guidance": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://docs.aws.amazon.com/prescriptive-guidance/latest/eks-cost-optimization/3-migration-to-graviton.html",
+    "checked_at": "2026-12-23T19:00:17.031Z"
+  },
+  "src:ev-griffin-mixing-gated-linear-recurrences-with-local-attention": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://arxiv.org/abs/2402.19427",
+    "checked_at": "2026-12-23T19:00:21.494Z"
+  },
+  "src:ev-hardware-nvidia-dgx-gb-rack-scale-systems-user-guide": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://docs.nvidia.com/dgx/dgxgb200-user-guide/hardware.html",
+    "checked_at": "2026-12-23T19:00:17.034Z"
+  },
+  "src:ev-high-bandwidth-memory-hbm-everything-you-need-to-know": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://www.rambus.com/blogs/hbm3-everything-you-need-to-know/",
+    "checked_at": "2026-12-23T19:00:17.035Z"
+  },
+  "src:ev-high-sensitivity-resists-for-euv-lithography-a-review-of-mat": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://www.mdpi.com/2079-4991/10/8/1593",
+    "checked_at": "2026-12-23T19:00:17.091Z"
+  },
+  "src:ev-holmes-towards-distributed-training-across-clusters-with-het": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://arxiv.org/abs/2312.03549",
+    "checked_at": "2026-12-23T19:00:21.550Z"
+  },
+  "src:ev-how-advanced-wafer-cleaning-helps-achieve-optimal-wafer-yiel": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://www.acmr.com/how-advanced-cleaning-helps-achieve-optimal-wafer-yields-at-advanced-semiconductor-nodes/",
+    "checked_at": "2026-12-23T19:00:17.137Z"
+  },
+  "src:ev-how-microchips-are-made": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://www.asml.com/en/technology/all-about-microchips/how-microchips-are-made",
+    "checked_at": "2026-12-23T19:00:17.140Z"
+  },
+  "src:ev-how-nvidia-shipped-one-billion-risc-v-cores-in-2024": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://riscv.org/blog/how-nvidia-shipped-one-billion-risc-v-cores-in-2024/",
+    "checked_at": "2026-12-23T19:00:17.159Z"
+  },
+  "src:ev-how-random-forest-classification-and-regression-algorithm-wo": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://pro.arcgis.com/en/pro-app/3.0/tool-reference/geoai/how-random-forest-classification-and-regression-works.htm",
+    "checked_at": "2026-12-23T19:00:17.225Z"
+  },
+  "src:ev-iaas-paas-saas-what-s-the-difference": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://www.ibm.com/think/topics/iaas-paas-saas",
+    "checked_at": "2026-12-23T19:00:17.237Z"
+  },
+  "src:ev-imec-pushes-the-limits-of-euvl-single-exposure-for-future-lo": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://www.imec-int.com/en/imec-magazine/imec-magazine-march-2018/imec-pushes-the-limits-of-euv-lithography-single-exposure-for-future-logic-and-memory-applications",
+    "checked_at": "2026-12-23T19:00:17.248Z"
+  },
+  "src:ev-inferscale-kubernetes-native-predictive-autoscaling-for-slo": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://arxiv.org/abs/2610.34006",
+    "checked_at": "2026-12-23T19:00:21.612Z"
+  },
+  "src:ev-inside-the-world-s-most-powerful-ai-datacenter": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://blogs.microsoft.com/blog/2025/09/18/inside-the-worlds-most-powerful-ai-datacenter/",
+    "checked_at": "2026-12-23T19:00:17.249Z"
+  },
+  "src:ev-interfacing-nuclear-power-plants-with-the-electric-grid-the": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://www.iaea.org/sites/default/files/gc/gc53inf-3-att5_en.pdf",
+    "checked_at": "2026-12-23T19:00:17.256Z"
+  },
+  "src:ev-jetpack-sdk-5-1-3": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://developer.nvidia.com/embedded/jetpack-sdk-513",
+    "checked_at": "2026-12-23T19:00:17.268Z"
+  },
+  "src:ev-language-modeling-is-compression": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://arxiv.org/abs/2309.10668",
+    "checked_at": "2026-12-23T19:00:21.669Z"
+  },
+  "src:ev-large-power-transformer-resilience-report-to-congress": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://www.energy.gov/sites/default/files/2024-10/EXEC-2022-001242%20-%20Large%20Power%20Transformer%20Resilience%20Report%20signed%20by%20Secretary%20Granholm%20on%207-10-24.pdf",
+    "checked_at": "2026-12-23T19:00:17.351Z"
+  },
+  "src:ev-large-power-transformers-and-the-u-s-electric-grid-april-201": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://www.energy.gov/sites/prod/files/2014/04/f15/LPTStudyUpdate-040914.pdf",
+    "checked_at": "2026-12-23T19:00:17.457Z"
+  },
+  "src:ev-llm04-2025-data-and-model-poisoning": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://genai.owasp.org/llmrisk/llm042025-data-and-model-poisoning/",
+    "checked_at": "2026-12-23T19:00:17.365Z"
+  },
+  "src:ev-malbo-optimizing-llm-based-multi-agent-teams-via-multi-objec": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://arxiv.org/abs/2511.11788",
+    "checked_at": "2026-12-23T19:00:21.728Z"
+  },
+  "src:ev-measuring-domestic-public-cloud-compute-availability-for-art": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://www.oecd.org/content/dam/oecd/en/publications/reports/2025/10/measuring-domestic-public-cloud-compute-availability-for-artificial-intelligence_39fa6b0e/8602a322-en.pdf",
+    "checked_at": "2026-12-23T19:00:17.372Z"
+  },
+  "src:ev-measuring-similarity-from-embeddings": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://developers.google.com/machine-learning/clustering/dnn-clustering/supervised-similarity",
+    "checked_at": "2026-12-23T19:00:17.459Z",
+    "final_uri": "https://developers.google.com/machine-learning/clustering/dnn-clustering/supervised-similarity?hl=pt-br"
+  },
+  "src:ev-memory-augmented-agents": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-patterns/memory-augmented-agents.html",
+    "checked_at": "2026-12-23T19:00:17.463Z"
+  },
+  "src:ev-methodologies-for-improving-the-quality-of-ai-tutoring-in-k": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://arxiv.org/abs/2608.11259",
+    "checked_at": "2026-12-23T19:00:21.785Z"
+  },
+  "src:ev-mm-llms-recent-advances-in-multimodal-large-language-models": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://arxiv.org/abs/2401.13601",
+    "checked_at": "2026-12-23T19:00:21.838Z"
+  },
+  "src:ev-model-deployment-options-in-amazon-sagemaker-ai": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://docs.aws.amazon.com/sagemaker/latest/dg/how-it-works-deployment.html",
+    "checked_at": "2026-12-23T19:00:17.598Z"
+  },
+  "src:ev-moving-forward-a-review-of-autonomous-driving-software-and-h": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://arxiv.org/abs/2411.10291",
+    "checked_at": "2026-12-23T19:00:21.895Z"
+  },
+  "src:ev-nanofabrication": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://cns1.rc.fas.harvard.edu/nanofabrication/",
+    "checked_at": "2026-12-23T19:00:17.464Z"
+  },
+  "src:ev-nvidia-tensorrt-product-family": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://docs.nvidia.com/tensorrt/index.html",
+    "checked_at": "2026-12-23T19:00:17.480Z"
+  },
+  "src:ev-optimization-methods-for-large-scale-machine-learning": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://arxiv.org/abs/1606.04838",
+    "checked_at": "2026-12-23T19:00:21.952Z"
+  },
+  "src:ev-owl-2-web-ontology-language-owl-metadata-standards-index": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://msi.dublincore.org/standards/owl",
+    "checked_at": "2026-12-23T19:00:17.483Z",
+    "final_uri": "https://msi.dublincore.org/standards/owl/"
+  },
+  "src:ev-performance-comparison-of-medical-image-classification-syste": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://arxiv.org/abs/2507.14587",
+    "checked_at": "2026-12-23T19:00:22.010Z"
+  },
+  "src:ev-persistent-pre-training-poisoning-of-llms": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://arxiv.org/abs/2410.13722",
+    "checked_at": "2026-12-23T19:00:22.064Z"
+  },
+  "src:ev-plasma-assisted-discharges-and-charging-in-euv-induced-plasm": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://arxiv.org/abs/2012.03027",
+    "checked_at": "2026-12-23T19:00:22.127Z"
+  },
+  "src:ev-potential-benefits-of-high-power-high-capacity-batteries-jan": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://www.energy.gov/oe/articles/potential-benefits-high-power-high-capacity-batteries-january-2020",
+    "checked_at": "2026-12-23T19:00:17.548Z"
+  },
+  "src:ev-preface-to-the-focus-issue-on-semiconductor-surface-cleaning": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://iopscience.iop.org/article/10.1149/2.021401jss",
+    "checked_at": "2026-12-23T19:00:17.495Z"
+  },
+  "src:ev-purer-than-pure-how-purity-reshapes-the-upstream-materiality": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://arxiv.org/abs/2509.18768",
+    "checked_at": "2026-12-23T19:00:22.182Z"
+  },
+  "src:ev-pytorch-2-x": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://pytorch.org/get-started/pytorch-2-x/",
+    "checked_at": "2026-12-23T19:00:17.520Z"
+  },
+  "src:ev-quaternion-kinematics-for-the-error-state-kalman-filter": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://arxiv.org/abs/1711.02508",
+    "checked_at": "2026-12-23T19:00:22.239Z"
+  },
+  "src:ev-qwen2-audio-technical-report": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://arxiv.org/abs/2407.10759",
+    "checked_at": "2026-12-23T19:00:22.291Z"
+  },
+  "src:ev-radar-camera-fusion-for-object-detection-and-semantic-segmen": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://arxiv.org/abs/2304.10410",
+    "checked_at": "2026-12-23T19:00:22.360Z"
+  },
+  "src:ev-recent-trends-in-copper-metallization": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://www.mdpi.com/2079-9292/11/18/2914",
+    "checked_at": "2026-12-23T19:00:17.586Z"
+  },
+  "src:ev-red-teaming-language-models-with-language-models": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://arxiv.org/abs/2202.03286",
+    "checked_at": "2026-12-23T19:00:22.418Z"
+  },
+  "src:ev-redefining-computing-rise-of-arm-from-consumer-to-cloud-for": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://arxiv.org/abs/2402.02527",
+    "checked_at": "2026-12-23T19:00:22.474Z"
+  },
+  "src:ev-reinforcement-learning-for-robotics-and-control-systems-algo": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://arxiv.org/abs/2510.21758",
+    "checked_at": "2026-12-23T19:00:22.532Z"
+  },
+  "src:ev-robust-and-precise-vehicle-localization-based-on-multi-senso": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://arxiv.org/abs/1711.05805",
+    "checked_at": "2026-12-23T19:00:22.586Z"
+  },
+  "src:ev-sageserve-optimizing-llm-serving-on-cloud-data-centers-with": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://arxiv.org/abs/2502.14617",
+    "checked_at": "2026-12-23T19:00:22.637Z"
+  },
+  "src:ev-scaling-deep-learning-for-materials-discovery": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10700131",
+    "checked_at": "2026-12-23T19:00:17.605Z",
+    "final_uri": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10700131/"
+  },
+  "src:ev-select-a-sustainable-colocation-facility": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://www.energystar.gov/products/select_sustainable_colocation_facility",
+    "checked_at": "2026-12-23T19:00:17.623Z",
+    "final_uri": "https://www.energystar.gov/products/data_center_equipment/16-more-ways-cut-energy-waste-data-center/select-sustainable"
+  },
+  "src:ev-semantic-web-past-present-and-future": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://arxiv.org/abs/2412.17159",
+    "checked_at": "2026-12-23T19:00:22.694Z"
+  },
+  "src:ev-semiconductor-back-end-process-episode-4-understanding-the-d": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://news.skhynix.com/en/semiconductor-back-end-process-episode-4-packages-part-2/",
+    "checked_at": "2026-12-23T19:00:17.657Z"
+  },
+  "src:ev-semiconductor-industry": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://www.epa.gov/eps-partnership/semiconductor-industry",
+    "checked_at": "2026-12-23T19:00:17.690Z"
+  },
+  "src:ev-semiconductors-101-explaining-common-chip-terms": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://download.intel.com/newsroom/2025/tech-101/tech101-Common-Chip-Terms.pdf",
+    "checked_at": "2026-12-23T19:00:17.691Z"
+  },
+  "src:ev-sensor-and-sensor-fusion-technology-in-autonomous-vehicles-a": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://www.mdpi.com/1424-8220/21/6/2140",
+    "checked_at": "2026-12-23T19:00:17.833Z"
+  },
+  "src:ev-silicon-mineral-commodity-summaries-2025": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-silicon.pdf",
+    "checked_at": "2026-12-23T19:00:17.733Z"
+  },
+  "src:ev-solar-photovoltaic-manufacturing-basics": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://www.energy.gov/eere/solar/solar-photovoltaic-manufacturing-basics",
+    "checked_at": "2026-12-23T19:00:17.766Z",
+    "final_uri": "https://www.energy.gov/cmei/systems/solar-photovoltaic-manufacturing-basics"
+  },
+  "src:ev-special-issue-silicon-carbide-from-fundamentals-to-applicati": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7956744/",
+    "checked_at": "2026-12-23T19:00:17.808Z"
+  },
+  "src:ev-speech-and-language-processing-chapter-7-transformers-and-pr": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://web.stanford.edu/~jurafsky/slp3/7.pdf",
+    "checked_at": "2026-12-23T19:00:17.812Z"
+  },
+  "src:ev-speech-and-language-processing-chapter-8-post-training": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://web.stanford.edu/~jurafsky/slp3/8.pdf",
+    "checked_at": "2026-12-23T19:00:19.061Z"
+  },
+  "src:ev-surface-chemistry-of-atomic-layer-deposition-a-case-study-fo": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://sarjaweb.vtt.fi/julkaisut/muut/2010/Puurunen.pdf",
+    "checked_at": "2026-12-23T19:00:17.824Z"
+  },
+  "src:ev-the-autodiff-cookbook": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://docs.jax.dev/en/latest/notebooks/autodiff_cookbook.html",
+    "checked_at": "2026-12-23T19:00:17.828Z"
+  },
+  "src:ev-the-fineweb-datasets-decanting-the-web-for-the-finest-text-d": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://arxiv.org/abs/2406.17557",
+    "checked_at": "2026-12-23T19:00:22.753Z"
+  },
+  "src:ev-the-foa-reference-for-fiber-optics-fiber-optic-data-links": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://foa.org/tech/ref/appln/datalink.html",
+    "checked_at": "2026-12-23T19:00:17.867Z"
+  },
+  "src:ev-the-gases-behind-the-chips-why-compressed-gases-are-critical": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://www.cganet.com/the-gases-behind-the-chips-why-compressed-gases-are-critical-to-semiconductor-manufacturing/",
+    "checked_at": "2026-12-23T19:00:17.877Z"
+  },
+  "src:ev-the-orchestration-of-multi-agent-systems-architectures-proto": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://arxiv.org/abs/2601.13671",
+    "checked_at": "2026-12-23T19:00:22.816Z"
+  },
+  "src:ev-the-survey-of-chiplet-based-integrated-architecture-an-eda-p": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://arxiv.org/abs/2411.04410",
+    "checked_at": "2026-12-23T19:00:22.870Z"
+  },
+  "src:ev-thin-film-deposition-overview": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://www.mks.com/n/thin-film-deposition-overview",
+    "checked_at": "2026-12-23T19:00:17.951Z"
+  },
+  "src:ev-todc-temperature-optimisation-in-data-centres": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://arxiv.org/abs/2509.26163",
+    "checked_at": "2026-12-23T19:00:22.927Z"
+  },
+  "src:ev-tpu-architecture": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://docs.cloud.google.com/tpu/docs/system-architecture-tpu-vm",
+    "checked_at": "2026-12-23T19:00:17.996Z"
+  },
+  "src:ev-trajectory-initialized-neural-double-q-routing-for-large-sca": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://arxiv.org/abs/2608.30512",
+    "checked_at": "2026-12-23T19:00:22.989Z"
+  },
+  "src:ev-understand-tokens": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://learn.microsoft.com/en-us/dotnet/ai/conceptual/understanding-tokens",
+    "checked_at": "2026-12-23T19:00:17.998Z"
+  },
+  "src:ev-understanding-retrieval-augmented-generation": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://docs.aws.amazon.com/prescriptive-guidance/latest/retrieval-augmented-generation-options/what-is-rag.html",
+    "checked_at": "2026-12-23T19:00:18.031Z"
+  },
+  "src:ev-wafer-metrology-inspection-systems": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://www.asml.com/en/products/metrology-and-inspection-systems",
+    "checked_at": "2026-12-23T19:00:18.621Z"
+  },
+  "src:ev-what-is-a-data-warehouse": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://aws.amazon.com/what-is/data-warehouse/",
+    "checked_at": "2026-12-23T19:00:19.911Z"
+  },
+  "src:ev-what-is-a-vector-database": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://cloud.google.com/discover/what-is-a-vector-database",
+    "checked_at": "2026-12-23T19:00:19.940Z"
+  },
+  "src:ev-what-is-an-ssd": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://snia.org/education/what-is-ssd",
+    "checked_at": "2026-12-23T19:00:19.972Z",
+    "final_uri": "https://www.snia.org/education/what-is-ssd"
+  },
+  "src:ev-what-is-etl": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://cloud.google.com/learn/what-is-etl",
+    "checked_at": "2026-12-23T19:00:20.050Z"
+  },
+  "src:ev-what-is-gpu-as-a-service-gpuaas": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://coreweave.com/topics/what-is-gpu-as-a-service-gpuaas",
+    "checked_at": "2026-12-23T19:00:19.994Z"
+  },
+  "src:ev-what-is-managed-inference-how-it-works-and-when-to-use-it": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://www.digitalocean.com/resources/articles/what-is-managed-inference",
+    "checked_at": "2026-12-23T19:00:20.006Z"
+  },
+  "src:ev-what-is-mpi": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://hpc-tutorials.llnl.gov/mpi/what_is_mpi/",
+    "checked_at": "2026-12-23T19:00:20.024Z"
+  },
+  "src:ev-wound-rotor-synchronous-motor-with-toroidal-windings-for-uav": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://www.mdpi.com/2076-0825/15/2/82",
+    "checked_at": "2026-12-23T19:00:20.051Z"
+  },
+  "src:ev-xla-optimizing-compiler-for-machine-learning": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://openxla.org/xla/tf2xla",
+    "checked_at": "2026-12-23T19:00:20.062Z",
+    "final_uri": "https://openxla.org/xla/tf2xla?hl=es-419"
+  },
+  "src:edu-green-grid": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://www.thegreengrid.org",
+    "checked_at": "2026-12-23T19:00:20.090Z",
+    "final_uri": "https://www.thegreengrid.org/"
+  },
+  "src:edu-gps-gov": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://www.gps.gov/what-gps",
+    "checked_at": "2026-12-23T19:00:20.147Z"
+  },
+  "src:edu-attention-paper": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://arxiv.org/abs/1706.03762",
+    "checked_at": "2026-12-23T19:00:23.052Z"
+  },
+  "src:edu-instructgpt-paper": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://arxiv.org/abs/2203.02155",
+    "checked_at": "2026-12-23T19:00:23.109Z"
+  },
+  "src:edu-mcp": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://modelcontextprotocol.io",
+    "checked_at": "2026-12-23T19:00:20.154Z",
+    "final_uri": "https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro"
+  },
+  "src:edu-nist-ai-rmf": {
+    "outcome": "reachable",
+    "status": 200,
+    "uri": "https://www.nist.gov/itl/ai-risk-management-framework",
+    "checked_at": "2026-12-23T19:00:20.174Z"
+  }
+}

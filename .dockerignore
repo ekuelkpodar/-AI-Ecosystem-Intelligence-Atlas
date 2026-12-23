@@ -1,0 +1,14 @@
+.git
+.github
+.next
+node_modules
+out
+exports
+playwright-report
+test-results
+tests
+docs
+data/editorial
+public/vendor
+*.tsbuildinfo
+.env*

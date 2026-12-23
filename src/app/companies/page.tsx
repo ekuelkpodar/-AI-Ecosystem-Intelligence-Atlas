@@ -6,9 +6,9 @@ import { EntityBrowser } from "@/components/directory/entity-browser";
 import { PageHeader } from "@/components/ui";
 
 export const metadata = { title: "Company directory" };
-export default function CompaniesPage() {
-  const r = repo();
-  const items = allEntities().filter((e) => e.kind === "Organization" || e.kind === "ResearchInstitution").map((e) => toBrowse(e, orgGroup(e)));
+export default async function CompaniesPage() {
+  const r = await repo();
+  const items = (await allEntities()).filter((e) => e.kind === "Organization" || e.kind === "ResearchInstitution").map((e) => toBrowse(r, e, orgGroup(e)));
   const groups = [...ORG_GROUPS.map((g) => g.name), "Other organizations"];
   return (
     <div>

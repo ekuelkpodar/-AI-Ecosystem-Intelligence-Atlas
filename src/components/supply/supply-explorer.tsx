@@ -94,7 +94,7 @@ export function SupplyExplorer({ data, entities, domainNames }: { data: SupplyCh
               <svg width="26" height="8" aria-hidden><line x1="0" y1="4" x2="26" y2="4" stroke={v.color} strokeWidth="2" strokeDasharray={v.dash} /></svg>{v.label}</label>
           ))}
         </fieldset>
-        <div className="ml-auto flex items-center gap-1.5">
+        <div className="flex max-w-full flex-wrap items-center gap-1.5 sm:ml-auto">
           <button className="btn btn-ghost py-1 text-sm" onClick={() => { setStep((s) => (s === null ? 0 : Math.max(0, s - 1))); setSelected(null); }}>◀ Prev</button>
           <span className="text-xs text-muted" aria-live="polite">{step === null ? "Walkthrough" : `Step ${step + 1}/${ordered.length}`}</span>
           <button className="btn btn-primary py-1 text-sm" onClick={() => { setStep((s) => (s === null ? 0 : Math.min(ordered.length - 1, s + 1))); setSelected(null); }}>{step === null ? "Start walkthrough" : "Next ▶"}</button>
@@ -108,7 +108,7 @@ export function SupplyExplorer({ data, entities, domainNames }: { data: SupplyCh
         <div className="min-w-0">
           <h2 className="mb-1 text-sm font-semibold text-navy">Which stages depend on which? <span className="font-normal text-muted">Conceptual dependency diagram — line widths and positions encode no quantities.</span></h2>
           {view === "diagram" ? (
-            <div className="overflow-x-auto rounded-xl border border-paper-3 bg-white">
+            <div className="overflow-x-auto rounded-xl border border-paper-3 bg-white" tabIndex={0} role="region" aria-label="Supply chain table">
               <svg width={pos.width} height={pos.height} role="img" aria-label="Conceptual supply chain diagram from natural resources to applications. Use the Text view for a full list." className="block">
                 <defs>{Object.entries(EDGE_STYLE).map(([k, v]) => <marker key={k} id={`arr-${k}`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill={v.color} /></marker>)}</defs>
                 {LANES.map((l, i) => <g key={l}><rect x={0} y={PADY + i * RH - 12} width={pos.width} height={RH} fill={i % 2 ? "#fbfaf6" : "#ffffff"} /><text x={6} y={PADY + i * RH - 1} fontSize="9" fill={LANE_COLOR[l]} fontWeight="700" style={{ textTransform: "uppercase" }}>{l}</text></g>)}

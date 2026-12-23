@@ -3,8 +3,8 @@ import { moduleCoverage } from "@/lib/modules";
 import { PageHeader } from "@/components/ui";
 
 export const metadata = { title: "Intelligence modules" };
-export default function IntelligencePage() {
-  const mods = moduleCoverage();
+export default async function IntelligencePage() {
+  const mods = await moduleCoverage();
   return (
     <div>
       <PageHeader eyebrow="Operational intelligence" title="20 intelligence modules" lead="Each module is a lens over the same catalog and provenance model. Status is shown honestly: no module performs live monitoring. One module (Research) has a working public-data connector that must be run manually." />

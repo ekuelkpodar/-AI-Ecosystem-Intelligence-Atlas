@@ -1,73 +1,51 @@
 /**
- * OpenAlex works connector (Research Intelligence, I19).
- * OpenAlex data is CC0. Endpoint: https://api.openalex.org/works. Only an allowlisted
- * host is ever contacted; user input is never used to build URLs.
+ * OpenAlex works connector (Research Intelligence, I19). Metadata is CC0.
+ * Limits (https://help.openalex.org/api/authentication/, read 2026-12-23): without a key, a budget of
+ * $0.10/day per network and 10 requests/s; a free key raises it to $1/day. A search costs $0.001.
  */
-import { z } from "zod";
-import { fetchWithRetry, type Connector } from "./types";
-
-export const OpenAlexWork = z.object({
-  openalex_id: z.string().url(),
-  title: z.string().min(1),
-  publication_year: z.number().int().min(1900).max(2100).nullable(),
-  publication_date: z.string().nullable(),
-  type: z.string().nullable(), // article, preprint, review, ... (preprints are NOT peer reviewed)
-  doi: z.string().nullable(),
-  cited_by_count: z.number().int().nonnegative(),
-  venue: z.string().nullable(),
-  is_retracted: z.boolean().default(false),
-  query: z.string(),
-});
-export type OpenAlexWork = z.infer<typeof OpenAlexWork>;
-
-/** Fixed, editorially chosen queries — mapped to taxonomy concepts. */
-export const OPENALEX_QUERIES: { query: string; taxonomy: string[] }[] = [
-  { query: "transformer attention neural network", taxonomy: ["O22", "S39"] },
-  { query: "extreme ultraviolet lithography", taxonomy: ["O05", "S06"] },
-  { query: "high bandwidth memory", taxonomy: ["O10", "S15"] },
-  { query: "data center power usage effectiveness", taxonomy: ["O12", "S24"] },
-  { query: "retrieval augmented generation", taxonomy: ["O30", "S43"] },
-];
+import { assertAllowlisted, fetchWithRetry, stage, type Connector } from "./types";
 
 const ENDPOINT = "https://api.openalex.org/works";
+const FIELDS = "id,display_name,publication_year,publication_date,type,doi,cited_by_count,primary_location,is_retracted";
 
-export const openAlexConnector: Connector<OpenAlexWork> = {
+export const openAlexConnector: Connector = {
   meta: {
     id: "openalex",
     name: "OpenAlex works",
     publisher: "OurResearch (OpenAlex)",
     endpoint: ENDPOINT,
-    terms_url: "https://openalex.org/",
+    terms_url: "https://help.openalex.org/api/authentication/",
     license: "CC0 1.0 (OpenAlex metadata)",
     auth: "none", // optional OPENALEX_API_KEY
-    rate_limit: "Polite use; small fixed queries, ≤ 10 results each",
+    rate_limit: "Keyless: $0.10/day per network, 10 requests/s; free key: $1/day. $0.001 per search",
     modules: ["I19", "I12"],
   },
-  fixturePath: "data/fixtures/openalex-works.json",
+  queries: [
+    { query: "transformer attention neural network", taxonomy: ["O22", "S39"] },
+    { query: "extreme ultraviolet lithography", taxonomy: ["O05", "S06"] },
+    { query: "high bandwidth memory", taxonomy: ["O10", "S15"] },
+    { query: "data center power usage effectiveness", taxonomy: ["O12", "S24"] },
+    { query: "retrieval augmented generation", taxonomy: ["O30", "S43"] },
+  ],
+  pacingMs: 1000,
   async fetchRaw(query) {
-    if (!OPENALEX_QUERIES.some((q) => q.query === query)) throw new Error("query not in allowlist");
-    const url = `${ENDPOINT}?search=${encodeURIComponent(query)}&per-page=8&sort=cited_by_count:desc&select=id,display_name,publication_year,publication_date,type,doi,cited_by_count,primary_location,is_retracted`;
-    const key = process.env.OPENALEX_API_KEY; // optional free key; anonymous search may be rate-limited
-    const raw = (await fetchWithRetry(key ? `${url}&api_key=${encodeURIComponent(key)}` : url, { retries: 4 })) as { results?: unknown[] };
-    return { query, results: raw.results ?? [] };
+    assertAllowlisted(this, query);
+    const key = process.env.OPENALEX_API_KEY;
+    // Default order is relevance. Sorting by citations instead surfaces famous but unrelated full-text matches.
+    return fetchWithRetry(`${ENDPOINT}?search=${encodeURIComponent(query)}&per_page=8&select=${FIELDS}`, {
+      headers: key ? { Authorization: `Bearer ${key}` } : {}, // header, so the key never appears in a URL or error
+    });
   },
-  parse(raw) {
-    const { query, results } = raw as { query: string; results: Record<string, unknown>[] };
-    const records: OpenAlexWork[] = [];
-    const rejected: { reason: string; raw: unknown }[] = [];
-    for (const r of results ?? []) {
-      const loc = r.primary_location as { source?: { display_name?: string } } | null;
-      const parsed = OpenAlexWork.safeParse({
-        openalex_id: r.id, title: r.display_name, publication_year: r.publication_year ?? null,
-        publication_date: r.publication_date ?? null, type: r.type ?? null, doi: r.doi ?? null,
-        cited_by_count: r.cited_by_count ?? 0, venue: loc?.source?.display_name ?? null,
-        is_retracted: r.is_retracted ?? false, query,
-      });
-      if (parsed.success) records.push(parsed.data);
-      else rejected.push({ reason: parsed.error.issues.map((i) => `${i.path.join(".")}: ${i.message}`).join("; "), raw: r });
-    }
-    return { records, rejected };
+  parse(raw, query) {
+    const results = (raw as { results?: Record<string, unknown>[] })?.results;
+    if (!Array.isArray(results)) return { records: [], rejected: [{ reason: "payload has no results array", raw }] };
+    return stage(results.map((r) => {
+      const venue = (r.primary_location as { source?: { display_name?: string } } | null)?.source?.display_name;
+      return { raw: r, candidate: {
+        record_id: r.id, title: r.display_name, url: r.id, date: r.publication_date ?? null, type: r.type ?? null, query,
+        facts: [venue && `Venue: ${venue}`, r.doi && `DOI: ${String(r.doi).replace("https://doi.org/", "")}`, `Cited by: ${Number(r.cited_by_count ?? 0)}`].filter(Boolean),
+        flags: r.is_retracted ? ["retracted"] : [],
+      } };
+    }));
   },
 };
-
-export const CONNECTORS = { openalex: openAlexConnector } as const;

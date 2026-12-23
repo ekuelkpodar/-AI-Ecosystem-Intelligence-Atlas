@@ -5,7 +5,7 @@ import { publicQuiz } from "@/lib/public-quiz";
 
 export async function GET(_req: NextRequest, ctx: { params: Promise<{ id: string }> }) {
   const { id } = await ctx.params;
-  const r = repo();
+  const r = await repo();
   const l = r.lesson(id);
   if (!l) return fail(404, "not_found", `Lesson ${id} not found`);
   // Answer keys are never sent to clients through this endpoint; grade via POST /quiz/grade.

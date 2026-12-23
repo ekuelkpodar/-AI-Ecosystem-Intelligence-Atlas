@@ -5,12 +5,12 @@ import { ValueChain } from "@/components/atlas/value-chain";
 import { ResumeLearning } from "@/components/learn/resume";
 import { updatesFeed } from "@/lib/updates";
 
-export default function Home() {
-  const r = repo();
-  const layers = chainLayers();
+export default async function Home() {
+  const r = await repo();
+  const layers = await chainLayers();
   const journeys = r.paths().filter((p) => p.journey).sort((a, b) => (a.journey ?? "").localeCompare(b.journey ?? ""));
   const titles = Object.fromEntries(r.lessons().map((l) => [l.slug, l.title]));
-  const updates = updatesFeed().slice(0, 3);
+  const updates = (await updatesFeed()).slice(0, 3);
   const entry = [
     { href: "/supply-chain", title: "Explore the global supply chain", text: "Follow parallel paths from minerals and machines to chips, data centers and models." },
     { href: "/learn/journey-a-sand-to-intelligence", title: "Learn from scratch", text: "A guided beginner journey with short lessons and quizzes." },

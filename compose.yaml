@@ -1,0 +1,12 @@
+# Local use. `docker compose up --build` serves the atlas from seed data at http://localhost:3000.
+# Add Postgres with: docker compose -f compose.yaml -f compose.postgres.yaml up --build
+services:
+  app:
+    build: { context: ., target: app }
+    ports: ["127.0.0.1:3000:3000"]
+    environment:
+      # Read from your shell or an untracked .env file. All optional.
+      AEIA_EDITOR_TOKEN: ${AEIA_EDITOR_TOKEN:-}
+    volumes: ["editorial:/app/data/editorial"]
+volumes:
+  editorial:

@@ -52,6 +52,7 @@ for (const q of ["ASML", "HBM", "GPS", "CUDA", "transformer"]) {
 test("command palette search is keyboard operable", async ({ page, isMobile }) => {
   test.skip(isMobile, "keyboard shortcut");
   await page.goto("/");
+  await page.locator("html[data-shortcuts=ready]").waitFor(); // the shortcut exists only once the page has hydrated
   await page.keyboard.press("Control+k");
   const input = page.getByRole("combobox", { name: "Search query" });
   await expect(input).toBeFocused();
@@ -103,6 +104,26 @@ test("map filters and region detail with honest coverage", async ({ page }) => {
   await expect(page.getByText(/not yet researched|No region summaries/i).first()).toBeVisible();
 });
 
+test("map statistics show unit, year, source, licence and missing values, by keyboard", async ({ page }) => {
+  await page.goto("/map?stat=silicon-metal-production");
+  const main = page.locator("#main");
+  const table = main.getByRole("table", { name: /Silicon metal produced, 2024/ });
+  await expect(table.getByRole("columnheader", { name: /thousand metric tons, silicon content/ })).toBeVisible();
+  await expect(table.getByRole("row", { name: /United States/ })).toContainText("Withheld by the source");
+  await expect(table.getByRole("row", { name: /Norway/ })).toContainText("Estimated by the source");
+  await expect(main.getByText(/Licence: CC0 1.0/)).toBeVisible();
+  await expect(main.getByText(/the map alone is incomplete/)).toBeVisible();
+  const select = main.getByLabel("Public statistic");
+  await select.focus();
+  await select.selectOption("nuclear-generation");
+  await expect(page).toHaveURL(/stat=nuclear-generation/);
+  await main.getByRole("button", { name: "France", exact: true }).press("Enter");
+  await expect(main.getByRole("complementary").getByText(/billion kilowatt-hours/).first()).toBeVisible();
+  await expect(main.getByRole("complementary").getByText(/withheld/i)).toHaveCount(0);
+  await main.getByLabel("Public statistic").selectOption("");
+  await expect(main.getByLabel("Overlay")).toBeVisible();
+});
+
 test("energy lab recalculates with units", async ({ page }) => {
   await page.goto("/lab/energy-calculator");
   const lab = page.getByTestId("energy-lab");
@@ -132,8 +153,11 @@ test("fictional supply simulation is deterministic and labeled synthetic", async
 
 test("mobile navigation, drawers and no horizontal overflow", async ({ page, isMobile }) => {
   test.skip(!isMobile, "mobile only");
-  for (const p of ["/", "/atlas", "/supply-chain", "/graph", "/map", "/learn", "/compare", "/lab/energy-calculator", "/entities/tsmc"]) {
+  for (const p of ["/", "/atlas", "/supply-chain", "/graph", "/map", "/learn", "/compare", "/lab/energy-calculator", "/entities/tsmc", "/learn/lesson/company-roles-explained"]) {
     await page.goto(p);
+    await noHorizontalOverflow(page);
+    // Fallback fonts differ by platform; DejaVu Sans is among the widest and is what CI renders with.
+    await page.evaluate(() => document.documentElement.style.setProperty("--font-sans", '"DejaVu Sans", Verdana, sans-serif'));
     await noHorizontalOverflow(page);
   }
   await page.goto("/");
@@ -171,7 +195,7 @@ test("guests cannot write editorial content; oversized parameters fail safely", 
 test("automated accessibility scan on key pages (serious/critical)", async ({ page, isMobile }) => {
   test.skip(isMobile, "desktop scan");
   const results: Record<string, string[]> = {};
-  for (const p of ["/", "/atlas", "/domains/O05", "/entities/asml", "/learn/lesson/company-roles-explained", "/compare", "/lab/energy-calculator", "/sources"]) {
+  for (const p of ["/", "/atlas", "/domains/O05", "/entities/asml", "/learn/lesson/company-roles-explained", "/compare", "/lab/energy-calculator", "/sources", "/intelligence/I19"]) {
     await page.goto(p);
     await page.waitForLoadState("networkidle");
     const r = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).disableRules(["region"]).analyze();
@@ -179,4 +203,13 @@ test("automated accessibility scan on key pages (serious/critical)", async ({ pa
     if (bad.length) results[p] = bad.map((v) => `${v.id} (${v.nodes.length})`);
   }
   expect(results, JSON.stringify(results)).toEqual({});
+});
+
+test("I19 shows ingested records as unreviewed, with their retrieval date", async ({ page }) => {
+  await page.goto("/intelligence/I19");
+  const box = page.getByTestId("staged-openalex");
+  await expect(box.getByText("Ingested, unreviewed")).toBeVisible();
+  await expect(box.locator("time")).toHaveText(/^\d{4}-\d{2}-\d{2}$/);
+  expect(await box.locator("tbody tr").count()).toBeGreaterThan(10);
+  await noHorizontalOverflow(page);
 });

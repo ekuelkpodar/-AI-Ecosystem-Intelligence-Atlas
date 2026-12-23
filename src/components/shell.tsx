@@ -22,6 +22,7 @@ export function Shell({ children }: { children: ReactNode }) {
       if (e.key === "/" && !(e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement || (e.target as HTMLElement)?.isContentEditable)) { e.preventDefault(); setPaletteOpen(true); }
     };
     window.addEventListener("keydown", onKey);
+    document.documentElement.dataset.shortcuts = "ready"; // lets tests wait for hydration instead of guessing
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
@@ -42,10 +43,10 @@ export function Shell({ children }: { children: ReactNode }) {
   );
 
   return (
-    <div className="min-h-screen lg:grid lg:grid-cols-[15.5rem_1fr]">
+    <div className="min-h-screen lg:grid lg:grid-cols-[15.5rem_1fr] print:block">
       <a href="#main" className="skip-link">Skip to content</a>
       {/* Desktop sidebar */}
-      <aside className="sticky top-0 hidden h-screen overflow-y-auto bg-navy lg:block">
+      <aside className="sticky top-0 hidden h-screen overflow-y-auto bg-navy lg:block print:hidden">
         <Link href="/" className="block px-6 pt-6 pb-3">
           <div className="font-serif text-2xl font-semibold text-white">AEIA</div>
           <div className="text-xs text-white/60">AI Ecosystem Intelligence Atlas · Applied Insight</div>
@@ -55,7 +56,7 @@ export function Shell({ children }: { children: ReactNode }) {
 
       <div className="min-w-0">
         {/* Top bar */}
-        <header className="sticky top-0 z-30 border-b border-paper-3 bg-paper/95 backdrop-blur">
+        <header className="sticky top-0 z-30 border-b border-paper-3 bg-paper/95 backdrop-blur print:hidden">
           <div className="flex items-center gap-2 px-4 py-2.5 sm:px-6">
             <button className="btn btn-ghost px-2.5 lg:hidden" aria-expanded={open} aria-controls="mobile-nav" onClick={() => setOpen((v) => !v)}>
               <span aria-hidden>☰</span><span className="sr-only">Menu</span>
@@ -77,8 +78,8 @@ export function Shell({ children }: { children: ReactNode }) {
             </div>
           )}
         </header>
-        <main id="main" className="mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 sm:py-8">{children}</main>
-        <footer className="border-t border-paper-3 px-6 py-6 text-xs text-muted">
+        <main id="main" className="mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 sm:py-8 print:max-w-none print:p-0">{children}</main>
+        <footer className="border-t border-paper-3 px-6 py-6 text-xs text-muted print:hidden">
           AEIA by Applied Insight · Educational content, not investment, legal or engineering advice · Seed data v0.1 (editorial draft) · <Link className="link" href="/sources">Sources & methodology</Link> · <a className="link" href="/api/v1/openapi">API</a>
         </footer>
       </div>

@@ -3,8 +3,8 @@ import { SCHEMA_VERSION } from "./schema";
 
 const NS = "https://aeia.applied-insight.example/ontology/";
 
-export function exportJson() {
-  const r = repo();
+export async function exportJson() {
+  const r = await repo();
   const all = r.entities({ limit: 200 });
   const entities = [...all.items];
   let cursor = all.next_cursor;
@@ -26,8 +26,8 @@ const csvCell = (v: unknown) => {
   return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 };
 
-export function exportCsv(kind: "entities" | "assertions" | "taxonomy"): string {
-  const d = exportJson();
+export async function exportCsv(kind: "entities" | "assertions" | "taxonomy"): Promise<string> {
+  const d = await exportJson();
   if (kind === "entities") {
     const cols = ["id", "slug", "kind", "display_name", "aliases", "classifications", "headquarters_country", "review_status", "evidence_status", "source_ids"] as const;
     return [cols.join(","), ...d.entities.map((e) => cols.map((c) => csvCell(e[c])).join(","))].join("\n");
@@ -44,8 +44,8 @@ export function exportCsv(kind: "entities" | "assertions" | "taxonomy"): string 
 }
 
 /** JSON-LD export with PROV-O provenance mapping (not validated against a reasoner). */
-export function exportJsonLd() {
-  const d = exportJson();
+export async function exportJsonLd() {
+  const d = await exportJson();
   return {
     "@context": {
       aeia: NS, prov: "http://www.w3.org/ns/prov#", skos: "http://www.w3.org/2004/02/skos/core#", schema: "https://schema.org/",

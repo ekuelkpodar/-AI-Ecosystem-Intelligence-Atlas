@@ -1,10 +1,10 @@
-import { repo } from "./data/repository";
+import { repo, type AtlasRepository } from "./data/repository";
 import { entityLayer } from "./view-models";
 import type { Entity } from "./schema";
 import type { BrowseItem } from "@/components/directory/entity-browser";
 
-export function allEntities(): Entity[] {
-  const r = repo();
+export async function allEntities(): Promise<Entity[]> {
+  const r = await repo();
   const out: Entity[] = [];
   let cursor: string | undefined;
   do { const p = r.entities({ limit: 200, cursor }); out.push(...p.items); cursor = p.next_cursor ?? undefined; } while (cursor);
@@ -30,6 +30,6 @@ export function orgGroup(e: Entity): string {
   return "Other organizations";
 }
 
-export function toBrowse(e: Entity, group?: string): BrowseItem {
-  return { id: e.id, slug: e.slug, name: e.display_name, kind: e.kind, aliases: e.aliases, summary: e.descriptions.beginner, classifications: e.classifications, layer: entityLayer(e.classifications), evidence: e.evidence_status, group, country: e.headquarters_country };
+export function toBrowse(r: AtlasRepository, e: Entity, group?: string): BrowseItem {
+  return { id: e.id, slug: e.slug, name: e.display_name, kind: e.kind, aliases: e.aliases, summary: e.descriptions.beginner, classifications: e.classifications, layer: entityLayer(r, e.classifications), evidence: e.evidence_status, group, country: e.headquarters_country };
 }

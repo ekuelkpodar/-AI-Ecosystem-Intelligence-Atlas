@@ -10,6 +10,9 @@ export const metadata: Metadata = {
 };
 export const viewport: Viewport = { themeColor: "#0b1b33", width: "device-width", initialScale: 1 };
 
+/** Prerendered pages are rebuilt at most this often (seconds), so a new database import reaches them without a rebuild. */
+export const revalidate = 300;
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">

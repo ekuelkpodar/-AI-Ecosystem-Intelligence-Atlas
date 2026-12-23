@@ -16,7 +16,7 @@ export async function POST(req: NextRequest) {
   if (!body.ok) return body.res;
   const parsed = Body.safeParse(body.value);
   if (!parsed.success) return fail(400, "invalid_body", "Expected { id, response }", parsed.error.issues);
-  const item = repo().quiz(parsed.data.id);
+  const item = (await repo()).quiz(parsed.data.id);
   if (!item) return fail(404, "not_found", `Quiz item ${parsed.data.id} not found`);
   return ok(gradeQuiz(item, parsed.data.response), { cache: "none" });
 }

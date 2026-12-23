@@ -1,0 +1,2086 @@
+{
+  "connector": "openalex",
+  "captured_at": "2026-12-23T18:10:57.938Z",
+  "queries": [
+    "transformer attention neural network",
+    "extreme ultraviolet lithography",
+    "high bandwidth memory",
+    "data center power usage effectiveness",
+    "retrieval augmented generation"
+  ],
+  "payloads": [
+    {
+      "meta": {
+        "notice": "No API key, so this request shares one free daily budget ($0.10) with everyone on your network's IP address. Get a free key with its own $1/day at https://openalex.org/settings/api and add api_key=YOUR_KEY to your requests. An AI agent can get one for its user in one call: POST https://api.openalex.org/api-keys with {\"email\": \"<your user's email>\"}; we email them a link, and the key works once they click it. Docs for agents: https://help.openalex.org/llms.txt",
+        "count": 543692,
+        "db_response_time_ms": 606,
+        "page": 1,
+        "per_page": 8,
+        "groups_count": null,
+        "x_query": {
+          "oql": "get works with (transformer attention neural network) in the title, abstract, or full text",
+          "x_new_oql": "get works with (transformer attention neural network) in the title, abstract, or full text",
+          "oqo": {
+            "get_rows": "works",
+            "filter_rows": [
+              {
+                "column_id": "fulltext.search",
+                "value": "transformer attention neural network",
+                "operator": "has"
+              }
+            ]
+          },
+          "url": "/works?filter=fulltext.search:transformer attention neural network&per_page=8",
+          "order": "best matches first",
+          "order_default": true
+        },
+        "cost_usd": 0.001
+      },
+      "results": [
+        {
+          "id": "https://openalex.org/W4414169944",
+          "display_name": "Improved Transformer Attention Neural Network for Cognitive Estimation from Brain sMRI",
+          "publication_year": 2025,
+          "publication_date": "2025-08-11",
+          "type": "conference-paper",
+          "doi": "https://doi.org/10.1109/avss65446.2025.11149964",
+          "cited_by_count": 0,
+          "primary_location": {
+            "id": "doi:10.1109/avss65446.2025.11149964",
+            "doi": "https://doi.org/10.1109/avss65446.2025.11149964",
+            "is_oa": false,
+            "landing_page_url": "https://doi.org/10.1109/avss65446.2025.11149964",
+            "pdf_url": null,
+            "source": {
+              "id": "https://openalex.org/S7407086167",
+              "display_name": "IEEE International Conference on Advanced Video and Signal Based Surveillance (AVSS)",
+              "issn_l": null,
+              "issn": null,
+              "is_oa": false,
+              "is_in_doaj": false,
+              "is_core": false,
+              "is_suspected_hijacked": false,
+              "listed_in": [],
+              "host_organization": "https://openalex.org/P4310319808",
+              "host_organization_name": "Institute of Electrical and Electronics Engineers",
+              "host_organization_lineage": [
+                "https://openalex.org/P4310319808"
+              ],
+              "host_organization_lineage_names": [
+                "Institute of Electrical and Electronics Engineers"
+              ],
+              "type": "conference"
+            },
+            "license": null,
+            "license_id": null,
+            "version": "publishedVersion",
+            "is_accepted": true,
+            "is_published": true,
+            "raw_source_name": "2025 IEEE International Conference on Advanced Visual and Signal-Based Systems (AVSS)",
+            "raw_type": "proceedings-article"
+          },
+          "is_retracted": false
+        },
+        {
+          "id": "https://openalex.org/W4415988999",
+          "display_name": "FiGNNet: A Fracture-informed Graph Transformer-Attention Neural Network for Simulating Crack Propagation",
+          "publication_year": 2025,
+          "publication_date": "2025-01-01",
+          "type": "preprint",
+          "doi": "https://doi.org/10.2139/ssrn.5713427",
+          "cited_by_count": 0,
+          "primary_location": {
+            "id": "doi:10.2139/ssrn.5713427",
+            "doi": "https://doi.org/10.2139/ssrn.5713427",
+            "is_oa": true,
+            "landing_page_url": "https://doi.org/10.2139/ssrn.5713427",
+            "pdf_url": null,
+            "source": {
+              "id": "https://openalex.org/S4210172589",
+              "display_name": "SSRN Electronic Journal",
+              "issn_l": "1556-5068",
+              "issn": [
+                "1556-5068"
+              ],
+              "is_oa": true,
+              "is_in_doaj": false,
+              "is_core": false,
+              "is_suspected_hijacked": false,
+              "listed_in": [],
+              "host_organization": "https://openalex.org/I1318003438",
+              "host_organization_name": "RELX Group (Netherlands)",
+              "host_organization_lineage": [
+                "https://openalex.org/I1318003438"
+              ],
+              "host_organization_lineage_names": [],
+              "type": "repository"
+            },
+            "license": null,
+            "license_id": null,
+            "version": "submittedVersion",
+            "is_accepted": false,
+            "is_published": false,
+            "raw_source_name": null,
+            "raw_type": "posted-content"
+          },
+          "is_retracted": false
+        },
+        {
+          "id": "https://openalex.org/W2894384847",
+          "display_name": "Set Transformer: A Framework for Attention-based Permutation-Invariant Neural Networks",
+          "publication_year": 2019,
+          "publication_date": "2019-05-24",
+          "type": "conference-paper",
+          "doi": "https://doi.org/10.48550/arxiv.1810.00825",
+          "cited_by_count": 1985,
+          "primary_location": {
+            "id": "pmh:oai:proceedings.mlr.press:v97/lee19d",
+            "doi": null,
+            "is_oa": true,
+            "landing_page_url": "https://proceedings.mlr.press/v97/lee19d.html",
+            "pdf_url": "https://proceedings.mlr.press/v97/lee19d/lee19d.pdf",
+            "source": {
+              "id": "https://openalex.org/S4306419644",
+              "display_name": "International Conference on Machine Learning",
+              "issn_l": null,
+              "issn": null,
+              "is_oa": true,
+              "is_in_doaj": false,
+              "is_core": false,
+              "is_suspected_hijacked": false,
+              "listed_in": [],
+              "host_organization": null,
+              "host_organization_name": null,
+              "host_organization_lineage": [],
+              "host_organization_lineage_names": [],
+              "type": "conference"
+            },
+            "license": null,
+            "license_id": null,
+            "version": "publishedVersion",
+            "is_accepted": true,
+            "is_published": true,
+            "raw_source_name": "Proceedings of the 36th International Conference on Machine Learning",
+            "raw_type": "info:eu-repo/semantics/conferenceObject"
+          },
+          "is_retracted": false
+        },
+        {
+          "id": "https://openalex.org/W2964213727",
+          "display_name": "Accelerating Neural Transformer via an Average Attention Network",
+          "publication_year": 2018,
+          "publication_date": "2018-01-01",
+          "type": "conference-paper",
+          "doi": "https://doi.org/10.18653/v1/p18-1166",
+          "cited_by_count": 137,
+          "primary_location": {
+            "id": "doi:10.18653/v1/p18-1166",
+            "doi": "https://doi.org/10.18653/v1/p18-1166",
+            "is_oa": true,
+            "landing_page_url": "https://doi.org/10.18653/v1/p18-1166",
+            "pdf_url": "https://www.aclweb.org/anthology/P18-1166.pdf",
+            "source": {
+              "id": "https://openalex.org/S4393915740",
+              "display_name": "Proceedings of the conference - Association for Computational Linguistics. Meeting",
+              "issn_l": "0736-587X",
+              "issn": [
+                "0736-587X"
+              ],
+              "is_oa": true,
+              "is_in_doaj": false,
+              "is_core": false,
+              "is_suspected_hijacked": false,
+              "listed_in": [
+                "norway-1"
+              ],
+              "host_organization": "https://openalex.org/P4310320244",
+              "host_organization_name": "Association for Computational Linguistics",
+              "host_organization_lineage": [
+                "https://openalex.org/P4310320244"
+              ],
+              "host_organization_lineage_names": [
+                "Association for Computational Linguistics"
+              ],
+              "type": "conference"
+            },
+            "license": "cc-by",
+            "license_id": "https://openalex.org/licenses/cc-by",
+            "version": "publishedVersion",
+            "is_accepted": true,
+            "is_published": true,
+            "raw_source_name": "Proceedings of the 56th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)",
+            "raw_type": "proceedings-article"
+          },
+          "is_retracted": false
+        },
+        {
+          "id": "https://openalex.org/W4323927812",
+          "display_name": "EEG emotion recognition using attention-based convolutional transformer neural network",
+          "publication_year": 2023,
+          "publication_date": "2023-03-10",
+          "type": "article",
+          "doi": "https://doi.org/10.1016/j.bspc.2023.104835",
+          "cited_by_count": 188,
+          "primary_location": {
+            "id": "doi:10.1016/j.bspc.2023.104835",
+            "doi": "https://doi.org/10.1016/j.bspc.2023.104835",
+            "is_oa": false,
+            "landing_page_url": "https://doi.org/10.1016/j.bspc.2023.104835",
+            "pdf_url": null,
+            "source": {
+              "id": "https://openalex.org/S8427965",
+              "display_name": "Biomedical Signal Processing and Control",
+              "issn_l": "1746-8094",
+              "issn": [
+                "1746-8094",
+                "1746-8108"
+              ],
+              "is_oa": false,
+              "is_in_doaj": false,
+              "is_core": true,
+              "is_suspected_hijacked": false,
+              "listed_in": [
+                "cwts-core",
+                "dongbi-c",
+                "jufo-1",
+                "ki-jl-1",
+                "norway-1",
+                "poland-140",
+                "russia-white-list-1",
+                "vabb-shw",
+                "xinrui-top"
+              ],
+              "host_organization": "https://openalex.org/P4310320990",
+              "host_organization_name": "Elsevier BV",
+              "host_organization_lineage": [
+                "https://openalex.org/P4310320990"
+              ],
+              "host_organization_lineage_names": [
+                "Elsevier BV"
+              ],
+              "type": "journal"
+            },
+            "license": null,
+            "license_id": null,
+            "version": "publishedVersion",
+            "is_accepted": true,
+            "is_published": true,
+            "raw_source_name": "Biomedical Signal Processing and Control",
+            "raw_type": "journal-article"
+          },
+          "is_retracted": false
+        },
+        {
+          "id": "https://openalex.org/W4224211827",
+          "display_name": "A multi-head attention-based transformer model for traffic flow forecasting with a comparative analysis to recurrent neural networks",
+          "publication_year": 2022,
+          "publication_date": "2022-04-21",
+          "type": "article",
+          "doi": "https://doi.org/10.1016/j.eswa.2022.117275",
+          "cited_by_count": 393,
+          "primary_location": {
+            "id": "doi:10.1016/j.eswa.2022.117275",
+            "doi": "https://doi.org/10.1016/j.eswa.2022.117275",
+            "is_oa": true,
+            "landing_page_url": "https://doi.org/10.1016/j.eswa.2022.117275",
+            "pdf_url": "https://www.sciencedirect.com/science/article/pii/S0957417422006443/pdf",
+            "source": {
+              "id": "https://openalex.org/S13144211",
+              "display_name": "Expert Systems with Applications",
+              "issn_l": "0957-4174",
+              "issn": [
+                "0957-4174",
+                "1873-6793"
+              ],
+              "is_oa": false,
+              "is_in_doaj": false,
+              "is_core": true,
+              "is_suspected_hijacked": false,
+              "listed_in": [
+                "anvur-class-a",
+                "anvur-scientific",
+                "ccf-c",
+                "cwts-core",
+                "dongbi-c",
+                "doyens",
+                "fnege-3",
+                "jufo-2",
+                "ki-jl-2",
+                "norway-2",
+                "poland-200",
+                "russia-white-list-1",
+                "vabb-shw",
+                "xinrui-top"
+              ],
+              "host_organization": "https://openalex.org/P4310320990",
+              "host_organization_name": "Elsevier BV",
+              "host_organization_lineage": [
+                "https://openalex.org/P4310320990"
+              ],
+              "host_organization_lineage_names": [
+                "Elsevier BV"
+              ],
+              "type": "journal"
+            },
+            "license": "cc-by-nc-nd",
+            "license_id": "https://openalex.org/licenses/cc-by-nc-nd",
+            "version": "publishedVersion",
+            "is_accepted": true,
+            "is_published": true,
+            "raw_source_name": "Expert Systems with Applications",
+            "raw_type": "journal-article"
+          },
+          "is_retracted": false
+        },
+        {
+          "id": "https://openalex.org/W4403645951",
+          "display_name": "A hybrid transformer and attention based recurrent neural network for robust and interpretable sentiment analysis of tweets",
+          "publication_year": 2024,
+          "publication_date": "2024-10-22",
+          "type": "article",
+          "doi": "https://doi.org/10.1038/s41598-024-76079-5",
+          "cited_by_count": 120,
+          "primary_location": {
+            "id": "doi:10.1038/s41598-024-76079-5",
+            "doi": "https://doi.org/10.1038/s41598-024-76079-5",
+            "is_oa": true,
+            "landing_page_url": "https://doi.org/10.1038/s41598-024-76079-5",
+            "pdf_url": "https://www.nature.com/articles/s41598-024-76079-5.pdf",
+            "source": {
+              "id": "https://openalex.org/S196734849",
+              "display_name": "Scientific Reports",
+              "issn_l": "2045-2322",
+              "issn": [
+                "2045-2322"
+              ],
+              "is_oa": true,
+              "is_in_doaj": true,
+              "is_core": true,
+              "is_suspected_hijacked": false,
+              "listed_in": [
+                "anvur-class-a",
+                "anvur-scientific",
+                "cwts-core",
+                "doaj",
+                "dongbi-c",
+                "doyens",
+                "jufo-1",
+                "ki-jl-1",
+                "medline",
+                "norway-1",
+                "poland-140",
+                "russia-white-list-1",
+                "vabb-shw"
+              ],
+              "host_organization": "https://openalex.org/P4310319908",
+              "host_organization_name": "Nature Portfolio",
+              "host_organization_lineage": [
+                "https://openalex.org/P4310319908",
+                "https://openalex.org/P4310319965"
+              ],
+              "host_organization_lineage_names": [
+                "Nature Portfolio",
+                "Springer Nature"
+              ],
+              "type": "journal"
+            },
+            "license": "cc-by-nc-nd",
+            "license_id": "https://openalex.org/licenses/cc-by-nc-nd",
+            "version": "publishedVersion",
+            "is_accepted": true,
+            "is_published": true,
+            "raw_source_name": "Scientific Reports",
+            "raw_type": "journal-article"
+          },
+          "is_retracted": false
+        },
+        {
+          "id": "https://openalex.org/W4390610528",
+          "display_name": "STGAFormer: Spatial–temporal Gated Attention Transformer based Graph Neural Network for traffic flow forecasting",
+          "publication_year": 2024,
+          "publication_date": "2024-01-04",
+          "type": "article",
+          "doi": "https://doi.org/10.1016/j.inffus.2024.102228",
+          "cited_by_count": 166,
+          "primary_location": {
+            "id": "doi:10.1016/j.inffus.2024.102228",
+            "doi": "https://doi.org/10.1016/j.inffus.2024.102228",
+            "is_oa": false,
+            "landing_page_url": "https://doi.org/10.1016/j.inffus.2024.102228",
+            "pdf_url": null,
+            "source": {
+              "id": "https://openalex.org/S7560371",
+              "display_name": "Information Fusion",
+              "issn_l": "1566-2535",
+              "issn": [
+                "1566-2535",
+                "1872-6305"
+              ],
+              "is_oa": false,
+              "is_in_doaj": false,
+              "is_core": true,
+              "is_suspected_hijacked": false,
+              "listed_in": [
+                "anvur-scientific",
+                "cwts-core",
+                "dongbi-b",
+                "jufo-3",
+                "norway-1",
+                "poland-200",
+                "russia-white-list-1",
+                "vabb-shw",
+                "xinrui-top"
+              ],
+              "host_organization": "https://openalex.org/P4310320990",
+              "host_organization_name": "Elsevier BV",
+              "host_organization_lineage": [
+                "https://openalex.org/P4310320990"
+              ],
+              "host_organization_lineage_names": [
+                "Elsevier BV"
+              ],
+              "type": "journal"
+            },
+            "license": null,
+            "license_id": null,
+            "version": "publishedVersion",
+            "is_accepted": true,
+            "is_published": true,
+            "raw_source_name": "Information Fusion",
+            "raw_type": "journal-article"
+          },
+          "is_retracted": false
+        }
+      ],
+      "group_by": []
+    },
+    {
+      "meta": {
+        "notice": "No API key, so this request shares one free daily budget ($0.10) with everyone on your network's IP address. Get a free key with its own $1/day at https://openalex.org/settings/api and add api_key=YOUR_KEY to your requests. An AI agent can get one for its user in one call: POST https://api.openalex.org/api-keys with {\"email\": \"<your user's email>\"}; we email them a link, and the key works once they click it. Docs for agents: https://help.openalex.org/llms.txt",
+        "count": 25174,
+        "db_response_time_ms": 310,
+        "page": 1,
+        "per_page": 8,
+        "groups_count": null,
+        "x_query": {
+          "oql": "get works with (extreme ultraviolet lithography) in the title, abstract, or full text",
+          "x_new_oql": "get works with (extreme ultraviolet lithography) in the title, abstract, or full text",
+          "oqo": {
+            "get_rows": "works",
+            "filter_rows": [
+              {
+                "column_id": "fulltext.search",
+                "value": "extreme ultraviolet lithography",
+                "operator": "has"
+              }
+            ]
+          },
+          "url": "/works?filter=fulltext.search:extreme ultraviolet lithography&per_page=8",
+          "order": "best matches first",
+          "order_default": true
+        },
+        "cost_usd": 0.001
+      },
+      "results": [
+        {
+          "id": "https://openalex.org/W4404826761",
+          "display_name": "Extreme ultraviolet lithography",
+          "publication_year": 2024,
+          "publication_date": "2024-11-28",
+          "type": "review",
+          "doi": "https://doi.org/10.1038/s43586-024-00361-z",
+          "cited_by_count": 198,
+          "primary_location": {
+            "id": "doi:10.1038/s43586-024-00361-z",
+            "doi": "https://doi.org/10.1038/s43586-024-00361-z",
+            "is_oa": false,
+            "landing_page_url": "https://doi.org/10.1038/s43586-024-00361-z",
+            "pdf_url": null,
+            "source": {
+              "id": "https://openalex.org/S4210231269",
+              "display_name": "Nature Reviews Methods Primers",
+              "issn_l": "2662-8449",
+              "issn": [
+                "2662-8449"
+              ],
+              "is_oa": false,
+              "is_in_doaj": false,
+              "is_core": true,
+              "is_suspected_hijacked": false,
+              "listed_in": [
+                "cwts-core",
+                "dongbi-a",
+                "jufo-1",
+                "ki-jl-1",
+                "norway-1",
+                "poland-40",
+                "russia-white-list-4",
+                "vabb-shw",
+                "xinrui-top"
+              ],
+              "host_organization": "https://openalex.org/P4310319908",
+              "host_organization_name": "Nature Portfolio",
+              "host_organization_lineage": [
+                "https://openalex.org/P4310319908",
+                "https://openalex.org/P4310319965"
+              ],
+              "host_organization_lineage_names": [
+                "Nature Portfolio",
+                "Springer Nature"
+              ],
+              "type": "journal"
+            },
+            "license": null,
+            "license_id": null,
+            "version": "publishedVersion",
+            "is_accepted": true,
+            "is_published": true,
+            "raw_source_name": "Nature Reviews Methods Primers",
+            "raw_type": "journal-article"
+          },
+          "is_retracted": false
+        },
+        {
+          "id": "https://openalex.org/W2104212315",
+          "display_name": "Extreme ultraviolet lithography",
+          "publication_year": 1999,
+          "publication_date": "1999-05-01",
+          "type": "article",
+          "doi": "https://doi.org/10.1109/3.760315",
+          "cited_by_count": 233,
+          "primary_location": {
+            "id": "doi:10.1109/3.760315",
+            "doi": "https://doi.org/10.1109/3.760315",
+            "is_oa": false,
+            "landing_page_url": "https://doi.org/10.1109/3.760315",
+            "pdf_url": null,
+            "source": {
+              "id": "https://openalex.org/S80223966",
+              "display_name": "IEEE Journal of Quantum Electronics",
+              "issn_l": "0018-9197",
+              "issn": [
+                "0018-9197",
+                "1558-1713"
+              ],
+              "is_oa": false,
+              "is_in_doaj": false,
+              "is_core": true,
+              "is_suspected_hijacked": false,
+              "listed_in": [
+                "cwts-core",
+                "dongbi-c",
+                "jufo-2",
+                "norway-2",
+                "poland-70",
+                "russia-white-list-2"
+              ],
+              "host_organization": "https://openalex.org/P4310322178",
+              "host_organization_name": "IEEE Photonics Society",
+              "host_organization_lineage": [
+                "https://openalex.org/P4310322178",
+                "https://openalex.org/P4310319808"
+              ],
+              "host_organization_lineage_names": [
+                "IEEE Photonics Society",
+                "Institute of Electrical and Electronics Engineers"
+              ],
+              "type": "journal"
+            },
+            "license": null,
+            "license_id": null,
+            "version": "publishedVersion",
+            "is_accepted": true,
+            "is_published": true,
+            "raw_source_name": "IEEE Journal of Quantum Electronics",
+            "raw_type": "journal-article"
+          },
+          "is_retracted": false
+        },
+        {
+          "id": "https://openalex.org/W1995660891",
+          "display_name": "Extreme ultraviolet lithography: A review",
+          "publication_year": 2007,
+          "publication_date": "2007-10-11",
+          "type": "article",
+          "doi": "https://doi.org/10.1116/1.2794048",
+          "cited_by_count": 515,
+          "primary_location": {
+            "id": "doi:10.1116/1.2794048",
+            "doi": "https://doi.org/10.1116/1.2794048",
+            "is_oa": false,
+            "landing_page_url": "https://doi.org/10.1116/1.2794048",
+            "pdf_url": null,
+            "source": {
+              "id": "https://openalex.org/S4210169477",
+              "display_name": "Journal of Vacuum Science & Technology B: Microelectronics and Nanometer Structures Processing, Measurement, and Phenomena",
+              "issn_l": "1071-1023",
+              "issn": [
+                "1071-1023",
+                "1520-8567"
+              ],
+              "is_oa": false,
+              "is_in_doaj": false,
+              "is_core": true,
+              "is_suspected_hijacked": false,
+              "listed_in": [
+                "cwts-core",
+                "poland-70"
+              ],
+              "host_organization": "https://openalex.org/P4310320257",
+              "host_organization_name": "American Institute of Physics",
+              "host_organization_lineage": [
+                "https://openalex.org/P4310320257"
+              ],
+              "host_organization_lineage_names": [
+                "American Institute of Physics"
+              ],
+              "type": "journal"
+            },
+            "license": null,
+            "license_id": null,
+            "version": "publishedVersion",
+            "is_accepted": true,
+            "is_published": true,
+            "raw_source_name": "Journal of Vacuum Science &amp; Technology B: Microelectronics and Nanometer Structures Processing, Measurement, and Phenomena",
+            "raw_type": "journal-article"
+          },
+          "is_retracted": false
+        },
+        {
+          "id": "https://openalex.org/W1990207942",
+          "display_name": "Extreme ultraviolet lithography",
+          "publication_year": 1998,
+          "publication_date": "1998-11-01",
+          "type": "article",
+          "doi": "https://doi.org/10.1116/1.590453",
+          "cited_by_count": 346,
+          "primary_location": {
+            "id": "doi:10.1116/1.590453",
+            "doi": "https://doi.org/10.1116/1.590453",
+            "is_oa": false,
+            "landing_page_url": "https://doi.org/10.1116/1.590453",
+            "pdf_url": null,
+            "source": {
+              "id": "https://openalex.org/S4210169477",
+              "display_name": "Journal of Vacuum Science & Technology B: Microelectronics and Nanometer Structures Processing, Measurement, and Phenomena",
+              "issn_l": "1071-1023",
+              "issn": [
+                "1071-1023",
+                "1520-8567"
+              ],
+              "is_oa": false,
+              "is_in_doaj": false,
+              "is_core": true,
+              "is_suspected_hijacked": false,
+              "listed_in": [
+                "cwts-core",
+                "poland-70"
+              ],
+              "host_organization": "https://openalex.org/P4310320257",
+              "host_organization_name": "American Institute of Physics",
+              "host_organization_lineage": [
+                "https://openalex.org/P4310320257"
+              ],
+              "host_organization_lineage_names": [
+                "American Institute of Physics"
+              ],
+              "type": "journal"
+            },
+            "license": null,
+            "license_id": null,
+            "version": "publishedVersion",
+            "is_accepted": true,
+            "is_published": true,
+            "raw_source_name": "Journal of Vacuum Science &amp; Technology B: Microelectronics and Nanometer Structures Processing, Measurement, and Phenomena",
+            "raw_type": "journal-article"
+          },
+          "is_retracted": false
+        },
+        {
+          "id": "https://openalex.org/W2092646296",
+          "display_name": "Extreme ultraviolet lithography: Status and prospects",
+          "publication_year": 2008,
+          "publication_date": "2008-11-01",
+          "type": "article",
+          "doi": "https://doi.org/10.1116/1.3010737",
+          "cited_by_count": 116,
+          "primary_location": {
+            "id": "doi:10.1116/1.3010737",
+            "doi": "https://doi.org/10.1116/1.3010737",
+            "is_oa": false,
+            "landing_page_url": "https://doi.org/10.1116/1.3010737",
+            "pdf_url": null,
+            "source": {
+              "id": "https://openalex.org/S4210169477",
+              "display_name": "Journal of Vacuum Science & Technology B: Microelectronics and Nanometer Structures Processing, Measurement, and Phenomena",
+              "issn_l": "1071-1023",
+              "issn": [
+                "1071-1023",
+                "1520-8567"
+              ],
+              "is_oa": false,
+              "is_in_doaj": false,
+              "is_core": true,
+              "is_suspected_hijacked": false,
+              "listed_in": [
+                "cwts-core",
+                "poland-70"
+              ],
+              "host_organization": "https://openalex.org/P4310320257",
+              "host_organization_name": "American Institute of Physics",
+              "host_organization_lineage": [
+                "https://openalex.org/P4310320257"
+              ],
+              "host_organization_lineage_names": [
+                "American Institute of Physics"
+              ],
+              "type": "journal"
+            },
+            "license": null,
+            "license_id": null,
+            "version": "publishedVersion",
+            "is_accepted": true,
+            "is_published": true,
+            "raw_source_name": "Journal of Vacuum Science &amp; Technology B: Microelectronics and Nanometer Structures Processing, Measurement, and Phenomena",
+            "raw_type": "journal-article"
+          },
+          "is_retracted": false
+        },
+        {
+          "id": "https://openalex.org/W2006900277",
+          "display_name": "Resist Materials and Processes for Extreme Ultraviolet Lithography",
+          "publication_year": 2012,
+          "publication_date": "2012-12-14",
+          "type": "article",
+          "doi": "https://doi.org/10.7567/jjap.52.010002",
+          "cited_by_count": 198,
+          "primary_location": {
+            "id": "doi:10.7567/jjap.52.010002",
+            "doi": "https://doi.org/10.7567/jjap.52.010002",
+            "is_oa": true,
+            "landing_page_url": "https://doi.org/10.7567/jjap.52.010002",
+            "pdf_url": "https://iopscience.iop.org/article/10.7567/JJAP.52.010002/pdf",
+            "source": {
+              "id": "https://openalex.org/S143744711",
+              "display_name": "Japanese Journal of Applied Physics",
+              "issn_l": "0021-4922",
+              "issn": [
+                "0021-4922",
+                "1347-4065"
+              ],
+              "is_oa": false,
+              "is_in_doaj": false,
+              "is_core": true,
+              "is_suspected_hijacked": false,
+              "listed_in": [
+                "cwts-core",
+                "dongbi-d",
+                "jufo-1",
+                "ki-jl-1",
+                "norway-1",
+                "poland-70",
+                "russia-white-list-2",
+                "vabb-shw"
+              ],
+              "host_organization": "https://openalex.org/P4310311669",
+              "host_organization_name": "Institute of Physics",
+              "host_organization_lineage": [
+                "https://openalex.org/P4310311669"
+              ],
+              "host_organization_lineage_names": [
+                "Institute of Physics"
+              ],
+              "type": "journal"
+            },
+            "license": null,
+            "license_id": null,
+            "version": "publishedVersion",
+            "is_accepted": true,
+            "is_published": true,
+            "raw_source_name": "Japanese Journal of Applied Physics",
+            "raw_type": "journal-article"
+          },
+          "is_retracted": false
+        },
+        {
+          "id": "https://openalex.org/W4321133471",
+          "display_name": "Extreme Ultraviolet Lithography",
+          "publication_year": 1997,
+          "publication_date": "1997-01-01",
+          "type": "conference-paper",
+          "doi": "https://doi.org/10.1364/hfsw.1997.tha1",
+          "cited_by_count": 20,
+          "primary_location": {
+            "id": "doi:10.1364/hfsw.1997.tha1",
+            "doi": "https://doi.org/10.1364/hfsw.1997.tha1",
+            "is_oa": false,
+            "landing_page_url": "https://doi.org/10.1364/hfsw.1997.tha1",
+            "pdf_url": null,
+            "source": {
+              "id": "https://openalex.org/S7407104560",
+              "display_name": "Applications of High Field and Short Wavelength Sources (HFSW)",
+              "issn_l": null,
+              "issn": null,
+              "is_oa": false,
+              "is_in_doaj": false,
+              "is_core": false,
+              "is_suspected_hijacked": false,
+              "listed_in": [],
+              "host_organization": "https://openalex.org/P4310315679",
+              "host_organization_name": "Optica Publishing Group",
+              "host_organization_lineage": [
+                "https://openalex.org/P4310315679"
+              ],
+              "host_organization_lineage_names": [
+                "Optica Publishing Group"
+              ],
+              "type": "conference"
+            },
+            "license": null,
+            "license_id": null,
+            "version": "publishedVersion",
+            "is_accepted": true,
+            "is_published": true,
+            "raw_source_name": "Applications of High Field and Short Wavelength Sources VII",
+            "raw_type": "proceedings-article"
+          },
+          "is_retracted": false
+        },
+        {
+          "id": "https://openalex.org/W2027873498",
+          "display_name": "Maskless extreme ultraviolet lithography",
+          "publication_year": 1999,
+          "publication_date": "1999-11-01",
+          "type": "article",
+          "doi": "https://doi.org/10.1116/1.590952",
+          "cited_by_count": 66,
+          "primary_location": {
+            "id": "doi:10.1116/1.590952",
+            "doi": "https://doi.org/10.1116/1.590952",
+            "is_oa": false,
+            "landing_page_url": "https://doi.org/10.1116/1.590952",
+            "pdf_url": null,
+            "source": {
+              "id": "https://openalex.org/S4210169477",
+              "display_name": "Journal of Vacuum Science & Technology B: Microelectronics and Nanometer Structures Processing, Measurement, and Phenomena",
+              "issn_l": "1071-1023",
+              "issn": [
+                "1071-1023",
+                "1520-8567"
+              ],
+              "is_oa": false,
+              "is_in_doaj": false,
+              "is_core": true,
+              "is_suspected_hijacked": false,
+              "listed_in": [
+                "cwts-core",
+                "poland-70"
+              ],
+              "host_organization": "https://openalex.org/P4310320257",
+              "host_organization_name": "American Institute of Physics",
+              "host_organization_lineage": [
+                "https://openalex.org/P4310320257"
+              ],
+              "host_organization_lineage_names": [
+                "American Institute of Physics"
+              ],
+              "type": "journal"
+            },
+            "license": null,
+            "license_id": null,
+            "version": "publishedVersion",
+            "is_accepted": true,
+            "is_published": true,
+            "raw_source_name": "Journal of Vacuum Science &amp; Technology B: Microelectronics and Nanometer Structures Processing, Measurement, and Phenomena",
+            "raw_type": "journal-article"
+          },
+          "is_retracted": false
+        }
+      ],
+      "group_by": []
+    },
+    {
+      "meta": {
+        "notice": "No API key, so this request shares one free daily budget ($0.10) with everyone on your network's IP address. Get a free key with its own $1/day at https://openalex.org/settings/api and add api_key=YOUR_KEY to your requests. An AI agent can get one for its user in one call: POST https://api.openalex.org/api-keys with {\"email\": \"<your user's email>\"}; we email them a link, and the key works once they click it. Docs for agents: https://help.openalex.org/llms.txt",
+        "count": 413844,
+        "db_response_time_ms": 693,
+        "page": 1,
+        "per_page": 8,
+        "groups_count": null,
+        "x_query": {
+          "oql": "get works with (high bandwidth memory) in the title, abstract, or full text",
+          "x_new_oql": "get works with (high bandwidth memory) in the title, abstract, or full text",
+          "oqo": {
+            "get_rows": "works",
+            "filter_rows": [
+              {
+                "column_id": "fulltext.search",
+                "value": "high bandwidth memory",
+                "operator": "has"
+              }
+            ]
+          },
+          "url": "/works?filter=fulltext.search:high bandwidth memory&per_page=8",
+          "order": "best matches first",
+          "order_default": true
+        },
+        "cost_usd": 0.001
+      },
+      "results": [
+        {
+          "id": "https://openalex.org/W2622148586",
+          "display_name": "HBM (High Bandwidth Memory) DRAM Technology and Architecture",
+          "publication_year": 2017,
+          "publication_date": "2017-05-01",
+          "type": "conference-paper",
+          "doi": "https://doi.org/10.1109/imw.2017.7939084",
+          "cited_by_count": 395,
+          "primary_location": {
+            "id": "doi:10.1109/imw.2017.7939084",
+            "doi": "https://doi.org/10.1109/imw.2017.7939084",
+            "is_oa": false,
+            "landing_page_url": "https://doi.org/10.1109/imw.2017.7939084",
+            "pdf_url": null,
+            "source": {
+              "id": "https://openalex.org/S7407087540",
+              "display_name": "IEEE International Memory Workshop (IMW)",
+              "issn_l": null,
+              "issn": null,
+              "is_oa": false,
+              "is_in_doaj": false,
+              "is_core": false,
+              "is_suspected_hijacked": false,
+              "listed_in": [],
+              "host_organization": "https://openalex.org/P4310319808",
+              "host_organization_name": "Institute of Electrical and Electronics Engineers",
+              "host_organization_lineage": [
+                "https://openalex.org/P4310319808"
+              ],
+              "host_organization_lineage_names": [
+                "Institute of Electrical and Electronics Engineers"
+              ],
+              "type": "conference"
+            },
+            "license": null,
+            "license_id": null,
+            "version": "publishedVersion",
+            "is_accepted": true,
+            "is_published": true,
+            "raw_source_name": "2017 IEEE International Memory Workshop (IMW)",
+            "raw_type": "proceedings-article"
+          },
+          "is_retracted": false
+        },
+        {
+          "id": "https://openalex.org/W3034855459",
+          "display_name": "Shuhai: Benchmarking High Bandwidth Memory On FPGAS",
+          "publication_year": 2020,
+          "publication_date": "2020-05-01",
+          "type": "conference-paper",
+          "doi": "https://doi.org/10.1109/fccm48280.2020.00024",
+          "cited_by_count": 131,
+          "primary_location": {
+            "id": "doi:10.1109/fccm48280.2020.00024",
+            "doi": "https://doi.org/10.1109/fccm48280.2020.00024",
+            "is_oa": false,
+            "landing_page_url": "https://doi.org/10.1109/fccm48280.2020.00024",
+            "pdf_url": null,
+            "source": {
+              "id": "https://openalex.org/S7407087513",
+              "display_name": "IEEE International Symposium on Field-Programmable Custom Computing Machines (FCCM)",
+              "issn_l": null,
+              "issn": null,
+              "is_oa": false,
+              "is_in_doaj": false,
+              "is_core": false,
+              "is_suspected_hijacked": false,
+              "listed_in": [],
+              "host_organization": "https://openalex.org/P4310319808",
+              "host_organization_name": "Institute of Electrical and Electronics Engineers",
+              "host_organization_lineage": [
+                "https://openalex.org/P4310319808"
+              ],
+              "host_organization_lineage_names": [
+                "Institute of Electrical and Electronics Engineers"
+              ],
+              "type": "conference"
+            },
+            "license": null,
+            "license_id": null,
+            "version": "publishedVersion",
+            "is_accepted": true,
+            "is_published": true,
+            "raw_source_name": "2020 IEEE 28th Annual International Symposium on Field-Programmable Custom Computing Machines (FCCM)",
+            "raw_type": "proceedings-article"
+          },
+          "is_retracted": false
+        },
+        {
+          "id": "https://openalex.org/W4412964270",
+          "display_name": "High Bandwidth Memory for AI",
+          "publication_year": 2025,
+          "publication_date": "2025-06-08",
+          "type": "conference-paper",
+          "doi": "https://doi.org/10.23919/vlsitechnologyandcir65189.2025.11074880",
+          "cited_by_count": 7,
+          "primary_location": {
+            "id": "doi:10.23919/vlsitechnologyandcir65189.2025.11074880",
+            "doi": "https://doi.org/10.23919/vlsitechnologyandcir65189.2025.11074880",
+            "is_oa": false,
+            "landing_page_url": "https://doi.org/10.23919/vlsitechnologyandcir65189.2025.11074880",
+            "pdf_url": null,
+            "source": {
+              "id": "https://openalex.org/S4363605407",
+              "display_name": "IEEE Symposium on VLSI Technology and Circuits (VLSI Technology and Circuits)",
+              "issn_l": null,
+              "issn": null,
+              "is_oa": false,
+              "is_in_doaj": false,
+              "is_core": false,
+              "is_suspected_hijacked": false,
+              "listed_in": [],
+              "host_organization": null,
+              "host_organization_name": null,
+              "host_organization_lineage": [],
+              "host_organization_lineage_names": [],
+              "type": "conference"
+            },
+            "license": null,
+            "license_id": null,
+            "version": "publishedVersion",
+            "is_accepted": true,
+            "is_published": true,
+            "raw_source_name": "2025 Symposium on VLSI Technology and Circuits (VLSI Technology and Circuits)",
+            "raw_type": "proceedings-article"
+          },
+          "is_retracted": false
+        },
+        {
+          "id": "https://openalex.org/W3158338328",
+          "display_name": "Shuhai: A Tool for Benchmarking High Bandwidth Memory on FPGAs",
+          "publication_year": 2021,
+          "publication_date": "2021-04-28",
+          "type": "article",
+          "doi": "https://doi.org/10.1109/tc.2021.3075765",
+          "cited_by_count": 61,
+          "primary_location": {
+            "id": "doi:10.1109/tc.2021.3075765",
+            "doi": "https://doi.org/10.1109/tc.2021.3075765",
+            "is_oa": false,
+            "landing_page_url": "https://doi.org/10.1109/tc.2021.3075765",
+            "pdf_url": null,
+            "source": {
+              "id": "https://openalex.org/S157670870",
+              "display_name": "IEEE Transactions on Computers",
+              "issn_l": "0018-9340",
+              "issn": [
+                "0018-9340",
+                "0016-9340",
+                "1557-9956",
+                "2326-3814"
+              ],
+              "is_oa": false,
+              "is_in_doaj": false,
+              "is_core": true,
+              "is_suspected_hijacked": false,
+              "listed_in": [
+                "ccf-a",
+                "cwts-core",
+                "dongbi-a",
+                "jufo-3",
+                "norway-2",
+                "poland-140",
+                "russia-white-list-2"
+              ],
+              "host_organization": "https://openalex.org/P4310319808",
+              "host_organization_name": "Institute of Electrical and Electronics Engineers",
+              "host_organization_lineage": [
+                "https://openalex.org/P4310319808"
+              ],
+              "host_organization_lineage_names": [
+                "Institute of Electrical and Electronics Engineers"
+              ],
+              "type": "journal"
+            },
+            "license": null,
+            "license_id": null,
+            "version": "publishedVersion",
+            "is_accepted": true,
+            "is_published": true,
+            "raw_source_name": "IEEE Transactions on Computers",
+            "raw_type": "journal-article"
+          },
+          "is_retracted": false
+        },
+        {
+          "id": "https://openalex.org/W2564353128",
+          "display_name": "High bandwidth memory(HBM) with TSV technique",
+          "publication_year": 2016,
+          "publication_date": "2016-10-01",
+          "type": "conference-paper",
+          "doi": "https://doi.org/10.1109/isocc.2016.7799847",
+          "cited_by_count": 73,
+          "primary_location": {
+            "id": "doi:10.1109/isocc.2016.7799847",
+            "doi": "https://doi.org/10.1109/isocc.2016.7799847",
+            "is_oa": false,
+            "landing_page_url": "https://doi.org/10.1109/isocc.2016.7799847",
+            "pdf_url": null,
+            "source": {
+              "id": "https://openalex.org/S4306420065",
+              "display_name": "International SoC Design Conference",
+              "issn_l": "2163-9612",
+              "issn": [
+                "2163-9612",
+                "2472-9655"
+              ],
+              "is_oa": false,
+              "is_in_doaj": false,
+              "is_core": false,
+              "is_suspected_hijacked": false,
+              "listed_in": [],
+              "host_organization": "https://openalex.org/P4310319808",
+              "host_organization_name": "Institute of Electrical and Electronics Engineers",
+              "host_organization_lineage": [
+                "https://openalex.org/P4310319808"
+              ],
+              "host_organization_lineage_names": [
+                "Institute of Electrical and Electronics Engineers"
+              ],
+              "type": "conference"
+            },
+            "license": null,
+            "license_id": null,
+            "version": "publishedVersion",
+            "is_accepted": true,
+            "is_published": true,
+            "raw_source_name": "2016 International SoC Design Conference (ISOCC)",
+            "raw_type": "proceedings-article"
+          },
+          "is_retracted": false
+        },
+        {
+          "id": "https://openalex.org/W3014708113",
+          "display_name": "High Bandwidth Memory on FPGAs: A Data Analytics Perspective",
+          "publication_year": 2020,
+          "publication_date": "2020-08-01",
+          "type": "conference-paper",
+          "doi": "https://doi.org/10.1109/fpl50879.2020.00013",
+          "cited_by_count": 52,
+          "primary_location": {
+            "id": "doi:10.1109/fpl50879.2020.00013",
+            "doi": "https://doi.org/10.1109/fpl50879.2020.00013",
+            "is_oa": false,
+            "landing_page_url": "https://doi.org/10.1109/fpl50879.2020.00013",
+            "pdf_url": null,
+            "source": {
+              "id": "https://openalex.org/S7407085929",
+              "display_name": "International Conference on Field Programmable Logic and Applications (FPL)",
+              "issn_l": null,
+              "issn": null,
+              "is_oa": false,
+              "is_in_doaj": false,
+              "is_core": false,
+              "is_suspected_hijacked": false,
+              "listed_in": [],
+              "host_organization": "https://openalex.org/P4310319808",
+              "host_organization_name": "Institute of Electrical and Electronics Engineers",
+              "host_organization_lineage": [
+                "https://openalex.org/P4310319808"
+              ],
+              "host_organization_lineage_names": [
+                "Institute of Electrical and Electronics Engineers"
+              ],
+              "type": "conference"
+            },
+            "license": null,
+            "license_id": null,
+            "version": "publishedVersion",
+            "is_accepted": true,
+            "is_published": true,
+            "raw_source_name": "2020 30th International Conference on Field-Programmable Logic and Applications (FPL)",
+            "raw_type": "proceedings-article"
+          },
+          "is_retracted": false
+        },
+        {
+          "id": "https://openalex.org/W2620833339",
+          "display_name": "The era of high bandwidth memory",
+          "publication_year": 2016,
+          "publication_date": "2016-08-01",
+          "type": "conference-paper",
+          "doi": "https://doi.org/10.1109/hotchips.2016.7936171",
+          "cited_by_count": 10,
+          "primary_location": {
+            "id": "doi:10.1109/hotchips.2016.7936171",
+            "doi": "https://doi.org/10.1109/hotchips.2016.7936171",
+            "is_oa": false,
+            "landing_page_url": "https://doi.org/10.1109/hotchips.2016.7936171",
+            "pdf_url": null,
+            "source": {
+              "id": "https://openalex.org/S4306418629",
+              "display_name": "IEEE Hot Chips Symposium",
+              "issn_l": null,
+              "issn": null,
+              "is_oa": false,
+              "is_in_doaj": false,
+              "is_core": false,
+              "is_suspected_hijacked": false,
+              "listed_in": [],
+              "host_organization": "https://openalex.org/P4310319808",
+              "host_organization_name": "Institute of Electrical and Electronics Engineers",
+              "host_organization_lineage": [
+                "https://openalex.org/P4310319808"
+              ],
+              "host_organization_lineage_names": [
+                "Institute of Electrical and Electronics Engineers"
+              ],
+              "type": "conference"
+            },
+            "license": null,
+            "license_id": null,
+            "version": "publishedVersion",
+            "is_accepted": true,
+            "is_published": true,
+            "raw_source_name": "2016 IEEE Hot Chips 28 Symposium (HCS)",
+            "raw_type": "proceedings-article"
+          },
+          "is_retracted": false
+        },
+        {
+          "id": "https://openalex.org/W2400828712",
+          "display_name": "High-Bandwidth Memory Interface",
+          "publication_year": 2013,
+          "publication_date": "2013-10-26",
+          "type": "book",
+          "doi": "https://doi.org/10.1007/978-3-319-02381-6",
+          "cited_by_count": 17,
+          "primary_location": {
+            "id": "doi:10.1007/978-3-319-02381-6",
+            "doi": "https://doi.org/10.1007/978-3-319-02381-6",
+            "is_oa": false,
+            "landing_page_url": "https://doi.org/10.1007/978-3-319-02381-6",
+            "pdf_url": null,
+            "source": {
+              "id": "https://openalex.org/S4210188457",
+              "display_name": "Springer briefs in electrical and computer engineering",
+              "issn_l": "2191-8112",
+              "issn": [
+                "2191-8112",
+                "2191-8120"
+              ],
+              "is_oa": false,
+              "is_in_doaj": false,
+              "is_core": true,
+              "is_suspected_hijacked": false,
+              "listed_in": [
+                "cwts-core",
+                "jufo-1"
+              ],
+              "host_organization": "https://openalex.org/P4310319972",
+              "host_organization_name": "Springer International Publishing",
+              "host_organization_lineage": [
+                "https://openalex.org/P4310319972",
+                "https://openalex.org/P4310319965"
+              ],
+              "host_organization_lineage_names": [
+                "Springer International Publishing",
+                "Springer Nature"
+              ],
+              "type": "book series"
+            },
+            "license": null,
+            "license_id": null,
+            "version": "publishedVersion",
+            "is_accepted": true,
+            "is_published": true,
+            "raw_source_name": "SpringerBriefs in Electrical and Computer Engineering",
+            "raw_type": "book"
+          },
+          "is_retracted": false
+        }
+      ],
+      "group_by": []
+    },
+    {
+      "meta": {
+        "notice": "No API key, so this request shares one free daily budget ($0.10) with everyone on your network's IP address. Get a free key with its own $1/day at https://openalex.org/settings/api and add api_key=YOUR_KEY to your requests. An AI agent can get one for its user in one call: POST https://api.openalex.org/api-keys with {\"email\": \"<your user's email>\"}; we email them a link, and the key works once they click it. Docs for agents: https://help.openalex.org/llms.txt",
+        "count": 616067,
+        "db_response_time_ms": 726,
+        "page": 1,
+        "per_page": 8,
+        "groups_count": null,
+        "x_query": {
+          "oql": "get works with (data center power usage effectiveness) in the title, abstract, or full text",
+          "x_new_oql": "get works with (data center power usage effectiveness) in the title, abstract, or full text",
+          "oqo": {
+            "get_rows": "works",
+            "filter_rows": [
+              {
+                "column_id": "fulltext.search",
+                "value": "data center power usage effectiveness",
+                "operator": "has"
+              }
+            ]
+          },
+          "url": "/works?filter=fulltext.search:data center power usage effectiveness&per_page=8",
+          "order": "best matches first",
+          "order_default": true
+        },
+        "cost_usd": 0.001
+      },
+      "results": [
+        {
+          "id": "https://openalex.org/W7212559430",
+          "display_name": "Evaluation of Uncertainty in Data Center Power Usage Effectiveness Based on the Monte Carlo Method",
+          "publication_year": 2026,
+          "publication_date": "2026-05-01",
+          "type": "conference-paper",
+          "doi": "https://doi.org/10.1109/secp69833.2026.11679419",
+          "cited_by_count": 0,
+          "primary_location": {
+            "id": "doi:10.1109/secp69833.2026.11679419",
+            "doi": "https://doi.org/10.1109/secp69833.2026.11679419",
+            "is_oa": false,
+            "landing_page_url": "https://doi.org/10.1109/secp69833.2026.11679419",
+            "pdf_url": null,
+            "source": {
+              "id": "https://openalex.org/S7407106484",
+              "display_name": "International Conference on Smart Energy and Clean Energy Power Generation Technology (SECP)",
+              "issn_l": null,
+              "issn": null,
+              "is_oa": false,
+              "is_in_doaj": false,
+              "is_core": false,
+              "is_suspected_hijacked": false,
+              "listed_in": [],
+              "host_organization": "https://openalex.org/P4310319808",
+              "host_organization_name": "Institute of Electrical and Electronics Engineers",
+              "host_organization_lineage": [
+                "https://openalex.org/P4310319808"
+              ],
+              "host_organization_lineage_names": [
+                "Institute of Electrical and Electronics Engineers"
+              ],
+              "type": "conference"
+            },
+            "license": null,
+            "license_id": null,
+            "version": "publishedVersion",
+            "is_accepted": true,
+            "is_published": true,
+            "raw_source_name": "2026 International Conference on Smart Energy and Clean Energy Power Generation Technology (SECP)",
+            "raw_type": "proceedings-article"
+          },
+          "is_retracted": false
+        },
+        {
+          "id": "https://openalex.org/W2418987598",
+          "display_name": "Power usage effectiveness in data centers: overloaded and underachieving",
+          "publication_year": 2016,
+          "publication_date": "2016-05-01",
+          "type": "article",
+          "doi": "https://doi.org/10.1016/j.tej.2016.04.011",
+          "cited_by_count": 83,
+          "primary_location": {
+            "id": "doi:10.1016/j.tej.2016.04.011",
+            "doi": "https://doi.org/10.1016/j.tej.2016.04.011",
+            "is_oa": false,
+            "landing_page_url": "https://doi.org/10.1016/j.tej.2016.04.011",
+            "pdf_url": null,
+            "source": {
+              "id": "https://openalex.org/S135262353",
+              "display_name": "The Electricity Journal",
+              "issn_l": "1040-6190",
+              "issn": [
+                "1040-6190",
+                "1873-6874"
+              ],
+              "is_oa": false,
+              "is_in_doaj": false,
+              "is_core": true,
+              "is_suspected_hijacked": false,
+              "listed_in": [
+                "cwts-core",
+                "dongbi-b",
+                "jufo-1",
+                "norway-1",
+                "poland-70",
+                "russia-white-list-1"
+              ],
+              "host_organization": "https://openalex.org/P4310320990",
+              "host_organization_name": "Elsevier BV",
+              "host_organization_lineage": [
+                "https://openalex.org/P4310320990"
+              ],
+              "host_organization_lineage_names": [
+                "Elsevier BV"
+              ],
+              "type": "journal"
+            },
+            "license": null,
+            "license_id": null,
+            "version": "publishedVersion",
+            "is_accepted": true,
+            "is_published": true,
+            "raw_source_name": "The Electricity Journal",
+            "raw_type": "journal-article"
+          },
+          "is_retracted": false
+        },
+        {
+          "id": "https://openalex.org/W2774385288",
+          "display_name": "An analysis of the power usage effectiveness metric in data centers",
+          "publication_year": 2017,
+          "publication_date": "2017-10-01",
+          "type": "conference-paper",
+          "doi": "https://doi.org/10.1109/iseee.2017.8170650",
+          "cited_by_count": 37,
+          "primary_location": {
+            "id": "doi:10.1109/iseee.2017.8170650",
+            "doi": "https://doi.org/10.1109/iseee.2017.8170650",
+            "is_oa": false,
+            "landing_page_url": "https://doi.org/10.1109/iseee.2017.8170650",
+            "pdf_url": null,
+            "source": null,
+            "license": null,
+            "license_id": null,
+            "version": "publishedVersion",
+            "is_accepted": true,
+            "is_published": true,
+            "raw_source_name": "2017 5th International Symposium on Electrical and Electronics Engineering (ISEEE)",
+            "raw_type": "proceedings-article"
+          },
+          "is_retracted": false
+        },
+        {
+          "id": "https://openalex.org/W2076992503",
+          "display_name": "A critical analysis of Power Usage Effectiveness and its use in communicating data center energy consumption",
+          "publication_year": 2013,
+          "publication_date": "2013-05-07",
+          "type": "article",
+          "doi": "https://doi.org/10.1016/j.enbuild.2013.04.015",
+          "cited_by_count": 139,
+          "primary_location": {
+            "id": "doi:10.1016/j.enbuild.2013.04.015",
+            "doi": "https://doi.org/10.1016/j.enbuild.2013.04.015",
+            "is_oa": false,
+            "landing_page_url": "https://doi.org/10.1016/j.enbuild.2013.04.015",
+            "pdf_url": null,
+            "source": {
+              "id": "https://openalex.org/S6846437",
+              "display_name": "Energy and Buildings",
+              "issn_l": "0378-7788",
+              "issn": [
+                "0378-7788",
+                "1872-6178"
+              ],
+              "is_oa": false,
+              "is_in_doaj": false,
+              "is_core": true,
+              "is_suspected_hijacked": false,
+              "listed_in": [
+                "anvur-class-a",
+                "anvur-scientific",
+                "cwts-core",
+                "dongbi-b",
+                "jufo-3",
+                "norway-2",
+                "poland-140",
+                "russia-white-list-1",
+                "vabb-shw",
+                "xinrui-top"
+              ],
+              "host_organization": "https://openalex.org/P4310320990",
+              "host_organization_name": "Elsevier BV",
+              "host_organization_lineage": [
+                "https://openalex.org/P4310320990"
+              ],
+              "host_organization_lineage_names": [
+                "Elsevier BV"
+              ],
+              "type": "journal"
+            },
+            "license": null,
+            "license_id": null,
+            "version": "publishedVersion",
+            "is_accepted": true,
+            "is_published": true,
+            "raw_source_name": "Energy and Buildings",
+            "raw_type": "journal-article"
+          },
+          "is_retracted": false
+        },
+        {
+          "id": "https://openalex.org/W2021313539",
+          "display_name": "AxPUE: Application level metrics for power usage effectiveness in data centers",
+          "publication_year": 2013,
+          "publication_date": "2013-10-01",
+          "type": "conference-paper",
+          "doi": "https://doi.org/10.1109/bigdata.2013.6691705",
+          "cited_by_count": 17,
+          "primary_location": {
+            "id": "doi:10.1109/bigdata.2013.6691705",
+            "doi": "https://doi.org/10.1109/bigdata.2013.6691705",
+            "is_oa": false,
+            "landing_page_url": "https://doi.org/10.1109/bigdata.2013.6691705",
+            "pdf_url": null,
+            "source": {
+              "id": "https://openalex.org/S4363607709",
+              "display_name": "IEEE International Conference on Big Data (BigData)",
+              "issn_l": null,
+              "issn": null,
+              "is_oa": false,
+              "is_in_doaj": false,
+              "is_core": false,
+              "is_suspected_hijacked": false,
+              "listed_in": [],
+              "host_organization": "https://openalex.org/P4310319808",
+              "host_organization_name": "Institute of Electrical and Electronics Engineers",
+              "host_organization_lineage": [
+                "https://openalex.org/P4310319808"
+              ],
+              "host_organization_lineage_names": [
+                "Institute of Electrical and Electronics Engineers"
+              ],
+              "type": "conference"
+            },
+            "license": null,
+            "license_id": null,
+            "version": "publishedVersion",
+            "is_accepted": true,
+            "is_published": true,
+            "raw_source_name": "2013 IEEE International Conference on Big Data",
+            "raw_type": "proceedings-article"
+          },
+          "is_retracted": false
+        },
+        {
+          "id": "https://openalex.org/W2019331315",
+          "display_name": "Power Usage Effectiveness Metrics to Measure Efficiency and Performance of Data Centers",
+          "publication_year": 2014,
+          "publication_date": "2014-03-09",
+          "type": "article",
+          "doi": "https://doi.org/10.12785/amis/080514",
+          "cited_by_count": 21,
+          "primary_location": {
+            "id": "doi:10.12785/amis/080514",
+            "doi": "https://doi.org/10.12785/amis/080514",
+            "is_oa": false,
+            "landing_page_url": "https://doi.org/10.12785/amis/080514",
+            "pdf_url": null,
+            "source": {
+              "id": "https://openalex.org/S4210172656",
+              "display_name": "Applied Mathematics & Information Sciences",
+              "issn_l": "1935-0090",
+              "issn": [
+                "1935-0090",
+                "2325-0399"
+              ],
+              "is_oa": false,
+              "is_in_doaj": false,
+              "is_core": true,
+              "is_suspected_hijacked": false,
+              "listed_in": [
+                "anvur-class-a",
+                "anvur-scientific",
+                "cwts-core",
+                "poland-40",
+                "russia-white-list-2",
+                "vabb-shw"
+              ],
+              "host_organization": "https://openalex.org/P4353108630",
+              "host_organization_name": "Natural Sciences Publishing",
+              "host_organization_lineage": [
+                "https://openalex.org/P4353108630"
+              ],
+              "host_organization_lineage_names": [
+                "Natural Sciences Publishing"
+              ],
+              "type": "journal"
+            },
+            "license": null,
+            "license_id": null,
+            "version": "publishedVersion",
+            "is_accepted": true,
+            "is_published": true,
+            "raw_source_name": "Applied Mathematics &amp; Information Sciences",
+            "raw_type": "journal-article"
+          },
+          "is_retracted": false
+        },
+        {
+          "id": "https://openalex.org/W4402643915",
+          "display_name": "Power Usage Effectiveness of the data center as a combination of engineering and IT infrastructure",
+          "publication_year": 2019,
+          "publication_date": "2019-11-22",
+          "type": "article",
+          "doi": "https://doi.org/10.25791/pribor.12.2019.1065",
+          "cited_by_count": 2,
+          "primary_location": {
+            "id": "doi:10.25791/pribor.12.2019.1065",
+            "doi": "https://doi.org/10.25791/pribor.12.2019.1065",
+            "is_oa": false,
+            "landing_page_url": "http://dx.doi.org/10.25791/pribor.12.2019.1065",
+            "pdf_url": null,
+            "source": {
+              "id": "https://openalex.org/S4404674328",
+              "display_name": "Приборы и системы. Управление, контроль, диагностика",
+              "issn_l": "2073-0004",
+              "issn": [
+                "2073-0004"
+              ],
+              "is_oa": false,
+              "is_in_doaj": false,
+              "is_core": false,
+              "is_suspected_hijacked": false,
+              "listed_in": [
+                "russia-white-list-2"
+              ],
+              "host_organization": "https://openalex.org/P4404685453",
+              "host_organization_name": "The Publishing House \"NAUCHTEHLITIZDAT",
+              "host_organization_lineage": [
+                "https://openalex.org/P4404685453"
+              ],
+              "host_organization_lineage_names": [
+                "The Publishing House \"NAUCHTEHLITIZDAT"
+              ],
+              "type": "journal"
+            },
+            "license": null,
+            "license_id": null,
+            "version": "publishedVersion",
+            "is_accepted": true,
+            "is_published": true,
+            "raw_source_name": "Приборы и системы. Управление, контроль, диагностика",
+            "raw_type": "journal-article"
+          },
+          "is_retracted": false
+        },
+        {
+          "id": "https://openalex.org/W2899702405",
+          "display_name": "Model-based Approach to Data Center Design and Power Usage Effectiveness Assessment",
+          "publication_year": 2018,
+          "publication_date": "2018-01-01",
+          "type": "conference-paper",
+          "doi": "https://doi.org/10.1016/j.procs.2018.10.160",
+          "cited_by_count": 10,
+          "primary_location": {
+            "id": "doi:10.1016/j.procs.2018.10.160",
+            "doi": "https://doi.org/10.1016/j.procs.2018.10.160",
+            "is_oa": true,
+            "landing_page_url": "https://doi.org/10.1016/j.procs.2018.10.160",
+            "pdf_url": "https://www.sciencedirect.com/science/article/pii/S1877050918318106/pdf",
+            "source": {
+              "id": "https://openalex.org/S120348307",
+              "display_name": "Procedia Computer Science",
+              "issn_l": "1877-0509",
+              "issn": [
+                "1877-0509"
+              ],
+              "is_oa": true,
+              "is_in_doaj": false,
+              "is_core": true,
+              "is_suspected_hijacked": false,
+              "listed_in": [
+                "anvur-scientific",
+                "cwts-core",
+                "jufo-1",
+                "norway-1"
+              ],
+              "host_organization": "https://openalex.org/P4310320990",
+              "host_organization_name": "Elsevier BV",
+              "host_organization_lineage": [
+                "https://openalex.org/P4310320990"
+              ],
+              "host_organization_lineage_names": [
+                "Elsevier BV"
+              ],
+              "type": "conference"
+            },
+            "license": "cc-by-nc-nd",
+            "license_id": "https://openalex.org/licenses/cc-by-nc-nd",
+            "version": "publishedVersion",
+            "is_accepted": true,
+            "is_published": true,
+            "raw_source_name": "Procedia Computer Science",
+            "raw_type": "journal-article"
+          },
+          "is_retracted": false
+        }
+      ],
+      "group_by": []
+    },
+    {
+      "meta": {
+        "notice": "No API key, so this request shares one free daily budget ($0.10) with everyone on your network's IP address. Get a free key with its own $1/day at https://openalex.org/settings/api and add api_key=YOUR_KEY to your requests. An AI agent can get one for its user in one call: POST https://api.openalex.org/api-keys with {\"email\": \"<your user's email>\"}; we email them a link, and the key works once they click it. Docs for agents: https://help.openalex.org/llms.txt",
+        "count": 285980,
+        "db_response_time_ms": 416,
+        "page": 1,
+        "per_page": 8,
+        "groups_count": null,
+        "x_query": {
+          "oql": "get works with (retrieval augmented generation) in the title, abstract, or full text",
+          "x_new_oql": "get works with (retrieval augmented generation) in the title, abstract, or full text",
+          "oqo": {
+            "get_rows": "works",
+            "filter_rows": [
+              {
+                "column_id": "fulltext.search",
+                "value": "retrieval augmented generation",
+                "operator": "has"
+              }
+            ]
+          },
+          "url": "/works?filter=fulltext.search:retrieval augmented generation&per_page=8",
+          "order": "best matches first",
+          "order_default": true
+        },
+        "cost_usd": 0.001
+      },
+      "results": [
+        {
+          "id": "https://openalex.org/W4389519118",
+          "display_name": "Active Retrieval Augmented Generation",
+          "publication_year": 2023,
+          "publication_date": "2023-01-01",
+          "type": "conference-paper",
+          "doi": "https://doi.org/10.18653/v1/2023.emnlp-main.495",
+          "cited_by_count": 2216,
+          "primary_location": {
+            "id": "doi:10.18653/v1/2023.emnlp-main.495",
+            "doi": "https://doi.org/10.18653/v1/2023.emnlp-main.495",
+            "is_oa": true,
+            "landing_page_url": "https://doi.org/10.18653/v1/2023.emnlp-main.495",
+            "pdf_url": "https://aclanthology.org/2023.emnlp-main.495.pdf",
+            "source": {
+              "id": "https://openalex.org/S4363608991",
+              "display_name": "Conference on Empirical Methods in Natural Language Processing (EMNLP)",
+              "issn_l": null,
+              "issn": null,
+              "is_oa": true,
+              "is_in_doaj": false,
+              "is_core": false,
+              "is_suspected_hijacked": false,
+              "listed_in": [],
+              "host_organization": "https://openalex.org/P4310320244",
+              "host_organization_name": "Association for Computational Linguistics",
+              "host_organization_lineage": [
+                "https://openalex.org/P4310320244"
+              ],
+              "host_organization_lineage_names": [
+                "Association for Computational Linguistics"
+              ],
+              "type": "conference"
+            },
+            "license": "cc-by",
+            "license_id": "https://openalex.org/licenses/cc-by",
+            "version": "publishedVersion",
+            "is_accepted": true,
+            "is_published": true,
+            "raw_source_name": "Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing",
+            "raw_type": "proceedings-article"
+          },
+          "is_retracted": false
+        },
+        {
+          "id": "https://openalex.org/W4410705984",
+          "display_name": "Corrective Retrieval Augmented Generation",
+          "publication_year": 2026,
+          "publication_date": "2026-01-01",
+          "type": "conference-paper",
+          "doi": "https://doi.org/10.18653/2026.findings-aacl.151",
+          "cited_by_count": 963,
+          "primary_location": {
+            "id": "doi:10.18653/2026.findings-aacl.151",
+            "doi": "https://doi.org/10.18653/2026.findings-aacl.151",
+            "is_oa": true,
+            "landing_page_url": "https://doi.org/10.18653/2026.findings-aacl.151",
+            "pdf_url": "https://aclanthology.org/2026.findings-aacl.151.pdf",
+            "source": null,
+            "license": "cc-by",
+            "license_id": "https://openalex.org/licenses/cc-by",
+            "version": "publishedVersion",
+            "is_accepted": true,
+            "is_published": true,
+            "raw_source_name": "Findings of the Association for Computational Linguistics: IJCNLP-AACL 2026",
+            "raw_type": "proceedings-article"
+          },
+          "is_retracted": false
+        },
+        {
+          "id": "https://openalex.org/W4402670290",
+          "display_name": "Benchmarking Retrieval-Augmented Generation for Medicine",
+          "publication_year": 2024,
+          "publication_date": "2024-01-01",
+          "type": "conference-paper",
+          "doi": "https://doi.org/10.18653/v1/2024.findings-acl.372",
+          "cited_by_count": 1052,
+          "primary_location": {
+            "id": "doi:10.18653/v1/2024.findings-acl.372",
+            "doi": "https://doi.org/10.18653/v1/2024.findings-acl.372",
+            "is_oa": true,
+            "landing_page_url": "https://doi.org/10.18653/v1/2024.findings-acl.372",
+            "pdf_url": "https://aclanthology.org/2024.findings-acl.372.pdf",
+            "source": {
+              "id": "https://openalex.org/S4363605144",
+              "display_name": "Findings of the Association for Computational Linguistics: ACL (Findings of ACL)",
+              "issn_l": null,
+              "issn": null,
+              "is_oa": true,
+              "is_in_doaj": false,
+              "is_core": false,
+              "is_suspected_hijacked": false,
+              "listed_in": [],
+              "host_organization": "https://openalex.org/P4310320244",
+              "host_organization_name": "Association for Computational Linguistics",
+              "host_organization_lineage": [
+                "https://openalex.org/P4310320244"
+              ],
+              "host_organization_lineage_names": [
+                "Association for Computational Linguistics"
+              ],
+              "type": "conference"
+            },
+            "license": "cc-by",
+            "license_id": "https://openalex.org/licenses/cc-by",
+            "version": "publishedVersion",
+            "is_accepted": true,
+            "is_published": true,
+            "raw_source_name": "Findings of the Association for Computational Linguistics ACL 2024",
+            "raw_type": "proceedings-article"
+          },
+          "is_retracted": false
+        },
+        {
+          "id": "https://openalex.org/W4411630045",
+          "display_name": "RAGAs: Automated Evaluation of Retrieval Augmented Generation",
+          "publication_year": 2024,
+          "publication_date": "2024-01-01",
+          "type": "conference-paper",
+          "doi": "https://doi.org/10.18653/v1/2024.eacl-demo.16",
+          "cited_by_count": 2491,
+          "primary_location": {
+            "id": "doi:10.18653/v1/2024.eacl-demo.16",
+            "doi": "https://doi.org/10.18653/v1/2024.eacl-demo.16",
+            "is_oa": true,
+            "landing_page_url": "https://doi.org/10.18653/v1/2024.eacl-demo.16",
+            "pdf_url": "https://aclanthology.org/2024.eacl-demo.16.pdf",
+            "source": {
+              "id": "https://openalex.org/S4306418011",
+              "display_name": "Conference of the European Chapter of the Association for Computational Linguistics",
+              "issn_l": null,
+              "issn": null,
+              "is_oa": true,
+              "is_in_doaj": false,
+              "is_core": false,
+              "is_suspected_hijacked": false,
+              "listed_in": [],
+              "host_organization": "https://openalex.org/P4310320244",
+              "host_organization_name": "Association for Computational Linguistics",
+              "host_organization_lineage": [
+                "https://openalex.org/P4310320244"
+              ],
+              "host_organization_lineage_names": [
+                "Association for Computational Linguistics"
+              ],
+              "type": "conference"
+            },
+            "license": "cc-by",
+            "license_id": "https://openalex.org/licenses/cc-by",
+            "version": "publishedVersion",
+            "is_accepted": true,
+            "is_published": true,
+            "raw_source_name": "Proceedings of the 18th Conference of the European Chapter of the Association for Computational Linguistics: System Demonstrations",
+            "raw_type": "proceedings-article"
+          },
+          "is_retracted": false
+        },
+        {
+          "id": "https://openalex.org/W4406771321",
+          "display_name": "Evaluation of Retrieval-Augmented Generation: A Survey",
+          "publication_year": 2025,
+          "publication_date": "2025-01-24",
+          "type": "conference-paper",
+          "doi": "https://doi.org/10.1007/978-981-96-1024-2_8",
+          "cited_by_count": 630,
+          "primary_location": {
+            "id": "doi:10.1007/978-981-96-1024-2_8",
+            "doi": "https://doi.org/10.1007/978-981-96-1024-2_8",
+            "is_oa": false,
+            "landing_page_url": "https://doi.org/10.1007/978-981-96-1024-2_8",
+            "pdf_url": null,
+            "source": {
+              "id": "https://openalex.org/S2764900261",
+              "display_name": "Communications in computer and information science",
+              "issn_l": "1865-0929",
+              "issn": [
+                "1865-0929",
+                "1865-0937"
+              ],
+              "is_oa": false,
+              "is_in_doaj": false,
+              "is_core": true,
+              "is_suspected_hijacked": false,
+              "listed_in": [
+                "cwts-core",
+                "jufo-1",
+                "norway-1"
+              ],
+              "host_organization": "https://openalex.org/P4310319900",
+              "host_organization_name": "Springer Science+Business Media",
+              "host_organization_lineage": [
+                "https://openalex.org/P4310319900",
+                "https://openalex.org/P4310319965"
+              ],
+              "host_organization_lineage_names": [
+                "Springer Science+Business Media",
+                "Springer Nature"
+              ],
+              "type": "book series"
+            },
+            "license": null,
+            "license_id": null,
+            "version": "publishedVersion",
+            "is_accepted": true,
+            "is_published": true,
+            "raw_source_name": "Communications in Computer and Information Science",
+            "raw_type": "book-chapter"
+          },
+          "is_retracted": false
+        },
+        {
+          "id": "https://openalex.org/W4411120544",
+          "display_name": "GRAG: Graph Retrieval-Augmented Generation",
+          "publication_year": 2025,
+          "publication_date": "2025-01-01",
+          "type": "conference-paper",
+          "doi": "https://doi.org/10.18653/v1/2025.findings-naacl.232",
+          "cited_by_count": 439,
+          "primary_location": {
+            "id": "doi:10.18653/v1/2025.findings-naacl.232",
+            "doi": "https://doi.org/10.18653/v1/2025.findings-naacl.232",
+            "is_oa": true,
+            "landing_page_url": "https://doi.org/10.18653/v1/2025.findings-naacl.232",
+            "pdf_url": "https://aclanthology.org/2025.findings-naacl.232.pdf",
+            "source": {
+              "id": "https://openalex.org/S4363605604",
+              "display_name": "Findings of the Association for Computational Linguistics: NAACL",
+              "issn_l": null,
+              "issn": null,
+              "is_oa": false,
+              "is_in_doaj": false,
+              "is_core": false,
+              "is_suspected_hijacked": false,
+              "listed_in": [],
+              "host_organization": "https://openalex.org/P4310320244",
+              "host_organization_name": "Association for Computational Linguistics",
+              "host_organization_lineage": [
+                "https://openalex.org/P4310320244"
+              ],
+              "host_organization_lineage_names": [
+                "Association for Computational Linguistics"
+              ],
+              "type": "conference"
+            },
+            "license": "cc-by",
+            "license_id": "https://openalex.org/licenses/cc-by",
+            "version": "publishedVersion",
+            "is_accepted": true,
+            "is_published": true,
+            "raw_source_name": "Findings of the Association for Computational Linguistics: NAACL 2025",
+            "raw_type": "proceedings-article"
+          },
+          "is_retracted": false
+        },
+        {
+          "id": "https://openalex.org/W4387156782",
+          "display_name": "Ragas: Automated Evaluation of Retrieval Augmented Generation",
+          "publication_year": 2023,
+          "publication_date": "2023-09-26",
+          "type": "preprint",
+          "doi": "https://doi.org/10.48550/arxiv.2309.15217",
+          "cited_by_count": 981,
+          "primary_location": {
+            "id": "pmh:oai:https://orca.cardiff.ac.uk:166780",
+            "doi": null,
+            "is_oa": true,
+            "landing_page_url": "https://orca.cardiff.ac.uk/id/eprint/166780/1/_EACL_2024__demo_RAGAs-2.pdf",
+            "pdf_url": "https://orca.cardiff.ac.uk/id/eprint/166780/1/_EACL_2024__demo_RAGAs-2.pdf",
+            "source": {
+              "id": "https://openalex.org/S4306401195",
+              "display_name": "ORCA Online Research @Cardiff (Cardiff University)",
+              "issn_l": null,
+              "issn": null,
+              "is_oa": false,
+              "is_in_doaj": false,
+              "is_core": false,
+              "is_suspected_hijacked": false,
+              "listed_in": [],
+              "host_organization": "https://openalex.org/I79510175",
+              "host_organization_name": "Cardiff University",
+              "host_organization_lineage": [
+                "https://openalex.org/I79510175"
+              ],
+              "host_organization_lineage_names": [],
+              "type": "repository"
+            },
+            "license": null,
+            "license_id": null,
+            "version": "acceptedVersion",
+            "is_accepted": true,
+            "is_published": false,
+            "raw_source_name": null,
+            "raw_type": "PeerReviewed"
+          },
+          "is_retracted": false
+        },
+        {
+          "id": "https://openalex.org/W4400526126",
+          "display_name": "Evaluating Retrieval Quality in Retrieval-Augmented Generation",
+          "publication_year": 2024,
+          "publication_date": "2024-07-10",
+          "type": "conference-paper",
+          "doi": "https://doi.org/10.1145/3626772.3657957",
+          "cited_by_count": 449,
+          "primary_location": {
+            "id": "doi:10.1145/3626772.3657957",
+            "doi": "https://doi.org/10.1145/3626772.3657957",
+            "is_oa": true,
+            "landing_page_url": "https://doi.org/10.1145/3626772.3657957",
+            "pdf_url": null,
+            "source": {
+              "id": "https://openalex.org/S4363608773",
+              "display_name": "International ACM SIGIR Conference on Research and Development in Information Retrieval (SIGIR)",
+              "issn_l": null,
+              "issn": null,
+              "is_oa": false,
+              "is_in_doaj": false,
+              "is_core": false,
+              "is_suspected_hijacked": false,
+              "listed_in": [],
+              "host_organization": "https://openalex.org/P4310319798",
+              "host_organization_name": "Association for Computing Machinery",
+              "host_organization_lineage": [
+                "https://openalex.org/P4310319798"
+              ],
+              "host_organization_lineage_names": [
+                "Association for Computing Machinery"
+              ],
+              "type": "conference"
+            },
+            "license": "cc-by",
+            "license_id": "https://openalex.org/licenses/cc-by",
+            "version": "publishedVersion",
+            "is_accepted": true,
+            "is_published": true,
+            "raw_source_name": "Proceedings of the 47th International ACM SIGIR Conference on Research and Development in Information Retrieval",
+            "raw_type": "proceedings-article"
+          },
+          "is_retracted": false
+        }
+      ],
+      "group_by": []
+    }
+  ]
+}

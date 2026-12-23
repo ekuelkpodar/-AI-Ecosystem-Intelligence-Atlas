@@ -1,8 +1,8 @@
 import { ok } from "@/lib/api";
 import { repo } from "@/lib/data/repository";
 
-export function GET() {
-  const r = repo();
+export async function GET() {
+  const r = await repo();
   return ok({
     version: r.version(),
     layers: r.layers().map((l) => ({

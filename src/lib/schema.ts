@@ -7,7 +7,7 @@
  */
 import { z } from "zod";
 
-export const SCHEMA_VERSION = "1.0.0";
+export const SCHEMA_VERSION = "1.1.0";
 
 // ---------- shared enums ----------
 
@@ -171,7 +171,7 @@ export const Source = z.object({
   jurisdiction: z.string().optional(),
   access_method: z.enum(["link_only", "public_api", "bulk_download"]),
   published_at: IsoDate.nullable().default(null),
-  /** Date an editor last opened the source. null = registered but not re-checked. */
+  /** Date the source was last opened, by an editor or by software. It does not mean a reviewer checked it. null = registered only. */
   accessed_at: IsoDate.nullable().default(null),
   notes: z.string().optional(),
 });
@@ -249,6 +249,7 @@ export const Assertion = z.object({
   valid_to: IsoDate.nullable().default(null),
   confidence_basis: z.string().optional(),
   reviewer_notes: z.string().optional(),
+  review_status: ReviewStatus.default("editorial_draft"),
   revision: z.number().int().positive().default(1),
   supersedes: z.string().nullable().default(null),
 });
@@ -386,6 +387,31 @@ export const Region = z.object({
   coverage_note: z.string(),
 });
 export type Region = z.infer<typeof Region>;
+
+/** One country-level public statistic for one period. Every value shares the unit, period, source and licence. */
+export const Statistic = z.object({
+  id: z.string().regex(/^stat:[a-z0-9-]+$/),
+  label: z.string(),
+  topic: z.enum(["materials", "energy"]),
+  unit: z.string().min(2),
+  period: z.string().regex(/^\d{4}$/),
+  source_id: SourceIdStr,
+  license: z.string().min(3),
+  /** Where in the source the values are. */
+  locator: z.string().min(5),
+  retrieved_at: IsoDate,
+  /** What the numbers do not show. */
+  caveat: z.string().min(20),
+  values: z.array(z.object({
+    /** Set only for countries in the atlas; other rows are listed by the source's name. */
+    iso2: z.string().length(2).nullable(),
+    name: z.string().min(2),
+    value: z.number().nonnegative().nullable(), // null = withheld or not available, never zero
+    status: z.enum(["reported", "estimated", "withheld", "not_available"]),
+    note: z.string().optional(),
+  })).min(1),
+});
+export type Statistic = z.infer<typeof Statistic>;
 
 export const CompareField = z.object({
   value: z.string().nullable(), // null = not researched

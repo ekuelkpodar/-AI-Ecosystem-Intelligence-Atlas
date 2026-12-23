@@ -7,6 +7,8 @@ const hw = (k: string) => dynamic(() => import("./hardware-diagrams").then((m) =
 const toy = (k: string) => dynamic(() => import("./algorithm-toys").then((m) => (m as unknown as Record<string, ComponentType>)[k]), { loading });
 const lab = (k: string) => dynamic(() => import("./labs").then((m) => (m as unknown as Record<string, ComponentType>)[k]), { loading });
 
+const exp = (k: string) => dynamic(() => import("./explainers").then((m) => (m as unknown as Record<string, ComponentType>)[k]), { loading });
+
 /** Keys referenced by lessons (`diagram` / `interaction`) and by lab pages. */
 export const DIAGRAMS: Record<string, { title: string; kind: "diagram" | "explainer" | "lab"; C: ComponentType }> = {
   "value-chain": { title: "The eight-layer value chain", kind: "diagram", C: hw("ValueChainMini") },
@@ -25,6 +27,10 @@ export const DIAGRAMS: Record<string, { title: string; kind: "diagram" | "explai
   "gradient-descent": { title: "Gradient descent", kind: "explainer", C: toy("GradientDescentViz") },
   tokenization: { title: "Tokenization & embeddings", kind: "explainer", C: toy("TokenizationViz") },
   attention: { title: "Attention weights", kind: "explainer", C: toy("AttentionViz") },
+  "moe-router": { title: "Mixture-of-experts router", kind: "explainer", C: exp("MoeRouter") },
+  quantization: { title: "Quantization", kind: "explainer", C: exp("QuantizationViz") },
+  "kv-cache": { title: "KV-cache growth", kind: "explainer", C: exp("KvCacheViz") },
+  "lithography-resolution": { title: "Lithography resolution", kind: "explainer", C: exp("LithographyCalc") },
   "rl-gridworld": { title: "Reinforcement learning gridworld", kind: "explainer", C: toy("RLGridworld") },
   "sensor-fusion": { title: "Sensor fusion & localization", kind: "explainer", C: toy("SensorFusionViz") },
   "energy-calculator": { title: "Energy classroom", kind: "lab", C: lab("EnergyLab") },

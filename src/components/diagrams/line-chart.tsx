@@ -29,7 +29,7 @@ export function LineChart({ title, series, xLabel, yLabel, height = 240, logX = 
       </svg>
       {series.length > 1 && <div className="mt-1 flex flex-wrap gap-3 text-xs">{series.map((s) => <span key={s.name} className="flex items-center gap-1"><svg width="20" height="6" aria-hidden><line x1="0" y1="3" x2="20" y2="3" stroke={s.color} strokeWidth="2.5" strokeDasharray={s.dashed ? "4 3" : undefined} /></svg>{s.name}</span>)}</div>}
       <details className="mt-1 text-xs"><summary className="cursor-pointer text-muted">Data table</summary>
-        <div className="max-h-48 overflow-auto"><table className="data"><thead><tr><th>{xLabel}</th>{series.map((s) => <th key={s.name}>{s.name} ({yLabel})</th>)}</tr></thead>
+        <div className="max-h-48 overflow-auto" tabIndex={0} role="region" aria-label={`Data for: ${title}`}><table className="data"><thead><tr><th>{xLabel}</th>{series.map((s) => <th key={s.name}>{s.name} ({yLabel})</th>)}</tr></thead>
           <tbody>{series[0].points.map((p, i) => <tr key={i}><td>{fmt(p.x)}</td>{series.map((s) => <td key={s.name}>{s.points[i] ? fmt(s.points[i].y) : "—"}</td>)}</tr>)}</tbody></table></div>
       </details>
     </figure>

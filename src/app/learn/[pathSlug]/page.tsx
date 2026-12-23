@@ -4,15 +4,15 @@ import { repo } from "@/lib/data/repository";
 import { Breadcrumbs, PageHeader } from "@/components/ui";
 import { LessonStatusDot, PathProgress } from "@/components/learn/lesson-progress";
 
-export function generateStaticParams() { return repo().paths().map((p) => ({ pathSlug: p.slug })); }
+export async function generateStaticParams() { return (await repo()).paths().map((p) => ({ pathSlug: p.slug })); }
 export async function generateMetadata({ params }: { params: Promise<{ pathSlug: string }> }) {
-  return { title: repo().path((await params).pathSlug)?.title ?? "Learning path" };
+  return { title: (await repo()).path((await params).pathSlug)?.title ?? "Learning path" };
 }
 
 export default async function PathPage({ params }: { params: Promise<{ pathSlug: string }> }) {
   const { pathSlug } = await params;
   if (pathSlug === "lesson") redirect("/learn");
-  const r = repo();
+  const r = await repo();
   const p = r.path(pathSlug);
   if (!p) notFound();
   const lessons = p.lesson_slugs.map((s) => r.lesson(s)).filter(Boolean) as NonNullable<ReturnType<typeof r.lesson>>[];

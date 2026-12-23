@@ -2,30 +2,33 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { repo } from "@/lib/data/repository";
 import { moduleCoverage } from "@/lib/modules";
-import { ingestedWorks } from "@/lib/updates";
+import { connectorStatuses, stagedForModule } from "@/lib/updates";
 import { Breadcrumbs, PageHeader, Section } from "@/components/ui";
 import { EntityGrid } from "@/components/entity-bits";
 
-export function generateStaticParams() { return repo().modules().map((m) => ({ id: m.id })); }
+export async function generateStaticParams() { return (await repo()).modules().map((m) => ({ id: m.id })); }
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const m = repo().modules().find((x) => x.id === id);
+  const m = (await repo()).modules().find((x) => x.id === id);
   return { title: m ? `${m.id} ${m.name}` : "Module" };
 }
 
 export default async function ModulePage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const r = repo();
-  const m = moduleCoverage().find((x) => x.id === id.toUpperCase());
+  const r = await repo();
+  const m = (await moduleCoverage()).find((x) => x.id === id.toUpperCase());
   if (!m) notFound();
   const ents = m.entity_ids.map((e) => r.entity(e)!).filter(Boolean);
   const tl = r.timeline().filter((t) => t.entity_ids.some((e) => m.entity_ids.includes(e)));
-  const works = m.id === "I19" || m.id === "I12" ? ingestedWorks() : null;
+  const statuses = connectorStatuses();
+  const implemented = statuses.map((c) => c.meta.id);
+  const connectors = statuses.filter((c) => c.meta.modules.includes(m.id));
+  const staged = stagedForModule(m.id);
   return (
     <div>
       <Breadcrumbs items={[{ href: "/intelligence", label: "Intelligence" }, { label: `${m.id} ${m.name}` }]} />
       <PageHeader eyebrow={`Intelligence module ${m.id}`} title={m.name} lead={m.scope}>
-        <span className="chip bg-paper-2 text-muted">{m.ingestion === "catalog_only" ? "Catalog only — seeded editorial data, not monitored" : "Connector available (manual run); not continuous monitoring"}</span>
+        <span className="chip bg-paper-2 text-muted">{m.ingestion === "catalog_only" ? "Catalog only — seeded editorial data, not monitored" : m.ingestion === "live_connector" ? "Connector run manually; not continuous monitoring" : "Connector implemented, not yet run live"}</span>
       </PageHeader>
       <div className="mb-6 grid gap-3 sm:grid-cols-4">
         <div className="card p-3"><div className="text-xs text-muted">Entities in scope</div><div className="text-2xl font-semibold text-navy">{m.coverage.entities}</div></div>
@@ -38,18 +41,31 @@ export default async function ModulePage({ params }: { params: Promise<{ id: str
           <dt className="text-muted">Subdomains</dt><dd className="flex flex-wrap gap-1">{m.subdomains.map((s) => <Link key={s} className="chip bg-paper-2 hover:bg-paper-3" href={`/subdomains/${s}`}>{s}</Link>)}</dd>
           <dt className="text-muted">View</dt><dd>{m.view}</dd>
           <dt className="text-muted">Capabilities</dt><dd>{m.capabilities.join(", ")}</dd>
-          <dt className="text-muted">Candidate connectors</dt><dd>{m.allowed_connectors.join(", ")} <span className="text-xs text-muted">(candidates to evaluate; only “openalex” is implemented)</span></dd>
+          <dt className="text-muted">Candidate connectors</dt><dd>{m.allowed_connectors.map((c) => implemented.includes(c) ? `${c} (implemented)` : c).join(", ")} <span className="text-xs text-muted">(unmarked names are candidates to evaluate, not integrations)</span></dd>
         </dl>
       </Section>
-      {works && (
-        <Section title="Ingested research works (OpenAlex)">
-          {works.records.length ? (
-            <>
-              <p className="mb-2 text-sm"><span className={`chip ${works.mode === "live" ? "bg-teal-soft text-teal" : "bg-amber-soft text-amber"}`}>{works.mode === "live" ? "Live retrieval" : "Fixture"}</span> retrieved {works.retrieved_at?.slice(0, 10)} · status: ingested, unreviewed · metadata CC0 (OpenAlex). Preprints are not peer reviewed.</p>
-              <table className="data rounded-xl bg-white"><thead><tr><th>Title</th><th>Year</th><th>Type</th><th>Venue</th><th>Citations</th></tr></thead>
-                <tbody>{works.records.slice(0, 30).map((w) => <tr key={String(w.openalex_id)}><td><a className="link" href={String(w.openalex_id)} rel="noopener noreferrer" target="_blank">{String(w.title)}</a>{w.is_retracted ? <span className="chip bg-rose-soft text-rose ml-1">retracted</span> : null}</td><td>{String(w.publication_year ?? "—")}</td><td>{String(w.type ?? "—")}</td><td>{String(w.venue ?? "—")}</td><td>{String(w.cited_by_count)}</td></tr>)}</tbody></table>
-            </>
-          ) : <p className="text-sm italic text-muted">No ingested records yet. Run <code>npm run ingest -- openalex</code> (or <code>--fixture</code> offline).</p>}
+      {connectors.length > 0 && (
+        <Section title="Ingested records (unreviewed)">
+          <p className="mb-3 text-sm text-muted">Retrieved by manual connector runs and shown as received. Nobody has reviewed these records, and nothing here is added to the catalog automatically. Preprints are not peer reviewed.</p>
+          {connectors.map((c) => {
+            const f = staged.find((x) => x.connector.id === c.meta.id);
+            return (
+              <section key={c.meta.id} className="mb-5" aria-labelledby={`c-${c.meta.id}`} data-testid={`staged-${c.meta.id}`}>
+                <h3 id={`c-${c.meta.id}`} className="font-semibold text-navy">{c.meta.name}</h3>
+                {f ? (
+                  <>
+                    <p className="mb-2 text-sm"><span className="chip bg-amber-soft text-amber">Ingested, unreviewed</span> Retrieved <time dateTime={f.retrieved_at}>{f.retrieved_at.slice(0, 10)}</time>{f.mode === "fixture" && " (replayed capture)"} · {f.records.length} records · Licence: {f.connector.license} · <a className="link" href={f.connector.terms_url} target="_blank" rel="noopener noreferrer">terms</a></p>
+                    <div className="max-h-96 overflow-auto rounded-xl border border-paper-3 bg-white" tabIndex={0} role="region" aria-label={`${c.meta.name} records`}>
+                      <table className="data"><thead><tr><th>Record</th><th>Date</th><th>Type</th><th>Details</th><th>Taxonomy</th></tr></thead>
+                        <tbody>{f.records.map((w) => (
+                          <tr key={w.record_id}><td><a className="link break-words" href={w.url} rel="noopener noreferrer nofollow" target="_blank">{w.title}</a>{w.flags.map((x) => <span key={x} className="chip ml-1 bg-rose-soft text-rose">{x}</span>)}</td><td className="whitespace-nowrap">{w.date ?? "Not stated"}</td><td>{w.type ?? "Not stated"}</td><td className="text-xs">{w.facts.map((x) => <div key={x}>{x}</div>)}</td><td className="text-xs">{w.taxonomy.join(", ")}</td></tr>
+                        ))}</tbody></table>
+                    </div>
+                  </>
+                ) : <p className="text-sm italic text-muted">{c.note}. No records are staged.</p>}
+              </section>
+            );
+          })}
         </Section>
       )}
       {tl.length > 0 && <Section title="Related timeline events"><ul className="space-y-1 text-sm">{tl.map((t) => <li key={t.id}><span className="font-mono text-muted">{t.date}</span> {t.title}</li>)}</ul></Section>}

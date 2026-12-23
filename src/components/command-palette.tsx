@@ -24,7 +24,7 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
     const ctrl = new AbortController(); // cancel outdated requests
     const t = setTimeout(() => {
       setLoading(true);
-      fetch(`/api/v1/search?q=${encodeURIComponent(q)}&limit=12`, { signal: ctrl.signal })
+      fetch(`/api/v1/search?q=${encodeURIComponent(q)}&limit=12&mode=lexical`, { signal: ctrl.signal })
         .then((r) => r.json()).then((d) => { setHits(d.results ?? []); setActive(0); })
         .catch(() => {}).finally(() => setLoading(false));
     }, 120);

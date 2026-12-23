@@ -3,8 +3,8 @@ import { Breadcrumbs, PageHeader } from "@/components/ui";
 import { Flashcards } from "@/components/learn/flashcards";
 
 export const metadata = { title: "Flashcards" };
-export default function FlashcardsPage() {
-  const cards = repo().glossary().map((g) => ({ slug: g.slug, term: g.term, definition: g.definition }));
+export default async function FlashcardsPage() {
+  const cards = (await repo()).glossary().map((g) => ({ slug: g.slug, term: g.term, definition: g.definition }));
   return (
     <div>
       <Breadcrumbs items={[{ href: "/learn", label: "Learn" }, { label: "Flashcards" }]} />

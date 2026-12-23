@@ -4,8 +4,8 @@ import { SupplyExplorer } from "@/components/supply/supply-explorer";
 import { PageHeader, EmptyState } from "@/components/ui";
 
 export const metadata = { title: "Supply chain explorer" };
-export default function SupplyChainPage() {
-  const r = repo();
+export default async function SupplyChainPage() {
+  const r = await repo();
   const sc = r.supplyChain();
   const ids = new Set(sc.stages.flatMap((s) => s.example_entity_ids));
   const entities = Object.fromEntries([...ids].map((id) => r.entity(id)).filter(Boolean).map((e) => [e!.id, { id: e!.id, slug: e!.slug, name: e!.display_name }]));

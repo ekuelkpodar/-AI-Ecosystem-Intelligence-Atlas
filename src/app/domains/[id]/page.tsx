@@ -6,16 +6,16 @@ import { DepthText, DepthOnly } from "@/components/depth";
 import { EntityGrid } from "@/components/entity-bits";
 import { BookmarkButton } from "@/components/bookmark";
 
-export function generateStaticParams() { return repo().domains().map((d) => ({ id: d.id })); }
+export async function generateStaticParams() { return (await repo()).domains().map((d) => ({ id: d.id })); }
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
-  const d = repo().domain((await params).id);
+  const d = (await repo()).domain((await params).id);
   return { title: d ? `${d.id} ${d.name}` : "Domain" };
 }
 
 export default async function DomainPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const r = repo();
+  const r = await repo();
   const d = r.domain(id);
   if (!d) notFound();
   const layer = r.layerOf(d.id)!;
