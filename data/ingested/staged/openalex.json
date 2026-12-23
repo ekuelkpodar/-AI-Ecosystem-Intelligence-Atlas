@@ -1,0 +1,739 @@
+{
+  "connector": {
+    "id": "openalex",
+    "name": "OpenAlex works",
+    "publisher": "OurResearch (OpenAlex)",
+    "endpoint": "https://api.openalex.org/works",
+    "terms_url": "https://help.openalex.org/api/authentication/",
+    "license": "CC0 1.0 (OpenAlex metadata)",
+    "auth": "none",
+    "rate_limit": "Keyless: $0.10/day per network, 10 requests/s; free key: $1/day. $0.001 per search",
+    "modules": [
+      "I19",
+      "I12"
+    ]
+  },
+  "mode": "live",
+  "retrieved_at": "2026-12-23T18:10:57.938Z",
+  "review_status": "unreviewed",
+  "records": [
+    {
+      "record_id": "https://openalex.org/W4414169944",
+      "title": "Improved Transformer Attention Neural Network for Cognitive Estimation from Brain sMRI",
+      "url": "https://openalex.org/W4414169944",
+      "date": "2025-08-11",
+      "type": "conference-paper",
+      "facts": [
+        "Venue: IEEE International Conference on Advanced Video and Signal Based Surveillance (AVSS)",
+        "DOI: 10.1109/avss65446.2025.11149964",
+        "Cited by: 0"
+      ],
+      "flags": [],
+      "query": "transformer attention neural network",
+      "taxonomy": [
+        "O22",
+        "S39"
+      ]
+    },
+    {
+      "record_id": "https://openalex.org/W4415988999",
+      "title": "FiGNNet: A Fracture-informed Graph Transformer-Attention Neural Network for Simulating Crack Propagation",
+      "url": "https://openalex.org/W4415988999",
+      "date": "2025-01-01",
+      "type": "preprint",
+      "facts": [
+        "Venue: SSRN Electronic Journal",
+        "DOI: 10.2139/ssrn.5713427",
+        "Cited by: 0"
+      ],
+      "flags": [],
+      "query": "transformer attention neural network",
+      "taxonomy": [
+        "O22",
+        "S39"
+      ]
+    },
+    {
+      "record_id": "https://openalex.org/W2894384847",
+      "title": "Set Transformer: A Framework for Attention-based Permutation-Invariant Neural Networks",
+      "url": "https://openalex.org/W2894384847",
+      "date": "2019-05-24",
+      "type": "conference-paper",
+      "facts": [
+        "Venue: International Conference on Machine Learning",
+        "DOI: 10.48550/arxiv.1810.00825",
+        "Cited by: 1985"
+      ],
+      "flags": [],
+      "query": "transformer attention neural network",
+      "taxonomy": [
+        "O22",
+        "S39"
+      ]
+    },
+    {
+      "record_id": "https://openalex.org/W2964213727",
+      "title": "Accelerating Neural Transformer via an Average Attention Network",
+      "url": "https://openalex.org/W2964213727",
+      "date": "2018-01-01",
+      "type": "conference-paper",
+      "facts": [
+        "Venue: Proceedings of the conference - Association for Computational Linguistics. Meeting",
+        "DOI: 10.18653/v1/p18-1166",
+        "Cited by: 137"
+      ],
+      "flags": [],
+      "query": "transformer attention neural network",
+      "taxonomy": [
+        "O22",
+        "S39"
+      ]
+    },
+    {
+      "record_id": "https://openalex.org/W4323927812",
+      "title": "EEG emotion recognition using attention-based convolutional transformer neural network",
+      "url": "https://openalex.org/W4323927812",
+      "date": "2023-03-10",
+      "type": "article",
+      "facts": [
+        "Venue: Biomedical Signal Processing and Control",
+        "DOI: 10.1016/j.bspc.2023.104835",
+        "Cited by: 188"
+      ],
+      "flags": [],
+      "query": "transformer attention neural network",
+      "taxonomy": [
+        "O22",
+        "S39"
+      ]
+    },
+    {
+      "record_id": "https://openalex.org/W4224211827",
+      "title": "A multi-head attention-based transformer model for traffic flow forecasting with a comparative analysis to recurrent neural networks",
+      "url": "https://openalex.org/W4224211827",
+      "date": "2022-04-21",
+      "type": "article",
+      "facts": [
+        "Venue: Expert Systems with Applications",
+        "DOI: 10.1016/j.eswa.2022.117275",
+        "Cited by: 393"
+      ],
+      "flags": [],
+      "query": "transformer attention neural network",
+      "taxonomy": [
+        "O22",
+        "S39"
+      ]
+    },
+    {
+      "record_id": "https://openalex.org/W4403645951",
+      "title": "A hybrid transformer and attention based recurrent neural network for robust and interpretable sentiment analysis of tweets",
+      "url": "https://openalex.org/W4403645951",
+      "date": "2024-10-22",
+      "type": "article",
+      "facts": [
+        "Venue: Scientific Reports",
+        "DOI: 10.1038/s41598-024-76079-5",
+        "Cited by: 120"
+      ],
+      "flags": [],
+      "query": "transformer attention neural network",
+      "taxonomy": [
+        "O22",
+        "S39"
+      ]
+    },
+    {
+      "record_id": "https://openalex.org/W4390610528",
+      "title": "STGAFormer: Spatial–temporal Gated Attention Transformer based Graph Neural Network for traffic flow forecasting",
+      "url": "https://openalex.org/W4390610528",
+      "date": "2024-01-04",
+      "type": "article",
+      "facts": [
+        "Venue: Information Fusion",
+        "DOI: 10.1016/j.inffus.2024.102228",
+        "Cited by: 166"
+      ],
+      "flags": [],
+      "query": "transformer attention neural network",
+      "taxonomy": [
+        "O22",
+        "S39"
+      ]
+    },
+    {
+      "record_id": "https://openalex.org/W4404826761",
+      "title": "Extreme ultraviolet lithography",
+      "url": "https://openalex.org/W4404826761",
+      "date": "2024-11-28",
+      "type": "review",
+      "facts": [
+        "Venue: Nature Reviews Methods Primers",
+        "DOI: 10.1038/s43586-024-00361-z",
+        "Cited by: 198"
+      ],
+      "flags": [],
+      "query": "extreme ultraviolet lithography",
+      "taxonomy": [
+        "O05",
+        "S06"
+      ]
+    },
+    {
+      "record_id": "https://openalex.org/W2104212315",
+      "title": "Extreme ultraviolet lithography",
+      "url": "https://openalex.org/W2104212315",
+      "date": "1999-05-01",
+      "type": "article",
+      "facts": [
+        "Venue: IEEE Journal of Quantum Electronics",
+        "DOI: 10.1109/3.760315",
+        "Cited by: 233"
+      ],
+      "flags": [],
+      "query": "extreme ultraviolet lithography",
+      "taxonomy": [
+        "O05",
+        "S06"
+      ]
+    },
+    {
+      "record_id": "https://openalex.org/W1995660891",
+      "title": "Extreme ultraviolet lithography: A review",
+      "url": "https://openalex.org/W1995660891",
+      "date": "2007-10-11",
+      "type": "article",
+      "facts": [
+        "Venue: Journal of Vacuum Science & Technology B: Microelectronics and Nanometer Structures Processing, Measurement, and Phenomena",
+        "DOI: 10.1116/1.2794048",
+        "Cited by: 515"
+      ],
+      "flags": [],
+      "query": "extreme ultraviolet lithography",
+      "taxonomy": [
+        "O05",
+        "S06"
+      ]
+    },
+    {
+      "record_id": "https://openalex.org/W1990207942",
+      "title": "Extreme ultraviolet lithography",
+      "url": "https://openalex.org/W1990207942",
+      "date": "1998-11-01",
+      "type": "article",
+      "facts": [
+        "Venue: Journal of Vacuum Science & Technology B: Microelectronics and Nanometer Structures Processing, Measurement, and Phenomena",
+        "DOI: 10.1116/1.590453",
+        "Cited by: 346"
+      ],
+      "flags": [],
+      "query": "extreme ultraviolet lithography",
+      "taxonomy": [
+        "O05",
+        "S06"
+      ]
+    },
+    {
+      "record_id": "https://openalex.org/W2092646296",
+      "title": "Extreme ultraviolet lithography: Status and prospects",
+      "url": "https://openalex.org/W2092646296",
+      "date": "2008-11-01",
+      "type": "article",
+      "facts": [
+        "Venue: Journal of Vacuum Science & Technology B: Microelectronics and Nanometer Structures Processing, Measurement, and Phenomena",
+        "DOI: 10.1116/1.3010737",
+        "Cited by: 116"
+      ],
+      "flags": [],
+      "query": "extreme ultraviolet lithography",
+      "taxonomy": [
+        "O05",
+        "S06"
+      ]
+    },
+    {
+      "record_id": "https://openalex.org/W2006900277",
+      "title": "Resist Materials and Processes for Extreme Ultraviolet Lithography",
+      "url": "https://openalex.org/W2006900277",
+      "date": "2012-12-14",
+      "type": "article",
+      "facts": [
+        "Venue: Japanese Journal of Applied Physics",
+        "DOI: 10.7567/jjap.52.010002",
+        "Cited by: 198"
+      ],
+      "flags": [],
+      "query": "extreme ultraviolet lithography",
+      "taxonomy": [
+        "O05",
+        "S06"
+      ]
+    },
+    {
+      "record_id": "https://openalex.org/W4321133471",
+      "title": "Extreme Ultraviolet Lithography",
+      "url": "https://openalex.org/W4321133471",
+      "date": "1997-01-01",
+      "type": "conference-paper",
+      "facts": [
+        "Venue: Applications of High Field and Short Wavelength Sources (HFSW)",
+        "DOI: 10.1364/hfsw.1997.tha1",
+        "Cited by: 20"
+      ],
+      "flags": [],
+      "query": "extreme ultraviolet lithography",
+      "taxonomy": [
+        "O05",
+        "S06"
+      ]
+    },
+    {
+      "record_id": "https://openalex.org/W2027873498",
+      "title": "Maskless extreme ultraviolet lithography",
+      "url": "https://openalex.org/W2027873498",
+      "date": "1999-11-01",
+      "type": "article",
+      "facts": [
+        "Venue: Journal of Vacuum Science & Technology B: Microelectronics and Nanometer Structures Processing, Measurement, and Phenomena",
+        "DOI: 10.1116/1.590952",
+        "Cited by: 66"
+      ],
+      "flags": [],
+      "query": "extreme ultraviolet lithography",
+      "taxonomy": [
+        "O05",
+        "S06"
+      ]
+    },
+    {
+      "record_id": "https://openalex.org/W2622148586",
+      "title": "HBM (High Bandwidth Memory) DRAM Technology and Architecture",
+      "url": "https://openalex.org/W2622148586",
+      "date": "2017-05-01",
+      "type": "conference-paper",
+      "facts": [
+        "Venue: IEEE International Memory Workshop (IMW)",
+        "DOI: 10.1109/imw.2017.7939084",
+        "Cited by: 395"
+      ],
+      "flags": [],
+      "query": "high bandwidth memory",
+      "taxonomy": [
+        "O10",
+        "S15"
+      ]
+    },
+    {
+      "record_id": "https://openalex.org/W3034855459",
+      "title": "Shuhai: Benchmarking High Bandwidth Memory On FPGAS",
+      "url": "https://openalex.org/W3034855459",
+      "date": "2020-05-01",
+      "type": "conference-paper",
+      "facts": [
+        "Venue: IEEE International Symposium on Field-Programmable Custom Computing Machines (FCCM)",
+        "DOI: 10.1109/fccm48280.2020.00024",
+        "Cited by: 131"
+      ],
+      "flags": [],
+      "query": "high bandwidth memory",
+      "taxonomy": [
+        "O10",
+        "S15"
+      ]
+    },
+    {
+      "record_id": "https://openalex.org/W4412964270",
+      "title": "High Bandwidth Memory for AI",
+      "url": "https://openalex.org/W4412964270",
+      "date": "2025-06-08",
+      "type": "conference-paper",
+      "facts": [
+        "Venue: IEEE Symposium on VLSI Technology and Circuits (VLSI Technology and Circuits)",
+        "DOI: 10.23919/vlsitechnologyandcir65189.2025.11074880",
+        "Cited by: 7"
+      ],
+      "flags": [],
+      "query": "high bandwidth memory",
+      "taxonomy": [
+        "O10",
+        "S15"
+      ]
+    },
+    {
+      "record_id": "https://openalex.org/W3158338328",
+      "title": "Shuhai: A Tool for Benchmarking High Bandwidth Memory on FPGAs",
+      "url": "https://openalex.org/W3158338328",
+      "date": "2021-04-28",
+      "type": "article",
+      "facts": [
+        "Venue: IEEE Transactions on Computers",
+        "DOI: 10.1109/tc.2021.3075765",
+        "Cited by: 61"
+      ],
+      "flags": [],
+      "query": "high bandwidth memory",
+      "taxonomy": [
+        "O10",
+        "S15"
+      ]
+    },
+    {
+      "record_id": "https://openalex.org/W2564353128",
+      "title": "High bandwidth memory(HBM) with TSV technique",
+      "url": "https://openalex.org/W2564353128",
+      "date": "2016-10-01",
+      "type": "conference-paper",
+      "facts": [
+        "Venue: International SoC Design Conference",
+        "DOI: 10.1109/isocc.2016.7799847",
+        "Cited by: 73"
+      ],
+      "flags": [],
+      "query": "high bandwidth memory",
+      "taxonomy": [
+        "O10",
+        "S15"
+      ]
+    },
+    {
+      "record_id": "https://openalex.org/W3014708113",
+      "title": "High Bandwidth Memory on FPGAs: A Data Analytics Perspective",
+      "url": "https://openalex.org/W3014708113",
+      "date": "2020-08-01",
+      "type": "conference-paper",
+      "facts": [
+        "Venue: International Conference on Field Programmable Logic and Applications (FPL)",
+        "DOI: 10.1109/fpl50879.2020.00013",
+        "Cited by: 52"
+      ],
+      "flags": [],
+      "query": "high bandwidth memory",
+      "taxonomy": [
+        "O10",
+        "S15"
+      ]
+    },
+    {
+      "record_id": "https://openalex.org/W2620833339",
+      "title": "The era of high bandwidth memory",
+      "url": "https://openalex.org/W2620833339",
+      "date": "2016-08-01",
+      "type": "conference-paper",
+      "facts": [
+        "Venue: IEEE Hot Chips Symposium",
+        "DOI: 10.1109/hotchips.2016.7936171",
+        "Cited by: 10"
+      ],
+      "flags": [],
+      "query": "high bandwidth memory",
+      "taxonomy": [
+        "O10",
+        "S15"
+      ]
+    },
+    {
+      "record_id": "https://openalex.org/W2400828712",
+      "title": "High-Bandwidth Memory Interface",
+      "url": "https://openalex.org/W2400828712",
+      "date": "2013-10-26",
+      "type": "book",
+      "facts": [
+        "Venue: Springer briefs in electrical and computer engineering",
+        "DOI: 10.1007/978-3-319-02381-6",
+        "Cited by: 17"
+      ],
+      "flags": [],
+      "query": "high bandwidth memory",
+      "taxonomy": [
+        "O10",
+        "S15"
+      ]
+    },
+    {
+      "record_id": "https://openalex.org/W7212559430",
+      "title": "Evaluation of Uncertainty in Data Center Power Usage Effectiveness Based on the Monte Carlo Method",
+      "url": "https://openalex.org/W7212559430",
+      "date": "2026-05-01",
+      "type": "conference-paper",
+      "facts": [
+        "Venue: International Conference on Smart Energy and Clean Energy Power Generation Technology (SECP)",
+        "DOI: 10.1109/secp69833.2026.11679419",
+        "Cited by: 0"
+      ],
+      "flags": [],
+      "query": "data center power usage effectiveness",
+      "taxonomy": [
+        "O12",
+        "S24"
+      ]
+    },
+    {
+      "record_id": "https://openalex.org/W2418987598",
+      "title": "Power usage effectiveness in data centers: overloaded and underachieving",
+      "url": "https://openalex.org/W2418987598",
+      "date": "2016-05-01",
+      "type": "article",
+      "facts": [
+        "Venue: The Electricity Journal",
+        "DOI: 10.1016/j.tej.2016.04.011",
+        "Cited by: 83"
+      ],
+      "flags": [],
+      "query": "data center power usage effectiveness",
+      "taxonomy": [
+        "O12",
+        "S24"
+      ]
+    },
+    {
+      "record_id": "https://openalex.org/W2774385288",
+      "title": "An analysis of the power usage effectiveness metric in data centers",
+      "url": "https://openalex.org/W2774385288",
+      "date": "2017-10-01",
+      "type": "conference-paper",
+      "facts": [
+        "DOI: 10.1109/iseee.2017.8170650",
+        "Cited by: 37"
+      ],
+      "flags": [],
+      "query": "data center power usage effectiveness",
+      "taxonomy": [
+        "O12",
+        "S24"
+      ]
+    },
+    {
+      "record_id": "https://openalex.org/W2076992503",
+      "title": "A critical analysis of Power Usage Effectiveness and its use in communicating data center energy consumption",
+      "url": "https://openalex.org/W2076992503",
+      "date": "2013-05-07",
+      "type": "article",
+      "facts": [
+        "Venue: Energy and Buildings",
+        "DOI: 10.1016/j.enbuild.2013.04.015",
+        "Cited by: 139"
+      ],
+      "flags": [],
+      "query": "data center power usage effectiveness",
+      "taxonomy": [
+        "O12",
+        "S24"
+      ]
+    },
+    {
+      "record_id": "https://openalex.org/W2021313539",
+      "title": "AxPUE: Application level metrics for power usage effectiveness in data centers",
+      "url": "https://openalex.org/W2021313539",
+      "date": "2013-10-01",
+      "type": "conference-paper",
+      "facts": [
+        "Venue: IEEE International Conference on Big Data (BigData)",
+        "DOI: 10.1109/bigdata.2013.6691705",
+        "Cited by: 17"
+      ],
+      "flags": [],
+      "query": "data center power usage effectiveness",
+      "taxonomy": [
+        "O12",
+        "S24"
+      ]
+    },
+    {
+      "record_id": "https://openalex.org/W2019331315",
+      "title": "Power Usage Effectiveness Metrics to Measure Efficiency and Performance of Data Centers",
+      "url": "https://openalex.org/W2019331315",
+      "date": "2014-03-09",
+      "type": "article",
+      "facts": [
+        "Venue: Applied Mathematics & Information Sciences",
+        "DOI: 10.12785/amis/080514",
+        "Cited by: 21"
+      ],
+      "flags": [],
+      "query": "data center power usage effectiveness",
+      "taxonomy": [
+        "O12",
+        "S24"
+      ]
+    },
+    {
+      "record_id": "https://openalex.org/W4402643915",
+      "title": "Power Usage Effectiveness of the data center as a combination of engineering and IT infrastructure",
+      "url": "https://openalex.org/W4402643915",
+      "date": "2019-11-22",
+      "type": "article",
+      "facts": [
+        "Venue: Приборы и системы. Управление, контроль, диагностика",
+        "DOI: 10.25791/pribor.12.2019.1065",
+        "Cited by: 2"
+      ],
+      "flags": [],
+      "query": "data center power usage effectiveness",
+      "taxonomy": [
+        "O12",
+        "S24"
+      ]
+    },
+    {
+      "record_id": "https://openalex.org/W2899702405",
+      "title": "Model-based Approach to Data Center Design and Power Usage Effectiveness Assessment",
+      "url": "https://openalex.org/W2899702405",
+      "date": "2018-01-01",
+      "type": "conference-paper",
+      "facts": [
+        "Venue: Procedia Computer Science",
+        "DOI: 10.1016/j.procs.2018.10.160",
+        "Cited by: 10"
+      ],
+      "flags": [],
+      "query": "data center power usage effectiveness",
+      "taxonomy": [
+        "O12",
+        "S24"
+      ]
+    },
+    {
+      "record_id": "https://openalex.org/W4389519118",
+      "title": "Active Retrieval Augmented Generation",
+      "url": "https://openalex.org/W4389519118",
+      "date": "2023-01-01",
+      "type": "conference-paper",
+      "facts": [
+        "Venue: Conference on Empirical Methods in Natural Language Processing (EMNLP)",
+        "DOI: 10.18653/v1/2023.emnlp-main.495",
+        "Cited by: 2216"
+      ],
+      "flags": [],
+      "query": "retrieval augmented generation",
+      "taxonomy": [
+        "O30",
+        "S43"
+      ]
+    },
+    {
+      "record_id": "https://openalex.org/W4410705984",
+      "title": "Corrective Retrieval Augmented Generation",
+      "url": "https://openalex.org/W4410705984",
+      "date": "2026-01-01",
+      "type": "conference-paper",
+      "facts": [
+        "DOI: 10.18653/2026.findings-aacl.151",
+        "Cited by: 963"
+      ],
+      "flags": [],
+      "query": "retrieval augmented generation",
+      "taxonomy": [
+        "O30",
+        "S43"
+      ]
+    },
+    {
+      "record_id": "https://openalex.org/W4402670290",
+      "title": "Benchmarking Retrieval-Augmented Generation for Medicine",
+      "url": "https://openalex.org/W4402670290",
+      "date": "2024-01-01",
+      "type": "conference-paper",
+      "facts": [
+        "Venue: Findings of the Association for Computational Linguistics: ACL (Findings of ACL)",
+        "DOI: 10.18653/v1/2024.findings-acl.372",
+        "Cited by: 1052"
+      ],
+      "flags": [],
+      "query": "retrieval augmented generation",
+      "taxonomy": [
+        "O30",
+        "S43"
+      ]
+    },
+    {
+      "record_id": "https://openalex.org/W4411630045",
+      "title": "RAGAs: Automated Evaluation of Retrieval Augmented Generation",
+      "url": "https://openalex.org/W4411630045",
+      "date": "2024-01-01",
+      "type": "conference-paper",
+      "facts": [
+        "Venue: Conference of the European Chapter of the Association for Computational Linguistics",
+        "DOI: 10.18653/v1/2024.eacl-demo.16",
+        "Cited by: 2491"
+      ],
+      "flags": [],
+      "query": "retrieval augmented generation",
+      "taxonomy": [
+        "O30",
+        "S43"
+      ]
+    },
+    {
+      "record_id": "https://openalex.org/W4406771321",
+      "title": "Evaluation of Retrieval-Augmented Generation: A Survey",
+      "url": "https://openalex.org/W4406771321",
+      "date": "2025-01-24",
+      "type": "conference-paper",
+      "facts": [
+        "Venue: Communications in computer and information science",
+        "DOI: 10.1007/978-981-96-1024-2_8",
+        "Cited by: 630"
+      ],
+      "flags": [],
+      "query": "retrieval augmented generation",
+      "taxonomy": [
+        "O30",
+        "S43"
+      ]
+    },
+    {
+      "record_id": "https://openalex.org/W4411120544",
+      "title": "GRAG: Graph Retrieval-Augmented Generation",
+      "url": "https://openalex.org/W4411120544",
+      "date": "2025-01-01",
+      "type": "conference-paper",
+      "facts": [
+        "Venue: Findings of the Association for Computational Linguistics: NAACL",
+        "DOI: 10.18653/v1/2025.findings-naacl.232",
+        "Cited by: 439"
+      ],
+      "flags": [],
+      "query": "retrieval augmented generation",
+      "taxonomy": [
+        "O30",
+        "S43"
+      ]
+    },
+    {
+      "record_id": "https://openalex.org/W4387156782",
+      "title": "Ragas: Automated Evaluation of Retrieval Augmented Generation",
+      "url": "https://openalex.org/W4387156782",
+      "date": "2023-09-26",
+      "type": "preprint",
+      "facts": [
+        "Venue: ORCA Online Research @Cardiff (Cardiff University)",
+        "DOI: 10.48550/arxiv.2309.15217",
+        "Cited by: 981"
+      ],
+      "flags": [],
+      "query": "retrieval augmented generation",
+      "taxonomy": [
+        "O30",
+        "S43"
+      ]
+    },
+    {
+      "record_id": "https://openalex.org/W4400526126",
+      "title": "Evaluating Retrieval Quality in Retrieval-Augmented Generation",
+      "url": "https://openalex.org/W4400526126",
+      "date": "2024-07-10",
+      "type": "conference-paper",
+      "facts": [
+        "Venue: International ACM SIGIR Conference on Research and Development in Information Retrieval (SIGIR)",
+        "DOI: 10.1145/3626772.3657957",
+        "Cited by: 449"
+      ],
+      "flags": [],
+      "query": "retrieval augmented generation",
+      "taxonomy": [
+        "O30",
+        "S43"
+      ]
+    }
+  ]
+}

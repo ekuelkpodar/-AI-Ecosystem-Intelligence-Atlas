@@ -1,7 +1,7 @@
 # The 20 operational intelligence modules (AEIA spec §7). Stable IDs I01–I20.
-# allowed_connectors lists CANDIDATE public sources from spec §9 to investigate; none is
-# implemented or licensed unless the connector registry says so. ingestion reflects what exists:
-# catalog_only = curated seed catalog; fixture_connector = deterministic local fixture of a planned connector.
+# allowed_connectors lists CANDIDATE public sources from spec §9; one is integrated only if src/lib/connectors
+# has it. ingestion reflects what exists: catalog_only = curated seed catalog; fixture_connector = connector
+# implemented but no successful live run yet; live_connector = a manual live run has succeeded (see data/ingested/runs.json).
 - id: I01
   name: Materials Intelligence
   scope: Minerals, refining, chemicals and advanced materials
@@ -110,8 +110,8 @@
   entity_kinds: [DataResource, Dataset, Software, Standard, TechnologyConcept]
   view: catalog
   capabilities: [browse, search, overview, evidence coverage]
-  allowed_connectors: [model-hosting-metadata, official-project-documentation]
-  ingestion: catalog_only
+  allowed_connectors: [huggingface-hub, official-project-documentation]
+  ingestion: live_connector
 - id: I12
   name: Algorithm Intelligence
   scope: Methods, model architecture and scientific concepts
@@ -121,7 +121,7 @@
   view: catalog+timeline
   capabilities: [browse, search, overview, timeline, interactive explainers, evidence coverage]
   allowed_connectors: [arxiv, openalex]
-  ingestion: catalog_only
+  ingestion: live_connector
 - id: I13
   name: Model Intelligence
   scope: Models, releases, dated comparable benchmarks
@@ -130,8 +130,8 @@
   entity_kinds: [AIModel, ModelRelease, Benchmark, MetricDefinition, Organization]
   view: catalog+timeline
   capabilities: [browse, search, overview, timeline, dated benchmark comparison, evidence coverage]
-  allowed_connectors: [official-model-cards, model-hosting-metadata, arxiv]
-  ingestion: catalog_only
+  allowed_connectors: [official-model-cards, huggingface-hub, arxiv]
+  ingestion: live_connector
 - id: I14
   name: Agent Intelligence
   scope: Agent concepts, frameworks, protocols and governance
@@ -161,7 +161,7 @@
   view: catalog+map
   capabilities: [browse, search, overview, headquarters geography, documented roles, evidence coverage]
   allowed_connectors: [sec-edgar, company-annual-reports]
-  ingestion: catalog_only
+  ingestion: fixture_connector
 - id: I17
   name: Market Intelligence
   scope: Public aggregate statistics, investment/news context
@@ -191,7 +191,7 @@
   view: catalog+timeline
   capabilities: [browse, search, overview, timeline, publication search (fixture), preprint versus peer-reviewed labels, evidence coverage]
   allowed_connectors: [openalex, arxiv, crossref, pubmed, uspto-open-data, epo-open-data, wipo-patentscope]
-  ingestion: fixture_connector
+  ingestion: live_connector
 - id: I20
   name: Security Intelligence
   scope: Defensive AI security, assurance and risk management

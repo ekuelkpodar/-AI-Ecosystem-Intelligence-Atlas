@@ -4,7 +4,7 @@ import path from "node:path";
 import { repo } from "@/lib/data/repository";
 import { ROOT } from "@/lib/data/load";
 import { PageHeader, Section } from "@/components/ui";
-import { updatesFeed } from "@/lib/updates";
+import { connectorStatuses, updatesFeed } from "@/lib/updates";
 import { allEntities } from "@/lib/directory";
 
 export const metadata = { title: "Sources & methodology" };
@@ -46,6 +46,13 @@ export default function SourcesPage() {
           <li>No market shares, prices or financial metrics are shown. Nothing here is investment, legal or engineering advice.</li>
           <li>Simulations are educational models with stated assumptions; they are not forecasts or benchmarks.</li>
         </ul>
+      </Section>
+      <Section title="Connectors">
+        <p className="mb-2 text-sm">Connectors run only when an editor starts them. “Working” means a real run succeeded, as recorded in the update log.</p>
+        <div className="overflow-x-auto rounded-xl border border-paper-3 bg-white">
+          <table className="data"><thead><tr><th>Connector</th><th>Status</th><th>Last successful run</th><th>Licence</th><th>Limits</th></tr></thead>
+            <tbody>{connectorStatuses().map((c) => <tr key={c.meta.id}><td><a className="link" href={c.meta.terms_url} target="_blank" rel="noopener noreferrer">{c.meta.name}</a></td><td>{c.note}</td><td>{c.last_success?.slice(0, 10) ?? "None"}</td><td className="text-xs">{c.meta.license}</td><td className="text-xs">{c.meta.rate_limit}</td></tr>)}</tbody></table>
+        </div>
       </Section>
       <Section title="Update log">
         <ul className="space-y-1 text-sm">{updatesFeed().map((u, i) => <li key={i}><span className="font-mono text-muted">{u.date.slice(0, 10)}</span> <span className="chip bg-paper-2">{u.status}</span> <strong>{u.title}</strong> — {u.detail}</li>)}</ul>

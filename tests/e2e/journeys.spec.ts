@@ -174,7 +174,7 @@ test("guests cannot write editorial content; oversized parameters fail safely", 
 test("automated accessibility scan on key pages (serious/critical)", async ({ page, isMobile }) => {
   test.skip(isMobile, "desktop scan");
   const results: Record<string, string[]> = {};
-  for (const p of ["/", "/atlas", "/domains/O05", "/entities/asml", "/learn/lesson/company-roles-explained", "/compare", "/lab/energy-calculator", "/sources"]) {
+  for (const p of ["/", "/atlas", "/domains/O05", "/entities/asml", "/learn/lesson/company-roles-explained", "/compare", "/lab/energy-calculator", "/sources", "/intelligence/I19"]) {
     await page.goto(p);
     await page.waitForLoadState("networkidle");
     const r = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).disableRules(["region"]).analyze();
@@ -182,4 +182,13 @@ test("automated accessibility scan on key pages (serious/critical)", async ({ pa
     if (bad.length) results[p] = bad.map((v) => `${v.id} (${v.nodes.length})`);
   }
   expect(results, JSON.stringify(results)).toEqual({});
+});
+
+test("I19 shows ingested records as unreviewed, with their retrieval date", async ({ page }) => {
+  await page.goto("/intelligence/I19");
+  const box = page.getByTestId("staged-openalex");
+  await expect(box.getByText("Ingested, unreviewed")).toBeVisible();
+  await expect(box.locator("time")).toHaveText(/^\d{4}-\d{2}-\d{2}$/);
+  expect(await box.locator("tbody tr").count()).toBeGreaterThan(10);
+  await noHorizontalOverflow(page);
 });

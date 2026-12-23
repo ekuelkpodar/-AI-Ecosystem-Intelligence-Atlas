@@ -20,5 +20,49 @@
     "records": 0,
     "rejected": 0,
     "message": "ENOENT: no such file or directory, open 'data/fixtures/openalex-works.json'"
+  },
+  {
+    "run_id": "run-1798049457938",
+    "connector": "openalex",
+    "mode": "live",
+    "started_at": "2026-12-23T18:10:57.938Z",
+    "finished_at": "2026-12-23T18:11:05.559Z",
+    "status": "success",
+    "records": 40,
+    "rejected": 0,
+    "message": "Ran 5 allowlisted queries."
+  },
+  {
+    "run_id": "run-1798049465816",
+    "connector": "arxiv",
+    "mode": "live",
+    "started_at": "2026-12-23T18:11:05.816Z",
+    "finished_at": "2026-12-23T18:11:21.098Z",
+    "status": "success",
+    "records": 32,
+    "rejected": 0,
+    "message": "Ran 4 allowlisted queries."
+  },
+  {
+    "run_id": "run-1798049481370",
+    "connector": "huggingface-hub",
+    "mode": "live",
+    "started_at": "2026-12-23T18:11:21.370Z",
+    "finished_at": "2026-12-23T18:11:24.814Z",
+    "status": "success",
+    "records": 32,
+    "rejected": 0,
+    "message": "Ran 4 allowlisted queries."
+  },
+  {
+    "run_id": "run-1798049537704",
+    "connector": "huggingface-hub",
+    "mode": "live",
+    "started_at": "2026-12-23T18:12:17.704Z",
+    "finished_at": "2026-12-23T18:12:21.202Z",
+    "status": "success",
+    "records": 32,
+    "rejected": 0,
+    "message": "Ran 4 allowlisted queries."
   }
 ]

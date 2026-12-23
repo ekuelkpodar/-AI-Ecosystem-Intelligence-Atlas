@@ -1,0 +1,565 @@
+{
+  "connector": {
+    "id": "arxiv",
+    "name": "arXiv e-print metadata",
+    "publisher": "arXiv (Cornell University)",
+    "endpoint": "https://export.arxiv.org/api/query",
+    "terms_url": "https://info.arxiv.org/help/api/tou.html",
+    "license": "CC0 1.0 (descriptive metadata only; e-prints keep their own licences)",
+    "auth": "none",
+    "rate_limit": "One request every 3 seconds, single connection",
+    "modules": [
+      "I12",
+      "I19"
+    ]
+  },
+  "mode": "live",
+  "retrieved_at": "2026-12-23T18:11:05.816Z",
+  "review_status": "unreviewed",
+  "records": [
+    {
+      "record_id": "2612.36913v1",
+      "title": "VG-HBM: A Variable-Granularity High Bandwidth Memory for Heterogeneous Spatial Locality",
+      "url": "https://arxiv.org/abs/2612.36913v1",
+      "date": "2026-12-22",
+      "type": "preprint",
+      "facts": [
+        "Authors: Seungmin Baek, Hwayong Nam, Jumin Kim and 1 more",
+        "Category: cs.AR"
+      ],
+      "flags": [],
+      "query": "ti:\"high bandwidth memory\"",
+      "taxonomy": [
+        "O10",
+        "S15"
+      ]
+    },
+    {
+      "record_id": "2610.14244v1",
+      "title": "Understanding the Power Consumption of Modern High Bandwidth Memory: Experimental Analysis and Modeling Using Real HBM2 DRAM Chips",
+      "url": "https://arxiv.org/abs/2610.14244v1",
+      "date": "2026-10-09",
+      "type": "preprint",
+      "facts": [
+        "Authors: Ataberk Olgun, Spiros Galanopoulos, Andreas Kosmas Kakolyris and 4 more",
+        "Category: cs.AR"
+      ],
+      "flags": [],
+      "query": "ti:\"high bandwidth memory\"",
+      "taxonomy": [
+        "O10",
+        "S15"
+      ]
+    },
+    {
+      "record_id": "2602.10505v1",
+      "title": "Scaling Routers with In-Package Optics and High-Bandwidth Memories",
+      "url": "https://arxiv.org/abs/2602.10505v1",
+      "date": "2026-02-11",
+      "type": "preprint",
+      "facts": [
+        "Authors: Isaac Keslassy, Ilay Yavlovich, Jose Yallouz and 3 more",
+        "Category: cs.NI"
+      ],
+      "flags": [],
+      "query": "ti:\"high bandwidth memory\"",
+      "taxonomy": [
+        "O10",
+        "S15"
+      ]
+    },
+    {
+      "record_id": "2510.07691v1",
+      "title": "Effect of non-Fourier heat transport on temperature distribution in High Bandwidth Memory",
+      "url": "https://arxiv.org/abs/2510.07691v1",
+      "date": "2025-10-09",
+      "type": "preprint",
+      "facts": [
+        "Authors: Zhihao Zhou, Yu He, Shixian Liu and 2 more",
+        "Category: physics.app-ph"
+      ],
+      "flags": [],
+      "query": "ti:\"high bandwidth memory\"",
+      "taxonomy": [
+        "O10",
+        "S15"
+      ]
+    },
+    {
+      "record_id": "2510.07110v2",
+      "title": "HPQEA: A Scalable and High-Performance Quantum Emulator with High-Bandwidth Memory for Diverse Algorithms Support",
+      "url": "https://arxiv.org/abs/2510.07110v2",
+      "date": "2025-10-08",
+      "type": "preprint",
+      "facts": [
+        "Authors: Tran Van Duy, Tuan Hai Vu, Vu Trung Duong Le and 2 more",
+        "Category: quant-ph"
+      ],
+      "flags": [],
+      "query": "ti:\"high bandwidth memory\"",
+      "taxonomy": [
+        "O10",
+        "S15"
+      ]
+    },
+    {
+      "record_id": "2509.00633v1",
+      "title": "On the Thermal Vulnerability of 3D-Stacked High-Bandwidth Memory Architectures",
+      "url": "https://arxiv.org/abs/2509.00633v1",
+      "date": "2025-08-30",
+      "type": "preprint",
+      "facts": [
+        "Authors: Mehdi Elahi, Mohamed R. Elshamy, Abdel-Hameed A. Badawy and 1 more",
+        "Category: cs.AR"
+      ],
+      "flags": [],
+      "query": "ti:\"high bandwidth memory\"",
+      "taxonomy": [
+        "O10",
+        "S15"
+      ]
+    },
+    {
+      "record_id": "2503.04049v1",
+      "title": "Neural Network Surrogate Model for Junction Temperature and Hotspot Position in $3$D Multi-Layer High Bandwidth Memory (HBM) Chiplets under Varying Thermal Conditions",
+      "url": "https://arxiv.org/abs/2503.04049v1",
+      "date": "2025-03-06",
+      "type": "preprint",
+      "facts": [
+        "Authors: Chengxin Zhang, Yujie Liu, Quan Chen",
+        "Category: cs.LG"
+      ],
+      "flags": [],
+      "query": "ti:\"high bandwidth memory\"",
+      "taxonomy": [
+        "O10",
+        "S15"
+      ]
+    },
+    {
+      "record_id": "2408.09209v1",
+      "title": "H2PIPE: High throughput CNN Inference on FPGAs with High-Bandwidth Memory",
+      "url": "https://arxiv.org/abs/2408.09209v1",
+      "date": "2024-08-17",
+      "type": "preprint",
+      "facts": [
+        "Authors: Mario Doumet, Marius Stan, Mathew Hall and 1 more",
+        "Category: cs.AR"
+      ],
+      "flags": [],
+      "query": "ti:\"high bandwidth memory\"",
+      "taxonomy": [
+        "O10",
+        "S15"
+      ]
+    },
+    {
+      "record_id": "2612.34079v1",
+      "title": "FeatureCam: Function-Preserving Safety Feature Camouflage Against Adaptive Neuron Pruning in Mixture-of-Experts LLMs",
+      "url": "https://arxiv.org/abs/2612.34079v1",
+      "date": "2026-12-21",
+      "type": "preprint",
+      "facts": [
+        "Authors: Gong Cheng, Minfeng Qi, Tianqing Zhu and 1 more",
+        "Category: cs.LG"
+      ],
+      "flags": [],
+      "query": "ti:\"mixture of experts\" AND cat:cs.LG",
+      "taxonomy": [
+        "O22",
+        "S39"
+      ]
+    },
+    {
+      "record_id": "2612.31670v1",
+      "title": "StaVER: A Probabilistic Formulation for Stable Routing in Mixture-of-Experts",
+      "url": "https://arxiv.org/abs/2612.31670v1",
+      "date": "2026-12-18",
+      "type": "preprint",
+      "facts": [
+        "Authors: Dandan Liang, Jianing Zhang, Rui Li and 1 more",
+        "Category: cs.LG"
+      ],
+      "flags": [],
+      "query": "ti:\"mixture of experts\" AND cat:cs.LG",
+      "taxonomy": [
+        "O22",
+        "S39"
+      ]
+    },
+    {
+      "record_id": "2612.29764v1",
+      "title": "How Many Adapters Does a Mixture-of-Experts Model Need? Shared Expert Adapters for Efficient Tuning and Multi-Tenant Serving",
+      "url": "https://arxiv.org/abs/2612.29764v1",
+      "date": "2026-12-17",
+      "type": "preprint",
+      "facts": [
+        "Authors: Ziyue Liu, Rui Lin, Xiaowen Lin and 3 more",
+        "Category: cs.LG"
+      ],
+      "flags": [],
+      "query": "ti:\"mixture of experts\" AND cat:cs.LG",
+      "taxonomy": [
+        "O22",
+        "S39"
+      ]
+    },
+    {
+      "record_id": "2612.28906v2",
+      "title": "How Flexible Is Mixture-of-Experts Routing? Feasibility, Complexity, and Empirical Limits",
+      "url": "https://arxiv.org/abs/2612.28906v2",
+      "date": "2026-12-17",
+      "type": "preprint",
+      "facts": [
+        "Authors: Imad Buljić",
+        "Category: cs.LG"
+      ],
+      "flags": [],
+      "query": "ti:\"mixture of experts\" AND cat:cs.LG",
+      "taxonomy": [
+        "O22",
+        "S39"
+      ]
+    },
+    {
+      "record_id": "2612.29460v1",
+      "title": "Quantum-Inspired Contrastive Mixture-of-Experts for Continuous Control",
+      "url": "https://arxiv.org/abs/2612.29460v1",
+      "date": "2026-12-17",
+      "type": "preprint",
+      "facts": [
+        "Authors: Xinghao Niu",
+        "Category: cs.LG"
+      ],
+      "flags": [],
+      "query": "ti:\"mixture of experts\" AND cat:cs.LG",
+      "taxonomy": [
+        "O22",
+        "S39"
+      ]
+    },
+    {
+      "record_id": "2612.25509v1",
+      "title": "Induced Correlation Mixture-of-Experts in Federated Fusion",
+      "url": "https://arxiv.org/abs/2612.25509v1",
+      "date": "2026-12-15",
+      "type": "preprint",
+      "facts": [
+        "Authors: Mary Collins, Christine Schubert Kabban, Guang Lin",
+        "Category: cs.LG"
+      ],
+      "flags": [],
+      "query": "ti:\"mixture of experts\" AND cat:cs.LG",
+      "taxonomy": [
+        "O22",
+        "S39"
+      ]
+    },
+    {
+      "record_id": "2612.24263v1",
+      "title": "Bienenelfe-Mini: A Small Open-Weight Mixture-of-Experts Model",
+      "url": "https://arxiv.org/abs/2612.24263v1",
+      "date": "2026-12-15",
+      "type": "preprint",
+      "facts": [
+        "Authors: Aleph Alpha, :, Moritz Althaus and 69 more",
+        "Category: cs.LG"
+      ],
+      "flags": [],
+      "query": "ti:\"mixture of experts\" AND cat:cs.LG",
+      "taxonomy": [
+        "O22",
+        "S39"
+      ]
+    },
+    {
+      "record_id": "2612.21671v1",
+      "title": "M$^2$-Merge: Modality-Compatible Expert Merging for Multimodal Mixture-of-Experts Models",
+      "url": "https://arxiv.org/abs/2612.21671v1",
+      "date": "2026-12-14",
+      "type": "preprint",
+      "facts": [
+        "Authors: Lin Li, Jiajun Yu, Yan Wang",
+        "Category: cs.LG"
+      ],
+      "flags": [],
+      "query": "ti:\"mixture of experts\" AND cat:cs.LG",
+      "taxonomy": [
+        "O22",
+        "S39"
+      ]
+    },
+    {
+      "record_id": "2612.37492v1",
+      "title": "HAT-RAG: A Hierarchical Agentic Retrieval-Augmented Generation Framework for Reliable Industrial Knowledge Question Answering",
+      "url": "https://arxiv.org/abs/2612.37492v1",
+      "date": "2026-12-22",
+      "type": "preprint",
+      "facts": [
+        "Authors: Hanqi Su, Chenrui Fan, Jay Lee",
+        "Category: cs.MA"
+      ],
+      "flags": [],
+      "query": "ti:\"retrieval augmented generation\"",
+      "taxonomy": [
+        "O30",
+        "S43"
+      ]
+    },
+    {
+      "record_id": "2612.36676v1",
+      "title": "GubRAG: Graph-Unified Bridge for Retrieval-Augmented Generation in Process Industry Settings",
+      "url": "https://arxiv.org/abs/2612.36676v1",
+      "date": "2026-12-22",
+      "type": "preprint",
+      "facts": [
+        "Authors: Zahra Bayramli, Elvin Mammadov, Ilhama Novruzova and 2 more",
+        "Category: cs.AI"
+      ],
+      "flags": [],
+      "query": "ti:\"retrieval augmented generation\"",
+      "taxonomy": [
+        "O30",
+        "S43"
+      ]
+    },
+    {
+      "record_id": "2612.34833v1",
+      "title": "When Retrieval Becomes Authority: Measuring and Mitigating Epistemic Drift in Retrieval-Augmented Generation",
+      "url": "https://arxiv.org/abs/2612.34833v1",
+      "date": "2026-12-21",
+      "type": "preprint",
+      "facts": [
+        "Authors: Emanuela Gallinelli, Federico Emre Gualano, Fabio Massimo Zanzotto",
+        "Category: cs.CL"
+      ],
+      "flags": [],
+      "query": "ti:\"retrieval augmented generation\"",
+      "taxonomy": [
+        "O30",
+        "S43"
+      ]
+    },
+    {
+      "record_id": "2612.33760v1",
+      "title": "ThreadAtlas: A Provenance-Preserving Knowledge Graph Framework for Retrieval-Augmented Generation",
+      "url": "https://arxiv.org/abs/2612.33760v1",
+      "date": "2026-12-21",
+      "type": "preprint",
+      "facts": [
+        "Authors: Justin Hoffman, Xing Fang",
+        "Category: cs.AI"
+      ],
+      "flags": [],
+      "query": "ti:\"retrieval augmented generation\"",
+      "taxonomy": [
+        "O30",
+        "S43"
+      ]
+    },
+    {
+      "record_id": "2612.33421v1",
+      "title": "Large-scale Unified Integration and Structural Archive of Solid-State Electrolyte Databases Enabled by Retrieval-Augmented Generation (RAG)",
+      "url": "https://arxiv.org/abs/2612.33421v1",
+      "date": "2026-12-20",
+      "type": "preprint",
+      "facts": [
+        "Authors: Igor Gabriel Ito Iwakiri, Luana P. Queiroz, Rafael Bessa Loureiro and 4 more",
+        "Category: cs.DB"
+      ],
+      "flags": [],
+      "query": "ti:\"retrieval augmented generation\"",
+      "taxonomy": [
+        "O30",
+        "S43"
+      ]
+    },
+    {
+      "record_id": "2612.32148v1",
+      "title": "ANCHOR Your Data: Grounded Synthetic Supervision with Unique Support for End-to-End Retrieval-Augmented Generation",
+      "url": "https://arxiv.org/abs/2612.32148v1",
+      "date": "2026-12-19",
+      "type": "preprint",
+      "facts": [
+        "Authors: Fabian Karl, Florian Matthes",
+        "Category: cs.CL"
+      ],
+      "flags": [],
+      "query": "ti:\"retrieval augmented generation\"",
+      "taxonomy": [
+        "O30",
+        "S43"
+      ]
+    },
+    {
+      "record_id": "2612.30830v1",
+      "title": "Training-Free Speedup for Retrieval-Augmented Generation with Staged Parallel Speculation",
+      "url": "https://arxiv.org/abs/2612.30830v1",
+      "date": "2026-12-18",
+      "type": "preprint",
+      "facts": [
+        "Authors: Songwei Dong, Zihan Chen, Peng Wang and 1 more",
+        "Category: cs.AI"
+      ],
+      "flags": [],
+      "query": "ti:\"retrieval augmented generation\"",
+      "taxonomy": [
+        "O30",
+        "S43"
+      ]
+    },
+    {
+      "record_id": "2612.30341v1",
+      "title": "Uninterrupted Retrievals: Depleting Resources in Retrieval-Augmented Generation",
+      "url": "https://arxiv.org/abs/2612.30341v1",
+      "date": "2026-12-18",
+      "type": "preprint",
+      "facts": [
+        "Authors: Ziyang Wang, Shichao Lv, Haining Wang and 5 more",
+        "Category: cs.CR"
+      ],
+      "flags": [],
+      "query": "ti:\"retrieval augmented generation\"",
+      "taxonomy": [
+        "O30",
+        "S43"
+      ]
+    },
+    {
+      "record_id": "2612.28933v1",
+      "title": "Sustainable and Resilient Hyperscale AI Data Centers: A Systematic Review and Integrated Multi-Domain Framework",
+      "url": "https://arxiv.org/abs/2612.28933v1",
+      "date": "2026-12-17",
+      "type": "preprint",
+      "facts": [
+        "Authors: Md Fazley Rafy, Muhammad Imran Hossain, Md. Salehin Seyam and 2 more",
+        "Category: eess.SY"
+      ],
+      "flags": [],
+      "query": "ti:\"data center\" AND abs:cooling",
+      "taxonomy": [
+        "O12",
+        "S24"
+      ]
+    },
+    {
+      "record_id": "2612.15332v1",
+      "title": "Minute-Scale Forecasting of AI Data-Center Power and Cooling Load Using GPU-Level Telemetry",
+      "url": "https://arxiv.org/abs/2612.15332v1",
+      "date": "2026-12-09",
+      "type": "preprint",
+      "facts": [
+        "Authors: Kristian Dalland, Hannan Chen, Kyongmin Yeo and 4 more",
+        "Category: cs.LG"
+      ],
+      "flags": [],
+      "query": "ti:\"data center\" AND abs:cooling",
+      "taxonomy": [
+        "O12",
+        "S24"
+      ]
+    },
+    {
+      "record_id": "2612.11647v1",
+      "title": "Every Liter Has a ZIP Code: A Spatiotemporal Assessment of U.S. Data Center Water Consumption Across Subwatersheds",
+      "url": "https://arxiv.org/abs/2612.11647v1",
+      "date": "2026-12-07",
+      "type": "preprint",
+      "facts": [
+        "Authors: Yuelin Han, Zhifeng Wu, Adam Wierman and 1 more",
+        "Category: cs.CY"
+      ],
+      "flags": [],
+      "query": "ti:\"data center\" AND abs:cooling",
+      "taxonomy": [
+        "O12",
+        "S24"
+      ]
+    },
+    {
+      "record_id": "2612.10376v1",
+      "title": "Impact of Renewable Energy Penetration on Data Center Reliability: A Coupled Electrical and Thermal Simulation Framework",
+      "url": "https://arxiv.org/abs/2612.10376v1",
+      "date": "2026-12-07",
+      "type": "preprint",
+      "facts": [
+        "Authors: Mariamawit Gashahun Arega, Jesse Thornburg, Chisom Ogbogu",
+        "Category: eess.SY"
+      ],
+      "flags": [],
+      "query": "ti:\"data center\" AND abs:cooling",
+      "taxonomy": [
+        "O12",
+        "S24"
+      ]
+    },
+    {
+      "record_id": "2612.06812v1",
+      "title": "Grid-Aware Scheduling of Data Center Cooling and On-Site Batteries Using an Electro-Thermal Model",
+      "url": "https://arxiv.org/abs/2612.06812v1",
+      "date": "2026-12-04",
+      "type": "preprint",
+      "facts": [
+        "Authors: Jillian Zitcovich, Larry Pileggi, Aayushya Agarwal",
+        "Category: eess.SY"
+      ],
+      "flags": [],
+      "query": "ti:\"data center\" AND abs:cooling",
+      "taxonomy": [
+        "O12",
+        "S24"
+      ]
+    },
+    {
+      "record_id": "2611.34272v1",
+      "title": "Data Centers: The Error of Generalizing Environmental and Socioeconomic Impacts. The Need for a Contextualized Assessment of Computing Infrastructure in Brazil and Worldwide",
+      "url": "https://arxiv.org/abs/2611.34272v1",
+      "date": "2026-11-25",
+      "type": "preprint",
+      "facts": [
+        "Authors: Elzo Brito dos Santos Filho",
+        "Category: cs.CY"
+      ],
+      "flags": [],
+      "query": "ti:\"data center\" AND abs:cooling",
+      "taxonomy": [
+        "O12",
+        "S24"
+      ]
+    },
+    {
+      "record_id": "2611.25512v1",
+      "title": "Physics-Guided Multi-Output Surrogate Modeling of a Centralized-UPS Data Center",
+      "url": "https://arxiv.org/abs/2611.25512v1",
+      "date": "2026-11-19",
+      "type": "preprint",
+      "facts": [
+        "Authors: Jesus D. Vasquez-Plaza, Sunil Subedi, Jin Dong and 1 more",
+        "Category: eess.SY"
+      ],
+      "flags": [],
+      "query": "ti:\"data center\" AND abs:cooling",
+      "taxonomy": [
+        "O12",
+        "S24"
+      ]
+    },
+    {
+      "record_id": "2611.23903v1",
+      "title": "AI Surge Accelerates the Transition to Liquid Cooling: Rethinking Energy and Water Use in Data Center Cooling",
+      "url": "https://arxiv.org/abs/2611.23903v1",
+      "date": "2026-11-18",
+      "type": "preprint",
+      "facts": [
+        "Authors: Yingbo Zhang, Eric Masanet, Shengwei Wang",
+        "Category: cs.CY"
+      ],
+      "flags": [],
+      "query": "ti:\"data center\" AND abs:cooling",
+      "taxonomy": [
+        "O12",
+        "S24"
+      ]
+    }
+  ]
+}

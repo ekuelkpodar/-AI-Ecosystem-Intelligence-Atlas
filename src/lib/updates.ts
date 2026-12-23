@@ -1,7 +1,9 @@
 import fs from "node:fs";
 import path from "node:path";
 import { ROOT } from "./data/load";
-import { IngestionRun } from "./connectors/types";
+import { CONNECTORS } from "./connectors";
+import { stagedPath } from "./connectors/run";
+import { IngestionRun, StagedFile, type ConnectorMeta } from "./connectors/types";
 import { z } from "zod";
 
 const ChangelogEntry = z.object({ date: z.string(), kind: z.enum(["editorial_release", "review", "schema"]), title: z.string(), detail: z.string() });
@@ -31,7 +33,26 @@ export function updatesFeed(): UpdateItem[] {
   return items.sort((a, b) => b.date.localeCompare(a.date));
 }
 
-export function ingestedWorks(): { mode: string; retrieved_at: string | null; records: Record<string, unknown>[] } {
-  const v = readJson("data/ingested/openalex-works.json") as { mode?: string; retrieved_at?: string; records?: Record<string, unknown>[] };
-  return { mode: v?.mode ?? "none", retrieved_at: v?.retrieved_at ?? null, records: Array.isArray(v?.records) ? v.records : [] };
+/** Staged, unreviewed records from every connector that serves a module. */
+export function stagedForModule(moduleId: string): StagedFile[] {
+  return Object.values(CONNECTORS)
+    .filter((c) => c.meta.modules.includes(moduleId))
+    .flatMap((c) => { const f = StagedFile.safeParse(readJson(stagedPath(c.meta.id))); return f.success ? [f.data] : []; });
+}
+
+export interface ConnectorStatus { meta: ConnectorMeta; last_success: string | null; last_run: IngestionRun | null; note: string }
+
+/** A connector counts as working only once a live run has succeeded; the evidence is the run log. */
+export function connectorStatuses(): ConnectorStatus[] {
+  const parsed = z.array(IngestionRun).safeParse(readJson("data/ingested/runs.json"));
+  const live = (parsed.success ? parsed.data : []).filter((r) => r.mode === "live");
+  return Object.values(CONNECTORS).map((c) => {
+    const mine = live.filter((r) => r.connector === c.meta.id);
+    const last_run = mine.at(-1) ?? null;
+    const last_success = mine.filter((r) => r.status === "success").at(-1)?.finished_at ?? null;
+    const note = last_success
+      ? last_run?.status === "failed" ? "Has worked, but the latest live run failed" : "Working: latest live run succeeded"
+      : last_run ? "Not working yet: no live run has succeeded" : "Implemented but never run";
+    return { meta: c.meta, last_success, last_run, note };
+  });
 }
