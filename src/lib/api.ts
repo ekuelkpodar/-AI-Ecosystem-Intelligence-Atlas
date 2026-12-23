@@ -79,3 +79,12 @@ export function rateLimit(req: NextRequest, key: string, limit = 60, windowMs = 
   if (b.count > limit) return fail(429, "rate_limited", "Too many requests; slow down.");
   return null;
 }
+
+/** False for a request a browser says came from another site. Non-browser clients send neither header. */
+export function sameOrigin(req: NextRequest): boolean {
+  if (req.headers.get("sec-fetch-site") === "cross-site") return false;
+  const origin = req.headers.get("origin");
+  if (!origin) return true;
+  const hosts = [req.headers.get("x-forwarded-host"), req.headers.get("host"), req.nextUrl.host];
+  try { return hosts.includes(new URL(origin).host); } catch { return false; }
+}

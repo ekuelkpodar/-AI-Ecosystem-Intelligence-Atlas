@@ -5,6 +5,7 @@
  */
 import crypto from "node:crypto";
 import type { NextRequest } from "next/server";
+import { sameOrigin } from "../api";
 
 export const SESSION_COOKIE = "aeia_editor";
 export const SESSION_SECONDS = 8 * 3600;
@@ -40,15 +41,6 @@ export function readSession(value: string | undefined, now = Date.now()): Editor
 }
 
 export const csrfToken = (s: EditorSession) => mac("csrf", s.nonce);
-
-/** False for a request a browser says came from another site. Non-browser clients send neither header. */
-export function sameOrigin(req: NextRequest): boolean {
-  if (req.headers.get("sec-fetch-site") === "cross-site") return false;
-  const origin = req.headers.get("origin");
-  if (!origin) return true;
-  const hosts = [req.headers.get("x-forwarded-host"), req.headers.get("host"), req.nextUrl.host];
-  try { return hosts.includes(new URL(origin).host); } catch { return false; }
-}
 
 export type Editor = { via: "bearer"; reviewer: null } | { via: "session"; reviewer: string };
 

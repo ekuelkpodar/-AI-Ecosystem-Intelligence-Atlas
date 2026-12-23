@@ -16,7 +16,8 @@ data/seed/**     ┘        (Zod)            (integrity rules)  │  (default)  
 - **Simulations** (`src/lib/sim/*`): pure, deterministic functions validated with Zod. They are shared by the UI and `POST /api/v1/labs/{id}/run`, so the page and the API compute identical numbers. The supply sim uses a seeded RNG (mulberry32).
 - **Connectors** (`src/lib/connectors/*`): `Connector` interface (meta, fetchRaw, parse) and `fetchWithRetry` (timeout, backoff). OpenAlex, arXiv, Hugging Face Hub and SEC EDGAR each have an editorially fixed query allowlist. Runs are executed manually via `npm run ingest -- <connector>`, and each run is appended to `data/ingested/runs.json`, including failures. Ingested records are staged as unreviewed; they are never merged into the catalog automatically.
 - **Editorial workflow:** enabled only when `AEIA_EDITOR_TOKEN` is set. API clients submit proposals with the token; reviewers sign in at `/editorial`, compare each change with the current record, and approve or reject it with a reason. Approval applies the change to an in-memory copy of the seed files, validates the whole dataset, and stores a git patch that a person applies and merges. The app never edits seed files. `EditorialStore` (`src/lib/editorial/store.ts`) keeps proposals, decisions and the audit log in `data/editorial/*.jsonl`, or in Postgres when `DATABASE_URL` is set.
-- **Guest state:** progress, quiz attempts, flashcards, bookmarks, notes and depth mode live in localStorage (`aeia:v1:guest`) through `GuestStateProvider`. No server accounts.
+- **Guest state:** progress, quiz attempts, flashcards, bookmarks, notes and depth mode live in localStorage (`aeia:v1:guest`) through `GuestStateProvider`.
+- **Accounts (optional):** Better Auth 1.7 with GitHub, on Postgres. Chosen over Auth.js because it has a stable release that supports Next.js 16, while Auth.js v5 is still in beta. `src/lib/accounts/` holds the configuration and per-user queries; `src/components/account-sync.ts` keeps a linked browser in step using a revision number.
 
 ## Data access and Postgres
 
@@ -48,9 +49,9 @@ UI pages:
 | Intelligence | `/intelligence`, `/intelligence/[id]` |
 | Learning | `/learn`, `/learn/[path]`, `/learn/[path]/[lesson]` (standalone lessons: `/learn/lesson/[slug]`), `/learn/glossary`, `/learn/flashcards` |
 | Labs | `/lab`, `/lab/[id]` |
-| Sources and tools | `/sources`, `/sources/[id]`, `/workspace`, `/search` |
+| Sources and tools | `/sources`, `/sources/[id]`, `/workspace`, `/search`, `/editorial`, `/editorial/[id]` |
 
-API: `/api/v1/` exposes taxonomy, domains/{id}, subdomains/{id}, entities, entities/{id}, graph/neighborhood, search, supply-chain, map/aggregates, compare, lessons, lessons/{id}, quiz/grade, labs/{id}/run, modules, glossary, timeline, sources/{id}, updates, export, editorial/proposals, me/progress (501) and openapi (OpenAPI 3.1).
+API: `/api/v1/` exposes taxonomy, domains/{id}, subdomains/{id}, entities, entities/{id}, graph/neighborhood, search, supply-chain, map/aggregates, compare, lessons, lessons/{id}, quiz/grade, labs/{id}/run, modules, glossary, timeline, sources/{id}, updates, export, editorial/session, editorial/proposals (plus {id}/decision and {id}/patch), me, me/progress and me/export (501 unless accounts are configured) and openapi (OpenAPI 3.1).
 
 **Conventions** (`src/lib/api.ts`):
 - Errors use `{ error: { code, message, details } }`.

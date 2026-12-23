@@ -1,8 +1,8 @@
 /** Exchange the editor token for a session cookie (POST), or end the session (DELETE). */
 import type { NextRequest } from "next/server";
 import { z } from "zod";
-import { fail, jsonBody, ok, rateLimit } from "@/lib/api";
-import { authorizeEditor, editorialEnabled, issueSession, sameOrigin, SESSION_SECONDS, sessionCookie, tokenMatches } from "@/lib/editorial/auth";
+import { fail, jsonBody, ok, rateLimit, sameOrigin } from "@/lib/api";
+import { authorizeEditor, editorialEnabled, issueSession, SESSION_SECONDS, sessionCookie, tokenMatches } from "@/lib/editorial/auth";
 import { auditRefusal, editorialStore } from "@/lib/editorial/store";
 
 const SignIn = z.object({ token: z.string().min(1).max(512), reviewer: z.string().trim().min(2).max(80).regex(/^[^\p{C}]+$/u) });

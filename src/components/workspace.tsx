@@ -1,9 +1,10 @@
 "use client";
 import Link from "next/link";
 import { useState } from "react";
+import { AccountPanel } from "./account-panel";
 import { useGuest } from "./client-state";
 
-export function Workspace({ lessonTitles }: { lessonTitles: Record<string, string> }) {
+export function Workspace({ lessonTitles, accounts }: { lessonTitles: Record<string, string>; accounts: boolean }) {
   const { state, update, reset, ready } = useGuest();
   const [noteHref, setNoteHref] = useState("");
   const [noteText, setNoteText] = useState("");
@@ -20,6 +21,7 @@ export function Workspace({ lessonTitles }: { lessonTitles: Record<string, strin
   const sameOrigin = (h: string) => h.startsWith("/") && !h.startsWith("//");
   return (
     <div className="grid gap-6 lg:grid-cols-2">
+      {accounts && <AccountPanel />}
       <section className="card p-4">
         <h2 className="mb-2 font-semibold text-navy">Learning progress</h2>
         <p className="text-sm text-muted">{done.length} lessons completed · {quizOk}/{quizN} quiz answers correct (latest attempts)</p>
@@ -33,7 +35,7 @@ export function Workspace({ lessonTitles }: { lessonTitles: Record<string, strin
         <h2 className="mb-2 font-semibold text-navy">Private notes</h2>
         <form className="space-y-2" onSubmit={(e) => { e.preventDefault(); if (!sameOrigin(noteHref) || !noteText.trim()) return; update((s) => ({ ...s, notes: { ...s.notes, [noteHref]: noteText.slice(0, 5000) } })); setNoteText(""); }}>
           <input value={noteHref} onChange={(e) => setNoteHref(e.target.value)} placeholder="Page path, e.g. /entities/asml" className="w-full rounded border border-paper-3 px-2 py-1.5 text-sm" aria-label="Page path for note" />
-          <textarea value={noteText} onChange={(e) => setNoteText(e.target.value)} placeholder="Your note (stays in this browser)" className="h-20 w-full rounded border border-paper-3 px-2 py-1.5 text-sm" aria-label="Note text" maxLength={5000} />
+          <textarea value={noteText} onChange={(e) => setNoteText(e.target.value)} placeholder="Your note" className="h-20 w-full rounded border border-paper-3 px-2 py-1.5 text-sm" aria-label="Note text" maxLength={5000} />
           <button className="btn btn-primary py-1 text-sm" disabled={!sameOrigin(noteHref) || !noteText.trim()}>Save note</button>
         </form>
         <ul className="mt-3 space-y-2 text-sm">{Object.entries(state.notes).map(([h, t]) => <li key={h} className="rounded bg-paper p-2"><Link className="link" href={h}>{h}</Link><p className="whitespace-pre-wrap">{t}</p><button className="text-xs text-muted hover:text-rose" onClick={() => update((s) => { const n = { ...s.notes }; delete n[h]; return { ...s, notes: n }; })}>Delete</button></li>)}</ul>
@@ -50,13 +52,13 @@ export function Workspace({ lessonTitles }: { lessonTitles: Record<string, strin
       </section>
       <section className="card p-4 lg:col-span-2">
         <h2 className="mb-2 font-semibold text-navy">Your data & preferences</h2>
-        <p className="text-sm text-muted">Everything above lives only in this browser’s local storage. AEIA has no account system in this build and sends none of it to a server.</p>
+        <p className="text-sm text-muted">{accounts ? "Everything above lives in this browser’s local storage. It is sent to the server only if you sign in and merge it into an account." : "Everything above lives only in this browser’s local storage. Accounts are not enabled on this server, so none of it is sent anywhere."}</p>
         <label className="mt-2 flex items-center gap-2 text-sm"><input type="checkbox" checked={state.reduceMotion} onChange={(e) => update((s) => ({ ...s, reduceMotion: e.target.checked }))} /> Reduce motion (also follows your system setting)</label>
         <div className="mt-3 flex flex-wrap gap-2">
           <button className="btn btn-ghost text-sm" onClick={exportData}>Export my data (JSON)</button>
           <a className="btn btn-ghost text-sm" href="/api/v1/export?format=json">Download public catalog (JSON)</a>
           <a className="btn btn-ghost text-sm" href="/api/v1/export?format=csv&kind=assertions">Relationships (CSV)</a>
-          {confirming ? <><span className="self-center text-sm text-rose">Delete all local progress, notes and bookmarks?</span><button className="btn bg-rose text-white text-sm" onClick={() => { reset(); setConfirming(false); }}>Yes, reset</button><button className="btn btn-ghost text-sm" onClick={() => setConfirming(false)}>Cancel</button></> : <button className="btn btn-ghost text-sm text-rose" onClick={() => setConfirming(true)}>Reset guest data…</button>}
+          {confirming ? <><span className="self-center text-sm text-rose">Delete all progress, notes and bookmarks in this browser?</span><button className="btn bg-rose text-white text-sm" onClick={() => { reset(); setConfirming(false); }}>Yes, reset</button><button className="btn btn-ghost text-sm" onClick={() => setConfirming(false)}>Cancel</button></> : <button className="btn btn-ghost text-sm text-rose" onClick={() => setConfirming(true)}>Reset guest data…</button>}
         </div>
       </section>
     </div>

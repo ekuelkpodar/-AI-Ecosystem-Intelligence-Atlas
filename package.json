@@ -24,6 +24,7 @@
     "test:db": "vitest run --config vitest.db.config.mts"
   },
   "dependencies": {
+    "better-auth": "1.7.31",
     "cytoscape": "3.35.1",
     "diff": "9.0.0",
     "fast-xml-parser": "5.12.1",
