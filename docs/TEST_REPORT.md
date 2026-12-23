@@ -1,12 +1,12 @@
 # Test report
 
-Measured on 2026-12-23. "Local" is a Linux cloud container with Node 22.24.0, Next.js 16.5.3, Playwright 1.66.1 and Postgres 16 with pgvector. "CI" is GitHub Actions (`ubuntu-latest`), run 51412365551 on commit `5abe408`. That commit is older than the local results: it lacks the evidence update and four of the unit tests.
+Measured on 2026-12-23. "Local" is a Linux cloud container with Node 22.24.0, Next.js 16.5.3, Playwright 1.66.1 and Postgres 16 with pgvector. "CI" is GitHub Actions (`ubuntu-latest`), run 51414097340 on commit `5578c59`. Only this report has changed since.
 
 | Check | Command | Local | CI |
 |---|---|---|---|
 | Data integrity | `npm run validate` | passed, 0 warnings | passed |
 | Types and lint | `npm run typecheck`, `npm run lint` | 0 problems | 0 problems |
-| Unit tests | `npm run test` | **131 passed** (12 files) | 127 passed (11 files) |
+| Unit tests | `npm run test` | **131 passed** (12 files) | 131 passed (12 files) |
 | Production build | `npm run build` | 561 static pages | passed |
 | End-to-end, no configuration | `npm run test:e2e` | Chromium desktop and Pixel 7: **54 passed, 10 skipped** | plus Firefox and WebKit: **110 passed, 18 skipped** |
 | Postgres | `npm run test:db` | **31 passed** | 31 passed |
