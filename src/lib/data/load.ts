@@ -9,7 +9,7 @@ import { load as yamlLoad } from "js-yaml";
 import { z } from "zod";
 import {
   Assertion, CompareProfile, Domain, Entity, GlossaryTerm, IntelligenceModule, Layer, LearningPath,
-  Lesson, Mapping, QuizItem, Region, Source, Subdomain, SupplyChain, TimelineEvent,
+  Lesson, Mapping, QuizItem, Region, Source, Statistic, Subdomain, SupplyChain, TimelineEvent,
 } from "../schema";
 
 // turbopackIgnore: data files are traced explicitly via outputFileTracingIncludes in next.config.ts
@@ -93,6 +93,7 @@ export interface RawDataset {
   glossary: GlossaryTerm[];
   timeline: TimelineEvent[];
   regions: Region[];
+  statistics: Statistic[];
   compare: CompareProfile[];
   supplyChain: SupplyChain;
   issues: LoadIssue[];
@@ -115,6 +116,7 @@ export function loadRawDataset(overrides: Overrides = {}): RawDataset {
     glossary: loadArray("data/seed/learning/glossary", GlossaryTerm, issues, overrides),
     timeline: loadArray("data/seed/atlas/timeline.json", TimelineEvent, issues, overrides),
     regions: loadArray("data/seed/atlas/regions.json", Region, issues, overrides),
+    statistics: loadArray("data/seed/atlas/statistics.json", Statistic, issues, overrides),
     compare: loadArray("data/seed/atlas/compare.json", CompareProfile, issues, overrides),
     supplyChain: loadObject("data/seed/atlas/supply-chain.json", SupplyChain, issues, { stages: [], edges: [], categories: [] }, overrides),
     issues,

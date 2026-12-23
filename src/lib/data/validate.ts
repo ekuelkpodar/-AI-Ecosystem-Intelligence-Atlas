@@ -178,6 +178,16 @@ export function validateDataset(ds: RawDataset): ValidationReport {
     for (const e of role.example_entity_ids) if (!entityById.has(e)) err(`region ${r.iso2}: dangling entity ${e}`);
     checkSources(`region ${r.iso2}`, role.source_ids);
   }
+  for (const d of dupes(ds.statistics.map((s) => s.id))) err(`statistics: duplicate ${d}`);
+  const iso = new Set(ds.regions.map((r) => r.iso2));
+  for (const s of ds.statistics) {
+    checkSources(s.id, [s.source_id]);
+    for (const d of dupes(s.values.map((v) => v.name))) err(`${s.id}: duplicate country ${d}`);
+    for (const v of s.values) {
+      if (v.iso2 && !iso.has(v.iso2)) err(`${s.id}: ${v.iso2} is not an atlas country`);
+      if ((v.value === null) !== (v.status === "withheld" || v.status === "not_available")) err(`${s.id}: ${v.name} has status ${v.status} but value ${v.value}`);
+    }
+  }
   for (const c of ds.compare) {
     if (c.entity_id && !entityById.has(c.entity_id)) err(`compare ${c.id}: dangling entity ${c.entity_id}`);
     checkSources(`compare ${c.id}`, c.source_ids);
@@ -213,6 +223,7 @@ export function validateDataset(ds: RawDataset): ValidationReport {
       glossary: ds.glossary.length,
       timeline: ds.timeline.length,
       regions: ds.regions.length,
+      statistics: ds.statistics.length,
       compare: ds.compare.length,
       supply_stages: ds.supplyChain.stages.length,
     },

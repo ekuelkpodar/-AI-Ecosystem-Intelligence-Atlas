@@ -104,6 +104,26 @@ test("map filters and region detail with honest coverage", async ({ page }) => {
   await expect(page.getByText(/not yet researched|No region summaries/i).first()).toBeVisible();
 });
 
+test("map statistics show unit, year, source, licence and missing values, by keyboard", async ({ page }) => {
+  await page.goto("/map?stat=silicon-metal-production");
+  const main = page.locator("#main");
+  const table = main.getByRole("table", { name: /Silicon metal produced, 2024/ });
+  await expect(table.getByRole("columnheader", { name: /thousand metric tons, silicon content/ })).toBeVisible();
+  await expect(table.getByRole("row", { name: /United States/ })).toContainText("Withheld by the source");
+  await expect(table.getByRole("row", { name: /Norway/ })).toContainText("Estimated by the source");
+  await expect(main.getByText(/Licence: CC0 1.0/)).toBeVisible();
+  await expect(main.getByText(/the map alone is incomplete/)).toBeVisible();
+  const select = main.getByLabel("Public statistic");
+  await select.focus();
+  await select.selectOption("nuclear-generation");
+  await expect(page).toHaveURL(/stat=nuclear-generation/);
+  await main.getByRole("button", { name: "France", exact: true }).press("Enter");
+  await expect(main.getByRole("complementary").getByText(/billion kilowatt-hours/).first()).toBeVisible();
+  await expect(main.getByRole("complementary").getByText(/withheld/i)).toHaveCount(0);
+  await main.getByLabel("Public statistic").selectOption("");
+  await expect(main.getByLabel("Overlay")).toBeVisible();
+});
+
 test("energy lab recalculates with units", async ({ page }) => {
   await page.goto("/lab/energy-calculator");
   const lab = page.getByTestId("energy-lab");

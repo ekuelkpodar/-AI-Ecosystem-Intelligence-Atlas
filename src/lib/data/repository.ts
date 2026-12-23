@@ -11,7 +11,7 @@ import { databaseEnabled, pool } from "../db/pool";
 import { buildSearchIndex, type SearchDocument, type SearchHit, type SearchIndex, type SearchType } from "../search";
 import type {
   Assertion, CompareProfile, Domain, Entity, GlossaryTerm, IntelligenceModule, Layer, LearningPath,
-  Lesson, QuizItem, Region, Source, Subdomain, SupplyChain, TimelineEvent,
+  Lesson, QuizItem, Region, Source, Statistic, Subdomain, SupplyChain, TimelineEvent,
 } from "../schema";
 import { SCHEMA_VERSION } from "../schema";
 
@@ -70,6 +70,7 @@ export interface AtlasRepository {
   glossary(): GlossaryTerm[];
   timeline(): TimelineEvent[];
   regions(): Region[];
+  statistics(): Statistic[];
   compare(): CompareProfile[];
   supplyChain(): SupplyChain;
   issues(): RawDataset["issues"];
@@ -253,6 +254,7 @@ class SnapshotRepository implements AtlasRepository {
   glossary() { return [...this.ds.glossary].sort((a, b) => a.term.localeCompare(b.term)); }
   timeline() { return [...this.ds.timeline].sort((a, b) => a.date.localeCompare(b.date)); }
   regions() { return this.ds.regions; }
+  statistics() { return this.ds.statistics; }
   compare() { return this.ds.compare; }
   supplyChain() { return this.ds.supplyChain; }
   issues() { return this.ds.issues; }

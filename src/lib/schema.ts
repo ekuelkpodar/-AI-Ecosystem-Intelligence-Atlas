@@ -388,6 +388,31 @@ export const Region = z.object({
 });
 export type Region = z.infer<typeof Region>;
 
+/** One country-level public statistic for one period. Every value shares the unit, period, source and licence. */
+export const Statistic = z.object({
+  id: z.string().regex(/^stat:[a-z0-9-]+$/),
+  label: z.string(),
+  topic: z.enum(["materials", "energy"]),
+  unit: z.string().min(2),
+  period: z.string().regex(/^\d{4}$/),
+  source_id: SourceIdStr,
+  license: z.string().min(3),
+  /** Where in the source the values are. */
+  locator: z.string().min(5),
+  retrieved_at: IsoDate,
+  /** What the numbers do not show. */
+  caveat: z.string().min(20),
+  values: z.array(z.object({
+    /** Set only for countries in the atlas; other rows are listed by the source's name. */
+    iso2: z.string().length(2).nullable(),
+    name: z.string().min(2),
+    value: z.number().nonnegative().nullable(), // null = withheld or not available, never zero
+    status: z.enum(["reported", "estimated", "withheld", "not_available"]),
+    note: z.string().optional(),
+  })).min(1),
+});
+export type Statistic = z.infer<typeof Statistic>;
+
 export const CompareField = z.object({
   value: z.string().nullable(), // null = not researched
   comparable: z.boolean().default(true),

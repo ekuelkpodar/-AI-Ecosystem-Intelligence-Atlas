@@ -501,5 +501,31 @@
     "accessed_at": null,
     "jurisdiction": "US",
     "notes": "Annual country-level production summaries per commodity; edition not pinned."
+  },
+  {
+    "id": "src:usgs-mcs-2026-data",
+    "title": "Mineral Commodity Summaries 2026 Data Release",
+    "publisher": "U.S. Geological Survey",
+    "uri": "https://doi.org/10.5066/P1WKQ63T",
+    "content_type": "dataset",
+    "license": "CC0 1.0 (public domain)",
+    "jurisdiction": "US",
+    "access_method": "bulk_download",
+    "published_at": null,
+    "accessed_at": "2026-12-23",
+    "notes": "Country values for the map come from MCS2026_Commodities_Data.csv in this release."
+  },
+  {
+    "id": "src:eia-international",
+    "title": "International energy data (bulk file)",
+    "publisher": "U.S. Energy Information Administration",
+    "uri": "https://www.eia.gov/opendata/bulkfiles.php",
+    "content_type": "dataset",
+    "license": "Public domain (US Gov)",
+    "jurisdiction": "US",
+    "access_method": "bulk_download",
+    "published_at": null,
+    "accessed_at": "2026-12-23",
+    "notes": "Country values for the map come from the INTL bulk file; the edition used was last updated in November 2026."
   }
 ]

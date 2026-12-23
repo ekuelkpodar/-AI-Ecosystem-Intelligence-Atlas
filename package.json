@@ -15,6 +15,7 @@
     "test": "vitest run",
     "test:e2e": "playwright test",
     "ci": "npm run validate && npm run typecheck && npm run lint && npm run test && npm run build",
+    "update:statistics": "tsx scripts/update-statistics.ts",
     "ingest": "tsx scripts/ingest.ts",
     "postinstall": "node scripts/copy-vendor.mjs",
     "predev": "node scripts/copy-vendor.mjs",

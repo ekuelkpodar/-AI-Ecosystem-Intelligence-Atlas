@@ -6,14 +6,14 @@ import type { LoadIssue, RawDataset } from "../data/load";
 import { validateDataset } from "../data/validate";
 import {
   Assertion, CompareProfile, Domain, Entity, GlossaryTerm, IntelligenceModule, Layer, LearningPath,
-  Lesson, Mapping, QuizItem, Region, Source, Subdomain, SupplyChain, TimelineEvent,
+  Lesson, Mapping, QuizItem, Region, Source, Statistic, Subdomain, SupplyChain, TimelineEvent,
 } from "../schema";
 
 /** Collections kept in the `documents` table, with the key that identifies a record. */
 const DOCUMENTS = {
   layers: [Layer, "id"], domains: [Domain, "id"], subdomains: [Subdomain, "id"], mappings: [Mapping, "domain"], modules: [IntelligenceModule, "id"],
   lessons: [Lesson, "slug"], paths: [LearningPath, "slug"], quizzes: [QuizItem, "id"], glossary: [GlossaryTerm, "slug"],
-  timeline: [TimelineEvent, "id"], regions: [Region, "iso2"], compare: [CompareProfile, "id"],
+  timeline: [TimelineEvent, "id"], regions: [Region, "iso2"], statistics: [Statistic, "id"], compare: [CompareProfile, "id"],
 } as const satisfies Partial<Record<keyof RawDataset, readonly [z.ZodType, string]>>;
 type DocName = keyof typeof DOCUMENTS;
 

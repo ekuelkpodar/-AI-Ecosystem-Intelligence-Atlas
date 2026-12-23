@@ -15,7 +15,7 @@ export function repositoryContract(name: string, make: () => Promise<AtlasReposi
       expect(r.modules()).toEqual(seed.modules);
       expect(r.sources()).toEqual(seed.sources); expect(r.assertions()).toEqual(seed.assertions);
       expect(r.lessons()).toEqual(seed.lessons); expect(r.paths()).toEqual(seed.paths); expect(r.quizzes()).toEqual(seed.quizzes);
-      expect(r.glossary()).toEqual([...seed.glossary].sort((a, b) => a.term.localeCompare(b.term))); expect(r.timeline()).toEqual(seed.timeline); expect(r.regions()).toEqual(seed.regions);
+      expect(r.glossary()).toEqual([...seed.glossary].sort((a, b) => a.term.localeCompare(b.term))); expect(r.timeline()).toEqual(seed.timeline); expect(r.regions()).toEqual(seed.regions); expect(r.statistics()).toEqual(seed.statistics);
       expect(r.compare()).toEqual(seed.compare); expect(r.supplyChain()).toEqual(seed.supplyChain);
     });
     it("pages through all entities without gaps or repeats", () => {

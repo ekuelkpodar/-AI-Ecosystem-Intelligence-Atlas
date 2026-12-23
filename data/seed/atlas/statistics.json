@@ -1,0 +1,1018 @@
+[
+  {
+    "id": "stat:copper-mine-production",
+    "label": "Copper mined",
+    "topic": "materials",
+    "unit": "thousand metric tons, copper content",
+    "period": "2024",
+    "source_id": "src:usgs-mcs-2026-data",
+    "license": "CC0 1.0 (public domain)",
+    "locator": "MCS2026_Commodities_Data.csv: Copper, Mine production, 2024",
+    "retrieved_at": "2026-12-23",
+    "caveat": "Where ore is mined, which often differs from where copper is refined. Copper has many uses beyond AI hardware.",
+    "values": [
+      {
+        "iso2": "AU",
+        "name": "Australia",
+        "value": 765,
+        "status": "reported"
+      },
+      {
+        "iso2": "CA",
+        "name": "Canada",
+        "value": 515,
+        "status": "reported"
+      },
+      {
+        "iso2": "CL",
+        "name": "Chile",
+        "value": 5510,
+        "status": "reported"
+      },
+      {
+        "iso2": "CN",
+        "name": "China",
+        "value": 1840,
+        "status": "reported"
+      },
+      {
+        "iso2": null,
+        "name": "Congo (Kinshasa)",
+        "value": 2990,
+        "status": "reported"
+      },
+      {
+        "iso2": "DE",
+        "name": "Germany",
+        "value": 0,
+        "status": "reported"
+      },
+      {
+        "iso2": "IN",
+        "name": "India",
+        "value": 27,
+        "status": "reported"
+      },
+      {
+        "iso2": null,
+        "name": "Indonesia",
+        "value": 1010,
+        "status": "reported"
+      },
+      {
+        "iso2": "JP",
+        "name": "Japan",
+        "value": 0,
+        "status": "reported"
+      },
+      {
+        "iso2": null,
+        "name": "Kazakhstan",
+        "value": 724,
+        "status": "reported"
+      },
+      {
+        "iso2": null,
+        "name": "Mexico",
+        "value": 717,
+        "status": "reported"
+      },
+      {
+        "iso2": null,
+        "name": "Peru",
+        "value": 2740,
+        "status": "reported"
+      },
+      {
+        "iso2": null,
+        "name": "Poland",
+        "value": 400,
+        "status": "reported"
+      },
+      {
+        "iso2": null,
+        "name": "Russia",
+        "value": 1020,
+        "status": "reported"
+      },
+      {
+        "iso2": "KR",
+        "name": "South Korea",
+        "value": 0,
+        "status": "reported"
+      },
+      {
+        "iso2": "US",
+        "name": "United States",
+        "value": 1050,
+        "status": "reported"
+      },
+      {
+        "iso2": null,
+        "name": "Zambia",
+        "value": 823,
+        "status": "reported"
+      },
+      {
+        "iso2": null,
+        "name": "Other countries",
+        "value": 2850,
+        "status": "reported"
+      }
+    ]
+  },
+  {
+    "id": "stat:copper-refinery-production",
+    "label": "Copper refined",
+    "topic": "materials",
+    "unit": "thousand metric tons, copper content",
+    "period": "2024",
+    "source_id": "src:usgs-mcs-2026-data",
+    "license": "CC0 1.0 (public domain)",
+    "locator": "MCS2026_Commodities_Data.csv: Copper, Refinery production, 2024",
+    "retrieved_at": "2026-12-23",
+    "caveat": "Where copper is refined, whatever country the ore came from. Copper has many uses beyond AI hardware.",
+    "values": [
+      {
+        "iso2": "AU",
+        "name": "Australia",
+        "value": 434,
+        "status": "reported"
+      },
+      {
+        "iso2": "CA",
+        "name": "Canada",
+        "value": 324,
+        "status": "reported"
+      },
+      {
+        "iso2": "CL",
+        "name": "Chile",
+        "value": 1940,
+        "status": "reported"
+      },
+      {
+        "iso2": "CN",
+        "name": "China",
+        "value": 12400,
+        "status": "reported"
+      },
+      {
+        "iso2": null,
+        "name": "Congo (Kinshasa)",
+        "value": 2560,
+        "status": "reported"
+      },
+      {
+        "iso2": "DE",
+        "name": "Germany",
+        "value": 597,
+        "status": "reported"
+      },
+      {
+        "iso2": "IN",
+        "name": "India",
+        "value": 545,
+        "status": "reported"
+      },
+      {
+        "iso2": null,
+        "name": "Indonesia",
+        "value": 349,
+        "status": "reported"
+      },
+      {
+        "iso2": "JP",
+        "name": "Japan",
+        "value": 1570,
+        "status": "reported"
+      },
+      {
+        "iso2": null,
+        "name": "Kazakhstan",
+        "value": 498,
+        "status": "reported"
+      },
+      {
+        "iso2": null,
+        "name": "Mexico",
+        "value": 489,
+        "status": "reported"
+      },
+      {
+        "iso2": null,
+        "name": "Peru",
+        "value": 385,
+        "status": "reported"
+      },
+      {
+        "iso2": null,
+        "name": "Poland",
+        "value": 589,
+        "status": "reported"
+      },
+      {
+        "iso2": null,
+        "name": "Russia",
+        "value": 896,
+        "status": "reported"
+      },
+      {
+        "iso2": "KR",
+        "name": "South Korea",
+        "value": 604,
+        "status": "reported"
+      },
+      {
+        "iso2": "US",
+        "name": "United States",
+        "value": 921,
+        "status": "reported"
+      },
+      {
+        "iso2": null,
+        "name": "Zambia",
+        "value": 189,
+        "status": "reported"
+      },
+      {
+        "iso2": null,
+        "name": "Other countries",
+        "value": 2310,
+        "status": "reported"
+      }
+    ]
+  },
+  {
+    "id": "stat:gallium-primary-production",
+    "label": "Gallium produced (primary, low purity)",
+    "topic": "materials",
+    "unit": "kilograms, gallium content",
+    "period": "2024",
+    "source_id": "src:usgs-mcs-2026-data",
+    "license": "CC0 1.0 (public domain)",
+    "locator": "MCS2026_Commodities_Data.csv: Gallium, Primary production, 2024",
+    "retrieved_at": "2026-12-23",
+    "caveat": "Low-purity gallium only. It must be purified further before it is used in semiconductors.",
+    "values": [
+      {
+        "iso2": "CN",
+        "name": "China",
+        "value": 839000,
+        "status": "reported",
+        "note": "Source: Asian Metal Ltd."
+      },
+      {
+        "iso2": "JP",
+        "name": "Japan",
+        "value": 3000,
+        "status": "estimated"
+      },
+      {
+        "iso2": null,
+        "name": "Russia",
+        "value": 6000,
+        "status": "estimated"
+      },
+      {
+        "iso2": "US",
+        "name": "United States",
+        "value": 0,
+        "status": "reported"
+      },
+      {
+        "iso2": null,
+        "name": "Other countries",
+        "value": 0,
+        "status": "reported",
+        "note": "Other countries estimated to still have primary low-purity gallium production capacity include Germany, Hungary, Kazakhstan, the Republic of Korea, and Ukraine."
+      }
+    ]
+  },
+  {
+    "id": "stat:rare-earths-mine-production",
+    "label": "Rare earths mined",
+    "topic": "materials",
+    "unit": "metric tons, rare-earth-oxide equivalent",
+    "period": "2024",
+    "source_id": "src:usgs-mcs-2026-data",
+    "license": "CC0 1.0 (public domain)",
+    "locator": "MCS2026_Commodities_Data.csv: Rare Earths, Mine production, 2024",
+    "retrieved_at": "2026-12-23",
+    "caveat": "Mining only. It does not show where rare earths are separated or made into magnets.",
+    "values": [
+      {
+        "iso2": "AU",
+        "name": "Australia",
+        "value": 29000,
+        "status": "estimated"
+      },
+      {
+        "iso2": null,
+        "name": "Brazil",
+        "value": 560,
+        "status": "estimated"
+      },
+      {
+        "iso2": null,
+        "name": "Burma",
+        "value": 27000,
+        "status": "estimated",
+        "note": "Estimated based on reported import data for China. Source: Trade Data Monitor Inc."
+      },
+      {
+        "iso2": "CA",
+        "name": "Canada",
+        "value": 0,
+        "status": "reported"
+      },
+      {
+        "iso2": "CN",
+        "name": "China",
+        "value": 270000,
+        "status": "estimated",
+        "note": "Production quota; does not include undocumented production."
+      },
+      {
+        "iso2": null,
+        "name": "Greenland",
+        "value": 0,
+        "status": "reported"
+      },
+      {
+        "iso2": "IN",
+        "name": "India",
+        "value": 2900,
+        "status": "estimated"
+      },
+      {
+        "iso2": null,
+        "name": "Madagascar",
+        "value": 1400,
+        "status": "estimated",
+        "note": "Estimated based on reported import data for China. Source: Trade Data Monitor Inc."
+      },
+      {
+        "iso2": "MY",
+        "name": "Malaysia",
+        "value": 140,
+        "status": "estimated",
+        "note": "Estimated based on reported import data for China. Source: Trade Data Monitor Inc."
+      },
+      {
+        "iso2": null,
+        "name": "Nigeria",
+        "value": 1500,
+        "status": "estimated"
+      },
+      {
+        "iso2": null,
+        "name": "Russia",
+        "value": 2600,
+        "status": "estimated"
+      },
+      {
+        "iso2": null,
+        "name": "South Africa",
+        "value": 0,
+        "status": "reported"
+      },
+      {
+        "iso2": null,
+        "name": "Tanzania",
+        "value": 0,
+        "status": "reported"
+      },
+      {
+        "iso2": null,
+        "name": "Thailand",
+        "value": 2100,
+        "status": "estimated",
+        "note": "Estimated based on reported import data for China. Source: Trade Data Monitor Inc."
+      },
+      {
+        "iso2": "US",
+        "name": "United States",
+        "value": 45500,
+        "status": "reported"
+      },
+      {
+        "iso2": null,
+        "name": "Vietnam",
+        "value": 300,
+        "status": "estimated",
+        "note": "Estimated based on reported import data for China. Source: Trade Data Monitor Inc."
+      },
+      {
+        "iso2": null,
+        "name": "Other countries",
+        "value": 1000,
+        "status": "estimated"
+      }
+    ]
+  },
+  {
+    "id": "stat:silicon-metal-production",
+    "label": "Silicon metal produced",
+    "topic": "materials",
+    "unit": "thousand metric tons, silicon content",
+    "period": "2024",
+    "source_id": "src:usgs-mcs-2026-data",
+    "license": "CC0 1.0 (public domain)",
+    "locator": "MCS2026_Commodities_Data.csv: Silicon, Silicon metal, 2024",
+    "retrieved_at": "2026-12-23",
+    "caveat": "All grades and uses. USGS names aluminum alloys and chemicals as the main U.S. uses; only part is purified further for chips and solar cells.",
+    "values": [
+      {
+        "iso2": "AU",
+        "name": "Australia",
+        "value": 47,
+        "status": "estimated"
+      },
+      {
+        "iso2": null,
+        "name": "Bhutan",
+        "value": 0,
+        "status": "reported"
+      },
+      {
+        "iso2": null,
+        "name": "Brazil",
+        "value": 190,
+        "status": "estimated"
+      },
+      {
+        "iso2": "CA",
+        "name": "Canada",
+        "value": 34,
+        "status": "estimated"
+      },
+      {
+        "iso2": "CN",
+        "name": "China",
+        "value": 4800,
+        "status": "estimated"
+      },
+      {
+        "iso2": "FR",
+        "name": "France",
+        "value": 90,
+        "status": "estimated"
+      },
+      {
+        "iso2": "DE",
+        "name": "Germany",
+        "value": 29,
+        "status": "estimated"
+      },
+      {
+        "iso2": null,
+        "name": "Iceland",
+        "value": 28,
+        "status": "estimated"
+      },
+      {
+        "iso2": "IN",
+        "name": "India",
+        "value": 0,
+        "status": "reported"
+      },
+      {
+        "iso2": null,
+        "name": "Kazakhstan",
+        "value": 7,
+        "status": "estimated"
+      },
+      {
+        "iso2": "MY",
+        "name": "Malaysia",
+        "value": 0,
+        "status": "reported"
+      },
+      {
+        "iso2": null,
+        "name": "Norway",
+        "value": 140,
+        "status": "estimated"
+      },
+      {
+        "iso2": null,
+        "name": "Russia",
+        "value": 59,
+        "status": "estimated"
+      },
+      {
+        "iso2": null,
+        "name": "South Africa",
+        "value": 15,
+        "status": "estimated"
+      },
+      {
+        "iso2": null,
+        "name": "Spain",
+        "value": 6,
+        "status": "estimated"
+      },
+      {
+        "iso2": "US",
+        "name": "United States",
+        "value": null,
+        "status": "withheld"
+      },
+      {
+        "iso2": null,
+        "name": "Other countries",
+        "value": 42,
+        "status": "estimated"
+      }
+    ]
+  },
+  {
+    "id": "stat:electricity-generation",
+    "label": "Electricity generated",
+    "topic": "energy",
+    "unit": "billion kilowatt-hours",
+    "period": "2024",
+    "source_id": "src:eia-international",
+    "license": "Public domain (US Gov)",
+    "locator": "INTL bulk file: series INTL.2-12-<country>-BKWH.A, 2024",
+    "retrieved_at": "2026-12-23",
+    "caveat": "Covers only the countries in this atlas. It is whole-economy electricity, not electricity used by data centers or chip fabs.",
+    "values": [
+      {
+        "iso2": "AU",
+        "name": "Australia",
+        "value": 285.9835679,
+        "status": "reported"
+      },
+      {
+        "iso2": "BE",
+        "name": "Belgium",
+        "value": 73.123522306,
+        "status": "reported"
+      },
+      {
+        "iso2": "CA",
+        "name": "Canada",
+        "value": 620.0940023,
+        "status": "reported"
+      },
+      {
+        "iso2": "CL",
+        "name": "Chile",
+        "value": 91.3712297,
+        "status": "reported"
+      },
+      {
+        "iso2": "CN",
+        "name": "China",
+        "value": 10072.7822987,
+        "status": "reported"
+      },
+      {
+        "iso2": "FR",
+        "name": "France",
+        "value": 543.4254653,
+        "status": "reported"
+      },
+      {
+        "iso2": "DE",
+        "name": "Germany",
+        "value": 490.9018045,
+        "status": "reported"
+      },
+      {
+        "iso2": "IN",
+        "name": "India",
+        "value": 2039.269446148,
+        "status": "reported"
+      },
+      {
+        "iso2": "IE",
+        "name": "Ireland",
+        "value": 30.360520237,
+        "status": "reported"
+      },
+      {
+        "iso2": "IL",
+        "name": "Israel",
+        "value": 79.89767,
+        "status": "reported"
+      },
+      {
+        "iso2": "JP",
+        "name": "Japan",
+        "value": 965.6674297,
+        "status": "reported"
+      },
+      {
+        "iso2": "MY",
+        "name": "Malaysia",
+        "value": 208.654,
+        "status": "reported"
+      },
+      {
+        "iso2": "NL",
+        "name": "Netherlands",
+        "value": 122.530485076,
+        "status": "reported"
+      },
+      {
+        "iso2": "SG",
+        "name": "Singapore",
+        "value": 58.961305,
+        "status": "reported"
+      },
+      {
+        "iso2": "KR",
+        "name": "South Korea",
+        "value": 627.143905687,
+        "status": "reported"
+      },
+      {
+        "iso2": "TW",
+        "name": "Taiwan",
+        "value": 285.693556308,
+        "status": "reported"
+      },
+      {
+        "iso2": "GB",
+        "name": "United Kingdom",
+        "value": 268.141832678,
+        "status": "reported"
+      },
+      {
+        "iso2": "US",
+        "name": "United States",
+        "value": 4392.55234623,
+        "status": "reported"
+      }
+    ]
+  },
+  {
+    "id": "stat:electricity-consumption",
+    "label": "Electricity consumed",
+    "topic": "energy",
+    "unit": "billion kilowatt-hours",
+    "period": "2024",
+    "source_id": "src:eia-international",
+    "license": "Public domain (US Gov)",
+    "locator": "INTL bulk file: series INTL.2-2-<country>-BKWH.A, 2024",
+    "retrieved_at": "2026-12-23",
+    "caveat": "Covers only the countries in this atlas. It is whole-economy electricity, not electricity used by data centers or chip fabs.",
+    "values": [
+      {
+        "iso2": "AU",
+        "name": "Australia",
+        "value": 272.8049759,
+        "status": "reported"
+      },
+      {
+        "iso2": "BE",
+        "name": "Belgium",
+        "value": 79.764495306,
+        "status": "reported"
+      },
+      {
+        "iso2": "CA",
+        "name": "Canada",
+        "value": 581.938351688,
+        "status": "reported"
+      },
+      {
+        "iso2": "CL",
+        "name": "Chile",
+        "value": 85.9400597,
+        "status": "reported"
+      },
+      {
+        "iso2": "CN",
+        "name": "China",
+        "value": 9704.3490646,
+        "status": "reported"
+      },
+      {
+        "iso2": "FR",
+        "name": "France",
+        "value": 415.7560373,
+        "status": "reported"
+      },
+      {
+        "iso2": "DE",
+        "name": "Germany",
+        "value": 491.0778045,
+        "status": "reported"
+      },
+      {
+        "iso2": "IN",
+        "name": "India",
+        "value": 1744.186968782,
+        "status": "reported"
+      },
+      {
+        "iso2": "IE",
+        "name": "Ireland",
+        "value": 33.184357237,
+        "status": "reported"
+      },
+      {
+        "iso2": "IL",
+        "name": "Israel",
+        "value": 70.301039,
+        "status": "reported"
+      },
+      {
+        "iso2": "JP",
+        "name": "Japan",
+        "value": 917.2154567,
+        "status": "reported"
+      },
+      {
+        "iso2": "MY",
+        "name": "Malaysia",
+        "value": 194.334616456,
+        "status": "reported"
+      },
+      {
+        "iso2": "NL",
+        "name": "Netherlands",
+        "value": 113.281421076,
+        "status": "reported"
+      },
+      {
+        "iso2": "SG",
+        "name": "Singapore",
+        "value": 58.825014006,
+        "status": "reported"
+      },
+      {
+        "iso2": "KR",
+        "name": "South Korea",
+        "value": 607.177498687,
+        "status": "reported"
+      },
+      {
+        "iso2": "TW",
+        "name": "Taiwan",
+        "value": 278.238939303,
+        "status": "reported"
+      },
+      {
+        "iso2": "GB",
+        "name": "United Kingdom",
+        "value": 274.755971378,
+        "status": "reported"
+      },
+      {
+        "iso2": "US",
+        "name": "United States",
+        "value": 4194.34040123,
+        "status": "reported"
+      }
+    ]
+  },
+  {
+    "id": "stat:renewable-generation",
+    "label": "Electricity generated from renewables",
+    "topic": "energy",
+    "unit": "billion kilowatt-hours",
+    "period": "2024",
+    "source_id": "src:eia-international",
+    "license": "Public domain (US Gov)",
+    "locator": "INTL bulk file: series INTL.29-12-<country>-BKWH.A, 2024",
+    "retrieved_at": "2026-12-23",
+    "caveat": "Covers only the countries in this atlas. It is whole-economy electricity, not electricity used by data centers or chip fabs.",
+    "values": [
+      {
+        "iso2": "AU",
+        "name": "Australia",
+        "value": 104.5811939,
+        "status": "reported"
+      },
+      {
+        "iso2": "BE",
+        "name": "Belgium",
+        "value": 27.228422206,
+        "status": "reported"
+      },
+      {
+        "iso2": "CA",
+        "name": "Canada",
+        "value": 408.1872283,
+        "status": "reported"
+      },
+      {
+        "iso2": "CL",
+        "name": "Chile",
+        "value": 62.0810207,
+        "status": "reported"
+      },
+      {
+        "iso2": "CN",
+        "name": "China",
+        "value": 3385.5427487,
+        "status": "reported"
+      },
+      {
+        "iso2": "FR",
+        "name": "France",
+        "value": 155.2052183,
+        "status": "reported"
+      },
+      {
+        "iso2": "DE",
+        "name": "Germany",
+        "value": 283.7708046,
+        "status": "reported"
+      },
+      {
+        "iso2": "IN",
+        "name": "India",
+        "value": 412.081798148,
+        "status": "reported"
+      },
+      {
+        "iso2": "IE",
+        "name": "Ireland",
+        "value": 14.170670137,
+        "status": "reported"
+      },
+      {
+        "iso2": "IL",
+        "name": "Israel",
+        "value": 11.0972,
+        "status": "reported"
+      },
+      {
+        "iso2": "JP",
+        "name": "Japan",
+        "value": 246.3048517,
+        "status": "reported"
+      },
+      {
+        "iso2": "MY",
+        "name": "Malaysia",
+        "value": 42.501,
+        "status": "reported"
+      },
+      {
+        "iso2": "NL",
+        "name": "Netherlands",
+        "value": 63.400741076,
+        "status": "reported"
+      },
+      {
+        "iso2": "SG",
+        "name": "Singapore",
+        "value": 2.206356,
+        "status": "reported"
+      },
+      {
+        "iso2": "KR",
+        "name": "South Korea",
+        "value": 59.551968587,
+        "status": "reported"
+      },
+      {
+        "iso2": "TW",
+        "name": "Taiwan",
+        "value": 34.129160722,
+        "status": "reported"
+      },
+      {
+        "iso2": "GB",
+        "name": "United Kingdom",
+        "value": 140.051057878,
+        "status": "reported"
+      },
+      {
+        "iso2": "US",
+        "name": "United States",
+        "value": 1068.551323,
+        "status": "reported"
+      }
+    ]
+  },
+  {
+    "id": "stat:nuclear-generation",
+    "label": "Electricity generated from nuclear",
+    "topic": "energy",
+    "unit": "billion kilowatt-hours",
+    "period": "2024",
+    "source_id": "src:eia-international",
+    "license": "Public domain (US Gov)",
+    "locator": "INTL bulk file: series INTL.27-12-<country>-BKWH.A, 2024",
+    "retrieved_at": "2026-12-23",
+    "caveat": "Covers only the countries in this atlas. It is whole-economy electricity, not electricity used by data centers or chip fabs.",
+    "values": [
+      {
+        "iso2": "AU",
+        "name": "Australia",
+        "value": 0,
+        "status": "reported"
+      },
+      {
+        "iso2": "BE",
+        "name": "Belgium",
+        "value": 29.732,
+        "status": "reported"
+      },
+      {
+        "iso2": "CA",
+        "name": "Canada",
+        "value": 81.156,
+        "status": "reported"
+      },
+      {
+        "iso2": "CL",
+        "name": "Chile",
+        "value": 0,
+        "status": "reported"
+      },
+      {
+        "iso2": "CN",
+        "name": "China",
+        "value": 429.244,
+        "status": "reported"
+      },
+      {
+        "iso2": "FR",
+        "name": "France",
+        "value": 364.391,
+        "status": "reported"
+      },
+      {
+        "iso2": "DE",
+        "name": "Germany",
+        "value": 0,
+        "status": "reported"
+      },
+      {
+        "iso2": "IN",
+        "name": "India",
+        "value": 49.91,
+        "status": "reported"
+      },
+      {
+        "iso2": "IE",
+        "name": "Ireland",
+        "value": 0,
+        "status": "reported"
+      },
+      {
+        "iso2": "IL",
+        "name": "Israel",
+        "value": 0,
+        "status": "reported"
+      },
+      {
+        "iso2": "JP",
+        "name": "Japan",
+        "value": 84.887,
+        "status": "reported"
+      },
+      {
+        "iso2": "MY",
+        "name": "Malaysia",
+        "value": 0,
+        "status": "reported"
+      },
+      {
+        "iso2": "NL",
+        "name": "Netherlands",
+        "value": 3.382408,
+        "status": "reported"
+      },
+      {
+        "iso2": "SG",
+        "name": "Singapore",
+        "value": 0,
+        "status": "reported"
+      },
+      {
+        "iso2": "KR",
+        "name": "South Korea",
+        "value": 179.407,
+        "status": "reported"
+      },
+      {
+        "iso2": "TW",
+        "name": "Taiwan",
+        "value": 12.18027576,
+        "status": "reported"
+      },
+      {
+        "iso2": "GB",
+        "name": "United Kingdom",
+        "value": 37.341,
+        "status": "reported"
+      },
+      {
+        "iso2": "US",
+        "name": "United States",
+        "value": 781.86531,
+        "status": "reported"
+      }
+    ]
+  }
+]
