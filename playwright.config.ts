@@ -31,6 +31,8 @@ export default defineConfig({
   projects: [
     { name: "desktop", use: { ...devices["Desktop Chrome"], viewport: { width: 1366, height: 900 }, launchOptions } },
     { name: "mobile", use: { ...devices["Pixel 7"], launchOptions } },
+    { name: "firefox", use: { ...devices["Desktop Firefox"], viewport: { width: 1366, height: 900 } } },
+    { name: "webkit", use: { ...devices["Desktop Safari"], viewport: { width: 1366, height: 900 } } },
   ],
   webServer: [
     server(PORT, {}),
