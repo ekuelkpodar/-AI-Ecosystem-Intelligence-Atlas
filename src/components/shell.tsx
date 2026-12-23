@@ -22,6 +22,7 @@ export function Shell({ children }: { children: ReactNode }) {
       if (e.key === "/" && !(e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement || (e.target as HTMLElement)?.isContentEditable)) { e.preventDefault(); setPaletteOpen(true); }
     };
     window.addEventListener("keydown", onKey);
+    document.documentElement.dataset.shortcuts = "ready"; // lets tests wait for hydration instead of guessing
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 

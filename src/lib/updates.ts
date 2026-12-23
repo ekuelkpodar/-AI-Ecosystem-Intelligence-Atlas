@@ -1,6 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
 import { ROOT } from "./data/load";
+import { repo } from "./data/repository";
+import { linkChecks, OUTCOME_LABEL, summarize } from "./source-checks";
 import { CONNECTORS } from "./connectors";
 import { stagedPath } from "./connectors/run";
 import { IngestionRun, StagedFile, type ConnectorMeta } from "./connectors/types";
@@ -30,7 +32,26 @@ export function updatesFeed(): UpdateItem[] {
         detail: `${r.records} records staged, ${r.rejected} rejected. ${r.message}`,
         status: r.status === "failed" ? "failed" : r.mode,
       });
+  const { titles, current } = currentLinkChecks();
+  if (current.length) {
+    const n = summarize(Object.fromEntries(current));
+    items.push({
+      date: current.map(([, c]) => c.checked_at).sort().at(-1)!, kind: "link_check",
+      title: `Source link check: ${n.dead} broken, ${n.blocked} blocked, ${n.inconclusive} inconclusive`,
+      detail: `${n.reachable} of ${current.length} source links resolved. Blocked sites refuse automated clients and may work in a browser. A working link is not evidence that a claim is true.`,
+      status: n.dead ? "failed" : "live",
+    });
+    for (const [id, c] of current.filter(([, c]) => c.outcome === "dead" || c.outcome === "inconclusive"))
+      items.push({ date: c.checked_at, kind: "link_check", title: `${OUTCOME_LABEL[c.outcome]}: ${titles.get(id)}`, detail: `${c.uri} returned ${c.status ?? c.error}. An editor needs to look at this source.`, status: "failed" });
+  }
   return items.sort((a, b) => b.date.localeCompare(a.date));
+}
+
+/** Results that still apply: a check is dropped once its source is removed or its address changes. */
+export function currentLinkChecks() {
+  const sources = new Map(repo().sources().map((s) => [s.id, s]));
+  const current = Object.entries(linkChecks()).filter(([id, c]) => sources.get(id)?.uri === c.uri);
+  return { titles: new Map([...sources].map(([id, s]) => [id, s.title])), current };
 }
 
 /** Staged, unreviewed records from every connector that serves a module. */

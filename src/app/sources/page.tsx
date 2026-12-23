@@ -1,23 +1,16 @@
 import Link from "next/link";
-import fs from "node:fs";
-import path from "node:path";
 import { repo } from "@/lib/data/repository";
-import { ROOT } from "@/lib/data/load";
 import { PageHeader, Section } from "@/components/ui";
-import { connectorStatuses, updatesFeed } from "@/lib/updates";
+import { OUTCOME_LABEL } from "@/lib/source-checks";
+import { connectorStatuses, currentLinkChecks, updatesFeed } from "@/lib/updates";
 import { allEntities } from "@/lib/directory";
 
 export const metadata = { title: "Sources & methodology" };
 
-function checks(): Record<string, { ok: boolean; status: number | null; checked_at: string }> {
-  const f = path.join(ROOT, "data/ingested/source-checks.json");
-  try { return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, "utf8")) : {}; } catch { return {}; }
-}
-
 export default function SourcesPage() {
   const r = repo();
   const sources = [...r.sources()].sort((a, b) => a.publisher.localeCompare(b.publisher));
-  const ck = checks();
+  const ck = Object.fromEntries(currentLinkChecks().current);
   const ents = r.entities({ limit: 200 });
   const allAssertions = r.assertions();
   const ev = (list: { evidence_status: string }[]) => list.reduce<Record<string, number>>((m, x) => ((m[x.evidence_status] = (m[x.evidence_status] ?? 0) + 1), m), {});
@@ -62,7 +55,7 @@ export default function SourcesPage() {
           <table className="data">
             <thead><tr><th>Source</th><th>Publisher</th><th>Type</th><th>License / use</th><th>Cited by</th><th>Link check</th></tr></thead>
             <tbody>{sources.map((s) => { const c = r.citationsOf(s.id); const k = ck[s.id]; return (
-              <tr key={s.id}><td><Link className="link" href={`/sources/${s.id.slice(4)}`}>{s.title}</Link></td><td>{s.publisher}</td><td>{s.content_type.replace(/_/g, " ")}</td><td className="text-xs">{s.license}</td><td>{c.entities.length + c.assertions.length}</td><td className="text-xs">{k ? (k.ok ? `reachable (${k.checked_at.slice(0, 10)})` : `not reachable/blocked (${k.status ?? "error"})`) : "not checked"}</td></tr>
+              <tr key={s.id}><td><Link className="link" href={`/sources/${s.id.slice(4)}`}>{s.title}</Link></td><td>{s.publisher}</td><td>{s.content_type.replace(/_/g, " ")}</td><td className="text-xs">{s.license}</td><td>{c.entities.length + c.assertions.length}</td><td className="text-xs">{k ? `${OUTCOME_LABEL[k.outcome]} (${k.outcome === "reachable" ? "" : `${k.status ?? k.error}, `}${k.checked_at.slice(0, 10)})` : "Not checked"}</td></tr>
             ); })}</tbody>
           </table>
         </div>

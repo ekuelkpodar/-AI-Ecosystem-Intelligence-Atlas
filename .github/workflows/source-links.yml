@@ -1,0 +1,26 @@
+name: source-links
+# Checks that registered source links still resolve and publishes a report on the run page.
+# It changes nothing in the repository. A reachable link is not evidence that a claim is true.
+on:
+  schedule:
+    - cron: "23 5 * * 1"
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency: { group: source-links, cancel-in-progress: true }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run check:sources -- --report=source-links.md
+      - run: cat source-links.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: source-link-report
+          path: |
+            source-links.md
+            data/ingested/source-checks.json

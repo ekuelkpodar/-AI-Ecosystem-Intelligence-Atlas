@@ -52,6 +52,7 @@ for (const q of ["ASML", "HBM", "GPS", "CUDA", "transformer"]) {
 test("command palette search is keyboard operable", async ({ page, isMobile }) => {
   test.skip(isMobile, "keyboard shortcut");
   await page.goto("/");
+  await page.locator("html[data-shortcuts=ready]").waitFor(); // the shortcut exists only once the page has hydrated
   await page.keyboard.press("Control+k");
   const input = page.getByRole("combobox", { name: "Search query" });
   await expect(input).toBeFocused();

@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { repo } from "@/lib/data/repository";
+import { OUTCOME_LABEL } from "@/lib/source-checks";
+import { currentLinkChecks } from "@/lib/updates";
 import { Breadcrumbs, EvidenceBadge, PageHeader, Section } from "@/components/ui";
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
@@ -13,6 +15,7 @@ export default async function SourcePage({ params }: { params: Promise<{ id: str
   const s = r.source(`src:${decodeURIComponent(id)}`);
   if (!s) notFound();
   const c = r.citationsOf(s.id);
+  const check = currentLinkChecks().current.find(([k]) => k === s.id)?.[1];
   const lessons = r.lessons().filter((l) => l.source_ids.includes(s.id));
   const timeline = r.timeline().filter((t) => t.source_ids.includes(s.id));
   const name = (eid: string) => r.entity(eid);
@@ -23,6 +26,7 @@ export default async function SourcePage({ params }: { params: Promise<{ id: str
       <div className="card mb-6 p-4 text-sm">
         <dl className="grid gap-x-4 gap-y-1 sm:grid-cols-[10rem_1fr]">
           <dt className="text-muted">Link</dt><dd><a className="link break-all" href={s.uri} target="_blank" rel="noopener noreferrer nofollow">{s.uri}</a> <span className="text-xs text-muted">(external)</span></dd>
+          <dt className="text-muted">Link check</dt><dd>{check ? `${OUTCOME_LABEL[check.outcome]} on ${check.checked_at.slice(0, 10)}` : "Not checked"} <span className="text-xs text-muted">(says whether the link resolves, not whether a claim is true)</span></dd>
           <dt className="text-muted">Stable ID</dt><dd className="font-mono text-xs">{s.id}</dd>
           <dt className="text-muted">License / use</dt><dd>{s.license}</dd>
           <dt className="text-muted">Access</dt><dd>{s.access_method.replace("_", " ")}</dd>
