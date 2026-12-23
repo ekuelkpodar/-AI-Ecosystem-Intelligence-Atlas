@@ -1,0 +1,204 @@
+# The 20 operational intelligence modules (AEIA spec §7). Stable IDs I01–I20.
+# allowed_connectors lists CANDIDATE public sources from spec §9 to investigate; none is
+# implemented or licensed unless the connector registry says so. ingestion reflects what exists:
+# catalog_only = curated seed catalog; fixture_connector = deterministic local fixture of a planned connector.
+- id: I01
+  name: Materials Intelligence
+  scope: Minerals, refining, chemicals and advanced materials
+  domains: [O01, O02]
+  subdomains: [S01, S02, S03, S04, S05]
+  entity_kinds: [Material, Chemical, ManufacturingProcess, Organization, TechnologyConcept]
+  view: catalog+map
+  capabilities: [browse, search, overview, country-level aggregates, evidence coverage]
+  allowed_connectors: [usgs-mcs, un-comtrade, world-bank-data, oecd-data]
+  ingestion: catalog_only
+- id: I02
+  name: Semiconductor Intelligence
+  scope: Foundries, fabrication, process categories, packaging
+  domains: [O07, O08]
+  subdomains: [S13, S14]
+  entity_kinds: [ManufacturingProcess, TechnologyConcept, FacilityCategory, Organization, Component]
+  view: catalog+timeline
+  capabilities: [browse, search, overview, process explainers, timeline, evidence coverage]
+  allowed_connectors: [sia-public-materials, sec-edgar, company-annual-reports]
+  ingestion: catalog_only
+- id: I03
+  name: Manufacturing Equipment Intelligence
+  scope: Lithography, deposition, etching, metrology
+  domains: [O05]
+  subdomains: [S06, S07, S08, S09, S10]
+  entity_kinds: [Equipment, ManufacturingProcess, TechnologyConcept, Organization]
+  view: catalog+compare
+  capabilities: [browse, search, overview, compare, evidence coverage]
+  allowed_connectors: [manufacturer-technical-pages, sec-edgar, company-annual-reports]
+  ingestion: catalog_only
+- id: I04
+  name: Chip Design Intelligence
+  scope: EDA, IP, chip architectures
+  domains: [O06]
+  subdomains: [S11, S12]
+  entity_kinds: [Software, ChipArchitecture, InstructionSet, Standard, Organization, TechnologyConcept]
+  view: catalog+compare
+  capabilities: [browse, search, overview, compare, evidence coverage]
+  allowed_connectors: [manufacturer-technical-pages, sec-edgar]
+  ingestion: catalog_only
+- id: I05
+  name: Compute Intelligence
+  scope: GPU, CPU, AI accelerator classes and published specs
+  domains: [O09, O14]
+  subdomains: [S16, S17, S18, S19]
+  entity_kinds: [ProductFamily, Product, Device, ChipArchitecture, Benchmark, Organization]
+  view: catalog+compare
+  capabilities: [browse, search, overview, compare published specs, dated benchmarks, evidence coverage]
+  allowed_connectors: [vendor-technical-documentation, mlcommons-mlperf-results]
+  ingestion: catalog_only
+- id: I06
+  name: Memory Intelligence
+  scope: HBM, DRAM, SRAM, storage
+  domains: [O10]
+  subdomains: [S15, S33]
+  entity_kinds: [MemoryType, ProductFamily, Component, TechnologyConcept, Organization]
+  view: catalog+compare
+  capabilities: [browse, search, overview, compare, evidence coverage]
+  allowed_connectors: [vendor-technical-documentation, sec-edgar]
+  ingestion: catalog_only
+- id: I07
+  name: Energy Intelligence
+  scope: Electricity, grid, demand, efficiency and resource use
+  domains: [O03, O04]
+  subdomains: [S21, S22, S24]
+  entity_kinds: [InfrastructureSystem, TechnologyConcept, MetricDefinition, Organization]
+  view: catalog+map
+  capabilities: [browse, search, overview, metric definitions, country-level aggregates, evidence coverage]
+  allowed_connectors: [eia-open-data, iea-public-publications, world-bank-data]
+  ingestion: catalog_only
+- id: I08
+  name: Data Center Intelligence
+  scope: Aggregated industry statistics, cooling, infrastructure
+  domains: [O12, O04]
+  subdomains: [S22, S23, S24]
+  entity_kinds: [FacilityCategory, InfrastructureSystem, TechnologyConcept, MetricDefinition, Organization]
+  view: catalog+compare
+  capabilities: [browse, search, overview, compare cooling approaches, metric definitions, evidence coverage]
+  allowed_connectors: [eia-open-data, iea-public-publications, public-aggregate-industry-reports]
+  ingestion: catalog_only
+- id: I09
+  name: Network Intelligence
+  scope: Interconnects, optical links, networking
+  domains: [O11]
+  subdomains: [S20, S25]
+  entity_kinds: [NetworkTechnology, Protocol, Component, Standard, Organization]
+  view: catalog+compare
+  capabilities: [browse, search, overview, compare, evidence coverage]
+  allowed_connectors: [vendor-technical-documentation, standards-body-public-summaries]
+  ingestion: catalog_only
+- id: I10
+  name: Cloud Intelligence
+  scope: Providers, service categories, publicly published terms
+  domains: [O13]
+  subdomains: [S26, S27, S28, S29]
+  entity_kinds: [CloudService, Organization, Software, TechnologyConcept]
+  view: catalog+compare
+  capabilities: [browse, search, overview, compare service categories, dated published terms, evidence coverage]
+  allowed_connectors: [cloud-provider-service-catalogs, cloud-provider-public-pricing]
+  ingestion: catalog_only
+- id: I11
+  name: Data Intelligence
+  scope: Data types, platforms, datasets, knowledge infrastructure
+  domains: [O16, O17, O18]
+  subdomains: [S31, S32, S33, S34, S35]
+  entity_kinds: [DataResource, Dataset, Software, Standard, TechnologyConcept]
+  view: catalog
+  capabilities: [browse, search, overview, evidence coverage]
+  allowed_connectors: [model-hosting-metadata, official-project-documentation]
+  ingestion: catalog_only
+- id: I12
+  name: Algorithm Intelligence
+  scope: Methods, model architecture and scientific concepts
+  domains: [O19, O20, O21, O22, O23, O24, O25]
+  subdomains: [S36, S37, S38, S39, S40]
+  entity_kinds: [Algorithm, ModelArchitecture, TechnologyConcept, ResearchPublication]
+  view: catalog+timeline
+  capabilities: [browse, search, overview, timeline, interactive explainers, evidence coverage]
+  allowed_connectors: [arxiv, openalex]
+  ingestion: catalog_only
+- id: I13
+  name: Model Intelligence
+  scope: Models, releases, dated comparable benchmarks
+  domains: [O23, O26, O27, O28]
+  subdomains: [S41, S42]
+  entity_kinds: [AIModel, ModelRelease, Benchmark, MetricDefinition, Organization]
+  view: catalog+timeline
+  capabilities: [browse, search, overview, timeline, dated benchmark comparison, evidence coverage]
+  allowed_connectors: [official-model-cards, model-hosting-metadata, arxiv]
+  ingestion: catalog_only
+- id: I14
+  name: Agent Intelligence
+  scope: Agent concepts, frameworks, protocols and governance
+  domains: [O30, O29]
+  subdomains: [S43, S44]
+  entity_kinds: [TechnologyConcept, Software, Protocol, Standard, RiskCategory, DefensiveControl]
+  view: catalog
+  capabilities: [browse, search, overview, evidence coverage]
+  allowed_connectors: [official-project-documentation, arxiv]
+  ingestion: catalog_only
+- id: I15
+  name: Robotics Intelligence
+  scope: Robotics, sensors, navigation, autonomy
+  domains: [O31, O32, O15]
+  subdomains: [S45, S31, S48]
+  entity_kinds: [Robot, AutonomousSystem, Device, TechnologyConcept, Organization, Software]
+  view: catalog+compare
+  capabilities: [browse, search, overview, compare, evidence coverage]
+  allowed_connectors: [official-project-documentation, gnss-program-educational-resources, arxiv]
+  ingestion: catalog_only
+- id: I16
+  name: Corporate Intelligence
+  scope: Organizations and publicly documented industrial roles
+  domains: [O38, O05, O06, O07, O09, O13]
+  subdomains: [S50, S13, S26]
+  entity_kinds: [Organization, ResearchInstitution]
+  view: catalog+map
+  capabilities: [browse, search, overview, headquarters geography, documented roles, evidence coverage]
+  allowed_connectors: [sec-edgar, company-annual-reports]
+  ingestion: catalog_only
+- id: I17
+  name: Market Intelligence
+  scope: Public aggregate statistics, investment/news context
+  domains: [O38, O39, O40]
+  subdomains: [S50]
+  entity_kinds: [Industry, Organization, MetricDefinition, Regulation]
+  view: catalog+timeline
+  capabilities: [browse, search, overview, timeline, aggregate statistics, evidence coverage]
+  allowed_connectors: [sec-edgar, oecd-data, world-bank-data, un-comtrade, wto-data]
+  ingestion: catalog_only
+- id: I18
+  name: Regulatory Intelligence
+  scope: Laws, standards, policies, jurisdictions and dates
+  domains: [O36, O39, O35]
+  subdomains: [S49, S50]
+  entity_kinds: [Regulation, Standard, Organization, RiskCategory]
+  view: catalog+timeline
+  capabilities: [browse, search, overview, timeline, jurisdiction filter, evidence coverage]
+  allowed_connectors: [official-legislation-portals, nist-ai-rmf, standards-body-public-summaries]
+  ingestion: catalog_only
+- id: I19
+  name: Research Intelligence
+  scope: Papers, patents, scientific and academic institutions
+  domains: [O37]
+  subdomains: [S47]
+  entity_kinds: [ResearchPublication, Patent, ResearchInstitution, Organization]
+  view: catalog+timeline
+  capabilities: [browse, search, overview, timeline, publication search (fixture), preprint versus peer-reviewed labels, evidence coverage]
+  allowed_connectors: [openalex, arxiv, crossref, pubmed, uspto-open-data, epo-open-data, wipo-patentscope]
+  ingestion: fixture_connector
+- id: I20
+  name: Security Intelligence
+  scope: Defensive AI security, assurance and risk management
+  domains: [O35, O36]
+  subdomains: [S49]
+  entity_kinds: [RiskCategory, DefensiveControl, Standard, Regulation, Software]
+  view: catalog
+  capabilities: [browse, search, overview, risk-to-control mapping, evidence coverage]
+  allowed_connectors: [nist-ai-rmf, standards-body-public-summaries, official-project-documentation]
+  ingestion: catalog_only

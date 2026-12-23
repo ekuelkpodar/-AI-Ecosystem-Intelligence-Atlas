@@ -1,0 +1,196 @@
+[
+  {
+    "id": "q:overview-layer-order",
+    "type": "order",
+    "domain_id": "O38",
+    "lesson_slug": "end-to-end-overview",
+    "prompt": "Order these stages of the AI value chain from raw inputs to user-facing service.",
+    "items": [
+      {"id": "dc", "text": "Install accelerators in a data center"},
+      {"id": "mat", "text": "Refine materials and make wafers"},
+      {"id": "app", "text": "Deliver an AI application to users"},
+      {"id": "fab", "text": "Fabricate and package chips"},
+      {"id": "train", "text": "Train a model on the compute"}
+    ],
+    "answer": ["mat", "fab", "dc", "train", "app"],
+    "explanation": "Materials become wafers, wafers become packaged chips, chips are installed in data centers, that compute trains models, and models power applications."
+  },
+  {
+    "id": "q:roles-match-companies",
+    "type": "match",
+    "domain_id": "O38",
+    "lesson_slug": "company-roles-explained",
+    "prompt": "Match each organization to its primary role in the AI value chain.",
+    "left": [
+      {"id": "l1", "text": "ASML"},
+      {"id": "l2", "text": "TSMC"},
+      {"id": "l3", "text": "SK hynix"},
+      {"id": "l4", "text": "Amazon Web Services"}
+    ],
+    "right": [
+      {"id": "r1", "text": "Cloud service provider renting compute"},
+      {"id": "r2", "text": "Lithography equipment maker"},
+      {"id": "r3", "text": "HBM / memory manufacturer"},
+      {"id": "r4", "text": "Pure-play foundry manufacturing chips for others"}
+    ],
+    "answer": {"l1": "r2", "l2": "r4", "l3": "r3", "l4": "r1"},
+    "explanation": "ASML builds lithography systems; TSMC manufactures chips designed by customers; SK hynix makes memory including HBM; AWS operates a cloud and rents compute."
+  },
+  {
+    "id": "q:roles-asml-not",
+    "type": "mcq",
+    "domain_id": "O38",
+    "lesson_slug": "company-roles-explained",
+    "prompt": "Which statement about ASML is correct?",
+    "options": [
+      {"id": "a", "text": "ASML manufactures the AI chips sold by fabless designers", "why": "Incorrect. Foundries manufacture those chips; ASML supplies machines to foundries."},
+      {"id": "b", "text": "ASML develops and manufactures lithography systems, including EUV scanners, and sells them to chipmakers", "why": "Correct. ASML is an equipment maker and does not make chips itself."},
+      {"id": "c", "text": "ASML trains foundation models", "why": "Incorrect. That is the role of foundation model developers."},
+      {"id": "d", "text": "ASML rents GPU servers by the hour", "why": "Incorrect. That is the role of cloud providers."}
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "q:roles-fabless-vs-model",
+    "type": "mcq",
+    "domain_id": "O38",
+    "lesson_slug": "company-roles-explained",
+    "prompt": "How does a fabless chip designer differ from a foundation model developer?",
+    "options": [
+      {"id": "a", "text": "The designer creates chip blueprints manufactured by a foundry; the model developer uses computing hardware and data to train AI models", "why": "Correct. One produces hardware designs; the other produces trained models that run on hardware."},
+      {"id": "b", "text": "They are the same role with different names", "why": "Incorrect. One designs chips, the other trains models; some companies do both, but the roles differ."},
+      {"id": "c", "text": "The designer owns fabs; the model developer owns mines", "why": "Incorrect. Fabless designers own no fabs, and model developers do not mine."},
+      {"id": "d", "text": "The model developer builds lithography machines", "why": "Incorrect. Equipment makers build lithography machines."}
+    ],
+    "answer": "a"
+  },
+  {
+    "id": "q:economics-cost-per-token",
+    "type": "numeric",
+    "domain_id": "O38",
+    "lesson_slug": "economic-ecosystem",
+    "prompt": "An accelerator costs an illustrative $2.00 per hour to operate and produces 1,000 tokens per second. What is the cost per million tokens, in dollars? Round to two decimals.",
+    "answer": 0.56,
+    "tolerance": 0.01,
+    "unit": "USD per million tokens",
+    "explanation": "Tokens per hour = 1,000 × 3,600 = 3.6 million. Cost per million = $2.00 / 3.6 ≈ $0.56."
+  },
+  {
+    "id": "q:security-layered",
+    "type": "mcq",
+    "domain_id": "O35",
+    "lesson_slug": "ai-cybersecurity",
+    "prompt": "An assistant reads untrusted documents and can send email. Which combination of controls best reduces risk from injected instructions?",
+    "options": [
+      {"id": "a", "text": "Treat document text as data, restrict email recipients, require user confirmation before sending, and log tool calls", "why": "Correct. Layered controls limit both the chance and the impact of a successful injection."},
+      {"id": "b", "text": "Use a larger model and no other controls", "why": "Incorrect. Model size alone is not a security control."},
+      {"id": "c", "text": "Give the assistant administrator rights so it can fix problems itself", "why": "Incorrect. This violates least privilege and increases potential damage."},
+      {"id": "d", "text": "Disable logging to protect privacy", "why": "Incorrect. Logging is essential for detecting and investigating abuse; privacy is handled by access controls on logs."}
+    ],
+    "answer": "a"
+  },
+  {
+    "id": "q:security-risk-match",
+    "type": "match",
+    "domain_id": "O35",
+    "lesson_slug": "ai-cybersecurity",
+    "prompt": "Match each AI risk class to its description.",
+    "left": [
+      {"id": "l1", "text": "Data poisoning"},
+      {"id": "l2", "text": "Prompt injection"},
+      {"id": "l3", "text": "Excessive agency"}
+    ],
+    "right": [
+      {"id": "r1", "text": "An agent has more permissions than its task needs, so mistakes cause real damage"},
+      {"id": "r2", "text": "Corrupted training data changes model behavior"},
+      {"id": "r3", "text": "Untrusted text tries to override the system's instructions"}
+    ],
+    "answer": {"l1": "r2", "l2": "r3", "l3": "r1"},
+    "explanation": "Poisoning targets training data; injection targets runtime instructions; excessive agency is a permissions design flaw."
+  },
+  {
+    "id": "q:governance-nist-order",
+    "type": "match",
+    "domain_id": "O36",
+    "lesson_slug": "governance-and-regulation",
+    "prompt": "Match each NIST AI RMF function to its focus.",
+    "left": [
+      {"id": "l1", "text": "Govern"},
+      {"id": "l2", "text": "Map"},
+      {"id": "l3", "text": "Measure"},
+      {"id": "l4", "text": "Manage"}
+    ],
+    "right": [
+      {"id": "r1", "text": "Assess and track identified risks with appropriate methods"},
+      {"id": "r2", "text": "Prioritize and act on risks"},
+      {"id": "r3", "text": "Establish culture, policies and accountability for risk management"},
+      {"id": "r4", "text": "Understand the context and identify risks"}
+    ],
+    "answer": {"l1": "r3", "l2": "r4", "l3": "r1", "l4": "r2"},
+    "explanation": "Govern sets structure and accountability; Map establishes context and identifies risks; Measure assesses them; Manage prioritizes and responds."
+  },
+  {
+    "id": "q:governance-risk-based",
+    "type": "mcq",
+    "domain_id": "O36",
+    "lesson_slug": "governance-and-regulation",
+    "prompt": "What does a 'risk-based' approach to AI regulation mean?",
+    "options": [
+      {"id": "a", "text": "All AI systems face identical obligations", "why": "Incorrect. Risk-based approaches differentiate by potential harm."},
+      {"id": "b", "text": "Obligations scale with the potential for harm, from prohibitions to strict requirements to light transparency duties", "why": "Correct. Higher-risk uses face stricter rules."},
+      {"id": "c", "text": "Only companies with high stock-market risk are regulated", "why": "Incorrect. The risk refers to harm from AI uses, not financial risk."},
+      {"id": "d", "text": "AI is banned until proven risk-free", "why": "Incorrect. Risk-based regimes allow most uses with proportionate obligations."}
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "q:research-preprint",
+    "type": "mcq",
+    "domain_id": "O37",
+    "lesson_slug": "research-and-innovation",
+    "prompt": "What is a preprint?",
+    "options": [
+      {"id": "a", "text": "A research paper shared publicly before, or without, formal peer review", "why": "Correct. Preprint servers such as arXiv make research available immediately."},
+      {"id": "b", "text": "A patent application", "why": "Incorrect. Patents are a separate legal process."},
+      {"id": "c", "text": "A printed photomask", "why": "Incorrect. That confuses the term with semiconductor manufacturing."},
+      {"id": "d", "text": "A peer-reviewed journal article", "why": "Incorrect. Preprints have not necessarily been peer reviewed."}
+    ],
+    "answer": "a"
+  },
+  {
+    "id": "q:geopolitics-buffer",
+    "type": "numeric",
+    "domain_id": "O39",
+    "lesson_slug": "geopolitics-and-supply-chains",
+    "prompt": "Synthetic scenario: a stage normally supplies 100 units/week and drops to 60 units/week for 8 weeks. What is the total shortfall in units?",
+    "answer": 320,
+    "tolerance": 0,
+    "unit": "units",
+    "explanation": "Weekly shortfall = 100 − 60 = 40. Over 8 weeks: 40 × 8 = 320 units."
+  },
+  {
+    "id": "q:geopolitics-hq-vs-production",
+    "type": "mcq",
+    "domain_id": "O39",
+    "lesson_slug": "geopolitics-and-supply-chains",
+    "prompt": "Why does the atlas distinguish a company's headquarters country from where production happens?",
+    "options": [
+      {"id": "a", "text": "Because they are often different, and conflating them misrepresents the geography of the supply chain", "why": "Correct. A firm headquartered in one country may produce, design or sell in many others."},
+      {"id": "b", "text": "Because headquarters always produce everything", "why": "Incorrect. Production is frequently located elsewhere."},
+      {"id": "c", "text": "Because production locations are never public", "why": "Incorrect. The distinction is about accuracy, not secrecy."},
+      {"id": "d", "text": "Because headquarters determine chip performance", "why": "Incorrect. Headquarters location does not affect performance."}
+    ],
+    "answer": "a"
+  },
+  {
+    "id": "q:society-task-hours",
+    "type": "numeric",
+    "domain_id": "O40",
+    "lesson_slug": "societal-transformation",
+    "prompt": "A 40-hour job has 10 task types of 4 hours each. AI speeds up 3 of them by 50% and 2 by 25%. How many hours per week are saved?",
+    "answer": 8,
+    "tolerance": 0,
+    "unit": "hours",
+    "explanation": "3 × 4 × 0.5 = 6 hours, plus 2 × 4 × 0.25 = 2 hours, for 8 hours (20% of the week)."
+  }
+]

@@ -1,0 +1,193 @@
+[
+  {
+    "id": "q:equipment-match-function",
+    "type": "match",
+    "domain_id": "O05",
+    "lesson_slug": "semiconductor-equipment",
+    "prompt": "Match each equipment family to its function.",
+    "left": [
+      {"id": "l1", "text": "Lithography scanner"},
+      {"id": "l2", "text": "Deposition tool (CVD/PVD/ALD)"},
+      {"id": "l3", "text": "Etch tool"},
+      {"id": "l4", "text": "Metrology and inspection tool"}
+    ],
+    "right": [
+      {"id": "r1", "text": "Removes material where the pattern leaves it exposed"},
+      {"id": "r2", "text": "Measures dimensions and finds defects"},
+      {"id": "r3", "text": "Prints the circuit pattern onto photoresist"},
+      {"id": "r4", "text": "Adds thin films of material"}
+    ],
+    "answer": {"l1": "r3", "l2": "r4", "l3": "r1", "l4": "r2"},
+    "explanation": "Lithography prints patterns, deposition adds films, etch removes material through the resist stencil, and metrology/inspection measure and check results."
+  },
+  {
+    "id": "q:equipment-order-layer",
+    "type": "order",
+    "domain_id": "O05",
+    "lesson_slug": "semiconductor-equipment",
+    "prompt": "Put the conceptual steps for creating one patterned layer in order.",
+    "items": [
+      {"id": "etch", "text": "Etch the exposed film"},
+      {"id": "deposit", "text": "Deposit a thin film"},
+      {"id": "expose", "text": "Expose the resist in the lithography tool"},
+      {"id": "inspect", "text": "Inspect and measure the result"},
+      {"id": "coat", "text": "Coat the wafer with photoresist"},
+      {"id": "develop", "text": "Develop the resist to form a stencil"},
+      {"id": "strip", "text": "Strip remaining resist and clean"}
+    ],
+    "answer": ["deposit", "coat", "expose", "develop", "etch", "strip", "inspect"],
+    "explanation": "A film is deposited, coated with resist, exposed, developed into a stencil, etched through the stencil, stripped and cleaned, then inspected. This conceptual loop repeats for many layers."
+  },
+  {
+    "id": "q:equipment-euv-wavelength",
+    "type": "mcq",
+    "domain_id": "O05",
+    "lesson_slug": "semiconductor-equipment",
+    "prompt": "Why do EUV lithography systems use mirrors inside a vacuum rather than glass lenses in air?",
+    "options": [
+      {"id": "a", "text": "Because 13.5 nm EUV light is absorbed by air and glass", "why": "Correct. EUV light is strongly absorbed by almost all materials, so reflective optics in vacuum are required."},
+      {"id": "b", "text": "Because mirrors are cheaper than lenses", "why": "Incorrect. EUV mirrors are extraordinarily demanding to make; cost is not the reason."},
+      {"id": "c", "text": "Because vacuum makes the wafer cooler", "why": "Incorrect. The vacuum is needed so the light is not absorbed, not for cooling."},
+      {"id": "d", "text": "Because EUV uses 193 nm light that glass reflects", "why": "Incorrect. 193 nm is a DUV wavelength; EUV uses 13.5 nm."}
+    ],
+    "answer": "a"
+  },
+  {
+    "id": "q:equipment-inspection-purpose",
+    "type": "mcq",
+    "domain_id": "O05",
+    "lesson_slug": "semiconductor-equipment",
+    "prompt": "What is the main reason fabs measure and inspect wafers between process steps?",
+    "options": [
+      {"id": "a", "text": "To catch defects and process drift early, before many more wafers are affected", "why": "Correct. Inspection and metrology feed process control so problems are corrected quickly."},
+      {"id": "b", "text": "To add extra layers of metal", "why": "Incorrect. Inspection measures; it does not add material."},
+      {"id": "c", "text": "To package the dies", "why": "Incorrect. Packaging happens after fabrication and is a separate stage."},
+      {"id": "d", "text": "To write the chip's software", "why": "Incorrect. Inspection has nothing to do with software development."}
+    ],
+    "answer": "a"
+  },
+  {
+    "id": "q:design-flow-order",
+    "type": "order",
+    "domain_id": "O06",
+    "lesson_slug": "chip-design",
+    "prompt": "Put the chip design flow in order.",
+    "items": [
+      {"id": "synth", "text": "Logic synthesis"},
+      {"id": "arch", "text": "Architecture and specification"},
+      {"id": "tapeout", "text": "Signoff and tape-out"},
+      {"id": "rtl", "text": "Write RTL"},
+      {"id": "pnr", "text": "Place and route"},
+      {"id": "verify", "text": "Functional verification"}
+    ],
+    "answer": ["arch", "rtl", "verify", "synth", "pnr", "tapeout"],
+    "explanation": "Designers define the architecture, describe it in RTL, verify it, synthesize it into gates, place and route the physical layout, then sign off and tape out to the foundry."
+  },
+  {
+    "id": "q:design-fabless",
+    "type": "mcq",
+    "domain_id": "O06",
+    "lesson_slug": "chip-design",
+    "prompt": "What defines a fabless chip company?",
+    "options": [
+      {"id": "a", "text": "It manufactures chips for other companies but designs none", "why": "Incorrect. That describes a pure-play foundry."},
+      {"id": "b", "text": "It designs chips and outsources their manufacturing to a foundry", "why": "Correct. Fabless companies own no fabs and rely on foundries to manufacture their designs."},
+      {"id": "c", "text": "It builds lithography machines", "why": "Incorrect. That describes an equipment maker."},
+      {"id": "d", "text": "It designs and manufactures chips in its own fabs", "why": "Incorrect. That describes an integrated device manufacturer (IDM)."}
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "q:fab-dies-good",
+    "type": "numeric",
+    "domain_id": "O07",
+    "lesson_slug": "chip-fabrication",
+    "prompt": "Using the simple yield model Y = e^(−D·A), what is the yield (as a decimal) of a 1 cm² die when defect density D = 0.1 defects/cm²? Round to three decimals.",
+    "answer": 0.905,
+    "tolerance": 0.002,
+    "unit": "fraction",
+    "explanation": "Y = e^(−0.1 × 1) = e^(−0.1) ≈ 0.905, so about 90.5% of dies work."
+  },
+  {
+    "id": "q:fab-large-die-yield",
+    "type": "mcq",
+    "domain_id": "O07",
+    "lesson_slug": "chip-fabrication",
+    "prompt": "With the same defect density, how does yield change as die area increases?",
+    "options": [
+      {"id": "a", "text": "Yield rises, because larger dies are more robust", "why": "Incorrect. Larger dies have more area for a defect to land on."},
+      {"id": "b", "text": "Yield is unaffected by die area", "why": "Incorrect. In the simple model Y = e^(−D·A), area appears directly in the exponent."},
+      {"id": "c", "text": "Yield falls, because a larger die is more likely to contain a killer defect", "why": "Correct. Probability of being defect-free decreases as area grows."},
+      {"id": "d", "text": "Yield doubles each time area doubles", "why": "Incorrect. Yield cannot exceed 1 and decreases with area."}
+    ],
+    "answer": "c"
+  },
+  {
+    "id": "q:fab-process-node",
+    "type": "mcq",
+    "domain_id": "O07",
+    "lesson_slug": "chip-fabrication",
+    "prompt": "What does a modern process node name such as '3 nm' represent?",
+    "options": [
+      {"id": "a", "text": "The exact length of every transistor gate", "why": "Incorrect. Modern node names no longer equal any single physical dimension."},
+      {"id": "b", "text": "A label for a generation of manufacturing technology", "why": "Correct. Node names identify a technology generation, typically with higher density and efficiency than the previous one."},
+      {"id": "c", "text": "The wafer thickness", "why": "Incorrect. Wafers are far thicker than nanometers."},
+      {"id": "d", "text": "The wavelength of the lithography light", "why": "Incorrect. EUV light is 13.5 nm regardless of node name."}
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "q:fab-foundry-role",
+    "type": "mcq",
+    "domain_id": "O07",
+    "lesson_slug": "chip-fabrication",
+    "prompt": "Which description best fits a pure-play foundry such as TSMC?",
+    "options": [
+      {"id": "a", "text": "It manufactures chips designed by its customers and does not sell chips of its own design", "why": "Correct. That is the definition of a pure-play foundry."},
+      {"id": "b", "text": "It sells EUV lithography machines", "why": "Incorrect. Equipment makers such as ASML do that; foundries buy such machines."},
+      {"id": "c", "text": "It trains foundation models and sells API access", "why": "Incorrect. That describes a foundation model developer."},
+      {"id": "d", "text": "It only designs chips and never manufactures", "why": "Incorrect. That describes a fabless company."}
+    ],
+    "answer": "a"
+  },
+  {
+    "id": "q:packaging-chiplet-yield",
+    "type": "numeric",
+    "domain_id": "O08",
+    "lesson_slug": "packaging-and-chiplets",
+    "prompt": "With Y = e^(−D·A) and D = 0.1 defects/cm², what is the yield of a single 2 cm² chiplet? Round to three decimals.",
+    "answer": 0.819,
+    "tolerance": 0.002,
+    "unit": "fraction",
+    "explanation": "Y = e^(−0.1 × 2) = e^(−0.2) ≈ 0.819, much higher than e^(−0.8) ≈ 0.449 for one 8 cm² die."
+  },
+  {
+    "id": "q:packaging-interposer",
+    "type": "mcq",
+    "domain_id": "O08",
+    "lesson_slug": "packaging-and-chiplets",
+    "prompt": "In 2.5D packaging of an AI accelerator, what does the interposer do?",
+    "options": [
+      {"id": "a", "text": "It cools the chip with liquid", "why": "Incorrect. Cooling is handled by heat spreaders and cold plates."},
+      {"id": "b", "text": "It provides very fine wiring that connects dies placed side by side, such as a processor and HBM stacks", "why": "Correct. The interposer's dense, short connections give high bandwidth between dies."},
+      {"id": "c", "text": "It stores the model weights", "why": "Incorrect. Memory such as HBM stores data; the interposer connects."},
+      {"id": "d", "text": "It converts grid power to chip voltage", "why": "Incorrect. Power conversion is done by power supplies and voltage regulators."}
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "q:packaging-order-backend",
+    "type": "order",
+    "domain_id": "O08",
+    "lesson_slug": "packaging-and-chiplets",
+    "prompt": "Order these steps from finished wafer to packaged accelerator.",
+    "items": [
+      {"id": "dice", "text": "Cut the wafer into individual dies"},
+      {"id": "wafertest", "text": "Test dies on the wafer"},
+      {"id": "assemble", "text": "Assemble good dies (and HBM) in the package"},
+      {"id": "finaltest", "text": "Final test of the packaged part"}
+    ],
+    "answer": ["wafertest", "dice", "assemble", "finaltest"],
+    "explanation": "Dies are tested on the wafer so bad ones can be discarded, the wafer is cut, good dies are assembled into packages, and the finished part is tested again."
+  }
+]

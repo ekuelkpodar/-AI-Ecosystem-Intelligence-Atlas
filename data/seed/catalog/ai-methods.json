@@ -1,0 +1,1620 @@
+[
+  {
+    "id": "concept:linear-algebra",
+    "slug": "linear-algebra",
+    "kind": "TechnologyConcept",
+    "display_name": "Linear algebra",
+    "aliases": [
+      "matrices and vectors",
+      "matrix algebra"
+    ],
+    "classifications": [
+      "O19",
+      "S36"
+    ],
+    "descriptions": {
+      "beginner": "Linear algebra is the math of vectors and matrices. Neural networks are mostly giant matrix multiplications, so this math is at the heart of AI.",
+      "intermediate": "Core ideas include vector spaces, matrix multiplication, linear transformations, eigenvalues and decompositions (e.g., SVD). Embeddings are vectors and layers are matrices.",
+      "advanced": "A dense layer computes y = σ(Wx + b); attention computes softmax(QKᵀ/√d)V. Hardware performance is often quoted in matrix-multiply throughput (FLOP/s)."
+    },
+    "why_it_matters": "Understanding linear algebra explains why AI hardware is built around matrix units.",
+    "role": {
+      "requires": [],
+      "produces": [
+        "mathematical tools"
+      ],
+      "enables": [
+        "neural networks",
+        "GPU workloads"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "unverified",
+    "source_ids": [],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "concept:probability-statistics",
+    "slug": "probability-statistics",
+    "kind": "TechnologyConcept",
+    "display_name": "Probability and statistics",
+    "aliases": [
+      "statistics",
+      "probability theory"
+    ],
+    "classifications": [
+      "O19",
+      "S36"
+    ],
+    "descriptions": {
+      "beginner": "Probability and statistics are the math of uncertainty and data. Machine learning uses them to learn patterns from examples and estimate how confident to be.",
+      "intermediate": "Key ideas include random variables, distributions, expectation, Bayes' rule, maximum likelihood estimation, sampling and hypothesis testing.",
+      "advanced": "Training a language model maximizes the likelihood of data, i.e., minimizes cross-entropy −Σ log p(x_t | x_<t); evaluation relies on statistical uncertainty estimates."
+    },
+    "why_it_matters": "Every learned model is a statistical model of its data.",
+    "role": {
+      "requires": [],
+      "produces": [
+        "mathematical tools"
+      ],
+      "enables": [
+        "machine learning",
+        "evaluation"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "unverified",
+    "source_ids": [],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "concept:information-theory",
+    "slug": "information-theory",
+    "kind": "TechnologyConcept",
+    "display_name": "Information theory",
+    "aliases": [
+      "Shannon information theory",
+      "entropy"
+    ],
+    "classifications": [
+      "O19",
+      "S36"
+    ],
+    "descriptions": {
+      "beginner": "Information theory measures information and uncertainty. Ideas like entropy explain how AI models are trained to predict and compress data.",
+      "intermediate": "Founded by Claude Shannon, it defines entropy, cross-entropy, mutual information and channel capacity; cross-entropy is the standard training loss for classifiers and language models.",
+      "advanced": "Entropy H(p) = −Σ p log p; cross-entropy H(p,q) = −Σ p log q = H(p) + KL(p‖q), so minimizing cross-entropy minimizes the KL divergence to the data distribution."
+    },
+    "why_it_matters": "Language modeling is closely connected to compression and prediction.",
+    "role": {
+      "requires": [],
+      "produces": [
+        "mathematical tools"
+      ],
+      "enables": [
+        "loss functions",
+        "communications"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "unverified",
+    "source_ids": [],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "concept:convex-optimization",
+    "slug": "convex-optimization",
+    "kind": "TechnologyConcept",
+    "display_name": "Convex optimization",
+    "aliases": [
+      "convex programming"
+    ],
+    "classifications": [
+      "O20",
+      "S37"
+    ],
+    "descriptions": {
+      "beginner": "Convex optimization studies problems shaped like a bowl, where any low point is the lowest point, so they can be solved reliably.",
+      "intermediate": "Linear programs, least squares and SVM training are convex; deep learning losses are non-convex, but convex theory informs optimizer design.",
+      "advanced": null
+    },
+    "why_it_matters": "Optimization theory underlies how models are trained.",
+    "role": {
+      "requires": [
+        "linear algebra"
+      ],
+      "produces": [
+        "solution methods"
+      ],
+      "enables": [
+        "SVMs",
+        "operations research"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "unverified",
+    "source_ids": [],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "concept:numerical-simulation",
+    "slug": "numerical-simulation",
+    "kind": "TechnologyConcept",
+    "display_name": "Numerical simulation",
+    "aliases": [
+      "scientific simulation",
+      "computational modeling"
+    ],
+    "classifications": [
+      "O20",
+      "S29",
+      "S37"
+    ],
+    "descriptions": {
+      "beginner": "Numerical simulation uses computers to approximate how physical systems behave, such as weather, airflow or molecules, by solving equations step by step.",
+      "intermediate": "Methods include finite differences/elements/volumes, molecular dynamics and Monte Carlo; AI surrogates increasingly accelerate simulations.",
+      "advanced": null
+    },
+    "why_it_matters": "Simulation is a major HPC workload and a source of training data for scientific AI.",
+    "role": {
+      "requires": [
+        "HPC",
+        "mathematical models"
+      ],
+      "produces": [
+        "simulated results"
+      ],
+      "enables": [
+        "science and engineering"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "unverified",
+    "source_ids": [],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "algo:gradient-descent",
+    "slug": "gradient-descent",
+    "kind": "Algorithm",
+    "display_name": "Gradient descent",
+    "aliases": [
+      "stochastic gradient descent",
+      "SGD"
+    ],
+    "classifications": [
+      "O20",
+      "S37",
+      "O21"
+    ],
+    "descriptions": {
+      "beginner": "Gradient descent is how AI models learn: it repeatedly nudges the model's settings in the direction that reduces its errors, like walking downhill in fog by feeling the slope.",
+      "intermediate": "Stochastic and mini-batch gradient descent estimate gradients from batches; variants such as momentum and Adam adapt step sizes.",
+      "advanced": "Update rule θ ← θ − η ∇θ L(θ); Adam keeps exponential moving averages of the gradient and its square to scale per-parameter steps."
+    },
+    "why_it_matters": "Almost every neural network is trained with a gradient descent variant.",
+    "role": {
+      "requires": [
+        "gradients",
+        "loss function"
+      ],
+      "produces": [
+        "optimized parameters"
+      ],
+      "enables": [
+        "model training"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:adam"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "algo:backpropagation",
+    "slug": "backpropagation",
+    "kind": "Algorithm",
+    "display_name": "Backpropagation",
+    "aliases": [
+      "backprop",
+      "reverse-mode automatic differentiation"
+    ],
+    "classifications": [
+      "O21",
+      "S37",
+      "O22"
+    ],
+    "descriptions": {
+      "beginner": "Backpropagation is the method that works out how much each setting in a neural network contributed to an error, so gradient descent knows what to adjust.",
+      "intermediate": "Backprop applies the chain rule layer by layer from the output back to the input; frameworks implement it as reverse-mode automatic differentiation.",
+      "advanced": "For a composition f = f_L ∘ … ∘ f_1, gradients are propagated as ∂L/∂h_{l−1} = (∂h_l/∂h_{l−1})ᵀ ∂L/∂h_l, costing roughly a small constant multiple of the forward pass."
+    },
+    "why_it_matters": "Backpropagation makes training deep networks computationally feasible.",
+    "role": {
+      "requires": [
+        "differentiable model"
+      ],
+      "produces": [
+        "gradients"
+      ],
+      "enables": [
+        "gradient descent"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "unverified",
+    "source_ids": [],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "concept:supervised-learning",
+    "slug": "supervised-learning",
+    "kind": "TechnologyConcept",
+    "display_name": "Supervised learning",
+    "aliases": [
+      "learning from labeled data"
+    ],
+    "classifications": [
+      "O21",
+      "S38"
+    ],
+    "descriptions": {
+      "beginner": "Supervised learning trains a model on examples that come with the right answers (labels), such as photos tagged \"cat\" or \"dog\".",
+      "intermediate": "Tasks include classification and regression; models minimize a loss between predictions and labels and are evaluated on held-out data.",
+      "advanced": null
+    },
+    "why_it_matters": "Supervised learning remains the most common way to build practical ML systems.",
+    "role": {
+      "requires": [
+        "labeled data"
+      ],
+      "produces": [
+        "predictive models"
+      ],
+      "enables": [
+        "classification",
+        "regression"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "unverified",
+    "source_ids": [],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "concept:unsupervised-learning",
+    "slug": "unsupervised-learning",
+    "kind": "TechnologyConcept",
+    "display_name": "Unsupervised learning",
+    "aliases": [
+      "clustering",
+      "learning without labels"
+    ],
+    "classifications": [
+      "O21",
+      "S38"
+    ],
+    "descriptions": {
+      "beginner": "Unsupervised learning finds patterns in data that has no labels, for example grouping similar customers together.",
+      "intermediate": "Methods include clustering (k-means), dimensionality reduction (PCA) and density estimation.",
+      "advanced": null
+    },
+    "why_it_matters": "Most of the world's data is unlabeled.",
+    "role": {
+      "requires": [
+        "unlabeled data"
+      ],
+      "produces": [
+        "structure and clusters"
+      ],
+      "enables": [
+        "exploration",
+        "anomaly detection"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "unverified",
+    "source_ids": [],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "concept:self-supervised-learning",
+    "slug": "self-supervised-learning",
+    "kind": "TechnologyConcept",
+    "display_name": "Self-supervised learning",
+    "aliases": [
+      "SSL",
+      "self-supervision"
+    ],
+    "classifications": [
+      "O21",
+      "S39",
+      "O23"
+    ],
+    "descriptions": {
+      "beginner": "Self-supervised learning creates its own practice questions from raw data, such as hiding a word and asking the model to guess it. This is how large language models are pretrained.",
+      "intermediate": "Pretext tasks include next-token prediction, masked prediction (as in BERT) and contrastive objectives; they let models learn from vast unlabeled data.",
+      "advanced": null
+    },
+    "why_it_matters": "Self-supervision is what makes training on internet-scale data possible.",
+    "role": {
+      "requires": [
+        "large unlabeled datasets",
+        "compute"
+      ],
+      "produces": [
+        "general representations"
+      ],
+      "enables": [
+        "pretraining"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:bert"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "algo:random-forest",
+    "slug": "random-forest",
+    "kind": "Algorithm",
+    "display_name": "Random forest",
+    "aliases": [
+      "random forests"
+    ],
+    "classifications": [
+      "O21",
+      "S38"
+    ],
+    "descriptions": {
+      "beginner": "A random forest makes predictions by combining the votes of many decision trees, each trained on a slightly different sample of the data.",
+      "intermediate": "Random forests use bootstrap aggregation (bagging) and random feature subsets; they are strong baselines for tabular data.",
+      "advanced": null
+    },
+    "why_it_matters": "Classical methods like random forests remain widely used for tabular business data.",
+    "role": {
+      "requires": [
+        "labeled tabular data"
+      ],
+      "produces": [
+        "ensemble model"
+      ],
+      "enables": [
+        "classification",
+        "regression"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "unverified",
+    "source_ids": [],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "algo:svm",
+    "slug": "svm",
+    "kind": "Algorithm",
+    "display_name": "Support vector machine",
+    "aliases": [
+      "SVM"
+    ],
+    "classifications": [
+      "O21",
+      "S38",
+      "O20"
+    ],
+    "descriptions": {
+      "beginner": "A support vector machine separates categories of data by finding the boundary with the widest possible margin between them.",
+      "intermediate": "SVMs solve a convex optimization problem; the kernel trick allows non-linear boundaries.",
+      "advanced": null
+    },
+    "why_it_matters": "SVMs were a leading ML method before deep learning and are still useful for small datasets.",
+    "role": {
+      "requires": [
+        "labeled data",
+        "convex optimization"
+      ],
+      "produces": [
+        "classifier"
+      ],
+      "enables": [
+        "classification"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "unverified",
+    "source_ids": [],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "arch:transformer",
+    "slug": "transformer",
+    "kind": "ModelArchitecture",
+    "display_name": "Transformer",
+    "aliases": [
+      "transformer architecture",
+      "transformer model"
+    ],
+    "classifications": [
+      "O22",
+      "S39",
+      "O23"
+    ],
+    "descriptions": {
+      "beginner": "The Transformer is the neural-network design behind today's large language models. Its key trick, attention, lets every word look at every other word to understand context.",
+      "intermediate": "Transformers stack layers of multi-head self-attention and feed-forward networks with residual connections and normalization; decoder-only variants generate text token by token.",
+      "advanced": "Self-attention computes softmax(QKᵀ/√d_k)V; cost grows quadratically with sequence length, motivating KV caching, efficient attention kernels and alternatives like state-space models."
+    },
+    "why_it_matters": "Nearly all frontier language and multimodal models are Transformer-based.",
+    "role": {
+      "requires": [
+        "attention",
+        "large datasets",
+        "accelerators"
+      ],
+      "produces": [
+        "sequence models"
+      ],
+      "enables": [
+        "LLMs",
+        "multimodal models"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:attention-is-all-you-need"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "arch:cnn",
+    "slug": "cnn",
+    "kind": "ModelArchitecture",
+    "display_name": "Convolutional neural network",
+    "aliases": [
+      "CNN",
+      "ConvNet"
+    ],
+    "classifications": [
+      "O22",
+      "S39"
+    ],
+    "descriptions": {
+      "beginner": "A convolutional neural network is designed for images. It scans small filters across a picture to detect edges, textures and shapes, building up to whole objects.",
+      "intermediate": "CNNs use convolution, pooling and deep stacks; residual connections (ResNet) enabled very deep networks.",
+      "advanced": null
+    },
+    "why_it_matters": "CNNs powered the deep-learning breakthrough in computer vision and remain common in perception systems.",
+    "role": {
+      "requires": [
+        "image data"
+      ],
+      "produces": [
+        "vision models"
+      ],
+      "enables": [
+        "image recognition",
+        "perception"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:resnet"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "arch:rnn",
+    "slug": "rnn",
+    "kind": "ModelArchitecture",
+    "display_name": "Recurrent neural network",
+    "aliases": [
+      "RNN",
+      "LSTM"
+    ],
+    "classifications": [
+      "O22",
+      "S39"
+    ],
+    "descriptions": {
+      "beginner": "A recurrent neural network processes sequences one step at a time, keeping a memory of what came before, like reading a sentence word by word.",
+      "intermediate": "RNN variants such as LSTMs and GRUs mitigate vanishing gradients; their sequential nature limits parallel training compared with Transformers.",
+      "advanced": null
+    },
+    "why_it_matters": "RNNs were the standard for language and speech before Transformers.",
+    "role": {
+      "requires": [
+        "sequential data"
+      ],
+      "produces": [
+        "sequence models"
+      ],
+      "enables": [
+        "speech",
+        "time series"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "unverified",
+    "source_ids": [],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "arch:gnn",
+    "slug": "gnn",
+    "kind": "ModelArchitecture",
+    "display_name": "Graph neural network",
+    "aliases": [
+      "GNN",
+      "graph convolutional network"
+    ],
+    "classifications": [
+      "O22",
+      "S39",
+      "O18"
+    ],
+    "descriptions": {
+      "beginner": "A graph neural network learns from data shaped like networks, such as molecules or social connections, by passing messages between connected nodes.",
+      "intermediate": "GNNs use message passing/neighborhood aggregation; variants include GCN, GraphSAGE and graph attention networks.",
+      "advanced": null
+    },
+    "why_it_matters": "GNNs are used in drug and materials discovery and recommendation.",
+    "role": {
+      "requires": [
+        "graph data"
+      ],
+      "produces": [
+        "graph models"
+      ],
+      "enables": [
+        "molecular property prediction"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:gcn"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "arch:state-space-model",
+    "slug": "state-space-model",
+    "kind": "ModelArchitecture",
+    "display_name": "State-space model",
+    "aliases": [
+      "SSM",
+      "Mamba"
+    ],
+    "classifications": [
+      "O22",
+      "S39"
+    ],
+    "descriptions": {
+      "beginner": "A state-space model is a sequence model that keeps a compact running summary of the past, making it efficient on very long inputs.",
+      "intermediate": "Structured SSMs (e.g., S4, Mamba) scale linearly with sequence length and are explored as alternatives or complements to attention.",
+      "advanced": null
+    },
+    "why_it_matters": "SSMs are an active research direction for efficient long-context models.",
+    "role": {
+      "requires": [
+        "sequence data"
+      ],
+      "produces": [
+        "efficient sequence models"
+      ],
+      "enables": [
+        "long-context modeling"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:mamba"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "arch:diffusion-model",
+    "slug": "diffusion-model",
+    "kind": "ModelArchitecture",
+    "display_name": "Diffusion model",
+    "aliases": [
+      "denoising diffusion model",
+      "DDPM"
+    ],
+    "classifications": [
+      "O23",
+      "S39"
+    ],
+    "descriptions": {
+      "beginner": "A diffusion model creates images (or audio, video) by starting from random noise and gradually removing it, step by step, until a picture emerges.",
+      "intermediate": "Diffusion models learn to reverse a noising process; latent diffusion runs in a compressed space; guidance steers outputs toward prompts.",
+      "advanced": null
+    },
+    "why_it_matters": "Diffusion models power many image and video generation systems.",
+    "role": {
+      "requires": [
+        "image datasets",
+        "accelerators"
+      ],
+      "produces": [
+        "generative models"
+      ],
+      "enables": [
+        "image and video generation"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:ddpm"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "concept:attention-mechanism",
+    "slug": "attention-mechanism",
+    "kind": "TechnologyConcept",
+    "display_name": "Attention mechanism",
+    "aliases": [
+      "attention",
+      "self-attention"
+    ],
+    "classifications": [
+      "O22",
+      "S39"
+    ],
+    "descriptions": {
+      "beginner": "Attention lets a model focus on the most relevant parts of its input when producing each part of its output, like highlighting the key words in a sentence.",
+      "intermediate": "Scaled dot-product attention compares queries with keys to weight values; multi-head attention runs several in parallel.",
+      "advanced": null
+    },
+    "why_it_matters": "Attention is the core operation of Transformers.",
+    "role": {
+      "requires": [
+        "linear algebra"
+      ],
+      "produces": [
+        "context-aware representations"
+      ],
+      "enables": [
+        "Transformers"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:attention-is-all-you-need"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "concept:tokenization",
+    "slug": "tokenization",
+    "kind": "TechnologyConcept",
+    "display_name": "Tokenization",
+    "aliases": [
+      "tokenizer",
+      "byte-pair encoding",
+      "BPE"
+    ],
+    "classifications": [
+      "O23",
+      "S41",
+      "S39"
+    ],
+    "descriptions": {
+      "beginner": "Tokenization chops text into small pieces called tokens (words or parts of words) and turns them into numbers a model can process.",
+      "intermediate": "Subword methods such as byte-pair encoding balance vocabulary size and sequence length; token counts drive model context limits and API pricing.",
+      "advanced": null
+    },
+    "why_it_matters": "Tokens are the basic unit of LLM input, output and cost.",
+    "role": {
+      "requires": [
+        "text corpus"
+      ],
+      "produces": [
+        "token sequences"
+      ],
+      "enables": [
+        "language model training and inference"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:bpe-subword"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "concept:large-language-model",
+    "slug": "large-language-model",
+    "kind": "TechnologyConcept",
+    "display_name": "Large language model",
+    "aliases": [
+      "LLM",
+      "foundation model",
+      "language model"
+    ],
+    "classifications": [
+      "O23",
+      "S39",
+      "S41"
+    ],
+    "descriptions": {
+      "beginner": "A large language model is an AI trained on enormous amounts of text to predict the next word. That simple skill, at huge scale, lets it answer questions, write and code.",
+      "intermediate": "LLMs are typically decoder-only Transformers pretrained with self-supervised next-token prediction, then fine-tuned and aligned with human feedback; capabilities improve with scale of data, parameters and compute.",
+      "advanced": "Empirical scaling laws relate loss to parameters, data and compute as approximate power laws; deployment cost is dominated by memory bandwidth and KV-cache size during autoregressive decoding."
+    },
+    "why_it_matters": "LLMs are the core engine of modern AI assistants and agents.",
+    "role": {
+      "requires": [
+        "large datasets",
+        "GPU clusters",
+        "Transformer architecture"
+      ],
+      "produces": [
+        "text generation",
+        "reasoning over text"
+      ],
+      "enables": [
+        "assistants",
+        "agents",
+        "RAG"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:gpt3",
+      "src:scaling-laws"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "concept:multimodal-model",
+    "slug": "multimodal-model",
+    "kind": "TechnologyConcept",
+    "display_name": "Multimodal model",
+    "aliases": [
+      "vision-language model",
+      "VLM",
+      "multimodal AI"
+    ],
+    "classifications": [
+      "O23",
+      "S39",
+      "O33"
+    ],
+    "descriptions": {
+      "beginner": "A multimodal model understands or generates more than one type of data, such as text, images and audio together.",
+      "intermediate": "Multimodal models align encoders for different modalities (e.g., contrastive image–text training as in CLIP) or tokenize all modalities into one Transformer.",
+      "advanced": null
+    },
+    "why_it_matters": "Multimodality lets AI see, listen and speak, not just read.",
+    "role": {
+      "requires": [
+        "paired multimodal data"
+      ],
+      "produces": [
+        "cross-modal understanding"
+      ],
+      "enables": [
+        "vision assistants",
+        "robotics"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:clip"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "concept:reinforcement-learning",
+    "slug": "reinforcement-learning",
+    "kind": "TechnologyConcept",
+    "display_name": "Reinforcement learning",
+    "aliases": [
+      "RL"
+    ],
+    "classifications": [
+      "O25",
+      "S40"
+    ],
+    "descriptions": {
+      "beginner": "Reinforcement learning trains an agent by trial and error: it takes actions, receives rewards or penalties, and learns a strategy that earns more reward over time.",
+      "intermediate": "RL formalizes problems as Markov decision processes with states, actions, rewards and policies; methods include value-based (Q-learning, DQN) and policy-gradient approaches.",
+      "advanced": "The objective is to maximize expected discounted return E[Σ γ^t r_t]; RL from human feedback (RLHF) applies it to align language models with preferences."
+    },
+    "why_it_matters": "RL is used in robotics, games and to align language models.",
+    "role": {
+      "requires": [
+        "environment",
+        "reward signal"
+      ],
+      "produces": [
+        "policies"
+      ],
+      "enables": [
+        "robotics",
+        "alignment"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:dqn-atari"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "concept:causal-inference",
+    "slug": "causal-inference",
+    "kind": "TechnologyConcept",
+    "display_name": "Causal inference",
+    "aliases": [
+      "causal reasoning",
+      "causality"
+    ],
+    "classifications": [
+      "O24",
+      "S40"
+    ],
+    "descriptions": {
+      "beginner": "Causal inference asks whether one thing actually causes another, not just whether they happen together.",
+      "intermediate": "Tools include randomized experiments, causal graphs, do-calculus and methods for observational data (matching, instrumental variables).",
+      "advanced": null
+    },
+    "why_it_matters": "Causal thinking helps AI systems and analysts avoid misleading correlations.",
+    "role": {
+      "requires": [
+        "data",
+        "assumptions"
+      ],
+      "produces": [
+        "causal estimates"
+      ],
+      "enables": [
+        "decision-making"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "unverified",
+    "source_ids": [],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "concept:neuro-symbolic-ai",
+    "slug": "neuro-symbolic-ai",
+    "kind": "TechnologyConcept",
+    "display_name": "Neuro-symbolic AI",
+    "aliases": [
+      "neurosymbolic AI"
+    ],
+    "classifications": [
+      "O24",
+      "S40"
+    ],
+    "descriptions": {
+      "beginner": "Neuro-symbolic AI combines neural networks (good at patterns) with symbolic logic (good at rules and reasoning).",
+      "intermediate": "Approaches couple learned perception with symbolic knowledge bases, program synthesis or logical constraints.",
+      "advanced": null
+    },
+    "why_it_matters": "Combining learning and logic may improve reliability and explainability.",
+    "role": {
+      "requires": [
+        "neural models",
+        "symbolic knowledge"
+      ],
+      "produces": [
+        "hybrid reasoning"
+      ],
+      "enables": [
+        "explainable AI"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "unverified",
+    "source_ids": [],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "concept:world-model",
+    "slug": "world-model",
+    "kind": "TechnologyConcept",
+    "display_name": "World model",
+    "aliases": [
+      "learned world model"
+    ],
+    "classifications": [
+      "O24",
+      "O25",
+      "S40"
+    ],
+    "descriptions": {
+      "beginner": "A world model is an AI's internal simulation of how its environment works, so it can imagine what will happen before acting.",
+      "intermediate": "World models learn environment dynamics to plan or train policies in imagination; they are studied for robotics and agents.",
+      "advanced": null
+    },
+    "why_it_matters": "World models are a research direction for more capable embodied AI.",
+    "role": {
+      "requires": [
+        "experience data"
+      ],
+      "produces": [
+        "predictive simulation"
+      ],
+      "enables": [
+        "planning",
+        "robotics"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:world-models"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "concept:pretraining",
+    "slug": "pretraining",
+    "kind": "TechnologyConcept",
+    "display_name": "Pretraining",
+    "aliases": [
+      "pre-training"
+    ],
+    "classifications": [
+      "O26",
+      "S41"
+    ],
+    "descriptions": {
+      "beginner": "Pretraining is the first, most expensive phase of building a foundation model, where it learns general patterns from huge amounts of data.",
+      "intermediate": "Pretraining uses self-supervised objectives on large corpora across GPU/TPU clusters for weeks or months; checkpoints become base models.",
+      "advanced": null
+    },
+    "why_it_matters": "Pretraining is where most AI compute and energy is spent for frontier models.",
+    "role": {
+      "requires": [
+        "large datasets",
+        "GPU clusters",
+        "distributed training"
+      ],
+      "produces": [
+        "base models"
+      ],
+      "enables": [
+        "fine-tuning"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:gpt3"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "concept:fine-tuning",
+    "slug": "fine-tuning",
+    "kind": "TechnologyConcept",
+    "display_name": "Fine-tuning",
+    "aliases": [
+      "finetuning",
+      "supervised fine-tuning",
+      "LoRA"
+    ],
+    "classifications": [
+      "O26",
+      "S41"
+    ],
+    "descriptions": {
+      "beginner": "Fine-tuning takes a pretrained model and trains it a bit more on a smaller, focused dataset so it gets good at a specific task or style.",
+      "intermediate": "Methods include full fine-tuning, instruction tuning and parameter-efficient methods such as LoRA that train small adapter matrices.",
+      "advanced": null
+    },
+    "why_it_matters": "Fine-tuning adapts general models to specific uses cheaply.",
+    "role": {
+      "requires": [
+        "base model",
+        "task data"
+      ],
+      "produces": [
+        "specialized models"
+      ],
+      "enables": [
+        "applications"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:lora"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "concept:alignment",
+    "slug": "alignment",
+    "kind": "TechnologyConcept",
+    "display_name": "AI alignment",
+    "aliases": [
+      "alignment",
+      "RLHF",
+      "model alignment"
+    ],
+    "classifications": [
+      "O26",
+      "S41",
+      "O35"
+    ],
+    "descriptions": {
+      "beginner": "Alignment is the work of making AI systems behave as intended: helpful, honest and harmless, following human values and instructions.",
+      "intermediate": "Techniques include reinforcement learning from human feedback (RLHF), AI feedback (e.g., Constitutional AI), preference optimization, and evaluation and red-teaming.",
+      "advanced": null
+    },
+    "why_it_matters": "Alignment determines whether powerful models are safe and useful to deploy.",
+    "role": {
+      "requires": [
+        "human feedback",
+        "base models"
+      ],
+      "produces": [
+        "aligned models"
+      ],
+      "enables": [
+        "safe deployment"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:instructgpt",
+      "src:constitutional-ai"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "concept:distributed-training",
+    "slug": "distributed-training",
+    "kind": "TechnologyConcept",
+    "display_name": "Distributed training",
+    "aliases": [
+      "parallel training",
+      "data parallelism",
+      "model parallelism"
+    ],
+    "classifications": [
+      "O26",
+      "S28",
+      "S41"
+    ],
+    "descriptions": {
+      "beginner": "Distributed training splits the work of training a model across many GPUs or computers so it finishes in a reasonable time.",
+      "intermediate": "Strategies include data parallelism, tensor and pipeline model parallelism, and sharded optimizers (ZeRO/FSDP); gradients are combined with collective operations like all-reduce.",
+      "advanced": "Efficiency depends on balancing computation with communication: all-reduce cost scales with parameter size and network bandwidth; topology-aware parallelism keeps tensor parallel traffic inside fast intra-node links."
+    },
+    "why_it_matters": "Frontier models cannot be trained on one device; distribution is essential.",
+    "role": {
+      "requires": [
+        "GPU clusters",
+        "fast interconnects",
+        "collective libraries"
+      ],
+      "produces": [
+        "trained models"
+      ],
+      "enables": [
+        "large-scale pretraining"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:megatron-lm"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "concept:quantization",
+    "slug": "quantization",
+    "kind": "TechnologyConcept",
+    "display_name": "Quantization",
+    "aliases": [
+      "model quantization",
+      "INT8 quantization"
+    ],
+    "classifications": [
+      "O27",
+      "S42"
+    ],
+    "descriptions": {
+      "beginner": "Quantization stores a model's numbers with fewer bits (for example 8 instead of 16), making it smaller and faster with only a small loss in accuracy.",
+      "intermediate": "Post-training quantization and quantization-aware training map weights/activations to INT8, FP8 or 4-bit formats; outlier handling is key for LLMs.",
+      "advanced": null
+    },
+    "why_it_matters": "Quantization cuts memory and serving costs and enables models to run on edge devices.",
+    "role": {
+      "requires": [
+        "trained models"
+      ],
+      "produces": [
+        "compressed models"
+      ],
+      "enables": [
+        "cheaper inference",
+        "edge AI"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:llm-int8"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "concept:distillation",
+    "slug": "distillation",
+    "kind": "TechnologyConcept",
+    "display_name": "Knowledge distillation",
+    "aliases": [
+      "distillation",
+      "model distillation"
+    ],
+    "classifications": [
+      "O27",
+      "S42"
+    ],
+    "descriptions": {
+      "beginner": "Distillation trains a small \"student\" model to imitate a large \"teacher\" model, keeping much of its skill at a fraction of the size.",
+      "intermediate": "The student is trained on the teacher's soft output probabilities (softened by a temperature), often with task data.",
+      "advanced": null
+    },
+    "why_it_matters": "Distillation produces cheaper models suitable for deployment.",
+    "role": {
+      "requires": [
+        "teacher model",
+        "data"
+      ],
+      "produces": [
+        "smaller models"
+      ],
+      "enables": [
+        "efficient inference"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:distillation"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "concept:kv-cache",
+    "slug": "kv-cache",
+    "kind": "TechnologyConcept",
+    "display_name": "KV cache",
+    "aliases": [
+      "key-value cache",
+      "attention cache"
+    ],
+    "classifications": [
+      "O27",
+      "S42"
+    ],
+    "descriptions": {
+      "beginner": "The KV cache stores intermediate results from earlier words so a language model does not have to recompute them each time it writes a new word.",
+      "intermediate": "During autoregressive decoding, keys and values for past tokens are cached in accelerator memory; cache size grows with context length and batch size, so memory management (e.g., PagedAttention) matters.",
+      "advanced": null
+    },
+    "why_it_matters": "KV-cache memory is a major constraint on how many users a GPU can serve.",
+    "role": {
+      "requires": [
+        "accelerator memory (HBM)"
+      ],
+      "produces": [
+        "faster decoding"
+      ],
+      "enables": [
+        "long-context serving"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:paged-attention"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "concept:batching",
+    "slug": "batching",
+    "kind": "TechnologyConcept",
+    "display_name": "Batching",
+    "aliases": [
+      "dynamic batching",
+      "continuous batching"
+    ],
+    "classifications": [
+      "O27",
+      "S42"
+    ],
+    "descriptions": {
+      "beginner": "Batching groups many requests together so the GPU can process them at once, using its power more efficiently.",
+      "intermediate": "Continuous (in-flight) batching adds and removes requests at each decoding step, improving throughput while managing latency.",
+      "advanced": null
+    },
+    "why_it_matters": "Batching is one of the biggest levers on inference cost.",
+    "role": {
+      "requires": [
+        "serving system"
+      ],
+      "produces": [
+        "higher throughput"
+      ],
+      "enables": [
+        "cost-efficient serving"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "unverified",
+    "source_ids": [],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "concept:model-serving",
+    "slug": "model-serving",
+    "kind": "TechnologyConcept",
+    "display_name": "Model serving",
+    "aliases": [
+      "inference serving",
+      "model deployment"
+    ],
+    "classifications": [
+      "O27",
+      "S42",
+      "S30"
+    ],
+    "descriptions": {
+      "beginner": "Model serving runs a trained AI model as a service so applications can send it requests and get answers back quickly and reliably.",
+      "intermediate": "Serving systems handle batching, KV-cache management, autoscaling, routing and monitoring on GPU clusters, often behind an API.",
+      "advanced": null
+    },
+    "why_it_matters": "Serving is where trained models meet users; it dominates long-run AI compute.",
+    "role": {
+      "requires": [
+        "trained models",
+        "GPUs",
+        "inference runtimes"
+      ],
+      "produces": [
+        "predictions via API"
+      ],
+      "enables": [
+        "AI applications"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:paged-attention"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "concept:benchmark-evaluation",
+    "slug": "benchmark-evaluation",
+    "kind": "TechnologyConcept",
+    "display_name": "Benchmark evaluation",
+    "aliases": [
+      "AI evaluation",
+      "evals",
+      "model evaluation"
+    ],
+    "classifications": [
+      "O28",
+      "S41",
+      "S49"
+    ],
+    "descriptions": {
+      "beginner": "Benchmark evaluation tests AI models or systems on standard tasks so their performance can be measured and compared.",
+      "intermediate": "Evaluations measure accuracy, robustness, safety and efficiency; results depend on test conditions and can be inflated by data contamination.",
+      "advanced": null
+    },
+    "why_it_matters": "Without careful evaluation, claims about AI capability cannot be trusted.",
+    "role": {
+      "requires": [
+        "test datasets",
+        "protocols"
+      ],
+      "produces": [
+        "comparable measurements"
+      ],
+      "enables": [
+        "model selection",
+        "safety assessment"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "unverified",
+    "source_ids": [],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "bench:mlperf",
+    "slug": "mlperf",
+    "kind": "Benchmark",
+    "display_name": "MLPerf",
+    "aliases": [
+      "MLPerf Training",
+      "MLPerf Inference"
+    ],
+    "classifications": [
+      "O28",
+      "S41",
+      "O09"
+    ],
+    "descriptions": {
+      "beginner": "MLPerf is a set of industry benchmarks from MLCommons that measures how fast computer systems can train and run AI models under agreed rules.",
+      "intermediate": "MLPerf suites (Training, Inference, and others) define reference models, datasets, quality targets and submission rules; results are published per round with system details.",
+      "advanced": null
+    },
+    "why_it_matters": "MLPerf provides documented, comparable performance results for AI hardware and software.",
+    "role": {
+      "requires": [
+        "reference models",
+        "rules"
+      ],
+      "produces": [
+        "published results"
+      ],
+      "enables": [
+        "hardware comparison"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:mlperf"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "model:claude",
+    "slug": "claude",
+    "kind": "AIModel",
+    "display_name": "Claude",
+    "aliases": [
+      "Claude models",
+      "Claude model family"
+    ],
+    "classifications": [
+      "O23",
+      "S41"
+    ],
+    "descriptions": {
+      "beginner": "Claude is a family of large language models developed by Anthropic, available through chat apps and an API.",
+      "intermediate": "Claude models are Transformer-based LLMs trained and aligned by Anthropic using methods including Constitutional AI; multiple generations and sizes have been released.",
+      "advanced": null
+    },
+    "why_it_matters": "Claude is one of the widely used commercial foundation-model families.",
+    "role": {
+      "requires": [],
+      "produces": [
+        "text and code generation"
+      ],
+      "enables": [
+        "assistants",
+        "agents"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:anthropic"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "model:gpt",
+    "slug": "gpt",
+    "kind": "AIModel",
+    "display_name": "GPT",
+    "aliases": [
+      "Generative Pre-trained Transformer",
+      "GPT models",
+      "ChatGPT models"
+    ],
+    "classifications": [
+      "O23",
+      "S41"
+    ],
+    "descriptions": {
+      "beginner": "GPT is OpenAI's family of large language models (Generative Pre-trained Transformers), which power ChatGPT and the OpenAI API.",
+      "intermediate": "GPT models are decoder-only Transformers pretrained on large corpora and refined with instruction tuning and RLHF; GPT-3 demonstrated strong few-shot learning.",
+      "advanced": null
+    },
+    "why_it_matters": "The GPT family drove broad adoption of LLMs.",
+    "role": {
+      "requires": [],
+      "produces": [
+        "text and code generation"
+      ],
+      "enables": [
+        "assistants",
+        "applications"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:openai",
+      "src:gpt3"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "model:llama",
+    "slug": "llama",
+    "kind": "AIModel",
+    "display_name": "Llama",
+    "aliases": [
+      "Llama models",
+      "LLaMA"
+    ],
+    "classifications": [
+      "O23",
+      "S41"
+    ],
+    "descriptions": {
+      "beginner": "Llama is a family of large language models from Meta, released with downloadable (open) weights that others can run and fine-tune.",
+      "intermediate": "Llama models are decoder-only Transformers; their open weights allow self-hosting and fine-tuning, subject to Meta's license terms.",
+      "advanced": null
+    },
+    "why_it_matters": "Open-weight models let organizations run LLMs on their own infrastructure.",
+    "role": {
+      "requires": [],
+      "produces": [
+        "text generation"
+      ],
+      "enables": [
+        "self-hosted AI",
+        "research"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:meta-ai"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "model:gemini",
+    "slug": "gemini",
+    "kind": "AIModel",
+    "display_name": "Gemini",
+    "aliases": [
+      "Gemini models"
+    ],
+    "classifications": [
+      "O23",
+      "S41"
+    ],
+    "descriptions": {
+      "beginner": "Gemini is Google's family of multimodal AI models, designed to work with text, images, audio and code.",
+      "intermediate": "Gemini models are offered in Google products and through Google Cloud; they are trained on Google's TPU infrastructure.",
+      "advanced": null
+    },
+    "why_it_matters": "Gemini illustrates a vertically integrated stack from custom chips to models.",
+    "role": {
+      "requires": [],
+      "produces": [
+        "multimodal generation"
+      ],
+      "enables": [
+        "assistants",
+        "applications"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:google-cloud"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  }
+]

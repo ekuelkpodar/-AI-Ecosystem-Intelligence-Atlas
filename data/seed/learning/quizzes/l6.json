@@ -1,0 +1,171 @@
+[
+  {
+    "id": "q:training-6nd",
+    "type": "numeric",
+    "domain_id": "O26",
+    "lesson_slug": "model-training",
+    "prompt": "Using the rule of thumb compute ≈ 6 × N × D, how many FLOPs does it take to train a 1-billion-parameter model on 20 billion tokens? Answer in units of 10²⁰ FLOPs.",
+    "answer": 1.2,
+    "tolerance": 0.001,
+    "unit": "×10²⁰ FLOPs",
+    "explanation": "6 × 10⁹ × 2 × 10¹⁰ = 12 × 10¹⁹ = 1.2 × 10²⁰ FLOPs."
+  },
+  {
+    "id": "q:training-memory-adam",
+    "type": "numeric",
+    "domain_id": "O26",
+    "lesson_slug": "model-training",
+    "prompt": "With mixed-precision Adam training needing about 16 bytes per parameter for weights, gradients and optimizer state, how many GB does a 7-billion-parameter model need before activations?",
+    "answer": 112,
+    "tolerance": 0,
+    "unit": "GB",
+    "explanation": "7 × 10⁹ × 16 bytes = 112 × 10⁹ bytes = 112 GB, far more than the 14 GB needed just to hold 16-bit weights for inference."
+  },
+  {
+    "id": "q:training-stages-order",
+    "type": "order",
+    "domain_id": "O26",
+    "lesson_slug": "model-training",
+    "prompt": "Order the typical stages of building an instruction-following foundation model.",
+    "items": [
+      {"id": "pref", "text": "Preference training (e.g., RLHF)"},
+      {"id": "pre", "text": "Pretraining on broad data"},
+      {"id": "sft", "text": "Supervised fine-tuning on demonstrations"}
+    ],
+    "answer": ["pre", "sft", "pref"],
+    "explanation": "Pretraining builds general capability; supervised fine-tuning teaches instruction following from demonstrations; preference training such as RLHF further aligns outputs with human preferences."
+  },
+  {
+    "id": "q:training-parallelism",
+    "type": "match",
+    "domain_id": "O26",
+    "lesson_slug": "model-training",
+    "prompt": "Match each form of parallelism to its description.",
+    "left": [
+      {"id": "l1", "text": "Data parallelism"},
+      {"id": "l2", "text": "Tensor parallelism"},
+      {"id": "l3", "text": "Pipeline parallelism"}
+    ],
+    "right": [
+      {"id": "r1", "text": "Different layers live on different accelerators and batches flow through them in stages"},
+      {"id": "r2", "text": "Each accelerator holds a full model copy and processes different data; gradients are averaged"},
+      {"id": "r3", "text": "Individual layers' matrices are split across accelerators"}
+    ],
+    "answer": {"l1": "r2", "l2": "r3", "l3": "r1"},
+    "explanation": "Data parallelism splits the data, tensor parallelism splits within layers, and pipeline parallelism splits across layers."
+  },
+  {
+    "id": "q:inference-kv-cache",
+    "type": "numeric",
+    "domain_id": "O27",
+    "lesson_slug": "inference-engineering",
+    "prompt": "KV cache per token = 2 × layers × hidden size × bytes. For 32 layers, hidden size 4,096 and 2-byte values, how many MiB does a 4,096-token context need? (1 MiB = 1,048,576 bytes)",
+    "answer": 2048,
+    "tolerance": 0,
+    "unit": "MiB",
+    "explanation": "Per token: 2 × 32 × 4,096 × 2 = 524,288 bytes = 0.5 MiB. × 4,096 tokens = 2,048 MiB (2 GiB)."
+  },
+  {
+    "id": "q:inference-decode-bound",
+    "type": "mcq",
+    "domain_id": "O27",
+    "lesson_slug": "inference-engineering",
+    "prompt": "For a single request, why is the decode phase of LLM inference usually limited by memory bandwidth?",
+    "options": [
+      {"id": "a", "text": "Each new token requires reading essentially all model weights, while doing relatively little arithmetic per byte", "why": "Correct. Low arithmetic intensity makes memory bandwidth the bottleneck."},
+      {"id": "b", "text": "Decode writes the whole model to disk each step", "why": "Incorrect. Weights are read from memory, not written to disk."},
+      {"id": "c", "text": "Decode is processed entirely by the CPU", "why": "Incorrect. Decode runs on the accelerator."},
+      {"id": "d", "text": "The prompt is processed one token at a time during decode", "why": "Incorrect. The prompt is processed in parallel during prefill."}
+    ],
+    "answer": "a"
+  },
+  {
+    "id": "q:inference-techniques",
+    "type": "match",
+    "domain_id": "O27",
+    "lesson_slug": "inference-engineering",
+    "prompt": "Match each inference technique to what it does.",
+    "left": [
+      {"id": "l1", "text": "Quantization"},
+      {"id": "l2", "text": "Distillation"},
+      {"id": "l3", "text": "Batching"},
+      {"id": "l4", "text": "KV caching"}
+    ],
+    "right": [
+      {"id": "r1", "text": "Trains a smaller model to imitate a larger one"},
+      {"id": "r2", "text": "Stores attention keys and values so past tokens are not recomputed"},
+      {"id": "r3", "text": "Represents numbers with fewer bits to save memory and bandwidth"},
+      {"id": "r4", "text": "Processes many requests together to reuse each weight read"}
+    ],
+    "answer": {"l1": "r3", "l2": "r1", "l3": "r4", "l4": "r2"},
+    "explanation": "Quantization lowers precision; distillation trains a student; batching shares weight reads; KV caching avoids recomputation."
+  },
+  {
+    "id": "q:inference-batching-tradeoff",
+    "type": "mcq",
+    "domain_id": "O27",
+    "lesson_slug": "inference-engineering",
+    "prompt": "Increasing batch size on an inference server usually has which effect?",
+    "options": [
+      {"id": "a", "text": "Raises total throughput, but can increase per-request latency and KV cache memory use", "why": "Correct. Batching shares weight reads across requests, but each request may wait longer and more memory is needed."},
+      {"id": "b", "text": "Reduces throughput and latency at the same time", "why": "Incorrect. Batching generally increases throughput."},
+      {"id": "c", "text": "Has no effect on memory use", "why": "Incorrect. Each request in the batch needs its own KV cache."},
+      {"id": "d", "text": "Shrinks the model's weights", "why": "Incorrect. Batching does not change weight size."}
+    ],
+    "answer": "a"
+  },
+  {
+    "id": "q:evaluation-precision",
+    "type": "numeric",
+    "domain_id": "O28",
+    "lesson_slug": "ai-evaluation",
+    "prompt": "Of 1,000 emails, 50 are spam. A filter flags 60 emails, 40 of which are spam. What is its recall?",
+    "answer": 0.8,
+    "tolerance": 0.001,
+    "unit": "fraction",
+    "explanation": "Recall = true positives / all actual positives = 40 / 50 = 0.80. (Precision would be 40 / 60 ≈ 0.667.)"
+  },
+  {
+    "id": "q:evaluation-contamination",
+    "type": "mcq",
+    "domain_id": "O28",
+    "lesson_slug": "ai-evaluation",
+    "prompt": "A model scores unusually high on a public benchmark. Later it is found that the benchmark's questions appeared in its training data. What is this problem called?",
+    "options": [
+      {"id": "a", "text": "Quantization", "why": "Incorrect. Quantization is a precision-reduction technique."},
+      {"id": "b", "text": "Data contamination", "why": "Correct. Test data leaking into training inflates scores without reflecting real capability."},
+      {"id": "c", "text": "Distillation", "why": "Incorrect. Distillation trains a small model from a large one."},
+      {"id": "d", "text": "Calibration", "why": "Incorrect. Calibration is about whether confidence matches accuracy."}
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "q:devtools-stack-order",
+    "type": "order",
+    "domain_id": "O29",
+    "lesson_slug": "ai-dev-tools",
+    "prompt": "Order the layers from the researcher's code down to the hardware.",
+    "items": [
+      {"id": "kernel", "text": "Optimized kernels on the accelerator"},
+      {"id": "framework", "text": "ML framework (e.g., PyTorch)"},
+      {"id": "python", "text": "Model code written in Python"},
+      {"id": "compiler", "text": "ML compiler / runtime"}
+    ],
+    "answer": ["python", "framework", "compiler", "kernel"],
+    "explanation": "Model code uses a framework, which hands operations to compilers and runtimes, which run optimized kernels on the accelerator."
+  },
+  {
+    "id": "q:devtools-why-software",
+    "type": "mcq",
+    "domain_id": "O29",
+    "lesson_slug": "ai-dev-tools",
+    "prompt": "Why is a mature software stack a major competitive advantage for an accelerator platform?",
+    "options": [
+      {"id": "a", "text": "Peak hardware performance is only useful if compilers, kernels and libraries let real models use it efficiently", "why": "Correct. Without mature software, developers cannot easily achieve the hardware's potential."},
+      {"id": "b", "text": "Software increases the number of transistors on the chip", "why": "Incorrect. Transistor count is set by design and manufacturing."},
+      {"id": "c", "text": "Software removes the need for memory", "why": "Incorrect. Memory is always required."},
+      {"id": "d", "text": "Software stacks are legally required to use GPUs", "why": "Incorrect. The advantage is practical, not legal."}
+    ],
+    "answer": "a"
+  }
+]

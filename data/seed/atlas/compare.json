@@ -1,0 +1,976 @@
+[
+  {
+    "id": "cmp:cpu",
+    "group": "hardware",
+    "name": "CPU",
+    "entity_id": "hw:cpu",
+    "fields": {
+      "purpose": {
+        "value": "General-purpose processor that runs operating systems, applications and the control logic around AI workloads.",
+        "comparable": true
+      },
+      "typical_workloads": {
+        "value": "Data preprocessing, orchestration, serving logic, classical ML and smaller inference jobs.",
+        "comparable": true
+      },
+      "architecture": {
+        "value": "A modest number of complex cores with deep pipelines, branch prediction, large caches and vector/matrix extensions.",
+        "comparable": true
+      },
+      "parallelism": {
+        "value": "Task and thread parallelism across cores plus SIMD vector units within each core.",
+        "comparable": true
+      },
+      "memory_type": {
+        "value": "Cache hierarchy (SRAM) backed by system DRAM.",
+        "comparable": true
+      },
+      "training_role": {
+        "value": "Hosts and feeds accelerators; rarely the main engine for large neural network training.",
+        "comparable": true
+      },
+      "inference_role": {
+        "value": "Practical for small models, latency-sensitive or low-volume inference, and where no accelerator is available.",
+        "comparable": true
+      },
+      "programmability": {
+        "value": "Highly programmable with mature compilers and every major language and framework.",
+        "comparable": true
+      },
+      "strengths": {
+        "value": "Flexibility, mature software, strong single-thread performance, handles irregular control flow well.",
+        "comparable": true
+      },
+      "tradeoffs": {
+        "value": "Lower throughput per unit of energy than specialized accelerators for dense matrix math.",
+        "comparable": true
+      },
+      "dependencies": {
+        "value": "Instruction set ecosystem (x86, Arm, RISC-V), DRAM, foundry manufacturing.",
+        "comparable": true
+      },
+      "power_measurement_boundary": {
+        "value": "Vendors usually quote power for the processor package; whole-server power is much higher.",
+        "comparable": false,
+        "note": "Published power figures use different measurement boundaries (chip, card/board, module, server or whole system) and different workloads, so they are not comparable across hardware classes. No figures are given here."
+      }
+    },
+    "evidence_status": "unverified",
+    "source_ids": [
+      "src:atlas-chm-microprocessor"
+    ],
+    "last_reviewed": null
+  },
+  {
+    "id": "cmp:gpu",
+    "group": "hardware",
+    "name": "GPU",
+    "entity_id": "hw:gpu",
+    "fields": {
+      "purpose": {
+        "value": "Massively parallel processor, originally for graphics, now the most widely used accelerator for training and running neural networks.",
+        "comparable": true
+      },
+      "typical_workloads": {
+        "value": "Large-scale model training, high-throughput inference, scientific computing.",
+        "comparable": true
+      },
+      "architecture": {
+        "value": "Many simpler cores grouped into streaming multiprocessors, often with dedicated matrix (tensor) units, and very high memory bandwidth.",
+        "comparable": true
+      },
+      "parallelism": {
+        "value": "Data parallelism over thousands of threads; clusters scale out across many GPUs over high-speed interconnects.",
+        "comparable": true
+      },
+      "memory_type": {
+        "value": "High-bandwidth memory (HBM) on data center parts; GDDR on many consumer parts; on-chip SRAM caches and registers.",
+        "comparable": true
+      },
+      "training_role": {
+        "value": "Dominant general-purpose training platform.",
+        "comparable": true
+      },
+      "inference_role": {
+        "value": "Widely used for serving large models, especially at high throughput.",
+        "comparable": true
+      },
+      "programmability": {
+        "value": "Programmable through platforms such as CUDA and ROCm and through frameworks like PyTorch and JAX.",
+        "comparable": true
+      },
+      "strengths": {
+        "value": "Flexible across model types, strong software ecosystem, high throughput on dense linear algebra.",
+        "comparable": true
+      },
+      "tradeoffs": {
+        "value": "Higher power per device and dependence on scarce HBM and advanced packaging; less efficient than fixed-function ASICs for a narrow workload.",
+        "comparable": true
+      },
+      "dependencies": {
+        "value": "Advanced logic fabrication, HBM, advanced packaging, high-speed networking, software stack.",
+        "comparable": true
+      },
+      "power_measurement_boundary": {
+        "value": "Figures may be stated for the chip, the accelerator card or module, or a multi-GPU system.",
+        "comparable": false,
+        "note": "Published power figures use different measurement boundaries (chip, card/board, module, server or whole system) and different workloads, so they are not comparable across hardware classes. No figures are given here."
+      }
+    },
+    "evidence_status": "unverified",
+    "source_ids": [
+      "src:atlas-nvidia-cuda-zone"
+    ],
+    "last_reviewed": null
+  },
+  {
+    "id": "cmp:tpu",
+    "group": "hardware",
+    "name": "TPU",
+    "entity_id": "hw:tpu",
+    "fields": {
+      "purpose": {
+        "value": "Google-designed AI accelerator (an ASIC) built for neural network training and inference in Google's data centers and cloud.",
+        "comparable": true
+      },
+      "typical_workloads": {
+        "value": "Training and serving neural networks, especially large Transformer models, via Google Cloud and internal services.",
+        "comparable": true
+      },
+      "architecture": {
+        "value": "Built around large matrix-multiply units (systolic arrays) with on-chip memory and high-speed chip-to-chip links.",
+        "comparable": true
+      },
+      "parallelism": {
+        "value": "Dense matrix parallelism on chip; pods connect many chips for distributed training.",
+        "comparable": true
+      },
+      "memory_type": {
+        "value": "On-chip SRAM buffers; later generations use HBM.",
+        "comparable": true
+      },
+      "training_role": {
+        "value": "Used for large-scale training within Google and by cloud customers.",
+        "comparable": true
+      },
+      "inference_role": {
+        "value": "The first TPU generation was designed for inference; later generations handle both.",
+        "comparable": true
+      },
+      "programmability": {
+        "value": "Programmed mainly through compilers such as XLA via frameworks like JAX, TensorFlow and PyTorch.",
+        "comparable": true
+      },
+      "strengths": {
+        "value": "High efficiency on dense tensor math and tight integration with its compiler and interconnect.",
+        "comparable": true
+      },
+      "tradeoffs": {
+        "value": "Available mainly through one cloud provider; less flexible for workloads that do not map well to dense matrix math.",
+        "comparable": true
+      },
+      "dependencies": {
+        "value": "Advanced logic fabrication, HBM, packaging, Google's data center and software stack.",
+        "comparable": true
+      },
+      "power_measurement_boundary": {
+        "value": "Published analyses report figures for specific chips, boards or systems under specific workloads.",
+        "comparable": false,
+        "note": "Published power figures use different measurement boundaries (chip, card/board, module, server or whole system) and different workloads, so they are not comparable across hardware classes. No figures are given here."
+      }
+    },
+    "evidence_status": "unverified",
+    "source_ids": [
+      "src:atlas-google-tpu-2016",
+      "src:atlas-jouppi-2017-tpu"
+    ],
+    "last_reviewed": null
+  },
+  {
+    "id": "cmp:npu",
+    "group": "hardware",
+    "name": "NPU",
+    "entity_id": "hw:npu",
+    "fields": {
+      "purpose": {
+        "value": "Neural processing unit: an accelerator block, usually inside a phone, PC or embedded system-on-chip, for running neural networks efficiently on device.",
+        "comparable": true
+      },
+      "typical_workloads": {
+        "value": "On-device inference such as camera processing, speech recognition and small language or vision models.",
+        "comparable": true
+      },
+      "architecture": {
+        "value": "Matrix/vector engines with local SRAM, integrated alongside CPU and GPU cores in a system-on-chip.",
+        "comparable": true
+      },
+      "parallelism": {
+        "value": "Parallel multiply-accumulate arrays optimized for low-precision arithmetic.",
+        "comparable": true
+      },
+      "memory_type": {
+        "value": "Local SRAM sharing system memory (typically LPDDR) with the rest of the chip.",
+        "comparable": true
+      },
+      "training_role": {
+        "value": "Not used for large-scale training.",
+        "comparable": true
+      },
+      "inference_role": {
+        "value": "Primary role: efficient, private, low-latency inference at the edge.",
+        "comparable": true
+      },
+      "programmability": {
+        "value": "Accessed through vendor SDKs and runtimes; models are usually converted and quantized first.",
+        "comparable": true
+      },
+      "strengths": {
+        "value": "Energy efficiency, low latency, works offline and keeps data on device.",
+        "comparable": true
+      },
+      "tradeoffs": {
+        "value": "Limited memory and compute restrict model size; tooling varies by vendor.",
+        "comparable": true
+      },
+      "dependencies": {
+        "value": "System-on-chip design, foundry manufacturing, quantization and model-conversion tools.",
+        "comparable": true
+      },
+      "power_measurement_boundary": {
+        "value": "Figures, when given, often refer to a block within a larger chip rather than a standalone device.",
+        "comparable": false,
+        "note": "Published power figures use different measurement boundaries (chip, card/board, module, server or whole system) and different workloads, so they are not comparable across hardware classes. No figures are given here."
+      }
+    },
+    "evidence_status": "unverified",
+    "source_ids": [],
+    "last_reviewed": null
+  },
+  {
+    "id": "cmp:fpga",
+    "group": "hardware",
+    "name": "FPGA",
+    "entity_id": "hw:fpga",
+    "fields": {
+      "purpose": {
+        "value": "Field-programmable gate array: a chip whose logic can be reconfigured after manufacturing to implement custom hardware circuits.",
+        "comparable": true
+      },
+      "typical_workloads": {
+        "value": "Low-latency inference, network and signal processing, prototyping of ASIC designs.",
+        "comparable": true
+      },
+      "architecture": {
+        "value": "Arrays of configurable logic blocks, DSP slices, on-chip memory blocks and programmable interconnect.",
+        "comparable": true
+      },
+      "parallelism": {
+        "value": "Custom spatial pipelines; parallelism is designed into the circuit for each application.",
+        "comparable": true
+      },
+      "memory_type": {
+        "value": "On-chip block RAM; external DRAM or, on some parts, HBM.",
+        "comparable": true
+      },
+      "training_role": {
+        "value": "Rarely used for large-scale training.",
+        "comparable": true
+      },
+      "inference_role": {
+        "value": "Used where predictable low latency or custom data paths matter.",
+        "comparable": true
+      },
+      "programmability": {
+        "value": "Programmed with hardware description languages or high-level synthesis tools; harder to program than CPUs or GPUs.",
+        "comparable": true
+      },
+      "strengths": {
+        "value": "Reconfigurability, deterministic latency, can be updated as algorithms change.",
+        "comparable": true
+      },
+      "tradeoffs": {
+        "value": "Lower peak density and higher development effort than ASICs or GPUs for mainstream AI workloads.",
+        "comparable": true
+      },
+      "dependencies": {
+        "value": "Foundry manufacturing, vendor design toolchains, hardware engineering skills.",
+        "comparable": true
+      },
+      "power_measurement_boundary": {
+        "value": "Power depends heavily on the configured design, so device-level figures say little on their own.",
+        "comparable": false,
+        "note": "Published power figures use different measurement boundaries (chip, card/board, module, server or whole system) and different workloads, so they are not comparable across hardware classes. No figures are given here."
+      }
+    },
+    "evidence_status": "unverified",
+    "source_ids": [],
+    "last_reviewed": null
+  },
+  {
+    "id": "cmp:ai-asic",
+    "group": "hardware",
+    "name": "AI ASIC",
+    "entity_id": "hw:ai-asic",
+    "fields": {
+      "purpose": {
+        "value": "Application-specific integrated circuit designed for AI workloads, from data center training and inference chips to edge accelerators.",
+        "comparable": true
+      },
+      "typical_workloads": {
+        "value": "Large-scale training or inference for the workloads the chip was designed for.",
+        "comparable": true
+      },
+      "architecture": {
+        "value": "Varies by design; commonly large matrix engines, big on-chip memories and custom interconnect.",
+        "comparable": true
+      },
+      "parallelism": {
+        "value": "Fixed-function or semi-programmable parallel engines matched to target operations.",
+        "comparable": true
+      },
+      "memory_type": {
+        "value": "Varies: large on-chip SRAM, HBM, or both.",
+        "comparable": true
+      },
+      "training_role": {
+        "value": "Some designs are built for training at scale; many target inference.",
+        "comparable": true
+      },
+      "inference_role": {
+        "value": "Common for high-volume inference where efficiency and cost per request matter.",
+        "comparable": true
+      },
+      "programmability": {
+        "value": "Programmed through vendor compilers and runtimes; ecosystem maturity varies widely.",
+        "comparable": true
+      },
+      "strengths": {
+        "value": "Potentially high efficiency for targeted workloads.",
+        "comparable": true
+      },
+      "tradeoffs": {
+        "value": "High design cost and risk; may become less suitable if model architectures change; narrower software ecosystem.",
+        "comparable": true
+      },
+      "dependencies": {
+        "value": "Chip design teams and EDA, advanced fabrication, packaging and memory, compiler software.",
+        "comparable": true
+      },
+      "power_measurement_boundary": {
+        "value": "Vendors report figures at different boundaries (chip, card, server) and for different workloads.",
+        "comparable": false,
+        "note": "Published power figures use different measurement boundaries (chip, card/board, module, server or whole system) and different workloads, so they are not comparable across hardware classes. No figures are given here."
+      }
+    },
+    "evidence_status": "unverified",
+    "source_ids": [],
+    "last_reviewed": null
+  },
+  {
+    "id": "cmp:air-cooling",
+    "group": "cooling",
+    "name": "Air cooling",
+    "entity_id": "infra:air-cooling",
+    "fields": {
+      "principle": {
+        "value": "Fans move air across heat sinks on chips; hot air is collected and its heat removed by room-level cooling equipment.",
+        "comparable": true
+      },
+      "heat_transfer_medium": {
+        "value": "Air (with heat ultimately transferred to facility chilled-water or refrigerant systems, or directly outdoors).",
+        "comparable": true
+      },
+      "typical_use": {
+        "value": "Traditional servers and racks at low to moderate power density.",
+        "comparable": true
+      },
+      "facility_requirements": {
+        "value": "Raised floors or overhead air paths, hot/cold aisle containment, computer room air handlers or similar equipment.",
+        "comparable": true
+      },
+      "water_considerations": {
+        "value": "Can use little or a lot of water depending on how heat is rejected (for example evaporative cooling towers versus dry coolers).",
+        "comparable": false,
+        "note": "Water impact depends on facility design, heat-rejection method and climate; it is not comparable across cooling types without site-specific data."
+      },
+      "strengths": {
+        "value": "Simple, familiar, widely supported by existing facilities and equipment.",
+        "comparable": true
+      },
+      "tradeoffs": {
+        "value": "Air carries heat poorly, so it struggles as rack power density rises; fans add energy use and noise.",
+        "comparable": true
+      }
+    },
+    "evidence_status": "unverified",
+    "source_ids": [],
+    "last_reviewed": null
+  },
+  {
+    "id": "cmp:direct-to-chip",
+    "group": "cooling",
+    "name": "Direct-to-chip liquid cooling",
+    "entity_id": "infra:direct-to-chip-liquid-cooling",
+    "fields": {
+      "principle": {
+        "value": "Cold plates mounted on the hottest chips carry liquid coolant that absorbs heat and takes it to a heat exchanger.",
+        "comparable": true
+      },
+      "heat_transfer_medium": {
+        "value": "Liquid coolant (often water-based or a dielectric fluid) in a closed loop, connected to a facility water loop.",
+        "comparable": true
+      },
+      "typical_use": {
+        "value": "High-density accelerator racks; often combined with air cooling for remaining components.",
+        "comparable": true
+      },
+      "facility_requirements": {
+        "value": "Coolant distribution units, facility liquid loops, leak detection and compatible rack plumbing.",
+        "comparable": true
+      },
+      "water_considerations": {
+        "value": "Closed loops recirculate coolant; overall water use depends on how the facility rejects heat to the outdoors.",
+        "comparable": false,
+        "note": "Water impact depends on facility design, heat-rejection method and climate; it is not comparable across cooling types without site-specific data."
+      },
+      "strengths": {
+        "value": "Removes heat much more effectively than air at the chip, enabling denser racks.",
+        "comparable": true
+      },
+      "tradeoffs": {
+        "value": "More plumbing and maintenance complexity; retrofitting air-cooled facilities can be difficult.",
+        "comparable": true
+      }
+    },
+    "evidence_status": "unverified",
+    "source_ids": [],
+    "last_reviewed": null
+  },
+  {
+    "id": "cmp:immersion",
+    "group": "cooling",
+    "name": "Immersion cooling",
+    "entity_id": "infra:immersion-cooling",
+    "fields": {
+      "principle": {
+        "value": "Whole servers are submerged in a non-conductive (dielectric) liquid that absorbs heat directly from all components.",
+        "comparable": true
+      },
+      "heat_transfer_medium": {
+        "value": "Dielectric fluid, in single-phase (stays liquid) or two-phase (boils and condenses) designs.",
+        "comparable": true
+      },
+      "typical_use": {
+        "value": "Very high-density deployments and specialized installations.",
+        "comparable": true
+      },
+      "facility_requirements": {
+        "value": "Tanks instead of conventional racks, fluid handling, floor loading and adapted service procedures.",
+        "comparable": true
+      },
+      "water_considerations": {
+        "value": "The fluid itself is not water; overall water use depends on the facility's heat-rejection system.",
+        "comparable": false,
+        "note": "Water impact depends on facility design, heat-rejection method and climate; it is not comparable across cooling types without site-specific data."
+      },
+      "strengths": {
+        "value": "Very effective heat removal and can reduce or eliminate server fans.",
+        "comparable": true
+      },
+      "tradeoffs": {
+        "value": "Specialized hardware and maintenance; fluid cost, handling and environmental considerations; less standardized.",
+        "comparable": true
+      }
+    },
+    "evidence_status": "unverified",
+    "source_ids": [],
+    "last_reviewed": null
+  },
+  {
+    "id": "cmp:euv-lithography",
+    "group": "process",
+    "name": "EUV lithography",
+    "entity_id": "proc:euv-lithography",
+    "fields": {
+      "purpose": {
+        "value": "Prints the finest chip patterns using extreme ultraviolet light.",
+        "comparable": true
+      },
+      "stage_in_flow": {
+        "value": "Front-end wafer fabrication, repeated for the most critical layers.",
+        "comparable": true
+      },
+      "key_equipment": {
+        "value": "EUV scanners with reflective mirror optics, EUV photomasks and photoresists.",
+        "comparable": true
+      },
+      "what_it_controls": {
+        "value": "The smallest feature sizes and their placement on the wafer.",
+        "comparable": true
+      },
+      "strengths": {
+        "value": "Very short wavelength allows fine features with fewer patterning steps than multi-patterning with DUV.",
+        "comparable": true
+      },
+      "limitations": {
+        "value": "Highly complex and costly tools; requires vacuum and reflective optics; supplied by a single equipment maker.",
+        "comparable": true
+      }
+    },
+    "evidence_status": "unverified",
+    "source_ids": [
+      "src:atlas-asml-euv"
+    ],
+    "last_reviewed": null
+  },
+  {
+    "id": "cmp:duv-lithography",
+    "group": "process",
+    "name": "DUV lithography",
+    "entity_id": "proc:duv-lithography",
+    "fields": {
+      "purpose": {
+        "value": "Prints chip patterns using deep ultraviolet light; used for many layers of nearly every chip.",
+        "comparable": true
+      },
+      "stage_in_flow": {
+        "value": "Front-end wafer fabrication, for most patterned layers.",
+        "comparable": true
+      },
+      "key_equipment": {
+        "value": "DUV scanners (dry and immersion), photomasks and photoresists.",
+        "comparable": true
+      },
+      "what_it_controls": {
+        "value": "Feature size and alignment of patterns between layers.",
+        "comparable": true
+      },
+      "strengths": {
+        "value": "Mature, widely used, high-throughput technology.",
+        "comparable": true
+      },
+      "limitations": {
+        "value": "Longer wavelength limits feature size; very fine features need multiple patterning steps, which add cost and complexity.",
+        "comparable": true
+      }
+    },
+    "evidence_status": "unverified",
+    "source_ids": [
+      "src:atlas-asml-duv"
+    ],
+    "last_reviewed": null
+  },
+  {
+    "id": "cmp:cvd",
+    "group": "process",
+    "name": "Chemical vapor deposition (CVD)",
+    "entity_id": "proc:cvd",
+    "fields": {
+      "purpose": {
+        "value": "Deposits thin films on a wafer from gas-phase chemical reactions.",
+        "comparable": true
+      },
+      "stage_in_flow": {
+        "value": "Front-end and back-end wafer fabrication, for insulating and conductive layers.",
+        "comparable": true
+      },
+      "key_equipment": {
+        "value": "CVD chambers (including plasma-enhanced variants) and precursor gas delivery.",
+        "comparable": true
+      },
+      "what_it_controls": {
+        "value": "Film composition, thickness and uniformity.",
+        "comparable": true
+      },
+      "strengths": {
+        "value": "Versatile across many materials; good throughput.",
+        "comparable": true
+      },
+      "limitations": {
+        "value": "Less precise thickness control than ALD for the thinnest films; precursors require careful handling.",
+        "comparable": true
+      }
+    },
+    "evidence_status": "unverified",
+    "source_ids": [],
+    "last_reviewed": null
+  },
+  {
+    "id": "cmp:ald",
+    "group": "process",
+    "name": "Atomic layer deposition (ALD)",
+    "entity_id": "proc:ald",
+    "fields": {
+      "purpose": {
+        "value": "Deposits extremely thin films one atomic layer at a time through alternating, self-limiting chemical reactions.",
+        "comparable": true
+      },
+      "stage_in_flow": {
+        "value": "Front-end fabrication, especially for gate materials and coatings in deep, narrow structures.",
+        "comparable": true
+      },
+      "key_equipment": {
+        "value": "ALD chambers and precursor delivery systems.",
+        "comparable": true
+      },
+      "what_it_controls": {
+        "value": "Film thickness at the atomic scale and conformal coverage of 3D structures.",
+        "comparable": true
+      },
+      "strengths": {
+        "value": "Exceptional thickness control and uniform coverage even in high-aspect-ratio features.",
+        "comparable": true
+      },
+      "limitations": {
+        "value": "Slow compared with other deposition methods; limited to suitable precursor chemistries.",
+        "comparable": true
+      }
+    },
+    "evidence_status": "unverified",
+    "source_ids": [],
+    "last_reviewed": null
+  },
+  {
+    "id": "cmp:pvd",
+    "group": "process",
+    "name": "Physical vapor deposition (PVD)",
+    "entity_id": "proc:pvd",
+    "fields": {
+      "purpose": {
+        "value": "Deposits thin films, especially metals, by physically transferring material from a target, commonly by sputtering.",
+        "comparable": true
+      },
+      "stage_in_flow": {
+        "value": "Mainly for metal layers, barriers and seed layers in wiring.",
+        "comparable": true
+      },
+      "key_equipment": {
+        "value": "Sputtering chambers with targets of the deposited material.",
+        "comparable": true
+      },
+      "what_it_controls": {
+        "value": "Metal film thickness and coverage.",
+        "comparable": true
+      },
+      "strengths": {
+        "value": "Good for metals and alloys; relatively simple chemistry.",
+        "comparable": true
+      },
+      "limitations": {
+        "value": "Harder to coat deep, narrow features evenly than with CVD or ALD.",
+        "comparable": true
+      }
+    },
+    "evidence_status": "unverified",
+    "source_ids": [],
+    "last_reviewed": null
+  },
+  {
+    "id": "cmp:plasma-etch",
+    "group": "process",
+    "name": "Plasma etch",
+    "entity_id": "proc:plasma-etch",
+    "fields": {
+      "purpose": {
+        "value": "Removes material in precise patterns using reactive plasma, transferring lithography patterns into the layers beneath.",
+        "comparable": true
+      },
+      "stage_in_flow": {
+        "value": "Repeated after lithography throughout front-end and back-end fabrication.",
+        "comparable": true
+      },
+      "key_equipment": {
+        "value": "Plasma etch chambers and specialty etch gases.",
+        "comparable": true
+      },
+      "what_it_controls": {
+        "value": "Shape, depth and sidewall profile of etched features; selectivity between materials.",
+        "comparable": true
+      },
+      "strengths": {
+        "value": "Directional (anisotropic) etching enables fine, vertical features.",
+        "comparable": true
+      },
+      "limitations": {
+        "value": "Can damage surfaces; very high-aspect-ratio structures are challenging to etch uniformly.",
+        "comparable": true
+      }
+    },
+    "evidence_status": "unverified",
+    "source_ids": [],
+    "last_reviewed": null
+  },
+  {
+    "id": "cmp:transformer",
+    "group": "architecture",
+    "name": "Transformer",
+    "entity_id": "arch:transformer",
+    "fields": {
+      "core_idea": {
+        "value": "Uses self-attention so every element of a sequence can directly weigh information from every other element.",
+        "comparable": true
+      },
+      "input_types": {
+        "value": "Token sequences: text, code, image patches, audio and other modalities.",
+        "comparable": true
+      },
+      "parallelism_in_training": {
+        "value": "High: all positions in a training sequence are processed in parallel.",
+        "comparable": true
+      },
+      "sequence_handling": {
+        "value": "Handles long-range dependencies directly; attention cost grows quadratically with sequence length.",
+        "comparable": true
+      },
+      "typical_applications": {
+        "value": "Large language models, multimodal models, translation, vision transformers.",
+        "comparable": true
+      },
+      "strengths": {
+        "value": "Scales well with data and compute; very flexible across modalities.",
+        "comparable": true
+      },
+      "limitations": {
+        "value": "Memory and compute grow quickly with context length; large models are expensive to train and serve.",
+        "comparable": true
+      },
+      "introduced": {
+        "value": "2017 (Vaswani et al., \"Attention Is All You Need\").",
+        "comparable": true
+      }
+    },
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:atlas-vaswani-2017"
+    ],
+    "last_reviewed": null
+  },
+  {
+    "id": "cmp:cnn",
+    "group": "architecture",
+    "name": "Convolutional neural network (CNN)",
+    "entity_id": "arch:cnn",
+    "fields": {
+      "core_idea": {
+        "value": "Applies small learned filters across an input, sharing weights so the same pattern can be detected anywhere.",
+        "comparable": true
+      },
+      "input_types": {
+        "value": "Grid-structured data such as images, video and spectrograms.",
+        "comparable": true
+      },
+      "parallelism_in_training": {
+        "value": "High: convolutions over all positions run in parallel.",
+        "comparable": true
+      },
+      "sequence_handling": {
+        "value": "Not designed for sequences; 1D variants process sequences with a fixed receptive field.",
+        "comparable": true
+      },
+      "typical_applications": {
+        "value": "Image classification, object detection, segmentation, medical imaging.",
+        "comparable": true
+      },
+      "strengths": {
+        "value": "Efficient, built-in bias toward local spatial patterns, strong with limited data.",
+        "comparable": true
+      },
+      "limitations": {
+        "value": "Limited global context without depth or additional mechanisms.",
+        "comparable": true
+      },
+      "introduced": {
+        "value": "Late 1980s; LeCun et al. (1989) trained a CNN with backpropagation for digit recognition.",
+        "comparable": true
+      }
+    },
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:atlas-lecun-1989",
+      "src:atlas-krizhevsky-2012"
+    ],
+    "last_reviewed": null
+  },
+  {
+    "id": "cmp:rnn",
+    "group": "architecture",
+    "name": "Recurrent neural network (RNN)",
+    "entity_id": "arch:rnn",
+    "fields": {
+      "core_idea": {
+        "value": "Processes a sequence step by step, carrying a hidden state that summarizes what it has seen so far.",
+        "comparable": true
+      },
+      "input_types": {
+        "value": "Sequences: text, speech, time series.",
+        "comparable": true
+      },
+      "parallelism_in_training": {
+        "value": "Limited: each step depends on the previous one, so steps within a sequence cannot be fully parallelized.",
+        "comparable": true
+      },
+      "sequence_handling": {
+        "value": "Natural sequential processing; gated variants such as LSTM help preserve information across long sequences.",
+        "comparable": true
+      },
+      "typical_applications": {
+        "value": "Earlier speech recognition, language modeling and translation; time-series forecasting.",
+        "comparable": true
+      },
+      "strengths": {
+        "value": "Constant memory per step during inference; natural fit for streaming data.",
+        "comparable": true
+      },
+      "limitations": {
+        "value": "Slow to train on long sequences and prone to vanishing or exploding gradients.",
+        "comparable": true
+      },
+      "introduced": {
+        "value": "Recurrent networks date to the 1980s; the LSTM variant was published in 1997 (Hochreiter and Schmidhuber).",
+        "comparable": true
+      }
+    },
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:atlas-hochreiter-1997"
+    ],
+    "last_reviewed": null
+  },
+  {
+    "id": "cmp:state-space-model",
+    "group": "architecture",
+    "name": "State-space model (SSM)",
+    "entity_id": "arch:state-space-model",
+    "fields": {
+      "core_idea": {
+        "value": "Models a sequence with a learned linear dynamical system whose state is updated at each step, structured so it can be computed efficiently.",
+        "comparable": true
+      },
+      "input_types": {
+        "value": "Long sequences: text, audio, genomics, time series.",
+        "comparable": true
+      },
+      "parallelism_in_training": {
+        "value": "High: structured formulations allow parallel computation across the sequence during training.",
+        "comparable": true
+      },
+      "sequence_handling": {
+        "value": "Compute and memory scale roughly linearly with sequence length; selective variants adapt to the input.",
+        "comparable": true
+      },
+      "typical_applications": {
+        "value": "Long-context sequence modeling and hybrid models that mix SSM and attention layers.",
+        "comparable": true
+      },
+      "strengths": {
+        "value": "Efficient on very long sequences with fast recurrent-style inference.",
+        "comparable": true
+      },
+      "limitations": {
+        "value": "Ecosystem and understanding less mature than for Transformers; some tasks still favor attention.",
+        "comparable": true
+      },
+      "introduced": {
+        "value": "Structured SSMs for deep learning: S4 (Gu et al., 2021); selective SSM Mamba (Gu and Dao, 2023).",
+        "comparable": true
+      }
+    },
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:atlas-gu-2021-s4",
+      "src:atlas-gu-2023-mamba"
+    ],
+    "last_reviewed": null
+  },
+  {
+    "id": "cmp:diffusion-model",
+    "group": "architecture",
+    "name": "Diffusion model",
+    "entity_id": "arch:diffusion-model",
+    "fields": {
+      "core_idea": {
+        "value": "Learns to reverse a gradual noising process, generating data by starting from noise and denoising step by step.",
+        "comparable": true
+      },
+      "input_types": {
+        "value": "Images, video, audio, 3D shapes and other continuous data; often conditioned on text.",
+        "comparable": true
+      },
+      "parallelism_in_training": {
+        "value": "High: training samples random noise levels independently, which parallelizes well.",
+        "comparable": true
+      },
+      "sequence_handling": {
+        "value": "Not a sequence model by itself; the backbone network (often a U-Net or Transformer) handles structure.",
+        "comparable": true
+      },
+      "typical_applications": {
+        "value": "Image and video generation, image editing, audio synthesis, molecular design.",
+        "comparable": true
+      },
+      "strengths": {
+        "value": "High sample quality and diversity; stable training.",
+        "comparable": true
+      },
+      "limitations": {
+        "value": "Generation requires many denoising steps, making inference slower unless accelerated.",
+        "comparable": true
+      },
+      "introduced": {
+        "value": "2015 (Sohl-Dickstein et al.); popularized by DDPM (Ho et al., 2020).",
+        "comparable": true
+      }
+    },
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:atlas-sohl-dickstein-2015",
+      "src:atlas-ho-2020-ddpm"
+    ],
+    "last_reviewed": null
+  },
+  {
+    "id": "cmp:gnn",
+    "group": "architecture",
+    "name": "Graph neural network (GNN)",
+    "entity_id": "arch:gnn",
+    "fields": {
+      "core_idea": {
+        "value": "Updates each node's representation by passing and aggregating messages from its neighbors in a graph.",
+        "comparable": true
+      },
+      "input_types": {
+        "value": "Graphs: molecules, social and citation networks, knowledge graphs, meshes.",
+        "comparable": true
+      },
+      "parallelism_in_training": {
+        "value": "Moderate: parallel across nodes and edges, but irregular memory access makes scaling to huge graphs harder.",
+        "comparable": true
+      },
+      "sequence_handling": {
+        "value": "Not sequence-oriented; operates on arbitrary graph structure.",
+        "comparable": true
+      },
+      "typical_applications": {
+        "value": "Molecular property prediction, recommendation, fraud detection, materials discovery.",
+        "comparable": true
+      },
+      "strengths": {
+        "value": "Directly uses relational structure; generalizes across graphs of different sizes.",
+        "comparable": true
+      },
+      "limitations": {
+        "value": "Deep GNNs can over-smooth node features; very large graphs need sampling or partitioning.",
+        "comparable": true
+      },
+      "introduced": {
+        "value": "Graph neural network ideas date to the late 2000s; graph convolutional networks were popularized by Kipf and Welling (2016 preprint).",
+        "comparable": true
+      }
+    },
+    "evidence_status": "unverified",
+    "source_ids": [
+      "src:atlas-kipf-2016-gcn"
+    ],
+    "last_reviewed": null
+  }
+]

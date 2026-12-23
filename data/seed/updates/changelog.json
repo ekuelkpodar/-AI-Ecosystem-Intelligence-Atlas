@@ -1,0 +1,14 @@
+[
+  {
+    "date": "2026-12-23",
+    "kind": "schema",
+    "title": "Ontology schema 1.0.0",
+    "detail": "Stable taxonomy (8 layers, 40 domains O01–O40, 50 subdomains S01–S50), entity classes, relationship vocabulary with subject/object constraints, assertion provenance fields."
+  },
+  {
+    "date": "2026-12-23",
+    "kind": "editorial_release",
+    "title": "Seed catalog v0.1 (editorial draft)",
+    "detail": "Initial curated catalog, relationships, lessons and quizzes. All records are editorial drafts: sources are registered as links but have not yet been re-verified by a human reviewer."
+  }
+]

@@ -1,0 +1,1843 @@
+[
+  {
+    "id": "org:asml",
+    "slug": "asml",
+    "kind": "Organization",
+    "display_name": "ASML",
+    "aliases": [
+      "ASML Holding",
+      "ASML Holding N.V."
+    ],
+    "classifications": [
+      "O05",
+      "S06",
+      "O38"
+    ],
+    "descriptions": {
+      "beginner": "ASML builds the lithography machines that print chip patterns onto silicon wafers. It does not make chips itself: chipmakers such as foundries and memory makers buy its machines and run them in their own factories.",
+      "intermediate": "ASML develops and manufactures lithography systems, including extreme ultraviolet (EUV) and deep ultraviolet (DUV) scanners, plus related metrology and computational lithography software. Its customers are semiconductor manufacturers.",
+      "advanced": "Lithography sets the smallest features a fab can pattern in volume. EUV scanners use 13.5 nm light and reflective optics in vacuum; DUV scanners use 248 nm or 193 nm light, including immersion systems. ASML integrates optics from partners such as ZEISS."
+    },
+    "why_it_matters": "Leading-edge logic and memory manufacturing depends on lithography tools; ASML is the best-known supplier of EUV scanners, which are required for the most advanced process nodes.",
+    "role": {
+      "requires": [
+        "precision optics",
+        "light sources",
+        "mechatronics",
+        "software"
+      ],
+      "produces": [
+        "EUV scanners",
+        "DUV scanners",
+        "metrology systems"
+      ],
+      "enables": [
+        "advanced-node chip fabrication"
+      ]
+    },
+    "headquarters_country": "NL",
+    "product_categories": [
+      "EUV lithography systems",
+      "DUV lithography systems",
+      "metrology and inspection",
+      "computational lithography software"
+    ],
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:asml"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "org:carl-zeiss-smt",
+    "slug": "carl-zeiss-smt",
+    "kind": "Organization",
+    "display_name": "Carl Zeiss SMT",
+    "aliases": [
+      "ZEISS SMT",
+      "ZEISS Semiconductor Manufacturing Technology"
+    ],
+    "classifications": [
+      "O05",
+      "S06",
+      "S09"
+    ],
+    "descriptions": {
+      "beginner": "Carl Zeiss SMT is the semiconductor business of ZEISS. It makes the high-precision optics (lenses and mirrors) that go inside lithography machines; it does not build the whole scanner or make chips.",
+      "intermediate": "ZEISS Semiconductor Manufacturing Technology supplies optical systems for lithography, as well as photomask and process-control solutions. Its EUV optics are multilayer mirrors rather than lenses.",
+      "advanced": null
+    },
+    "why_it_matters": "Lithography resolution depends on optics quality; the mirror systems for EUV scanners are among the most precise optical components ever manufactured.",
+    "role": {
+      "requires": [
+        "optical materials",
+        "precision polishing",
+        "metrology"
+      ],
+      "produces": [
+        "lithography optics",
+        "photomask solutions"
+      ],
+      "enables": [
+        "lithography scanners"
+      ]
+    },
+    "headquarters_country": "DE",
+    "product_categories": [
+      "lithography optics",
+      "photomask repair and metrology",
+      "process control solutions"
+    ],
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:zeiss-smt"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "org:tsmc",
+    "slug": "tsmc",
+    "kind": "Organization",
+    "display_name": "TSMC",
+    "aliases": [
+      "Taiwan Semiconductor Manufacturing Company",
+      "Taiwan Semiconductor"
+    ],
+    "classifications": [
+      "O07",
+      "S13",
+      "O08",
+      "S14",
+      "O38"
+    ],
+    "descriptions": {
+      "beginner": "TSMC is a foundry: a factory company that manufactures chips designed by other companies. Chip designers send TSMC their blueprints, and TSMC turns them into finished silicon. TSMC does not sell its own branded processors.",
+      "intermediate": "TSMC operates as a pure-play foundry, offering process technologies across many nodes plus advanced packaging (for example its CoWoS and SoIC families). Customers include fabless chip designers.",
+      "advanced": "The foundry model separates design from manufacturing. A pure-play foundry provides process design kits (PDKs) to customers, runs wafer fabrication, and increasingly offers 2.5D/3D packaging integration."
+    },
+    "why_it_matters": "Many of the world's most advanced processors and AI accelerators are designed by fabless companies that depend on foundries for manufacturing.",
+    "role": {
+      "requires": [
+        "silicon wafers",
+        "lithography and process equipment",
+        "specialty chemicals",
+        "customer designs"
+      ],
+      "produces": [
+        "fabricated logic wafers",
+        "advanced packages"
+      ],
+      "enables": [
+        "fabless chip design"
+      ]
+    },
+    "headquarters_country": "TW",
+    "product_categories": [
+      "foundry wafer fabrication",
+      "process technology",
+      "advanced packaging"
+    ],
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:tsmc"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "org:samsung-electronics",
+    "slug": "samsung-electronics",
+    "kind": "Organization",
+    "display_name": "Samsung Electronics",
+    "aliases": [
+      "Samsung",
+      "Samsung Semiconductor"
+    ],
+    "classifications": [
+      "O07",
+      "S13",
+      "O10",
+      "S15",
+      "O38"
+    ],
+    "descriptions": {
+      "beginner": "Samsung Electronics is a large electronics company whose semiconductor business makes memory chips (DRAM, HBM, NAND flash) and also runs a foundry that manufactures chips for other companies.",
+      "intermediate": "Samsung's semiconductor operations span memory (DRAM, HBM, NAND), a foundry business, and system LSI (its own logic chips such as mobile processors and image sensors).",
+      "advanced": null
+    },
+    "why_it_matters": "Samsung is one of a small number of companies that manufacture DRAM and HBM at large scale, and one of the few with leading-edge logic foundry capability.",
+    "role": {
+      "requires": [
+        "silicon wafers",
+        "fabrication equipment",
+        "materials"
+      ],
+      "produces": [
+        "DRAM",
+        "HBM",
+        "NAND flash",
+        "foundry wafers"
+      ],
+      "enables": [
+        "AI accelerators",
+        "servers",
+        "mobile devices"
+      ]
+    },
+    "headquarters_country": "KR",
+    "product_categories": [
+      "DRAM",
+      "HBM",
+      "NAND flash and SSDs",
+      "foundry services",
+      "system LSI"
+    ],
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:samsung-semiconductor"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "org:intel",
+    "slug": "intel",
+    "kind": "Organization",
+    "display_name": "Intel",
+    "aliases": [
+      "Intel Corporation"
+    ],
+    "classifications": [
+      "O06",
+      "O07",
+      "O09",
+      "S13",
+      "S16",
+      "O38"
+    ],
+    "descriptions": {
+      "beginner": "Intel designs and manufactures its own processors, which makes it an integrated device manufacturer (IDM). It is best known for x86 CPUs and also offers foundry services to other chip designers.",
+      "intermediate": "Intel's product categories include client and data-center CPUs (x86) and AI accelerators, alongside its own wafer fabrication and advanced packaging operations, which it also offers to external customers through its foundry business.",
+      "advanced": null
+    },
+    "why_it_matters": "Host CPUs from Intel are found in many servers, including AI servers where a CPU coordinates GPUs or other accelerators.",
+    "role": {
+      "requires": [
+        "fabrication equipment",
+        "wafers",
+        "EDA tools"
+      ],
+      "produces": [
+        "x86 CPUs",
+        "accelerators",
+        "foundry wafers"
+      ],
+      "enables": [
+        "servers",
+        "PCs",
+        "data centers"
+      ]
+    },
+    "headquarters_country": "US",
+    "product_categories": [
+      "x86 CPUs",
+      "AI accelerators",
+      "foundry services",
+      "advanced packaging"
+    ],
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:intel"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "org:nvidia",
+    "slug": "nvidia",
+    "kind": "Organization",
+    "display_name": "NVIDIA",
+    "aliases": [
+      "NVIDIA Corporation",
+      "Nvidia"
+    ],
+    "classifications": [
+      "O09",
+      "S17",
+      "O29",
+      "S30",
+      "O11",
+      "O38"
+    ],
+    "descriptions": {
+      "beginner": "NVIDIA designs GPUs and AI accelerators plus the software (like CUDA) that runs on them. It is a fabless company: it designs chips but relies on foundries to manufacture them.",
+      "intermediate": "NVIDIA's portfolio spans data-center GPUs, complete AI systems, networking (InfiniBand and Ethernet switches, NICs, NVLink interconnect) and a large software stack (CUDA, cuDNN, TensorRT).",
+      "advanced": "NVIDIA's data-center platform couples GPU silicon with HBM memory, high-bandwidth GPU-to-GPU interconnect and scale-out networking, exposed to developers through the CUDA programming model and libraries."
+    },
+    "why_it_matters": "Much of today's AI training and inference runs on NVIDIA GPUs, and its software ecosystem strongly shapes how AI developers write and optimize code.",
+    "role": {
+      "requires": [
+        "foundry fabrication",
+        "HBM memory",
+        "advanced packaging"
+      ],
+      "produces": [
+        "GPU designs",
+        "AI systems",
+        "networking",
+        "CUDA software"
+      ],
+      "enables": [
+        "AI training and inference"
+      ]
+    },
+    "headquarters_country": "US",
+    "product_categories": [
+      "data-center GPUs",
+      "AI systems",
+      "networking (InfiniBand, Ethernet)",
+      "CUDA software platform"
+    ],
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:nvidia",
+      "src:cuda-docs"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "org:amd",
+    "slug": "amd",
+    "kind": "Organization",
+    "display_name": "AMD",
+    "aliases": [
+      "Advanced Micro Devices"
+    ],
+    "classifications": [
+      "O09",
+      "S16",
+      "S17",
+      "O29",
+      "S30",
+      "O38"
+    ],
+    "descriptions": {
+      "beginner": "AMD designs CPUs, GPUs and other chips but does not manufacture them; like NVIDIA it is fabless and uses foundries. It makes x86 server CPUs (EPYC) and data-center GPU accelerators (Instinct).",
+      "intermediate": "AMD's portfolio includes x86 CPUs, Instinct data-center accelerators, Radeon GPUs, adaptive SoCs and FPGAs (from its Xilinx acquisition), and the ROCm open software stack for GPU computing.",
+      "advanced": null
+    },
+    "why_it_matters": "AMD provides both host CPUs and GPU accelerators for AI servers, and its ROCm stack is the main open alternative to CUDA for GPU programming.",
+    "role": {
+      "requires": [
+        "foundry fabrication",
+        "HBM memory",
+        "advanced packaging"
+      ],
+      "produces": [
+        "CPU and GPU designs",
+        "FPGAs",
+        "ROCm software"
+      ],
+      "enables": [
+        "servers",
+        "AI accelerators"
+      ]
+    },
+    "headquarters_country": "US",
+    "product_categories": [
+      "x86 CPUs",
+      "data-center GPUs",
+      "FPGAs and adaptive SoCs",
+      "ROCm software"
+    ],
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:amd",
+      "src:rocm-docs"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "org:sk-hynix",
+    "slug": "sk-hynix",
+    "kind": "Organization",
+    "display_name": "SK hynix",
+    "aliases": [
+      "SK Hynix Inc."
+    ],
+    "classifications": [
+      "O10",
+      "S15",
+      "O38"
+    ],
+    "descriptions": {
+      "beginner": "SK hynix is a memory-chip manufacturer. It makes DRAM, high-bandwidth memory (HBM) and NAND flash. It does not make GPUs; instead its HBM is packaged next to AI accelerators designed by other companies.",
+      "intermediate": "SK hynix designs and fabricates memory semiconductors: DRAM for servers and PCs, stacked HBM for accelerators, and NAND flash/SSDs.",
+      "advanced": null
+    },
+    "why_it_matters": "AI accelerators need very high memory bandwidth, and HBM from memory makers such as SK hynix is a key ingredient of modern AI chips.",
+    "role": {
+      "requires": [
+        "silicon wafers",
+        "fabrication equipment"
+      ],
+      "produces": [
+        "DRAM",
+        "HBM",
+        "NAND flash"
+      ],
+      "enables": [
+        "AI accelerators",
+        "servers"
+      ]
+    },
+    "headquarters_country": "KR",
+    "product_categories": [
+      "DRAM",
+      "HBM",
+      "NAND flash",
+      "SSDs"
+    ],
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:sk-hynix"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "org:micron",
+    "slug": "micron",
+    "kind": "Organization",
+    "display_name": "Micron Technology",
+    "aliases": [
+      "Micron"
+    ],
+    "classifications": [
+      "O10",
+      "S15",
+      "O38"
+    ],
+    "descriptions": {
+      "beginner": "Micron is a US memory and storage manufacturer. It makes DRAM, HBM and NAND flash chips and SSDs, which other companies build into servers, phones and accelerators.",
+      "intermediate": "Micron designs and manufactures memory (DRAM, HBM, LPDDR) and storage (NAND, SSDs) for data center, mobile, automotive and PC markets.",
+      "advanced": null
+    },
+    "why_it_matters": "Micron is one of the few large-scale DRAM and HBM producers that supply memory used in AI systems.",
+    "role": {
+      "requires": [
+        "silicon wafers",
+        "fabrication equipment"
+      ],
+      "produces": [
+        "DRAM",
+        "HBM",
+        "NAND flash",
+        "SSDs"
+      ],
+      "enables": [
+        "servers",
+        "AI accelerators"
+      ]
+    },
+    "headquarters_country": "US",
+    "product_categories": [
+      "DRAM",
+      "HBM",
+      "NAND flash",
+      "SSDs"
+    ],
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:micron"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "org:arm",
+    "slug": "arm",
+    "kind": "Organization",
+    "display_name": "Arm",
+    "aliases": [
+      "Arm Holdings",
+      "Arm Ltd"
+    ],
+    "classifications": [
+      "O06",
+      "S12",
+      "S16"
+    ],
+    "descriptions": {
+      "beginner": "Arm designs processor architectures and CPU designs and licenses them to other companies, which build their own chips. Arm itself does not manufacture chips.",
+      "intermediate": "Arm licenses the Arm instruction set architecture and CPU/GPU core IP (such as Cortex and Neoverse cores) to chip designers, who integrate it into SoCs fabricated by foundries.",
+      "advanced": null
+    },
+    "why_it_matters": "Arm-based processors dominate smartphones and are increasingly used as data-center host CPUs, including in some AI systems.",
+    "role": {
+      "requires": [
+        "engineering talent",
+        "EDA tools"
+      ],
+      "produces": [
+        "instruction set architecture",
+        "CPU core IP"
+      ],
+      "enables": [
+        "chip designs by licensees"
+      ]
+    },
+    "headquarters_country": "GB",
+    "product_categories": [
+      "CPU architecture licenses",
+      "CPU and GPU core IP",
+      "compute subsystems"
+    ],
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:arm"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "org:applied-materials",
+    "slug": "applied-materials",
+    "kind": "Organization",
+    "display_name": "Applied Materials",
+    "aliases": [
+      "AMAT"
+    ],
+    "classifications": [
+      "O05",
+      "S07",
+      "S08",
+      "S09"
+    ],
+    "descriptions": {
+      "beginner": "Applied Materials builds machines that chip factories use to deposit, etch and inspect the ultra-thin layers on a wafer. It sells equipment; it does not make chips.",
+      "intermediate": "Applied Materials supplies wafer fabrication equipment across deposition (CVD, PVD, ALD, epitaxy), etch, ion implantation, chemical mechanical planarization, and inspection/metrology.",
+      "advanced": null
+    },
+    "why_it_matters": "Every chip is built layer by layer, and deposition and etch tools are needed at hundreds of steps in a modern process flow.",
+    "role": {
+      "requires": [
+        "precision engineering",
+        "materials science",
+        "vacuum systems"
+      ],
+      "produces": [
+        "deposition tools",
+        "etch tools",
+        "inspection tools"
+      ],
+      "enables": [
+        "wafer fabrication"
+      ]
+    },
+    "headquarters_country": "US",
+    "product_categories": [
+      "deposition equipment",
+      "etch equipment",
+      "ion implantation",
+      "CMP",
+      "inspection and metrology"
+    ],
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:applied-materials"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "org:lam-research",
+    "slug": "lam-research",
+    "kind": "Organization",
+    "display_name": "Lam Research",
+    "aliases": [
+      "Lam"
+    ],
+    "classifications": [
+      "O05",
+      "S07",
+      "S08"
+    ],
+    "descriptions": {
+      "beginner": "Lam Research makes equipment that chip factories use to etch patterns and deposit thin films on wafers, plus wafer cleaning tools. It is an equipment supplier, not a chipmaker.",
+      "intermediate": "Lam Research supplies plasma etch, thin-film deposition and wafer cleaning equipment used in logic and memory fabrication.",
+      "advanced": null
+    },
+    "why_it_matters": "Etch and deposition steps define the 3D structures of memory and logic devices, making these tools essential to fabs.",
+    "role": {
+      "requires": [
+        "plasma physics",
+        "vacuum systems",
+        "process chemistry"
+      ],
+      "produces": [
+        "etch tools",
+        "deposition tools",
+        "clean tools"
+      ],
+      "enables": [
+        "wafer fabrication"
+      ]
+    },
+    "headquarters_country": "US",
+    "product_categories": [
+      "plasma etch equipment",
+      "deposition equipment",
+      "wafer cleaning equipment"
+    ],
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:lam-research"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "org:tokyo-electron",
+    "slug": "tokyo-electron",
+    "kind": "Organization",
+    "display_name": "Tokyo Electron",
+    "aliases": [
+      "TEL"
+    ],
+    "classifications": [
+      "O05",
+      "S07",
+      "S08",
+      "S06"
+    ],
+    "descriptions": {
+      "beginner": "Tokyo Electron (TEL) is a Japanese maker of semiconductor manufacturing equipment, including tools that coat and develop photoresist, deposit films, etch and clean wafers.",
+      "intermediate": "TEL's product lines include coater/developers (track systems used alongside lithography scanners), etch, deposition, cleaning and wafer probing systems.",
+      "advanced": null
+    },
+    "why_it_matters": "Track systems that coat and develop photoresist work hand in hand with lithography scanners, and TEL also supplies many other front-end process tools.",
+    "role": {
+      "requires": [
+        "precision engineering",
+        "process chemistry"
+      ],
+      "produces": [
+        "coater/developers",
+        "etch tools",
+        "deposition tools"
+      ],
+      "enables": [
+        "wafer fabrication"
+      ]
+    },
+    "headquarters_country": "JP",
+    "product_categories": [
+      "coater/developer systems",
+      "etch equipment",
+      "deposition equipment",
+      "cleaning equipment",
+      "wafer probers"
+    ],
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:tokyo-electron"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "org:kla",
+    "slug": "kla",
+    "kind": "Organization",
+    "display_name": "KLA",
+    "aliases": [
+      "KLA Corporation",
+      "KLA-Tencor"
+    ],
+    "classifications": [
+      "O05",
+      "S09"
+    ],
+    "descriptions": {
+      "beginner": "KLA makes inspection and measurement machines that find tiny defects on wafers and check that patterns are the right size. It helps factories improve yield; it does not make chips.",
+      "intermediate": "KLA supplies process control and yield management systems: wafer and reticle inspection, metrology, and data analytics software for fabs.",
+      "advanced": null
+    },
+    "why_it_matters": "Without inspection and metrology, a fab cannot detect defects or control dimensions, so yields would collapse at advanced nodes.",
+    "role": {
+      "requires": [
+        "optics",
+        "electron beam technology",
+        "software"
+      ],
+      "produces": [
+        "inspection systems",
+        "metrology systems",
+        "yield analytics"
+      ],
+      "enables": [
+        "high-yield fabrication"
+      ]
+    },
+    "headquarters_country": "US",
+    "product_categories": [
+      "wafer inspection",
+      "reticle inspection",
+      "metrology",
+      "yield management software"
+    ],
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:kla"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "org:synopsys",
+    "slug": "synopsys",
+    "kind": "Organization",
+    "display_name": "Synopsys",
+    "aliases": [
+      "Synopsys Inc."
+    ],
+    "classifications": [
+      "O06",
+      "S11",
+      "S12"
+    ],
+    "descriptions": {
+      "beginner": "Synopsys makes electronic design automation (EDA) software that engineers use to design and verify chips, and licenses pre-designed circuit blocks (IP). It does not manufacture chips.",
+      "intermediate": "Synopsys provides EDA tools for synthesis, verification, physical implementation and signoff, plus interface and foundation IP that chip designers integrate into their designs.",
+      "advanced": null
+    },
+    "why_it_matters": "Modern chips with billions of transistors cannot be designed without EDA software; Synopsys is one of the main suppliers.",
+    "role": {
+      "requires": [
+        "software engineering",
+        "foundry process data"
+      ],
+      "produces": [
+        "EDA software",
+        "semiconductor IP"
+      ],
+      "enables": [
+        "chip design"
+      ]
+    },
+    "headquarters_country": "US",
+    "product_categories": [
+      "EDA software",
+      "semiconductor IP",
+      "verification hardware"
+    ],
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:synopsys"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "org:cadence",
+    "slug": "cadence",
+    "kind": "Organization",
+    "display_name": "Cadence Design Systems",
+    "aliases": [
+      "Cadence"
+    ],
+    "classifications": [
+      "O06",
+      "S11",
+      "S12"
+    ],
+    "descriptions": {
+      "beginner": "Cadence makes software that engineers use to design, simulate and verify chips and circuit boards, and licenses design IP. Like Synopsys, it is a tool provider rather than a chipmaker.",
+      "intermediate": "Cadence provides EDA tools for custom/analog design, digital implementation, verification and system analysis, plus hardware emulation platforms and design IP.",
+      "advanced": null
+    },
+    "why_it_matters": "EDA tools are where every chip begins; design quality and time-to-market depend on them.",
+    "role": {
+      "requires": [
+        "software engineering",
+        "foundry process data"
+      ],
+      "produces": [
+        "EDA software",
+        "emulation systems",
+        "design IP"
+      ],
+      "enables": [
+        "chip design"
+      ]
+    },
+    "headquarters_country": "US",
+    "product_categories": [
+      "EDA software",
+      "hardware emulation",
+      "semiconductor IP",
+      "system analysis software"
+    ],
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:cadence"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "org:shin-etsu-chemical",
+    "slug": "shin-etsu-chemical",
+    "kind": "Organization",
+    "display_name": "Shin-Etsu Chemical",
+    "aliases": [
+      "Shin-Etsu"
+    ],
+    "classifications": [
+      "O02",
+      "S03",
+      "S04"
+    ],
+    "descriptions": {
+      "beginner": "Shin-Etsu Chemical is a Japanese materials company and a major maker of silicon wafers, the thin discs on which chips are built. It also makes photoresists and other electronic materials.",
+      "intermediate": "Shin-Etsu's semiconductor-related products include polished and epitaxial silicon wafers, photoresists, photomask blanks and other electronics materials.",
+      "advanced": null
+    },
+    "why_it_matters": "Every chip starts as a high-purity silicon wafer; wafer makers are an early, essential link in the chain.",
+    "role": {
+      "requires": [
+        "polysilicon",
+        "crystal growth equipment"
+      ],
+      "produces": [
+        "silicon wafers",
+        "photoresists"
+      ],
+      "enables": [
+        "wafer fabrication"
+      ]
+    },
+    "headquarters_country": "JP",
+    "product_categories": [
+      "silicon wafers",
+      "photoresists",
+      "photomask blanks",
+      "silicones"
+    ],
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:shin-etsu"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "org:sumco",
+    "slug": "sumco",
+    "kind": "Organization",
+    "display_name": "SUMCO",
+    "aliases": [
+      "SUMCO Corporation"
+    ],
+    "classifications": [
+      "O02",
+      "S03"
+    ],
+    "descriptions": {
+      "beginner": "SUMCO is a Japanese company that manufactures silicon wafers, the base material that chip factories build circuits on.",
+      "intermediate": "SUMCO produces polished and epitaxial silicon wafers for semiconductor manufacturing.",
+      "advanced": null
+    },
+    "why_it_matters": "Wafer supply quality and flatness directly affect chip yields at advanced nodes.",
+    "role": {
+      "requires": [
+        "polysilicon",
+        "crystal growth"
+      ],
+      "produces": [
+        "silicon wafers"
+      ],
+      "enables": [
+        "wafer fabrication"
+      ]
+    },
+    "headquarters_country": "JP",
+    "product_categories": [
+      "polished silicon wafers",
+      "epitaxial silicon wafers"
+    ],
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:sumco"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "org:jsr",
+    "slug": "jsr",
+    "kind": "Organization",
+    "display_name": "JSR Corporation",
+    "aliases": [
+      "JSR"
+    ],
+    "classifications": [
+      "O02",
+      "S04"
+    ],
+    "descriptions": {
+      "beginner": "JSR is a Japanese chemical company known for photoresists, the light-sensitive coatings used to transfer chip patterns onto wafers during lithography.",
+      "intermediate": "JSR's semiconductor materials include photoresists (including for EUV and ArF lithography) and other process materials used in chip fabrication.",
+      "advanced": null
+    },
+    "why_it_matters": "Lithography only works with photoresists matched to the light wavelength; resist chemistry is a specialized and important input.",
+    "role": {
+      "requires": [
+        "specialty chemistry"
+      ],
+      "produces": [
+        "photoresists",
+        "semiconductor materials"
+      ],
+      "enables": [
+        "lithography"
+      ]
+    },
+    "headquarters_country": "JP",
+    "product_categories": [
+      "photoresists",
+      "semiconductor process materials"
+    ],
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:jsr"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "org:ase-group",
+    "slug": "ase-group",
+    "kind": "Organization",
+    "display_name": "ASE Group",
+    "aliases": [
+      "ASE Technology Holding",
+      "Advanced Semiconductor Engineering"
+    ],
+    "classifications": [
+      "O08",
+      "S14",
+      "S10"
+    ],
+    "descriptions": {
+      "beginner": "ASE is an outsourced semiconductor assembly and test (OSAT) company: it packages and tests chips made by others, turning bare silicon dies into finished chips that can go on a circuit board.",
+      "intermediate": "ASE provides packaging (wire bond, flip chip, fan-out, system-in-package and other advanced packaging) and test services to chip companies.",
+      "advanced": null
+    },
+    "why_it_matters": "Packaging is how chips connect to the outside world and, increasingly, to each other; OSATs are where much of that work is done.",
+    "role": {
+      "requires": [
+        "fabricated wafers",
+        "substrates",
+        "assembly equipment"
+      ],
+      "produces": [
+        "packaged and tested chips",
+        "system-in-package modules"
+      ],
+      "enables": [
+        "electronic products"
+      ]
+    },
+    "headquarters_country": "TW",
+    "product_categories": [
+      "semiconductor packaging",
+      "test services",
+      "system-in-package"
+    ],
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:ase"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "org:amkor",
+    "slug": "amkor",
+    "kind": "Organization",
+    "display_name": "Amkor Technology",
+    "aliases": [
+      "Amkor"
+    ],
+    "classifications": [
+      "O08",
+      "S14",
+      "S10"
+    ],
+    "descriptions": {
+      "beginner": "Amkor is an outsourced semiconductor assembly and test (OSAT) company that packages and tests chips for other companies.",
+      "intermediate": "Amkor offers packaging technologies (flip chip, wafer-level, system-in-package and advanced packaging) and test services.",
+      "advanced": null
+    },
+    "why_it_matters": "OSATs such as Amkor connect fabricated dies to the substrates and boards that systems need.",
+    "role": {
+      "requires": [
+        "fabricated wafers",
+        "substrates",
+        "assembly equipment"
+      ],
+      "produces": [
+        "packaged and tested chips"
+      ],
+      "enables": [
+        "electronic products"
+      ]
+    },
+    "headquarters_country": "US",
+    "product_categories": [
+      "semiconductor packaging",
+      "test services"
+    ],
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:amkor"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "org:broadcom",
+    "slug": "broadcom",
+    "kind": "Organization",
+    "display_name": "Broadcom",
+    "aliases": [
+      "Broadcom Inc."
+    ],
+    "classifications": [
+      "O11",
+      "S20",
+      "O09",
+      "S18"
+    ],
+    "descriptions": {
+      "beginner": "Broadcom designs networking and communications chips, including Ethernet switch chips used in data centers, and helps other companies build custom AI chips. It also sells infrastructure software.",
+      "intermediate": "Broadcom's semiconductor products include Ethernet switch and router silicon, NICs, optical components, custom ASIC design services, and storage and wireless chips.",
+      "advanced": null
+    },
+    "why_it_matters": "Data-center Ethernet fabrics and many custom AI accelerators rely on chip designers like Broadcom.",
+    "role": {
+      "requires": [
+        "foundry fabrication"
+      ],
+      "produces": [
+        "switch silicon",
+        "custom ASICs",
+        "optical components"
+      ],
+      "enables": [
+        "data-center networks"
+      ]
+    },
+    "headquarters_country": "US",
+    "product_categories": [
+      "Ethernet switch silicon",
+      "custom ASICs",
+      "optical and connectivity components",
+      "infrastructure software"
+    ],
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:broadcom"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "org:google",
+    "slug": "google",
+    "kind": "Organization",
+    "display_name": "Google",
+    "aliases": [
+      "Alphabet",
+      "Google LLC"
+    ],
+    "classifications": [
+      "O13",
+      "S26",
+      "O09",
+      "S18",
+      "O23",
+      "O29"
+    ],
+    "descriptions": {
+      "beginner": "Google runs a large cloud business (Google Cloud), designs its own AI chips called TPUs, develops AI models, and created widely used AI software such as TensorFlow and JAX.",
+      "intermediate": "Google's AI-related activities include Google Cloud services, Tensor Processing Units (TPUs) available through Google Cloud, hyperscale data centers, and AI research and model development.",
+      "advanced": null
+    },
+    "why_it_matters": "Google is both a major AI developer and a cloud provider, and its TPU program is a prominent example of a custom AI accelerator.",
+    "role": {
+      "requires": [
+        "data centers",
+        "chips",
+        "energy"
+      ],
+      "produces": [
+        "cloud services",
+        "TPUs",
+        "AI models",
+        "ML frameworks"
+      ],
+      "enables": [
+        "AI applications"
+      ]
+    },
+    "headquarters_country": "US",
+    "product_categories": [
+      "cloud services",
+      "AI accelerators (TPU)",
+      "AI models",
+      "ML software"
+    ],
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:google-cloud",
+      "src:google-cloud-tpu"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "org:microsoft",
+    "slug": "microsoft",
+    "kind": "Organization",
+    "display_name": "Microsoft",
+    "aliases": [
+      "Microsoft Corporation"
+    ],
+    "classifications": [
+      "O13",
+      "S26",
+      "O34",
+      "S46"
+    ],
+    "descriptions": {
+      "beginner": "Microsoft is a software and cloud company. Its Azure cloud rents computing, storage and AI services, and it builds AI features into products like Office and developer tools.",
+      "intermediate": "Microsoft's AI-related offerings include Azure infrastructure (including GPU virtual machines), managed AI services, and AI assistants integrated into productivity and developer software.",
+      "advanced": null
+    },
+    "why_it_matters": "As one of the largest cloud providers, Microsoft operates infrastructure on which many AI models are trained and served.",
+    "role": {
+      "requires": [
+        "data centers",
+        "chips",
+        "energy"
+      ],
+      "produces": [
+        "cloud services",
+        "software",
+        "AI assistants"
+      ],
+      "enables": [
+        "enterprise AI adoption"
+      ]
+    },
+    "headquarters_country": "US",
+    "product_categories": [
+      "cloud services (Azure)",
+      "productivity software",
+      "developer tools",
+      "AI services"
+    ],
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:azure"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "org:amazon-web-services",
+    "slug": "amazon-web-services",
+    "kind": "Organization",
+    "display_name": "Amazon Web Services",
+    "aliases": [
+      "AWS",
+      "Amazon Web Services, Inc."
+    ],
+    "classifications": [
+      "O13",
+      "S26",
+      "S27"
+    ],
+    "descriptions": {
+      "beginner": "Amazon Web Services (AWS) is Amazon's cloud business. It rents computing power, storage, databases and AI services over the internet to companies and developers.",
+      "intermediate": "AWS offers IaaS (such as EC2 compute, including GPU instances), PaaS and managed AI services, delivered from regions and availability zones around the world. It also designs some of its own chips.",
+      "advanced": null
+    },
+    "why_it_matters": "Cloud providers like AWS let organizations rent AI compute instead of building their own data centers.",
+    "role": {
+      "requires": [
+        "data centers",
+        "chips",
+        "energy",
+        "networks"
+      ],
+      "produces": [
+        "cloud services"
+      ],
+      "enables": [
+        "AI training and deployment"
+      ]
+    },
+    "headquarters_country": "US",
+    "product_categories": [
+      "cloud compute",
+      "storage",
+      "databases",
+      "managed AI services"
+    ],
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:aws",
+      "src:aws-global-infrastructure"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "org:openai",
+    "slug": "openai",
+    "kind": "Organization",
+    "display_name": "OpenAI",
+    "aliases": [],
+    "classifications": [
+      "O23",
+      "S41",
+      "O26"
+    ],
+    "descriptions": {
+      "beginner": "OpenAI is an AI research and deployment company that trains large foundation models (such as the GPT family) and offers them through ChatGPT and an API. It rents compute rather than making chips.",
+      "intermediate": "OpenAI develops large language and multimodal models and provides them to consumers and developers via applications and APIs.",
+      "advanced": null
+    },
+    "why_it_matters": "OpenAI's GPT models and ChatGPT were central to the wave of public attention on generative AI.",
+    "role": {
+      "requires": [
+        "cloud compute",
+        "training data",
+        "research talent"
+      ],
+      "produces": [
+        "foundation models",
+        "AI applications",
+        "API"
+      ],
+      "enables": [
+        "AI-powered products"
+      ]
+    },
+    "headquarters_country": "US",
+    "product_categories": [
+      "foundation models",
+      "AI assistants",
+      "developer API"
+    ],
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:openai"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "org:anthropic",
+    "slug": "anthropic",
+    "kind": "Organization",
+    "display_name": "Anthropic",
+    "aliases": [
+      "Anthropic PBC"
+    ],
+    "classifications": [
+      "O23",
+      "S41",
+      "O26",
+      "O30",
+      "S43"
+    ],
+    "descriptions": {
+      "beginner": "Anthropic is an AI safety and research company that trains large language models (the Claude family) and offers them through apps and an API. It introduced the Model Context Protocol (MCP).",
+      "intermediate": "Anthropic develops foundation models, publishes safety and alignment research, and provides models to businesses and developers through its API and cloud partners.",
+      "advanced": null
+    },
+    "why_it_matters": "Anthropic is a prominent foundation-model developer focused on AI safety research and reliable AI systems.",
+    "role": {
+      "requires": [
+        "cloud compute",
+        "training data",
+        "research talent"
+      ],
+      "produces": [
+        "foundation models",
+        "AI assistants",
+        "API"
+      ],
+      "enables": [
+        "AI-powered products"
+      ]
+    },
+    "headquarters_country": "US",
+    "product_categories": [
+      "foundation models",
+      "AI assistants",
+      "developer API"
+    ],
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:anthropic"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "org:meta",
+    "slug": "meta",
+    "kind": "Organization",
+    "display_name": "Meta",
+    "aliases": [
+      "Meta Platforms",
+      "Meta Platforms, Inc.",
+      "Facebook"
+    ],
+    "classifications": [
+      "O23",
+      "S41",
+      "O29",
+      "O38"
+    ],
+    "descriptions": {
+      "beginner": "Meta is a technology company (Facebook, Instagram, WhatsApp) that does large-scale AI research, releases open-weight Llama models, and created the PyTorch framework.",
+      "intermediate": "Meta develops AI models (including the Llama family released with open weights), AI research (Meta AI / FAIR) and infrastructure for its products; PyTorch originated at Meta and is now governed by the PyTorch Foundation.",
+      "advanced": null
+    },
+    "why_it_matters": "Meta's open-weight models and the PyTorch framework are widely used across AI research and industry.",
+    "role": {
+      "requires": [
+        "data centers",
+        "chips",
+        "data"
+      ],
+      "produces": [
+        "AI models",
+        "research",
+        "software"
+      ],
+      "enables": [
+        "open AI research"
+      ]
+    },
+    "headquarters_country": "US",
+    "product_categories": [
+      "social platforms",
+      "AI models",
+      "AI research"
+    ],
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:meta-ai"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "org:coreweave",
+    "slug": "coreweave",
+    "kind": "Organization",
+    "display_name": "CoreWeave",
+    "aliases": [
+      "CoreWeave, Inc."
+    ],
+    "classifications": [
+      "O13",
+      "S27"
+    ],
+    "descriptions": {
+      "beginner": "CoreWeave is an AI-focused cloud provider that rents out GPU computing for training and running AI models.",
+      "intermediate": "CoreWeave offers GPU cloud infrastructure, managed Kubernetes and storage designed for large-scale AI and accelerated workloads.",
+      "advanced": null
+    },
+    "why_it_matters": "Specialized GPU clouds are one way AI developers get access to large accelerator clusters.",
+    "role": {
+      "requires": [
+        "GPUs",
+        "data center capacity",
+        "power"
+      ],
+      "produces": [
+        "GPU cloud services"
+      ],
+      "enables": [
+        "AI training and inference"
+      ]
+    },
+    "headquarters_country": "US",
+    "product_categories": [
+      "GPU cloud compute",
+      "managed Kubernetes",
+      "storage"
+    ],
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:coreweave"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "org:mlcommons",
+    "slug": "mlcommons",
+    "kind": "Organization",
+    "display_name": "MLCommons",
+    "aliases": [],
+    "classifications": [
+      "O28",
+      "S41",
+      "O37"
+    ],
+    "descriptions": {
+      "beginner": "MLCommons is an open engineering consortium that builds AI benchmarks, best known for MLPerf, which measures how fast hardware and software train and run AI models.",
+      "intermediate": "MLCommons develops benchmarks (MLPerf Training, Inference and others), datasets and AI safety/risk evaluation work through member working groups.",
+      "advanced": null
+    },
+    "why_it_matters": "Shared benchmarks with published rules let people compare AI systems under documented conditions.",
+    "role": {
+      "requires": [
+        "member organizations",
+        "benchmark rules"
+      ],
+      "produces": [
+        "MLPerf benchmarks",
+        "datasets"
+      ],
+      "enables": [
+        "fair performance comparison"
+      ]
+    },
+    "headquarters_country": "US",
+    "product_categories": [
+      "benchmarks",
+      "datasets",
+      "AI risk and reliability evaluation"
+    ],
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:mlcommons"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "org:nist",
+    "slug": "nist",
+    "kind": "Organization",
+    "display_name": "NIST",
+    "aliases": [
+      "National Institute of Standards and Technology"
+    ],
+    "classifications": [
+      "O36",
+      "S49",
+      "O37"
+    ],
+    "descriptions": {
+      "beginner": "NIST is a US government agency that develops measurement science, standards and guidance. It published the voluntary AI Risk Management Framework (AI RMF).",
+      "intermediate": "NIST, part of the US Department of Commerce, produces technical standards, guidance and evaluations, including the AI RMF and cybersecurity frameworks.",
+      "advanced": null
+    },
+    "why_it_matters": "NIST guidance is widely referenced by organizations building trustworthy-AI and security programs.",
+    "role": {
+      "requires": [],
+      "produces": [
+        "standards",
+        "frameworks",
+        "measurement science"
+      ],
+      "enables": [
+        "trustworthy AI practices"
+      ]
+    },
+    "headquarters_country": "US",
+    "product_categories": [
+      "measurement standards",
+      "risk management frameworks",
+      "technical guidance"
+    ],
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:nist"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "org:usgs",
+    "slug": "usgs",
+    "kind": "Organization",
+    "display_name": "USGS",
+    "aliases": [
+      "U.S. Geological Survey",
+      "United States Geological Survey"
+    ],
+    "classifications": [
+      "O01",
+      "S01",
+      "S02"
+    ],
+    "descriptions": {
+      "beginner": "The US Geological Survey is a government science agency. Among other things, it publishes yearly statistics on minerals and metals, including materials used in chips.",
+      "intermediate": "USGS's National Minerals Information Center publishes the Mineral Commodity Summaries, reporting production, reserves and trade for commodities such as gallium, germanium and copper.",
+      "advanced": null
+    },
+    "why_it_matters": "Public mineral statistics help explain where the raw materials for electronics come from.",
+    "role": {
+      "requires": [],
+      "produces": [
+        "mineral statistics",
+        "geological data"
+      ],
+      "enables": [
+        "supply-chain analysis"
+      ]
+    },
+    "headquarters_country": "US",
+    "product_categories": [
+      "mineral statistics",
+      "geological science"
+    ],
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:usgs-mcs"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "org:iea",
+    "slug": "iea",
+    "kind": "Organization",
+    "display_name": "International Energy Agency",
+    "aliases": [
+      "IEA"
+    ],
+    "classifications": [
+      "O03",
+      "S21",
+      "S22"
+    ],
+    "descriptions": {
+      "beginner": "The International Energy Agency is an intergovernmental organization that analyzes global energy, including how much electricity data centers and AI use.",
+      "intermediate": "The IEA publishes energy statistics, outlooks and analyses covering electricity, renewables, grids and energy demand from digital infrastructure.",
+      "advanced": null
+    },
+    "why_it_matters": "Data centers draw significant electricity; IEA analyses are a commonly cited public source on energy demand.",
+    "role": {
+      "requires": [],
+      "produces": [
+        "energy statistics",
+        "energy analysis"
+      ],
+      "enables": [
+        "energy policy"
+      ]
+    },
+    "headquarters_country": "FR",
+    "product_categories": [
+      "energy statistics",
+      "energy market analysis"
+    ],
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:iea"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "org:european-commission",
+    "slug": "european-commission",
+    "kind": "Organization",
+    "display_name": "European Commission",
+    "aliases": [
+      "EC"
+    ],
+    "classifications": [
+      "O36",
+      "S50",
+      "S49"
+    ],
+    "descriptions": {
+      "beginner": "The European Commission is the executive body of the European Union. It proposed the EU AI Act and supports its implementation.",
+      "intermediate": "The Commission proposes EU legislation, implements policies and, through its AI Office, plays a central role in implementing the AI Act.",
+      "advanced": null
+    },
+    "why_it_matters": "EU rules on AI affect organizations that build or deploy AI systems in the EU market.",
+    "role": {
+      "requires": [],
+      "produces": [
+        "legislative proposals",
+        "policy implementation"
+      ],
+      "enables": [
+        "AI regulation"
+      ]
+    },
+    "headquarters_country": "BE",
+    "product_categories": [
+      "legislation proposals",
+      "policy implementation"
+    ],
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:european-commission"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "org:riscv-international",
+    "slug": "riscv-international",
+    "kind": "Organization",
+    "display_name": "RISC-V International",
+    "aliases": [],
+    "classifications": [
+      "O06",
+      "S12",
+      "S16"
+    ],
+    "descriptions": {
+      "beginner": "RISC-V International is the non-profit that maintains the RISC-V instruction set, a free and open standard anyone can use to build processors.",
+      "intermediate": "RISC-V International coordinates member companies and develops and ratifies RISC-V ISA specifications and extensions.",
+      "advanced": null
+    },
+    "why_it_matters": "An open ISA lowers barriers to designing custom processors and accelerators.",
+    "role": {
+      "requires": [
+        "member contributions"
+      ],
+      "produces": [
+        "RISC-V specifications"
+      ],
+      "enables": [
+        "open processor design"
+      ]
+    },
+    "headquarters_country": "CH",
+    "product_categories": [
+      "open ISA specifications"
+    ],
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:riscv"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "org:linux-foundation",
+    "slug": "linux-foundation",
+    "kind": "Organization",
+    "display_name": "Linux Foundation",
+    "aliases": [
+      "The Linux Foundation"
+    ],
+    "classifications": [
+      "O29",
+      "S28",
+      "O38"
+    ],
+    "descriptions": {
+      "beginner": "The Linux Foundation is a non-profit that hosts open-source projects, providing neutral governance so many companies can collaborate on shared software.",
+      "intermediate": "The Linux Foundation hosts many projects and sub-foundations (for example the Cloud Native Computing Foundation, which hosts Kubernetes, and the PyTorch Foundation).",
+      "advanced": null
+    },
+    "why_it_matters": "Much of the software beneath AI systems is open source and governed by neutral foundations.",
+    "role": {
+      "requires": [
+        "member funding"
+      ],
+      "produces": [
+        "open-source governance"
+      ],
+      "enables": [
+        "open-source collaboration"
+      ]
+    },
+    "headquarters_country": "US",
+    "product_categories": [
+      "open-source project hosting",
+      "training and certification"
+    ],
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:linux-foundation"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "org:iso",
+    "slug": "iso",
+    "kind": "Organization",
+    "display_name": "ISO",
+    "aliases": [
+      "International Organization for Standardization"
+    ],
+    "classifications": [
+      "O36",
+      "S49"
+    ],
+    "descriptions": {
+      "beginner": "ISO is an independent international organization that publishes standards, developed by national standards bodies, including standards for managing AI systems.",
+      "intermediate": "ISO develops international standards through technical committees; AI standards such as ISO/IEC 42001 are developed jointly with the IEC in JTC 1/SC 42.",
+      "advanced": null
+    },
+    "why_it_matters": "International standards give organizations a common way to describe and audit AI governance practices.",
+    "role": {
+      "requires": [],
+      "produces": [
+        "international standards"
+      ],
+      "enables": [
+        "certification and auditing"
+      ]
+    },
+    "headquarters_country": "CH",
+    "product_categories": [
+      "international standards"
+    ],
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:iso"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "org:w3c",
+    "slug": "w3c",
+    "kind": "Organization",
+    "display_name": "W3C",
+    "aliases": [
+      "World Wide Web Consortium"
+    ],
+    "classifications": [
+      "O18",
+      "S35"
+    ],
+    "descriptions": {
+      "beginner": "The World Wide Web Consortium develops web standards, including the RDF and OWL standards for representing knowledge as linked data.",
+      "intermediate": "W3C publishes Recommendations through member working groups, including the Semantic Web stack (RDF, OWL, SPARQL, SHACL).",
+      "advanced": null
+    },
+    "why_it_matters": "Open data standards let knowledge graphs and ontologies be shared across tools and organizations.",
+    "role": {
+      "requires": [],
+      "produces": [
+        "web standards"
+      ],
+      "enables": [
+        "interoperable data"
+      ]
+    },
+    "product_categories": [
+      "web standards"
+    ],
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:w3c"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  }
+]

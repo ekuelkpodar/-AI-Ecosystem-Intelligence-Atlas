@@ -1,0 +1,134 @@
+[
+  {
+    "id": "q:natural-resources-gallium-source",
+    "type": "mcq",
+    "domain_id": "O01",
+    "lesson_slug": "natural-resources-for-chips",
+    "prompt": "Why can the supply of gallium and germanium depend on industries unrelated to chips?",
+    "options": [
+      {"id": "a", "text": "They are mostly recovered as by-products of processing other ores, such as alumina refining and zinc processing", "why": "Correct. Because they are by-products, their supply depends on how much of the host ores is processed."},
+      {"id": "b", "text": "They can only be extracted from seawater", "why": "Incorrect. They are recovered from ore processing streams, not mainly from seawater."},
+      {"id": "c", "text": "They are synthesized in particle accelerators", "why": "Incorrect. They are naturally occurring elements recovered from mineral processing."},
+      {"id": "d", "text": "They are recycled exclusively from old smartphones", "why": "Incorrect. Recycling contributes little; primary supply comes from by-product recovery."}
+    ],
+    "answer": "a"
+  },
+  {
+    "id": "q:natural-resources-purity",
+    "type": "numeric",
+    "domain_id": "O01",
+    "lesson_slug": "natural-resources-for-chips",
+    "prompt": "Silicon that is 99.9999999% pure (nine nines) contains about one impurity atom per how many atoms?",
+    "answer": 1000000000,
+    "tolerance": 0,
+    "unit": "atoms",
+    "explanation": "The impurity fraction is 100% − 99.9999999% = 0.0000001% = 10⁻⁹, i.e., 1 impurity per 1,000,000,000 atoms."
+  },
+  {
+    "id": "q:materials-photoresist-role",
+    "type": "mcq",
+    "domain_id": "O02",
+    "lesson_slug": "materials-for-semiconductors",
+    "prompt": "What is the job of photoresist in chipmaking?",
+    "options": [
+      {"id": "a", "text": "It conducts electricity between transistors in the finished chip", "why": "Incorrect. Metal wiring such as copper does that; photoresist is temporary."},
+      {"id": "b", "text": "It is a light-sensitive coating that captures the projected pattern so it can be transferred into the layer beneath", "why": "Correct. Exposure changes the resist's chemistry, and after development it acts as a stencil for etching or implantation."},
+      {"id": "c", "text": "It cools the wafer during lithography", "why": "Incorrect. Photoresist has no cooling function."},
+      {"id": "d", "text": "It is the raw material from which wafers are sliced", "why": "Incorrect. Wafers are sliced from single-crystal silicon ingots."}
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "q:materials-wafer-area",
+    "type": "numeric",
+    "domain_id": "O02",
+    "lesson_slug": "materials-for-semiconductors",
+    "prompt": "How many times more area does a 300 mm wafer have than a 200 mm wafer? (Area scales with diameter squared.)",
+    "answer": 2.25,
+    "tolerance": 0.01,
+    "unit": "times",
+    "explanation": "Area ratio = (300/200)² = 1.5² = 2.25."
+  },
+  {
+    "id": "q:materials-match",
+    "type": "match",
+    "domain_id": "O02",
+    "lesson_slug": "materials-for-semiconductors",
+    "prompt": "Match each material to its main use.",
+    "left": [
+      {"id": "l1", "text": "Single-crystal silicon wafer"},
+      {"id": "l2", "text": "Photoresist"},
+      {"id": "l3", "text": "Silicon carbide (SiC)"},
+      {"id": "l4", "text": "Specialty gases"}
+    ],
+    "right": [
+      {"id": "r1", "text": "Light-sensitive stencil for patterning"},
+      {"id": "r2", "text": "Substrate on which chips are built"},
+      {"id": "r3", "text": "Depositing films and etching material"},
+      {"id": "r4", "text": "High-voltage power electronics"}
+    ],
+    "answer": {"l1": "r2", "l2": "r1", "l3": "r4", "l4": "r3"},
+    "explanation": "Wafers are the substrate; photoresist captures patterns; SiC is a wide-bandgap material used in power electronics; specialty gases feed deposition and etch processes."
+  },
+  {
+    "id": "q:energy-power-vs-energy",
+    "type": "mcq",
+    "domain_id": "O03",
+    "lesson_slug": "energy-systems-for-ai",
+    "prompt": "A data center is described as '50 MW'. What does that number describe?",
+    "options": [
+      {"id": "a", "text": "The total energy it uses per year", "why": "Incorrect. Energy over a year would be in MWh or GWh."},
+      {"id": "b", "text": "Its power capacity: the rate at which it can draw electricity", "why": "Correct. MW is a unit of power (a rate); energy is power multiplied by time."},
+      {"id": "c", "text": "The amount of water it consumes", "why": "Incorrect. Water is measured in volume, such as liters."},
+      {"id": "d", "text": "The number of servers it holds", "why": "Incorrect. Megawatts measure power, not equipment counts."}
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "q:energy-annual-mwh",
+    "type": "numeric",
+    "domain_id": "O03",
+    "lesson_slug": "energy-systems-for-ai",
+    "prompt": "A facility draws a steady 1 MW for a full 365-day year. How many MWh does it use?",
+    "answer": 8760,
+    "tolerance": 0,
+    "unit": "MWh",
+    "explanation": "Energy = power × time = 1 MW × (365 × 24) h = 1 × 8,760 = 8,760 MWh."
+  },
+  {
+    "id": "q:measuring-energy-pue",
+    "type": "numeric",
+    "domain_id": "O03",
+    "lesson_slug": "measuring-ai-energy",
+    "prompt": "A server draws an average of 10 kW for 30 days in a facility with PUE 1.2. What is the facility energy in kWh?",
+    "answer": 8640,
+    "tolerance": 1,
+    "unit": "kWh",
+    "explanation": "IT energy = 10 kW × 720 h = 7,200 kWh. Facility energy = 7,200 × 1.2 = 8,640 kWh."
+  },
+  {
+    "id": "q:cooling-water-tradeoff",
+    "type": "mcq",
+    "domain_id": "O04",
+    "lesson_slug": "water-and-cooling",
+    "prompt": "Which statement best describes evaporative cooling towers compared with dry coolers?",
+    "options": [
+      {"id": "a", "text": "Evaporative towers use no water and more energy", "why": "Incorrect. Evaporative towers consume water as it evaporates."},
+      {"id": "b", "text": "Evaporative towers are generally more energy-efficient but consume water", "why": "Correct. Evaporation removes heat efficiently, but the evaporated water is consumed, creating a water-energy trade-off."},
+      {"id": "c", "text": "Both use exactly the same water and energy", "why": "Incorrect. Their water and energy profiles differ substantially."},
+      {"id": "d", "text": "Dry coolers always use more water", "why": "Incorrect. Dry coolers use little water but may need more electricity in hot climates."}
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "q:cooling-flow-rate",
+    "type": "numeric",
+    "domain_id": "O04",
+    "lesson_slug": "water-and-cooling",
+    "prompt": "Using Q = ṁ × c × ΔT with c = 4,186 J/(kg·K), what water mass flow (kg/s) removes 100 kW with a 10 K temperature rise? Round to two decimals.",
+    "answer": 2.39,
+    "tolerance": 0.02,
+    "unit": "kg/s",
+    "explanation": "ṁ = Q / (c × ΔT) = 100,000 / (4,186 × 10) = 100,000 / 41,860 ≈ 2.39 kg/s."
+  }
+]

@@ -1,0 +1,1574 @@
+[
+  {
+    "id": "hw:logic-die",
+    "slug": "logic-die",
+    "kind": "Component",
+    "display_name": "Logic die",
+    "aliases": [
+      "compute die",
+      "logic chip"
+    ],
+    "classifications": [
+      "O07",
+      "S13",
+      "O08",
+      "S14"
+    ],
+    "descriptions": {
+      "beginner": "A logic die is a piece of silicon containing the processing circuits of a chip (for example the compute part of a GPU). It is cut from a processed wafer before packaging.",
+      "intermediate": "After wafer fabrication and wafer-level test, the wafer is diced into individual dies; known-good logic dies are then packaged, sometimes together with memory stacks or other chiplets.",
+      "advanced": null
+    },
+    "why_it_matters": "The logic die and the memory stacks are fabricated in different fabs and meet for the first time in packaging.",
+    "role": {
+      "requires": [
+        "wafer fabrication"
+      ],
+      "produces": [
+        "bare compute dies"
+      ],
+      "enables": [
+        "packaged processors and accelerators"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "unverified",
+    "source_ids": [],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "hw:cpu",
+    "slug": "cpu",
+    "kind": "Device",
+    "display_name": "CPU",
+    "aliases": [
+      "central processing unit",
+      "processor",
+      "host CPU"
+    ],
+    "classifications": [
+      "O09",
+      "S16"
+    ],
+    "descriptions": {
+      "beginner": "A CPU is a general-purpose processor that runs operating systems and everyday programs. In AI servers it acts as the coordinator that feeds work to GPUs or other accelerators.",
+      "intermediate": "CPUs have a modest number of powerful cores optimized for low-latency, branchy code, large caches and rich I/O. They implement an instruction set architecture such as x86, Arm or RISC-V.",
+      "advanced": "Server CPUs manage memory, storage and networking, run data preprocessing and orchestration, and connect to accelerators over PCIe or coherent links; vector/matrix extensions allow some inference on CPU."
+    },
+    "why_it_matters": "Every AI server includes host CPUs, and many smaller models still run on CPUs.",
+    "role": {
+      "requires": [
+        "foundry fabrication",
+        "DRAM"
+      ],
+      "produces": [
+        "general-purpose compute"
+      ],
+      "enables": [
+        "operating systems",
+        "accelerator orchestration"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:intel",
+      "src:amd"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "hw:gpu",
+    "slug": "gpu",
+    "kind": "Device",
+    "display_name": "GPU",
+    "aliases": [
+      "graphics processing unit",
+      "GPGPU",
+      "data-center GPU"
+    ],
+    "classifications": [
+      "O09",
+      "S17"
+    ],
+    "descriptions": {
+      "beginner": "A GPU is a chip with thousands of small cores that do many calculations at the same time. Originally built for graphics, it is now the main workhorse for training and running AI models.",
+      "intermediate": "Data-center GPUs pair many parallel cores and dedicated matrix (tensor) units with high-bandwidth memory (HBM) and fast interconnects; they are programmed with platforms such as CUDA or ROCm.",
+      "advanced": "GPUs use a SIMT execution model: warps/wavefronts of threads execute together on streaming multiprocessors. Performance for AI depends on matrix throughput at low precision (FP16/BF16/FP8), memory bandwidth and interconnect bandwidth."
+    },
+    "why_it_matters": "Neural networks are mostly matrix multiplication, which GPUs perform massively in parallel.",
+    "role": {
+      "requires": [
+        "foundry fabrication",
+        "HBM",
+        "advanced packaging"
+      ],
+      "produces": [
+        "parallel compute"
+      ],
+      "enables": [
+        "AI training",
+        "AI inference",
+        "HPC"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:nvidia",
+      "src:amd"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "hw:tpu",
+    "slug": "tpu",
+    "kind": "Device",
+    "display_name": "TPU",
+    "aliases": [
+      "Tensor Processing Unit",
+      "Cloud TPU"
+    ],
+    "classifications": [
+      "O09",
+      "S18"
+    ],
+    "descriptions": {
+      "beginner": "A TPU (Tensor Processing Unit) is Google's custom chip designed specifically to speed up machine learning. Google uses TPUs internally and rents them through Google Cloud.",
+      "intermediate": "TPUs are application-specific accelerators built around large matrix-multiply units (systolic arrays) with high-bandwidth memory, connected into pods with a dedicated inter-chip interconnect; they are programmed via XLA from JAX, TensorFlow or PyTorch.",
+      "advanced": "A systolic array streams operands through a grid of multiply-accumulate cells so each value is reused many times, raising arithmetic intensity and energy efficiency for dense matrix multiplication."
+    },
+    "why_it_matters": "TPUs are a prominent example of a company designing its own AI accelerator rather than relying only on GPUs.",
+    "role": {
+      "requires": [
+        "foundry fabrication",
+        "HBM",
+        "XLA compiler"
+      ],
+      "produces": [
+        "ML acceleration"
+      ],
+      "enables": [
+        "large-scale training and inference"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:google-cloud-tpu"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "hw:npu",
+    "slug": "npu",
+    "kind": "Device",
+    "display_name": "NPU",
+    "aliases": [
+      "neural processing unit",
+      "AI engine"
+    ],
+    "classifications": [
+      "O09",
+      "S18",
+      "O14",
+      "S19"
+    ],
+    "descriptions": {
+      "beginner": "An NPU (neural processing unit) is a small AI accelerator built into phones, laptops and other devices, so they can run AI features locally without sending data to the cloud.",
+      "intermediate": "NPUs are usually blocks inside a system-on-chip, optimized for low-power inference with integer or low-precision arithmetic.",
+      "advanced": null
+    },
+    "why_it_matters": "NPUs move AI inference to the edge, reducing latency and keeping data on the device.",
+    "role": {
+      "requires": [
+        "SoC integration"
+      ],
+      "produces": [
+        "on-device inference"
+      ],
+      "enables": [
+        "edge AI"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "unverified",
+    "source_ids": [],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "hw:fpga",
+    "slug": "fpga",
+    "kind": "Device",
+    "display_name": "FPGA",
+    "aliases": [
+      "field-programmable gate array"
+    ],
+    "classifications": [
+      "O09",
+      "S18"
+    ],
+    "descriptions": {
+      "beginner": "An FPGA is a chip whose circuits can be reprogrammed after it is made. Engineers can configure it into custom hardware for a specific task.",
+      "intermediate": "FPGAs contain programmable logic blocks, DSP slices, memory blocks and configurable interconnect; they are used for prototyping, networking, low-latency inference and signal processing.",
+      "advanced": null
+    },
+    "why_it_matters": "FPGAs fill the gap between flexible CPUs and fixed-function ASICs.",
+    "role": {
+      "requires": [
+        "foundry fabrication",
+        "hardware design tools"
+      ],
+      "produces": [
+        "reconfigurable hardware"
+      ],
+      "enables": [
+        "custom acceleration",
+        "chip prototyping"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:amd"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "hw:ai-asic",
+    "slug": "ai-asic",
+    "kind": "TechnologyConcept",
+    "display_name": "AI ASIC",
+    "aliases": [
+      "application-specific integrated circuit",
+      "custom AI accelerator",
+      "ASIC"
+    ],
+    "classifications": [
+      "O09",
+      "S18"
+    ],
+    "descriptions": {
+      "beginner": "An AI ASIC is a chip designed for one job: running AI workloads. Because it is specialized, it can be more efficient than general-purpose chips for that job.",
+      "intermediate": "AI ASICs trade flexibility for efficiency; examples include Google's TPU and other custom accelerators designed by cloud providers and startups, typically fabricated at foundries.",
+      "advanced": null
+    },
+    "why_it_matters": "Custom AI chips are a major alternative to GPUs for large operators.",
+    "role": {
+      "requires": [
+        "chip design",
+        "foundry fabrication"
+      ],
+      "produces": [
+        "specialized accelerators"
+      ],
+      "enables": [
+        "efficient training and inference"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "unverified",
+    "source_ids": [],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "hw:neuromorphic-chip",
+    "slug": "neuromorphic-chip",
+    "kind": "Device",
+    "display_name": "Neuromorphic chip",
+    "aliases": [
+      "neuromorphic processor",
+      "brain-inspired chip"
+    ],
+    "classifications": [
+      "O14",
+      "S19",
+      "O09"
+    ],
+    "descriptions": {
+      "beginner": "A neuromorphic chip is a research-stage processor inspired by the brain. It uses artificial \"spiking\" neurons that only use energy when they send signals.",
+      "intermediate": "Neuromorphic designs co-locate memory and compute and use event-driven spiking neural networks; they remain mostly in research and specialized use.",
+      "advanced": null
+    },
+    "why_it_matters": "Neuromorphic computing explores very low-power AI for sensing and edge applications.",
+    "role": {
+      "requires": [
+        "specialized design"
+      ],
+      "produces": [
+        "event-driven compute"
+      ],
+      "enables": [
+        "low-power edge AI research"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "unverified",
+    "source_ids": [],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "hw:ai-server",
+    "slug": "ai-server",
+    "kind": "Device",
+    "display_name": "AI server",
+    "aliases": [
+      "GPU server",
+      "accelerated server"
+    ],
+    "classifications": [
+      "O09",
+      "O12",
+      "S23"
+    ],
+    "descriptions": {
+      "beginner": "An AI server is a computer built to run AI workloads. It combines host CPUs with several GPUs or other accelerators, lots of memory, fast networking, and heavy-duty power and cooling.",
+      "intermediate": "Typical AI servers contain multiple accelerators linked by a high-bandwidth interconnect, host CPUs, DRAM, NVMe SSDs and several high-speed NICs for the cluster network; dense systems may use liquid cooling.",
+      "advanced": null
+    },
+    "why_it_matters": "AI servers are the building blocks of GPU clusters and AI data centers.",
+    "role": {
+      "requires": [
+        "GPUs or accelerators",
+        "CPUs",
+        "memory",
+        "NICs",
+        "power",
+        "cooling"
+      ],
+      "produces": [
+        "accelerated compute nodes"
+      ],
+      "enables": [
+        "GPU clusters"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:nvidia"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "mem:hbm",
+    "slug": "hbm",
+    "kind": "MemoryType",
+    "display_name": "High Bandwidth Memory",
+    "aliases": [
+      "HBM",
+      "HBM3",
+      "HBM3E",
+      "stacked DRAM"
+    ],
+    "classifications": [
+      "O10",
+      "S15",
+      "O08",
+      "S14"
+    ],
+    "descriptions": {
+      "beginner": "HBM is memory made by stacking several DRAM chips on top of each other and placing the stack right next to a processor. This gives AI chips a very wide, very fast path to their data.",
+      "intermediate": "HBM stacks DRAM dies connected by through-silicon vias on a base die, exposing a very wide interface (1024 bits per stack in earlier generations) over an interposer to the accelerator. Generations are standardized by JEDEC.",
+      "advanced": "Bandwidth per stack is interface width × per-pin data rate; placing several stacks around a GPU yields terabytes per second of bandwidth, relieving the memory-bandwidth bottleneck of large-model inference."
+    },
+    "why_it_matters": "Large AI models are often limited by how fast data can be fed to compute; HBM is the main answer.",
+    "role": {
+      "requires": [
+        "DRAM dies",
+        "TSV stacking",
+        "advanced packaging"
+      ],
+      "produces": [
+        "high-bandwidth memory stacks"
+      ],
+      "enables": [
+        "AI accelerators"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:jedec",
+      "src:sk-hynix"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "mem:dram",
+    "slug": "dram",
+    "kind": "MemoryType",
+    "display_name": "DRAM",
+    "aliases": [
+      "dynamic random-access memory",
+      "DDR",
+      "main memory"
+    ],
+    "classifications": [
+      "O10",
+      "S15"
+    ],
+    "descriptions": {
+      "beginner": "DRAM is the main working memory of computers. It holds data while programs run but forgets everything when the power is turned off.",
+      "intermediate": "Each DRAM cell stores a bit as charge on a capacitor, requiring periodic refresh. Server DRAM is packaged in DIMMs (DDR4/DDR5); LPDDR targets mobile; HBM stacks DRAM dies.",
+      "advanced": null
+    },
+    "why_it_matters": "Every server and accelerator needs DRAM; it is also the base technology of HBM.",
+    "role": {
+      "requires": [
+        "memory fabrication"
+      ],
+      "produces": [
+        "volatile working memory"
+      ],
+      "enables": [
+        "computing systems"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:jedec",
+      "src:micron"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "mem:sram",
+    "slug": "sram",
+    "kind": "MemoryType",
+    "display_name": "SRAM",
+    "aliases": [
+      "static random-access memory",
+      "cache memory"
+    ],
+    "classifications": [
+      "O10",
+      "S15"
+    ],
+    "descriptions": {
+      "beginner": "SRAM is very fast memory built directly into processors as caches. It is much quicker than DRAM but takes up more space, so there is only a little of it.",
+      "intermediate": "SRAM cells use cross-coupled transistors (typically six) and need no refresh; on-chip SRAM caches and scratchpads reduce trips to slower off-chip memory.",
+      "advanced": null
+    },
+    "why_it_matters": "On-chip SRAM capacity strongly affects AI accelerator efficiency.",
+    "role": {
+      "requires": [
+        "logic fabrication"
+      ],
+      "produces": [
+        "fast on-chip storage"
+      ],
+      "enables": [
+        "caches",
+        "accelerator buffers"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "unverified",
+    "source_ids": [],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "mem:nand-flash",
+    "slug": "nand-flash",
+    "kind": "MemoryType",
+    "display_name": "NAND flash",
+    "aliases": [
+      "flash memory",
+      "3D NAND"
+    ],
+    "classifications": [
+      "O10",
+      "S15",
+      "S33"
+    ],
+    "descriptions": {
+      "beginner": "NAND flash is memory that keeps data even without power. It is what is inside SSDs, phones and USB sticks.",
+      "intermediate": "Modern NAND stacks memory cells vertically (3D NAND) in hundreds of layers and stores multiple bits per cell (TLC, QLC), traded off against endurance.",
+      "advanced": null
+    },
+    "why_it_matters": "Datasets, checkpoints and models are stored on flash-based SSDs.",
+    "role": {
+      "requires": [
+        "memory fabrication",
+        "high aspect-ratio etch"
+      ],
+      "produces": [
+        "non-volatile storage"
+      ],
+      "enables": [
+        "SSDs"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:samsung-semiconductor"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "hw:ssd",
+    "slug": "ssd",
+    "kind": "Device",
+    "display_name": "Solid-state drive",
+    "aliases": [
+      "SSD",
+      "NVMe SSD"
+    ],
+    "classifications": [
+      "O10",
+      "S33"
+    ],
+    "descriptions": {
+      "beginner": "An SSD is a storage drive built from flash memory chips. It has no moving parts and is much faster than a spinning hard disk.",
+      "intermediate": "Data-center SSDs use NAND flash with a controller that handles wear-leveling and error correction, typically connected over NVMe/PCIe.",
+      "advanced": null
+    },
+    "why_it_matters": "Fast storage keeps GPUs fed with training data and allows quick checkpointing.",
+    "role": {
+      "requires": [
+        "NAND flash",
+        "controller chips"
+      ],
+      "produces": [
+        "persistent fast storage"
+      ],
+      "enables": [
+        "data pipelines",
+        "checkpointing"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:micron"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "tech:x86",
+    "slug": "x86",
+    "kind": "InstructionSet",
+    "display_name": "x86",
+    "aliases": [
+      "x86-64",
+      "AMD64",
+      "x64"
+    ],
+    "classifications": [
+      "O06",
+      "S12",
+      "O09",
+      "S16"
+    ],
+    "descriptions": {
+      "beginner": "x86 is the instruction set (the basic language of commands) used by most PC and many server processors from Intel and AMD.",
+      "intermediate": "x86 is a CISC-heritage ISA; its 64-bit extension (x86-64/AMD64) dominates servers and PCs. Licensing is not open; Intel and AMD are the main implementers.",
+      "advanced": null
+    },
+    "why_it_matters": "Many AI servers use x86 host CPUs.",
+    "role": {
+      "requires": [],
+      "produces": [
+        "software compatibility"
+      ],
+      "enables": [
+        "PCs and servers"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:intel",
+      "src:amd"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "tech:arm-architecture",
+    "slug": "arm-architecture",
+    "kind": "InstructionSet",
+    "display_name": "Arm architecture",
+    "aliases": [
+      "ARM ISA",
+      "AArch64",
+      "Arm64"
+    ],
+    "classifications": [
+      "O06",
+      "S12",
+      "S16"
+    ],
+    "descriptions": {
+      "beginner": "The Arm architecture is an instruction set licensed by Arm to many chip companies. It is used in almost all smartphones and a growing number of servers.",
+      "intermediate": "Arm is a RISC ISA. Licensees either use Arm-designed cores or obtain an architecture license to design their own compatible cores.",
+      "advanced": null
+    },
+    "why_it_matters": "Arm-based CPUs are common in mobile devices and increasingly serve as data-center hosts.",
+    "role": {
+      "requires": [],
+      "produces": [
+        "licensed ISA"
+      ],
+      "enables": [
+        "mobile and server processors"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:arm"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "tech:risc-v",
+    "slug": "risc-v",
+    "kind": "InstructionSet",
+    "display_name": "RISC-V",
+    "aliases": [
+      "RISC V",
+      "RISC-five"
+    ],
+    "classifications": [
+      "O06",
+      "S12",
+      "S16"
+    ],
+    "descriptions": {
+      "beginner": "RISC-V is a free and open instruction set that anyone can use to design a processor without paying licensing fees.",
+      "intermediate": "RISC-V has a small base ISA plus optional standard extensions (e.g., vector), and permits custom extensions; it is used in microcontrollers, accelerators and increasingly application processors.",
+      "advanced": null
+    },
+    "why_it_matters": "An open ISA enables custom processors and control cores inside AI accelerators.",
+    "role": {
+      "requires": [],
+      "produces": [
+        "open ISA"
+      ],
+      "enables": [
+        "custom processors"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:riscv"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "net:ethernet",
+    "slug": "ethernet",
+    "kind": "NetworkTechnology",
+    "display_name": "Ethernet",
+    "aliases": [
+      "IEEE 802.3"
+    ],
+    "classifications": [
+      "O11",
+      "S20",
+      "S25"
+    ],
+    "descriptions": {
+      "beginner": "Ethernet is the most common family of wired networking technologies, connecting everything from office computers to huge data-center clusters.",
+      "intermediate": "Standardized by IEEE 802.3, Ethernet scales to hundreds of gigabits per port; data-center AI fabrics use it with RDMA (RoCE) and congestion control.",
+      "advanced": null
+    },
+    "why_it_matters": "Ethernet is one of the two main options for connecting the GPUs in AI clusters.",
+    "role": {
+      "requires": [
+        "switches",
+        "NICs",
+        "cabling or optics"
+      ],
+      "produces": [
+        "packet networking"
+      ],
+      "enables": [
+        "cluster communication"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:ieee-802-3"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "net:infiniband",
+    "slug": "infiniband",
+    "kind": "NetworkTechnology",
+    "display_name": "InfiniBand",
+    "aliases": [
+      "IB"
+    ],
+    "classifications": [
+      "O11",
+      "S20",
+      "S25"
+    ],
+    "descriptions": {
+      "beginner": "InfiniBand is a high-speed, low-latency networking technology widely used to link servers in supercomputers and AI training clusters.",
+      "intermediate": "InfiniBand natively supports RDMA, credit-based lossless flow control and in-network computing features; the specification is maintained by the InfiniBand Trade Association.",
+      "advanced": null
+    },
+    "why_it_matters": "Training large models needs very fast communication between thousands of GPUs.",
+    "role": {
+      "requires": [
+        "switches",
+        "host channel adapters",
+        "cables or optics"
+      ],
+      "produces": [
+        "low-latency interconnect"
+      ],
+      "enables": [
+        "distributed training",
+        "HPC"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:infiniband-ta"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "net:optical-transceiver",
+    "slug": "optical-transceiver",
+    "kind": "Component",
+    "display_name": "Optical transceiver",
+    "aliases": [
+      "optical module",
+      "pluggable optics"
+    ],
+    "classifications": [
+      "O11",
+      "S20"
+    ],
+    "descriptions": {
+      "beginner": "An optical transceiver converts electrical signals into light and back, so data can travel over fiber-optic cables between servers and switches.",
+      "intermediate": "Pluggable transceivers (e.g., QSFP and OSFP form factors) contain lasers, photodetectors and DSPs; co-packaged optics place optics next to the switch chip to save power.",
+      "advanced": null
+    },
+    "why_it_matters": "Large AI clusters use very many optical links, which affects power and cost.",
+    "role": {
+      "requires": [
+        "lasers",
+        "photodetectors",
+        "DSP chips"
+      ],
+      "produces": [
+        "optical links"
+      ],
+      "enables": [
+        "cluster networks"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "unverified",
+    "source_ids": [],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "net:network-switch",
+    "slug": "network-switch",
+    "kind": "Component",
+    "display_name": "Network switch",
+    "aliases": [
+      "switch",
+      "data-center switch"
+    ],
+    "classifications": [
+      "O11",
+      "S20"
+    ],
+    "descriptions": {
+      "beginner": "A network switch forwards data between the many servers connected to it, like a traffic hub routing packets to the right destination.",
+      "intermediate": "Data-center switches are built around switch ASICs and arranged in topologies such as leaf-spine or fat-tree; AI fabrics aim for high bisection bandwidth.",
+      "advanced": null
+    },
+    "why_it_matters": "Switches tie together the thousands of servers in an AI cluster.",
+    "role": {
+      "requires": [
+        "switch ASICs",
+        "optics"
+      ],
+      "produces": [
+        "packet forwarding"
+      ],
+      "enables": [
+        "cluster networks"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:broadcom"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "net:nic",
+    "slug": "nic",
+    "kind": "Component",
+    "display_name": "Network interface card",
+    "aliases": [
+      "NIC",
+      "network adapter",
+      "SmartNIC",
+      "DPU"
+    ],
+    "classifications": [
+      "O11",
+      "S20"
+    ],
+    "descriptions": {
+      "beginner": "A network interface card connects a server to the network. AI servers often have one fast NIC per GPU.",
+      "intermediate": "High-performance NICs support RDMA and offloads; SmartNICs/DPUs add programmable cores for networking, storage and security tasks.",
+      "advanced": null
+    },
+    "why_it_matters": "NIC bandwidth limits how fast GPUs in different servers can exchange data.",
+    "role": {
+      "requires": [
+        "NIC silicon"
+      ],
+      "produces": [
+        "server network connectivity"
+      ],
+      "enables": [
+        "distributed training"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "unverified",
+    "source_ids": [],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "net:fiber-optic-network",
+    "slug": "fiber-optic-network",
+    "kind": "NetworkTechnology",
+    "display_name": "Fiber-optic network",
+    "aliases": [
+      "fiber",
+      "optical fiber network"
+    ],
+    "classifications": [
+      "O11",
+      "S25"
+    ],
+    "descriptions": {
+      "beginner": "Fiber-optic networks carry data as pulses of light through thin glass strands, over distances from a few meters to across oceans.",
+      "intermediate": "Single-mode and multimode fibers carry data center, metro, long-haul and submarine traffic; wavelength-division multiplexing puts many channels on one fiber.",
+      "advanced": null
+    },
+    "why_it_matters": "Fiber links connect data centers to each other and to users.",
+    "role": {
+      "requires": [
+        "optical fiber",
+        "transceivers"
+      ],
+      "produces": [
+        "high-capacity links"
+      ],
+      "enables": [
+        "cloud connectivity"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "unverified",
+    "source_ids": [],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "net:5g",
+    "slug": "5g",
+    "kind": "NetworkTechnology",
+    "display_name": "5G",
+    "aliases": [
+      "fifth-generation mobile network",
+      "5G NR"
+    ],
+    "classifications": [
+      "O11",
+      "S25",
+      "O14"
+    ],
+    "descriptions": {
+      "beginner": "5G is the fifth generation of mobile networks, offering faster speeds and lower delay than 4G for phones, vehicles and connected machines.",
+      "intermediate": "5G New Radio is specified by 3GPP and supports enhanced mobile broadband, ultra-reliable low-latency communication and massive machine-type communication.",
+      "advanced": null
+    },
+    "why_it_matters": "Mobile networks connect edge devices to cloud AI services.",
+    "role": {
+      "requires": [
+        "radio spectrum",
+        "base stations",
+        "fiber backhaul"
+      ],
+      "produces": [
+        "mobile connectivity"
+      ],
+      "enables": [
+        "edge AI",
+        "connected vehicles"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:3gpp"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "net:satellite-communications",
+    "slug": "satellite-communications",
+    "kind": "NetworkTechnology",
+    "display_name": "Satellite communications",
+    "aliases": [
+      "satcom",
+      "satellite internet"
+    ],
+    "classifications": [
+      "O11",
+      "S25"
+    ],
+    "descriptions": {
+      "beginner": "Satellite communications send data via satellites in orbit, connecting places that cables and cell towers do not reach.",
+      "intermediate": "Systems range from geostationary satellites to large low-Earth-orbit constellations, trading latency, coverage and capacity.",
+      "advanced": null
+    },
+    "why_it_matters": "Satellites extend connectivity to remote sensors, ships, aircraft and field robots.",
+    "role": {
+      "requires": [
+        "satellites",
+        "ground stations"
+      ],
+      "produces": [
+        "wide-area connectivity"
+      ],
+      "enables": [
+        "remote data acquisition"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "unverified",
+    "source_ids": [],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "infra:hyperscale-data-center",
+    "slug": "hyperscale-data-center",
+    "kind": "FacilityCategory",
+    "display_name": "Hyperscale data center",
+    "aliases": [
+      "hyperscale facility",
+      "hyperscaler data center"
+    ],
+    "classifications": [
+      "O12",
+      "S23"
+    ],
+    "descriptions": {
+      "beginner": "A hyperscale data center is a very large facility operated by a big cloud or internet company, holding many thousands of servers.",
+      "intermediate": "Hyperscale facilities are designed and operated by a single company at large scale, with standardized hardware, custom software and large dedicated power and cooling plants.",
+      "advanced": null
+    },
+    "why_it_matters": "Most large-scale AI training happens in hyperscale-class facilities.",
+    "role": {
+      "requires": [
+        "electricity",
+        "cooling",
+        "network connectivity",
+        "land"
+      ],
+      "produces": [
+        "cloud and AI capacity"
+      ],
+      "enables": [
+        "cloud services"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:google-datacenters",
+      "src:aws-global-infrastructure"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "infra:colocation-data-center",
+    "slug": "colocation-data-center",
+    "kind": "FacilityCategory",
+    "display_name": "Colocation data center",
+    "aliases": [
+      "colo",
+      "colocation facility"
+    ],
+    "classifications": [
+      "O12",
+      "S23"
+    ],
+    "descriptions": {
+      "beginner": "A colocation data center rents space, power and cooling to many customers, who bring their own servers.",
+      "intermediate": "Colocation providers deliver space, power, cooling, physical security and interconnection; tenants own and operate the IT equipment.",
+      "advanced": null
+    },
+    "why_it_matters": "Colocation lets organizations run AI hardware without building their own buildings.",
+    "role": {
+      "requires": [
+        "electricity",
+        "cooling",
+        "connectivity"
+      ],
+      "produces": [
+        "rentable data-center capacity"
+      ],
+      "enables": [
+        "private and hybrid infrastructure"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "unverified",
+    "source_ids": [],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "infra:gpu-cluster",
+    "slug": "gpu-cluster",
+    "kind": "InfrastructureSystem",
+    "display_name": "GPU cluster",
+    "aliases": [
+      "AI cluster",
+      "accelerator cluster",
+      "AI supercomputer"
+    ],
+    "classifications": [
+      "O12",
+      "S23",
+      "O13",
+      "S29"
+    ],
+    "descriptions": {
+      "beginner": "A GPU cluster is many AI servers networked together so they can work on one big job, such as training a large model, like a team of thousands working in sync.",
+      "intermediate": "Clusters combine AI servers, a high-bandwidth scale-out network (InfiniBand or Ethernet), parallel storage and a scheduler; performance depends on interconnect topology and failure handling.",
+      "advanced": null
+    },
+    "why_it_matters": "Frontier AI models are trained on clusters of thousands to tens of thousands of accelerators.",
+    "role": {
+      "requires": [
+        "AI servers",
+        "networking",
+        "storage",
+        "power",
+        "cooling"
+      ],
+      "produces": [
+        "large-scale compute"
+      ],
+      "enables": [
+        "distributed training"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:nvidia"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "infra:electric-grid",
+    "slug": "electric-grid",
+    "kind": "InfrastructureSystem",
+    "display_name": "Electric grid",
+    "aliases": [
+      "power grid",
+      "electrical grid"
+    ],
+    "classifications": [
+      "O03",
+      "S22"
+    ],
+    "descriptions": {
+      "beginner": "The electric grid is the network of power plants, transmission lines and substations that delivers electricity to homes, factories and data centers.",
+      "intermediate": "Grids balance supply and demand in real time across generation, high-voltage transmission and distribution; large new loads require interconnection studies and capacity upgrades.",
+      "advanced": null
+    },
+    "why_it_matters": "AI data centers need large, reliable grid connections.",
+    "role": {
+      "requires": [
+        "generation",
+        "transmission",
+        "transformers"
+      ],
+      "produces": [
+        "delivered electricity"
+      ],
+      "enables": [
+        "data centers"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:iea",
+      "src:eia"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "infra:power-transformer",
+    "slug": "power-transformer",
+    "kind": "InfrastructureSystem",
+    "display_name": "Power transformer",
+    "aliases": [
+      "transformer (electrical)",
+      "substation transformer"
+    ],
+    "classifications": [
+      "O03",
+      "S22"
+    ],
+    "descriptions": {
+      "beginner": "A power transformer changes electricity from one voltage to another, for example stepping down high grid voltage for use inside a data center. (Not to be confused with the Transformer AI model.)",
+      "intermediate": "Large transformers connect transmission and distribution levels and feed data-center substations; they are custom-built equipment with long lead times.",
+      "advanced": null
+    },
+    "why_it_matters": "Data-center expansion depends on available transformer and substation capacity.",
+    "role": {
+      "requires": [
+        "copper",
+        "electrical steel"
+      ],
+      "produces": [
+        "voltage conversion"
+      ],
+      "enables": [
+        "grid connection"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "unverified",
+    "source_ids": [],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "infra:ups",
+    "slug": "ups",
+    "kind": "InfrastructureSystem",
+    "display_name": "Uninterruptible power supply",
+    "aliases": [
+      "UPS"
+    ],
+    "classifications": [
+      "O12",
+      "S22"
+    ],
+    "descriptions": {
+      "beginner": "A UPS keeps servers running for the moment between a power cut and backup generators starting, using batteries or flywheels.",
+      "intermediate": "UPS systems condition power and bridge outages; topologies include double-conversion online UPS, typically backed by lithium-ion or lead-acid batteries.",
+      "advanced": null
+    },
+    "why_it_matters": "Reliable power protects long-running training jobs and services.",
+    "role": {
+      "requires": [
+        "batteries"
+      ],
+      "produces": [
+        "conditioned backup power"
+      ],
+      "enables": [
+        "data-center reliability"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "unverified",
+    "source_ids": [],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "infra:battery-storage",
+    "slug": "battery-storage",
+    "kind": "InfrastructureSystem",
+    "display_name": "Battery energy storage",
+    "aliases": [
+      "BESS",
+      "grid battery storage"
+    ],
+    "classifications": [
+      "O03",
+      "S21",
+      "S22"
+    ],
+    "descriptions": {
+      "beginner": "Battery energy storage stores electricity in large batteries for later use, helping balance the grid and back up facilities.",
+      "intermediate": "Grid-scale systems (mostly lithium-ion) provide frequency regulation, peak shaving and firming for variable renewables; they also appear in data-center backup designs.",
+      "advanced": null
+    },
+    "why_it_matters": "Storage helps integrate renewable power that AI data centers increasingly use.",
+    "role": {
+      "requires": [
+        "battery cells",
+        "power electronics"
+      ],
+      "produces": [
+        "stored electricity"
+      ],
+      "enables": [
+        "grid flexibility"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:iea"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "infra:air-cooling",
+    "slug": "air-cooling",
+    "kind": "InfrastructureSystem",
+    "display_name": "Air cooling",
+    "aliases": [
+      "air-cooled data center",
+      "CRAC cooling"
+    ],
+    "classifications": [
+      "O04",
+      "S24"
+    ],
+    "descriptions": {
+      "beginner": "Air cooling removes heat from servers by blowing cool air through them, the traditional way data centers stay cool.",
+      "intermediate": "Air cooling uses server fans, hot/cold aisle containment, computer room air handlers and chillers or economizers; it becomes difficult at very high rack power densities.",
+      "advanced": null
+    },
+    "why_it_matters": "Dense AI racks generate more heat than air can easily remove, pushing a shift to liquid cooling.",
+    "role": {
+      "requires": [
+        "fans",
+        "chillers"
+      ],
+      "produces": [
+        "heat removal"
+      ],
+      "enables": [
+        "server operation"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "unverified",
+    "source_ids": [],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "infra:direct-to-chip-liquid-cooling",
+    "slug": "direct-to-chip-liquid-cooling",
+    "kind": "InfrastructureSystem",
+    "display_name": "Direct-to-chip liquid cooling",
+    "aliases": [
+      "DLC",
+      "cold plate cooling",
+      "direct liquid cooling"
+    ],
+    "classifications": [
+      "O04",
+      "S24"
+    ],
+    "descriptions": {
+      "beginner": "Direct-to-chip liquid cooling pumps liquid through metal plates attached to the hottest chips, carrying heat away far better than air.",
+      "intermediate": "Cold plates on GPUs and CPUs connect via manifolds to coolant distribution units (CDUs), which reject heat to facility water loops.",
+      "advanced": null
+    },
+    "why_it_matters": "High-power AI accelerators increasingly require liquid cooling.",
+    "role": {
+      "requires": [
+        "cold plates",
+        "CDUs",
+        "facility water"
+      ],
+      "produces": [
+        "high-density heat removal"
+      ],
+      "enables": [
+        "dense AI racks"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "unverified",
+    "source_ids": [],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "infra:immersion-cooling",
+    "slug": "immersion-cooling",
+    "kind": "InfrastructureSystem",
+    "display_name": "Immersion cooling",
+    "aliases": [
+      "liquid immersion cooling"
+    ],
+    "classifications": [
+      "O04",
+      "S24"
+    ],
+    "descriptions": {
+      "beginner": "Immersion cooling submerges whole servers in a special liquid that does not conduct electricity, so heat moves straight into the fluid.",
+      "intermediate": "Single-phase immersion circulates dielectric fluid through heat exchangers; two-phase systems boil a low-boiling-point fluid and condense it.",
+      "advanced": null
+    },
+    "why_it_matters": "Immersion is one option for extremely dense computing.",
+    "role": {
+      "requires": [
+        "dielectric fluids",
+        "tanks"
+      ],
+      "produces": [
+        "heat removal"
+      ],
+      "enables": [
+        "dense computing"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "unverified",
+    "source_ids": [],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "concept:pue",
+    "slug": "pue",
+    "kind": "MetricDefinition",
+    "display_name": "Power Usage Effectiveness",
+    "aliases": [
+      "PUE"
+    ],
+    "classifications": [
+      "O12",
+      "S24",
+      "O04"
+    ],
+    "descriptions": {
+      "beginner": "PUE measures how much of a data center's electricity actually reaches the computers. A PUE of 1.0 would mean no energy is spent on cooling or other overhead.",
+      "intermediate": "PUE = total facility energy ÷ IT equipment energy, measured over a period (ideally a year). It was introduced by The Green Grid and later standardized (ISO/IEC 30134-2).",
+      "advanced": "PUE does not capture IT efficiency, water use or carbon intensity, and depends on climate and measurement boundary; complementary metrics include WUE and CUE."
+    },
+    "why_it_matters": "PUE is the most widely used data-center efficiency indicator.",
+    "role": {
+      "requires": [
+        "energy metering"
+      ],
+      "produces": [
+        "efficiency metric"
+      ],
+      "enables": [
+        "efficiency comparison"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:green-grid"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "tech:nuclear-power",
+    "slug": "nuclear-power",
+    "kind": "TechnologyConcept",
+    "display_name": "Nuclear power",
+    "aliases": [
+      "nuclear energy",
+      "small modular reactor"
+    ],
+    "classifications": [
+      "O03",
+      "S21"
+    ],
+    "descriptions": {
+      "beginner": "Nuclear power plants make electricity from heat released by splitting atoms. They produce steady power without direct carbon emissions.",
+      "intermediate": "Most reactors are light-water reactors; small modular reactors are being developed. Nuclear provides firm, low-carbon baseload generation.",
+      "advanced": null
+    },
+    "why_it_matters": "Firm low-carbon power is attractive for data centers that run around the clock.",
+    "role": {
+      "requires": [
+        "uranium fuel",
+        "regulatory approval"
+      ],
+      "produces": [
+        "electricity"
+      ],
+      "enables": [
+        "firm low-carbon supply"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:iea"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "tech:renewable-energy",
+    "slug": "renewable-energy",
+    "kind": "TechnologyConcept",
+    "display_name": "Renewable energy",
+    "aliases": [
+      "renewables",
+      "solar and wind power"
+    ],
+    "classifications": [
+      "O03",
+      "S21"
+    ],
+    "descriptions": {
+      "beginner": "Renewable energy comes from sources that do not run out, like sunlight and wind. Solar panels and wind turbines are the fastest-growing types.",
+      "intermediate": "Variable renewables require grid integration, storage or firm backup; data-center operators use power purchase agreements to procure them.",
+      "advanced": null
+    },
+    "why_it_matters": "Data-center operators increasingly procure renewables to reduce emissions.",
+    "role": {
+      "requires": [
+        "land",
+        "grid connection"
+      ],
+      "produces": [
+        "electricity"
+      ],
+      "enables": [
+        "lower-carbon computing"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:iea"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  },
+  {
+    "id": "tech:natural-gas-generation",
+    "slug": "natural-gas-generation",
+    "kind": "TechnologyConcept",
+    "display_name": "Natural gas generation",
+    "aliases": [
+      "gas-fired power",
+      "gas turbine"
+    ],
+    "classifications": [
+      "O03",
+      "S21"
+    ],
+    "descriptions": {
+      "beginner": "Natural gas power plants burn gas to spin turbines and make electricity. They can be ramped up and down relatively quickly.",
+      "intermediate": "Combined-cycle plants are efficient baseload/intermediate sources; simple-cycle turbines serve peaks. Gas generation emits CO2.",
+      "advanced": null
+    },
+    "why_it_matters": "Gas generation is a significant part of the electricity mix that supplies data centers in many grids.",
+    "role": {
+      "requires": [
+        "natural gas"
+      ],
+      "produces": [
+        "electricity"
+      ],
+      "enables": [
+        "dispatchable supply"
+      ]
+    },
+    "metrics": [],
+    "review_status": "editorial_draft",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:eia"
+    ],
+    "last_reviewed": null,
+    "version": 1
+  }
+]

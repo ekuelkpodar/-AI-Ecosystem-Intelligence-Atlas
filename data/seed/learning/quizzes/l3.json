@@ -1,0 +1,323 @@
+[
+  {
+    "id": "q:accelerators-cpu-role",
+    "type": "mcq",
+    "domain_id": "O09",
+    "lesson_slug": "ai-accelerators",
+    "prompt": "In a typical AI training server, what is the main role of the CPU?",
+    "options": [
+      {"id": "a", "text": "Performing most of the neural network matrix multiplications", "why": "Incorrect. Accelerators such as GPUs do the bulk of the matrix math."},
+      {"id": "b", "text": "Acting as the host: running the OS, loading data and launching work on the accelerators", "why": "Correct. The CPU coordinates; accelerators compute."},
+      {"id": "c", "text": "Storing the model weights permanently", "why": "Incorrect. Weights are held in accelerator memory (HBM) and stored on SSDs or object storage."},
+      {"id": "d", "text": "Cooling the GPUs", "why": "Incorrect. Cooling is done by fans, cold plates and facility systems."}
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "q:accelerators-matmul-flops",
+    "type": "numeric",
+    "domain_id": "O09",
+    "lesson_slug": "ai-accelerators",
+    "prompt": "Multiplying an M×K matrix by a K×N matrix takes about 2·M·K·N FLOPs. How many FLOPs for M = K = N = 1,000? Give the answer in billions (10⁹).",
+    "answer": 2,
+    "tolerance": 0,
+    "unit": "billion FLOPs",
+    "explanation": "2 × 1,000 × 1,000 × 1,000 = 2 × 10⁹ = 2 billion FLOPs."
+  },
+  {
+    "id": "q:accelerators-match-chip",
+    "type": "match",
+    "domain_id": "O09",
+    "lesson_slug": "ai-accelerators",
+    "prompt": "Match each processor type to its best description.",
+    "left": [
+      {"id": "l1", "text": "GPU"},
+      {"id": "l2", "text": "NPU"},
+      {"id": "l3", "text": "FPGA"},
+      {"id": "l4", "text": "CPU"}
+    ],
+    "right": [
+      {"id": "r1", "text": "Reconfigurable logic that can be rewired after manufacturing"},
+      {"id": "r2", "text": "General-purpose host processor with a few powerful cores"},
+      {"id": "r3", "text": "Thousands of parallel arithmetic units, widely used for training"},
+      {"id": "r4", "text": "Efficient neural inference block built into phones and laptops"}
+    ],
+    "answer": {"l1": "r3", "l2": "r4", "l3": "r1", "l4": "r2"},
+    "explanation": "GPUs offer massive parallelism; NPUs are on-device inference engines; FPGAs are reconfigurable; CPUs are general-purpose hosts."
+  },
+  {
+    "id": "q:accelerators-specialization",
+    "type": "mcq",
+    "domain_id": "O09",
+    "lesson_slug": "ai-accelerators",
+    "prompt": "What is the general trade-off when moving from a GPU to a highly specialized AI ASIC?",
+    "options": [
+      {"id": "a", "text": "More flexibility and lower efficiency", "why": "Incorrect. It is the opposite."},
+      {"id": "b", "text": "Higher efficiency on the target workload, less flexibility for other workloads", "why": "Correct. Specialization optimizes for specific operations at the cost of generality."},
+      {"id": "c", "text": "No difference in efficiency or flexibility", "why": "Incorrect. Specialization changes both."},
+      {"id": "d", "text": "ASICs no longer need memory", "why": "Incorrect. All accelerators need memory to hold weights and data."}
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "q:memory-7b-fp16",
+    "type": "numeric",
+    "domain_id": "O10",
+    "lesson_slug": "memory-and-storage",
+    "prompt": "How many gigabytes are needed to store the weights of a 7-billion-parameter model at 2 bytes per parameter?",
+    "answer": 14,
+    "tolerance": 0,
+    "unit": "GB",
+    "explanation": "7 × 10⁹ parameters × 2 bytes = 14 × 10⁹ bytes = 14 GB."
+  },
+  {
+    "id": "q:memory-hierarchy-order",
+    "type": "order",
+    "domain_id": "O10",
+    "lesson_slug": "memory-and-storage",
+    "prompt": "Order these from fastest (and smallest) to slowest (and largest) in a typical AI server.",
+    "items": [
+      {"id": "ssd", "text": "NAND flash SSD"},
+      {"id": "sram", "text": "On-chip SRAM"},
+      {"id": "hbm", "text": "HBM next to the accelerator"}
+    ],
+    "answer": ["sram", "hbm", "ssd"],
+    "explanation": "On-chip SRAM is fastest but small; HBM provides large, high-bandwidth working memory; SSDs store much more but are far slower."
+  },
+  {
+    "id": "q:memory-hbm-what",
+    "type": "mcq",
+    "domain_id": "O10",
+    "lesson_slug": "memory-and-storage",
+    "prompt": "What is HBM?",
+    "options": [
+      {"id": "a", "text": "A stack of DRAM dies connected by through-silicon vias and placed beside the processor in the same package", "why": "Correct. Stacking and proximity give HBM its very high bandwidth."},
+      {"id": "b", "text": "A type of hard disk", "why": "Incorrect. HBM is DRAM, not disk storage."},
+      {"id": "c", "text": "The SRAM cache inside a CPU core", "why": "Incorrect. SRAM caches are on the processor die; HBM is separate stacked DRAM."},
+      {"id": "d", "text": "A networking standard", "why": "Incorrect. HBM is memory."}
+    ],
+    "answer": "a"
+  },
+  {
+    "id": "q:memory-int4-size",
+    "type": "numeric",
+    "domain_id": "O10",
+    "lesson_slug": "memory-and-storage",
+    "prompt": "How many gigabytes do the weights of a 7-billion-parameter model need at 4 bits (0.5 bytes) per parameter?",
+    "answer": 3.5,
+    "tolerance": 0,
+    "unit": "GB",
+    "explanation": "7 × 10⁹ × 0.5 bytes = 3.5 × 10⁹ bytes = 3.5 GB."
+  },
+  {
+    "id": "q:networking-transfer-time",
+    "type": "numeric",
+    "domain_id": "O11",
+    "lesson_slug": "networking-for-ai",
+    "prompt": "Ignoring overhead, how many seconds does it take to move 14 GB over a 400 Gb/s link? (1 byte = 8 bits)",
+    "answer": 0.28,
+    "tolerance": 0.005,
+    "unit": "s",
+    "explanation": "14 GB × 8 = 112 Gb. 112 Gb / 400 Gb/s = 0.28 s."
+  },
+  {
+    "id": "q:networking-scale-up-out",
+    "type": "mcq",
+    "domain_id": "O11",
+    "lesson_slug": "networking-for-ai",
+    "prompt": "What is the difference between scale-up and scale-out networking in AI clusters?",
+    "options": [
+      {"id": "a", "text": "Scale-up connects accelerators within a server or tightly coupled domain; scale-out connects many servers across the cluster", "why": "Correct. Scale-up interconnects are very fast and local; scale-out networks span the cluster with NICs and switches."},
+      {"id": "b", "text": "Scale-up uses satellites; scale-out uses fiber", "why": "Incorrect. Neither is defined by satellites."},
+      {"id": "c", "text": "They are two names for the same thing", "why": "Incorrect. They are different tiers of the network."},
+      {"id": "d", "text": "Scale-out is only used for internet users", "why": "Incorrect. Scale-out networks connect servers inside the data center."}
+    ],
+    "answer": "a"
+  },
+  {
+    "id": "q:networking-allreduce-why",
+    "type": "mcq",
+    "domain_id": "O11",
+    "lesson_slug": "networking-for-ai",
+    "prompt": "Why does a slow network reduce the efficiency of data-parallel training?",
+    "options": [
+      {"id": "a", "text": "Accelerators must exchange and combine gradients each step, and they wait idle while communication finishes", "why": "Correct. All-reduce must complete before the next step, so slow links leave expensive chips waiting."},
+      {"id": "b", "text": "The network stores the training data permanently", "why": "Incorrect. Storage systems hold data; the network moves it."},
+      {"id": "c", "text": "Slow networks increase the model's parameter count", "why": "Incorrect. Network speed does not change model size."},
+      {"id": "d", "text": "Networks perform the matrix multiplications", "why": "Incorrect. Accelerators perform the math."}
+    ],
+    "answer": "a"
+  },
+  {
+    "id": "q:datacenter-pue-calc",
+    "type": "numeric",
+    "domain_id": "O12",
+    "lesson_slug": "data-centers",
+    "prompt": "An AI rack draws 40 kW of IT load for 24 hours in a facility with PUE 1.3. What is the total facility energy attributable to it, in kWh?",
+    "answer": 1248,
+    "tolerance": 1,
+    "unit": "kWh",
+    "explanation": "IT energy = 40 × 24 = 960 kWh. Facility energy = 960 × 1.3 = 1,248 kWh."
+  },
+  {
+    "id": "q:datacenter-pue-meaning",
+    "type": "mcq",
+    "domain_id": "O12",
+    "lesson_slug": "data-centers",
+    "prompt": "A facility reports PUE = 1.5. What does that mean?",
+    "options": [
+      {"id": "a", "text": "Its servers are 1.5 times faster than average", "why": "Incorrect. PUE measures facility overhead, not server speed."},
+      {"id": "b", "text": "For every 1 kWh delivered to IT equipment, the facility uses 1.5 kWh in total", "why": "Correct. PUE = total facility energy / IT energy, so 0.5 kWh per IT kWh goes to overhead."},
+      {"id": "c", "text": "It uses 1.5 liters of water per kWh", "why": "Incorrect. That would be a water metric (WUE)."},
+      {"id": "d", "text": "50% of its energy comes from renewables", "why": "Incorrect. PUE says nothing about energy sources."}
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "q:datacenter-match-systems",
+    "type": "match",
+    "domain_id": "O12",
+    "lesson_slug": "data-centers",
+    "prompt": "Match each data center system to its job.",
+    "left": [
+      {"id": "l1", "text": "UPS"},
+      {"id": "l2", "text": "Power transformer"},
+      {"id": "l3", "text": "Cold plate loop"},
+      {"id": "l4", "text": "Network switch"}
+    ],
+    "right": [
+      {"id": "r1", "text": "Changes voltage levels from the grid supply"},
+      {"id": "r2", "text": "Removes heat directly from chips with liquid"},
+      {"id": "r3", "text": "Bridges short power disturbances with stored energy"},
+      {"id": "r4", "text": "Forwards data between servers"}
+    ],
+    "answer": {"l1": "r3", "l2": "r1", "l3": "r2", "l4": "r4"},
+    "explanation": "UPS systems ride through disturbances; transformers change voltage; cold plates carry heat away; switches move data."
+  },
+  {
+    "id": "q:constraints-bandwidth-limit",
+    "type": "numeric",
+    "domain_id": "O12",
+    "lesson_slug": "why-workloads-are-constrained",
+    "prompt": "Serving one user at a time, each token requires reading all 14 GB of weights. With 2,800 GB/s of memory bandwidth, what is the maximum number of tokens per second?",
+    "answer": 200,
+    "tolerance": 1,
+    "unit": "tokens/s",
+    "explanation": "Time per token = 14 / 2,800 = 0.005 s. Maximum rate = 1 / 0.005 = 200 tokens per second, regardless of peak FLOP/s."
+  },
+  {
+    "id": "q:constraints-identify",
+    "type": "match",
+    "domain_id": "O12",
+    "lesson_slug": "why-workloads-are-constrained",
+    "prompt": "Match each symptom to the constraint it most directly reflects.",
+    "left": [
+      {"id": "l1", "text": "A data hall cannot add racks because its grid connection is fully used"},
+      {"id": "l2", "text": "A model does not fit on one accelerator, and long conversations exhaust capacity"},
+      {"id": "l3", "text": "Doubling the number of training servers gives far less than double the speed because chips wait on each other"},
+      {"id": "l4", "text": "The same model on the same hardware runs three times faster after switching to a better compiler and batching"}
+    ],
+    "right": [
+      {"id": "r1", "text": "Software"},
+      {"id": "r2", "text": "Energy"},
+      {"id": "r3", "text": "Networking"},
+      {"id": "r4", "text": "Memory"}
+    ],
+    "answer": {"l1": "r2", "l2": "r4", "l3": "r3", "l4": "r1"},
+    "explanation": "Grid capacity is an energy constraint; model and KV cache size are memory constraints; waiting on communication is a networking constraint; compiler and batching gains show software constraints."
+  },
+  {
+    "id": "q:cloud-service-layers",
+    "type": "match",
+    "domain_id": "O13",
+    "lesson_slug": "cloud-computing",
+    "prompt": "Match each cloud service model to an example.",
+    "left": [
+      {"id": "l1", "text": "IaaS"},
+      {"id": "l2", "text": "PaaS"},
+      {"id": "l3", "text": "SaaS"}
+    ],
+    "right": [
+      {"id": "r1", "text": "A finished web application you log into and use"},
+      {"id": "r2", "text": "Renting a virtual machine with 8 GPUs by the hour"},
+      {"id": "r3", "text": "A managed machine-learning platform where the provider runs the servers"}
+    ],
+    "answer": {"l1": "r2", "l2": "r3", "l3": "r1"},
+    "explanation": "IaaS rents raw infrastructure; PaaS provides managed platforms; SaaS delivers finished applications."
+  },
+  {
+    "id": "q:cloud-gpu-hours",
+    "type": "numeric",
+    "domain_id": "O13",
+    "lesson_slug": "cloud-computing",
+    "prompt": "At an illustrative $2 per accelerator-hour, what does a job using 8 accelerators for 10 hours cost, in dollars?",
+    "answer": 160,
+    "tolerance": 0,
+    "unit": "USD",
+    "explanation": "8 accelerators × 10 hours = 80 accelerator-hours × $2 = $160."
+  },
+  {
+    "id": "q:cloud-role",
+    "type": "mcq",
+    "domain_id": "O13",
+    "lesson_slug": "cloud-computing",
+    "prompt": "What is the core business of a cloud service provider in the AI value chain?",
+    "options": [
+      {"id": "a", "text": "Manufacturing accelerator chips in its own fabs", "why": "Incorrect. That is a foundry or IDM role."},
+      {"id": "b", "text": "Operating data centers full of servers and renting computing, storage and AI services on demand", "why": "Correct. Cloud providers own and operate infrastructure and rent it to customers."},
+      {"id": "c", "text": "Mining silicon-bearing minerals", "why": "Incorrect. That belongs to the natural resources layer."},
+      {"id": "d", "text": "Building lithography machines", "why": "Incorrect. That is an equipment maker's role."}
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "q:edge-why",
+    "type": "mcq",
+    "domain_id": "O14",
+    "lesson_slug": "edge-computing",
+    "prompt": "Which is the strongest reason a car's pedestrian detection runs on board rather than in the cloud?",
+    "options": [
+      {"id": "a", "text": "Cloud models are always less accurate", "why": "Incorrect. Accuracy is not the main issue; cloud models can be very accurate."},
+      {"id": "b", "text": "Low, predictable latency: the car cannot wait for a network round trip, and connectivity may drop", "why": "Correct. Safety-critical reactions need local computation."},
+      {"id": "c", "text": "Edge chips have more memory than data center accelerators", "why": "Incorrect. Edge devices typically have much less memory."},
+      {"id": "d", "text": "Cloud computing cannot process images", "why": "Incorrect. Clouds process images routinely."}
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "q:sensors-four-satellites",
+    "type": "mcq",
+    "domain_id": "O15",
+    "lesson_slug": "sensors-and-navigation",
+    "prompt": "Why does a GNSS receiver need signals from at least four satellites for a 3D position fix?",
+    "options": [
+      {"id": "a", "text": "It must solve for four unknowns: three position coordinates and its own clock error", "why": "Correct. The receiver clock is imprecise, so its offset is a fourth unknown."},
+      {"id": "b", "text": "Each satellite only transmits one quarter of the position", "why": "Incorrect. Each satellite provides a timing/range measurement, not a fraction of the position."},
+      {"id": "c", "text": "Four satellites are needed to power the receiver", "why": "Incorrect. Satellites do not power receivers."},
+      {"id": "d", "text": "Regulations require four satellites", "why": "Incorrect. It is a mathematical requirement, not a legal one."}
+    ],
+    "answer": "a"
+  },
+  {
+    "id": "q:sensors-timing-error",
+    "type": "numeric",
+    "domain_id": "O15",
+    "lesson_slug": "sensors-and-navigation",
+    "prompt": "Radio signals travel at about 3 × 10⁸ m/s. What range error, in meters, does a 1-microsecond timing error cause?",
+    "answer": 300,
+    "tolerance": 0,
+    "unit": "m",
+    "explanation": "Distance = speed × time = 3 × 10⁸ m/s × 10⁻⁶ s = 300 m."
+  },
+  {
+    "id": "q:fusion-weighted",
+    "type": "numeric",
+    "domain_id": "O15",
+    "lesson_slug": "localization-and-sensor-fusion",
+    "prompt": "GNSS reads 100 m (variance 25 m²); odometry reads 104 m (variance 4 m²). Using inverse-variance weighting, what is the fused position in meters? Round to one decimal.",
+    "answer": 103.4,
+    "tolerance": 0.1,
+    "unit": "m",
+    "explanation": "Weights: 1/25 = 0.04, 1/4 = 0.25. Fused = (100 × 0.04 + 104 × 0.25) / 0.29 = 30 / 0.29 ≈ 103.4 m."
+  }
+]

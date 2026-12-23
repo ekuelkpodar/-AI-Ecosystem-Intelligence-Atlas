@@ -1,0 +1,452 @@
+# The 50 operational subdomains (AEIA spec §2.2). Stable IDs S01–S50.
+# id and name match the spec exactly; children are the spec's illustrative children and technologies.
+- id: S01
+  name: Mineral extraction
+  children: [Silicon-bearing minerals, copper, tungsten, responsible sourcing]
+  summary: Mining and concentrating the ores and minerals that supply silicon, copper and other metals used in electronics.
+  why_it_matters: Extraction is the first physical step of the AI hardware chain, with long project lead times and environmental and social impacts.
+  descriptions:
+    beginner: Mining digs up rocks that contain useful elements, like quartz for silicon and ores for copper and tungsten. Responsible sourcing means checking that this is done safely and fairly.
+    intermediate: Stages include exploration, mine development, extraction, crushing and concentration. Outputs are ores and concentrates sent to smelters and refiners. Responsible sourcing programs trace origin and assess labor, environmental and conflict risks. Tradeoffs include ore grade, cost, environmental footprint and permitting timelines.
+    advanced: Supply responds slowly to demand because new mines take many years to permit and build; ore grades for some metals have declined over time, raising energy and water intensity per unit of metal. Tungsten, tin, tantalum and gold are subject to conflict-minerals due-diligence regimes. Public production data is typically annual, by country, and does not identify end use in AI hardware.
+- id: S02
+  name: Critical minerals
+  children: [Gallium, germanium, tantalum, rare earth elements]
+  summary: Minerals deemed essential to the economy or security and subject to supply risk, several of which are used in electronics.
+  why_it_matters: Small quantities of these elements can be indispensable for specific components, and concentrated supply makes them a policy focus.
+  descriptions:
+    beginner: Some elements are needed only in small amounts but are very hard to replace, such as gallium and germanium in special chips or tantalum in tiny capacitors. Countries call these critical minerals.
+    intermediate: Criticality assessments combine economic importance with supply risk, such as production concentration and substitutability. Gallium and germanium are largely by-products of other metal processing; tantalum is used in capacitors; rare earth elements are used in permanent magnets for motors and in some optical and electronic materials. Lists differ by country and are periodically revised.
+    advanced: By-product supply means output depends on host-metal production and on whether processors invest in recovery circuits, making supply relatively inelastic to price. Policy tools include stockpiles, export restrictions, recycling and diversification of refining. Analysis should separate mine production from refined production and note that criticality lists are jurisdiction- and date-specific.
+- id: S03
+  name: Materials refining
+  children: [High-purity metals, electronic-grade silicon]
+  summary: Purifying raw materials into the extremely pure metals and silicon that semiconductor manufacturing requires.
+  why_it_matters: Chip performance and yield depend on purity levels far beyond ordinary industrial materials.
+  descriptions:
+    beginner: Raw materials from mines are not clean enough for chips. Refining removes impurities until materials are extraordinarily pure, like turning muddy water into ultrapure lab water.
+    intermediate: Quartz is reduced to metallurgical-grade silicon, then chemically purified (for example via chlorosilane intermediates) to polysilicon, which is grown into single crystals. Metals such as copper, tungsten and tantalum are refined into high-purity sputtering targets and precursors. Tradeoffs include energy intensity, cost and achievable purity.
+    advanced: Electronic-grade polysilicon is commonly produced by the Siemens process, depositing silicon from trichlorosilane onto heated rods, reaching purities expressed in many nines. Crystal growth (Czochralski or float-zone) controls oxygen content, dopant uniformity and defects. Trace metals degrade carrier lifetime and gate oxide integrity, which is why material specifications and analytics are stringent.
+- id: S04
+  name: Specialty chemicals
+  children: [Photoresists, solvents, etchants, specialty gases]
+  summary: The highly purified chemicals and gases used to pattern, etch, clean and deposit materials on wafers.
+  why_it_matters: Fabs consume many specialty chemicals, each tightly specified, and a missing or contaminated chemical can halt production.
+  descriptions:
+    beginner: Making chips uses special liquids and gases. Some are light-sensitive coatings for printing patterns, some dissolve or eat away material, and some are gases that help build thin layers.
+    intermediate: Categories include photoresists and ancillaries, wet chemicals (acids, bases, solvents, cleaning solutions), CMP slurries and specialty gases (etch gases, deposition precursors, dopants). Supply involves purification, analytics, packaging and delivery systems. Tradeoffs include purity, consistency, safety handling and environmental impact.
+    advanced: Impurity specifications reach parts-per-trillion for some metals in wet chemicals. Photoresist formulation determines sensitivity, resolution and roughness, a three-way tradeoff especially severe for EUV. Some etch and chamber-cleaning gases have high global warming potential, prompting abatement and substitution. Chemicals are qualified per process, so supplier changes require requalification.
+- id: S05
+  name: Advanced materials
+  children: [SiC, GaN, optical materials, graphene research]
+  summary: Newer materials such as silicon carbide, gallium nitride and optical materials that enable devices beyond conventional silicon.
+  why_it_matters: Advanced materials improve power conversion, high-frequency electronics and optical links that AI infrastructure relies on.
+  descriptions:
+    beginner: Scientists develop new materials that can do things silicon cannot do as well, like handling higher voltages, switching faster or guiding light. Some are already used; others, like graphene, are still being researched.
+    intermediate: Silicon carbide and gallium nitride are wide-bandgap semiconductors used in efficient power electronics and RF devices. Optical materials such as indium phosphide and lithium niobate support lasers and modulators for optical communication. Two-dimensional materials like graphene remain primarily at the research stage for electronics. Tradeoffs include substrate cost, defect density and manufacturability.
+    advanced: Wide bandgap enables higher breakdown fields and operating temperatures, reducing conversion losses in power supplies and potentially in high-voltage data-center power distribution. Silicon photonics integrates waveguides with silicon processes, while lasers typically require III-V materials bonded or attached. Graphene lacks a natural bandgap, limiting its use as a digital transistor channel despite exceptional carrier mobility.
+- id: S06
+  name: Lithography
+  children: [EUV, DUV, masks, optics, alignment]
+  summary: Printing circuit patterns onto wafers using light shone through or reflected from patterned masks.
+  why_it_matters: Lithography sets the smallest features a fab can make and is one of the most complex and costly steps in chipmaking.
+  descriptions:
+    beginner: Lithography is like a super-precise photo projector. Light passes through or reflects off a mask with a circuit pattern and prints a shrunken image onto a light-sensitive coating on the wafer.
+    intermediate: Deep-ultraviolet scanners use 248 nm or 193 nm light, including immersion lithography; extreme-ultraviolet uses 13.5 nm light with reflective optics in vacuum. Masks (reticles) carry the pattern; alignment and overlay control ensure each layer lines up with previous ones. Multi-patterning splits dense patterns across exposures. Tradeoffs include resolution, throughput, cost and complexity.
+    advanced: Resolution follows CD = k₁ × λ / NA; immersion raises NA above 1 by using water between lens and wafer, and high-NA EUV increases NA further. Resolution enhancement techniques include optical proximity correction and phase-shift masks. EUV requires multilayer mirror optics, reflective masks and pellicle and source-power advances. Stochastic effects from photon shot noise become significant at small EUV features.
+- id: S07
+  name: Thin-film deposition
+  children: [CVD, PVD, ALD]
+  summary: Adding extremely thin layers of material onto wafers, sometimes just a few atoms thick.
+  why_it_matters: Transistors and wiring are built from stacked thin films, and their thickness and uniformity directly affect performance.
+  descriptions:
+    beginner: Deposition adds very thin coatings to a wafer, like spray-painting a layer so thin it may be only a few atoms thick. Many such layers build up a chip.
+    intermediate: Chemical vapor deposition reacts gaseous precursors on the surface; physical vapor deposition (sputtering) knocks atoms off a target onto the wafer; atomic layer deposition builds films one atomic layer at a time through alternating self-limiting reactions. Tradeoffs include conformality, deposition rate, film quality and temperature.
+    advanced: ALD's self-limiting half-reactions give precise thickness control and conformal coverage of high-aspect-ratio structures, critical for high-k gate dielectrics and 3D devices, at the cost of low throughput. Plasma-enhanced CVD lowers process temperatures to respect thermal budgets. Film stress, adhesion, step coverage and impurity incorporation are key quality metrics.
+- id: S08
+  name: Etching and cleaning
+  children: [Wet/dry etch, wafer cleaning]
+  summary: Removing material selectively to carve patterns, and cleaning wafers to remove contaminants between steps.
+  why_it_matters: Precise etching turns printed patterns into real structures, and contamination control is essential for yield.
+  descriptions:
+    beginner: After a pattern is printed, etching carves it into the material underneath, like using a stencil and acid. Cleaning removes tiny particles and residues so they do not ruin the chip.
+    intermediate: Wet etching uses liquid chemicals and is often isotropic; dry (plasma) etching uses reactive ions for directional, anisotropic profiles. Cleaning uses wet chemistries and other methods to remove particles, organics and metals. Tradeoffs include selectivity, anisotropy, damage and throughput.
+    advanced: Reactive ion etching balances chemical and physical components to achieve vertical profiles with high selectivity to masks and underlying layers. Atomic layer etching uses self-limiting steps for atomic-scale control. High-aspect-ratio etching for 3D NAND and advanced logic faces aspect-ratio-dependent etch rates. Cleaning must remove contaminants without damaging fragile nanostructures.
+- id: S09
+  name: Inspection and metrology
+  children: [Defect detection, microscopy, dimensional measurement]
+  summary: Finding defects and measuring dimensions on wafers to keep manufacturing on target.
+  why_it_matters: Rapid detection of defects and drift lets fabs improve yield and avoid wasting expensive wafers.
+  descriptions:
+    beginner: Inspection tools look for tiny mistakes on wafers, and metrology tools measure whether features are the right size and in the right place. They are the quality control of chipmaking.
+    intermediate: Optical inspection scans wafers for particles and pattern defects; electron-beam tools review and classify defects at higher resolution; metrology measures critical dimensions, film thickness and overlay using optical scatterometry, ellipsometry and electron microscopy. Data feeds process control. Tradeoffs include sensitivity versus throughput and sampling rate versus cost.
+    advanced: Optical scatterometry infers profiles by fitting measured spectra to physical models. As features shrink below optical resolution, inspection relies on signal processing, machine learning classification and e-beam methods. Statistical process control and advanced process control use metrology to adjust tool settings run-to-run, and yield analytics correlate defect maps with electrical test results.
+- id: S10
+  name: Semiconductor automation
+  children: [Wafer handling, testing, assembly and factory control]
+  summary: The robots, software and test systems that move wafers, run factories and test chips automatically.
+  why_it_matters: Modern fabs and test facilities rely on automation for throughput, contamination control and consistent quality.
+  descriptions:
+    beginner: In chip factories, robots carry wafers between machines in sealed containers, computers schedule the work, and automatic testers check every chip.
+    intermediate: Automated material handling systems move wafer carriers; manufacturing execution systems track lots and recipes; equipment communicates through industry standards; automatic test equipment applies electrical tests at wafer and package level. Tradeoffs include flexibility, capital cost and integration complexity.
+    advanced: Fab scheduling is a complex dispatching problem with re-entrant flows, where wafers revisit tool types many times. Equipment automation standards enable host control and data collection, supporting fault detection and predictive maintenance. Test strategy balances test coverage, test time and cost, using design-for-test structures such as scan chains and built-in self-test.
+- id: S11
+  name: Electronic design automation
+  children: [RTL, synthesis, verification, physical design]
+  summary: Software that helps engineers design, verify and lay out chips with billions of transistors.
+  why_it_matters: Modern chips are far too complex to design by hand, so EDA tools are indispensable to every chip project.
+  descriptions:
+    beginner: EDA is the design software for chips. Engineers describe what the chip should do, and the software helps turn that description into a detailed layout and checks it for mistakes.
+    intermediate: The flow includes RTL design in hardware description languages, logic synthesis into gate netlists, functional verification, physical design (floorplanning, placement, clock tree synthesis, routing), timing and power analysis, and physical verification. Tradeoffs include runtime, quality of results and tool licensing cost.
+    advanced: Placement and routing are NP-hard optimization problems solved with heuristics and analytical methods; machine learning is increasingly applied to design-space exploration. Sign-off includes static timing analysis across corners, IR-drop and electromigration analysis, and design rule and layout-versus-schematic checks against foundry process design kits.
+- id: S12
+  name: Semiconductor intellectual property
+  children: [CPU IP, instruction sets, interface IP]
+  summary: Reusable, licensable building blocks and specifications, such as processor cores and instruction sets, used in chip designs.
+  why_it_matters: IP reuse speeds up chip development, and instruction set ecosystems determine software compatibility.
+  descriptions:
+    beginner: Chip designers do not build everything from scratch. They license ready-made blocks, like a processor core or a USB connection, and follow standard instruction sets so software can run on their chips.
+    intermediate: IP categories include processor cores, interface IP (memory controllers, PCIe, Ethernet, die-to-die links), and foundation IP (standard cells, memories). Instruction set architectures such as x86, Arm and the open RISC-V specification define the hardware-software contract. Business models include licensing fees and royalties. Tradeoffs include customization versus time to market.
+    advanced: ISA choice affects software ecosystem, compiler support and microarchitectural freedom; licensing models range from proprietary to open specifications with proprietary or open implementations. Interface IP must comply with standards and be verified for specific process nodes. Integrating third-party IP requires verification IP, documentation and security review.
+- id: S13
+  name: Chip fabrication and foundries
+  children: [Wafers, process nodes, process steps, yield]
+  summary: The manufacturing of chips on wafers in fabs, including foundries that build chips for other companies.
+  why_it_matters: Fabrication capacity at advanced nodes is limited and expensive, directly constraining the supply of AI chips.
+  descriptions:
+    beginner: Fabs turn plain silicon wafers into chips through hundreds of steps. Foundries are fabs that manufacture chips designed by other companies.
+    intermediate: A process flow combines lithography, deposition, etch, implantation, annealing, CMP and cleaning into a sequence defined by a process technology ("node"). Foundries provide process design kits to customers. Yield, cycle time and capacity utilization determine cost and output. Tradeoffs include performance, power, density and cost per transistor.
+    advanced: Leading-edge process technologies involve FinFET or gate-all-around transistors, many metal layers and extensive EUV use. Yield ramps follow learning curves driven by defect reduction and process tuning. Node labels no longer correspond to a physical gate length and are not comparable across manufacturers; density and performance must be compared using published metrics with stated conditions.
+- id: S14
+  name: Advanced packaging and chiplets
+  children: [Interposers, 2.5D/3D packaging, bonding, assembly]
+  summary: Combining multiple chips or chiplets in one package with dense connections to boost performance.
+  why_it_matters: AI accelerators depend on advanced packaging to sit next to high-bandwidth memory and to scale beyond single-die limits.
+  descriptions:
+    beginner: Instead of one giant chip, several smaller chips can be joined together in one package, side by side or stacked, so they act like one big chip. This is called advanced packaging.
+    intermediate: 2.5D packaging places dies on a silicon interposer or uses embedded bridges for dense wiring; 3D packaging stacks dies with through-silicon vias; bonding methods include micro-bumps and hybrid bonding. Assembly includes die placement, underfill and testing. Tradeoffs include bandwidth, thermal density, cost and yield.
+    advanced: Interposer area can exceed the lithographic reticle limit through stitching, enabling large multi-die packages. Hybrid bonding enables sub-10-micron pitches for high interconnect density. Thermal management of stacked dies and warpage are key challenges. Die-to-die standards aim to enable multi-vendor chiplet ecosystems.
+- id: S15
+  name: Memory semiconductors
+  children: [HBM, DRAM, SRAM, NAND]
+  summary: Chips that store data, from fast on-chip SRAM to DRAM, stacked high-bandwidth memory and NAND flash.
+  why_it_matters: AI workloads are often limited by memory capacity and bandwidth, making memory chips central to AI performance.
+  descriptions:
+    beginner: Memory chips hold information. Some are very fast but small, some are bigger, and some keep data even when the power is off. AI chips need lots of fast memory right next to them.
+    intermediate: SRAM is fast and used for caches; DRAM provides main memory; HBM stacks DRAM dies for very high bandwidth near accelerators; NAND flash provides non-volatile storage in SSDs. Manufacturing differs by type, with DRAM and NAND produced in specialized memory fabs. Tradeoffs include density, speed, power and cost per bit.
+    advanced: DRAM stores charge on capacitors and needs periodic refresh; scaling challenges involve capacitor aspect ratios. NAND achieves density through 3D stacking of many layers and multi-bit cells, trading endurance and speed. HBM uses through-silicon vias and wide interfaces placed on an interposer next to the processor, making memory and packaging tightly coupled.
+- id: S16
+  name: Central processing units
+  children: [Host CPUs, x86, Arm, RISC-V]
+  summary: General-purpose processors that run operating systems and coordinate work, including feeding AI accelerators.
+  why_it_matters: Every AI server needs host CPUs for orchestration, data preprocessing and I/O, and CPUs also run many smaller AI workloads.
+  descriptions:
+    beginner: The CPU is the general manager of a computer. It runs programs, handles the operating system and hands heavy AI math to specialized chips.
+    intermediate: CPUs execute instruction streams with deep pipelines, branch prediction, caches and multiple cores. They implement instruction set architectures such as x86, Arm and RISC-V. In AI servers they manage accelerators, data loading and networking. Tradeoffs include single-thread performance, core count, memory bandwidth and power.
+    advanced: Out-of-order superscalar cores extract instruction-level parallelism; vector and matrix extensions add data-level parallelism useful for AI inference. Host-accelerator interfaces (e.g., PCIe and cache-coherent links) affect data movement. Server CPU choice influences memory capacity per node and I/O lane count for accelerators and NICs.
+- id: S17
+  name: Graphics processing units
+  children: [GPU parallelism, matrix/tensor hardware]
+  summary: Massively parallel processors, originally for graphics, now the workhorse for training and running AI models.
+  why_it_matters: GPUs provide the parallel matrix math throughput that made modern deep learning practical.
+  descriptions:
+    beginner: GPUs were made for video game graphics, which needs many calculations at once. That same ability makes them excellent at the math behind AI.
+    intermediate: GPUs contain many streaming multiprocessors running thousands of threads, with specialized matrix units for low-precision multiply-accumulate. They pair with high-bandwidth memory and fast interconnects. Programming models expose parallel kernels. Tradeoffs include programmability, power and memory capacity.
+    advanced: GPUs use SIMT execution, grouping threads into warps or wavefronts that execute in lockstep, hiding memory latency through massive multithreading. Tensor or matrix cores compute small matrix tiles per instruction at FP16/BF16/FP8 or integer precision. Achieving high utilization requires tiling to exploit shared memory and registers, and multi-GPU scaling depends on scale-up interconnects.
+- id: S18
+  name: Specialized AI accelerators
+  children: [TPUs, NPUs, ASICs, FPGAs]
+  summary: Chips designed specifically for AI computation, trading generality for efficiency.
+  why_it_matters: Specialized accelerators can deliver better performance per watt or per dollar for targeted workloads, diversifying AI hardware.
+  descriptions:
+    beginner: Some companies build chips made only for AI. Because they focus on one kind of job, they can be faster or use less power for that job than general chips.
+    intermediate: Tensor processing units and other ASICs implement matrix engines and dataflow optimized for neural networks; NPUs are AI blocks in mobile and PC chips; FPGAs are reconfigurable chips used for prototyping and low-latency inference. Tradeoffs include flexibility, software maturity, development cost and efficiency.
+    advanced: Systolic arrays pass operands between neighboring processing elements, maximizing data reuse and reducing memory traffic. Specialized designs bet on workload stability; rapid model evolution can erode advantages, so compiler and software stack quality is decisive. Wafer-scale and dataflow architectures explore alternatives to conventional memory hierarchies.
+- id: S19
+  name: Edge and neuromorphic computing
+  children: [Embedded AI, mobile, brain-inspired computing]
+  summary: AI processing on small, power-constrained devices, plus brain-inspired chips that compute in fundamentally different ways.
+  why_it_matters: Edge AI enables low-latency, private, offline intelligence, and neuromorphic research explores far more energy-efficient computation.
+  descriptions:
+    beginner: Edge AI runs on everyday devices like phones and cameras. Neuromorphic chips are experimental chips designed to work a bit like the brain, using brief electrical spikes to save energy.
+    intermediate: Embedded AI runs on microcontrollers and systems-on-chip with NPUs; mobile AI handles photos, speech and assistants on-device. Neuromorphic computing uses spiking neural networks and event-driven hardware. Tradeoffs include accuracy, power budget, memory and developer tooling.
+    advanced: Edge deployment depends on quantization, pruning and compiler optimization under tight memory limits. Neuromorphic hardware co-locates memory and compute and processes sparse events asynchronously, promising low energy for suitable workloads, but training spiking networks and mapping mainstream models to them remain open challenges.
+- id: S20
+  name: Interconnects and networking chips
+  children: [Switches, transceivers, optical links, NICs]
+  summary: The chips and devices that move data between processors, servers and data centers.
+  why_it_matters: Distributed AI training and serving depend on high-bandwidth, low-latency links, making networking silicon a key part of AI infrastructure.
+  descriptions:
+    beginner: These are the chips and parts that let computers send data to each other, such as network cards, switches that direct traffic, and devices that turn electrical signals into light for fiber cables.
+    intermediate: Switch ASICs forward packets across many high-speed ports; network interface cards connect servers and may offload processing; transceivers convert electrical signals to optical; serializer/deserializer (SerDes) circuits drive high-speed lanes. Tradeoffs include bandwidth, power per bit, reach and cost.
+    advanced: SerDes lane rates have increased using PAM4 signaling, which raises sensitivity to noise and demands forward error correction, adding latency. Optical power consumption is a growing share of cluster power, motivating co-packaged optics. Smart NICs and DPUs offload networking, storage and security functions from host CPUs.
+- id: S21
+  name: Energy generation
+  children: [Nuclear, natural gas, renewable energy, storage context]
+  summary: Producing electricity from nuclear, gas, renewable and other sources to power AI infrastructure.
+  why_it_matters: Growing AI electricity demand interacts with generation capacity, emissions goals and grid planning.
+  descriptions:
+    beginner: Electricity comes from power plants such as nuclear plants, gas plants, wind turbines, solar panels and hydro dams. Batteries can store some electricity for later.
+    intermediate: Generation types differ in dispatchability, cost structure, emissions and build time. Variable renewables depend on weather and benefit from storage and flexible demand. Firm sources such as nuclear and gas provide steady output. Large electricity users sign power purchase agreements to procure energy. Tradeoffs involve cost, reliability, emissions and lead time.
+    advanced: System planning considers capacity value, not just energy, since variable resources contribute less to peak reliability. Levelized cost comparisons omit integration and firming costs. Power purchase agreements may be physical or financial, and hourly matching of clean energy differs from annual matching in emissions impact. Storage shifts energy in time but is limited by duration.
+- id: S22
+  name: Electrical infrastructure
+  children: [Grid, transformers, UPS, batteries, power distribution]
+  summary: The grid connections, transformers, backup systems and wiring that deliver reliable power to computing equipment.
+  why_it_matters: Electrical equipment supply and grid interconnection capacity can be limiting factors for new AI data centers.
+  descriptions:
+    beginner: Electricity must travel from power plants to buildings and then to each computer. Transformers change the voltage, and backup batteries and generators keep things running during outages.
+    intermediate: Power flows from transmission lines through substations and transformers to medium-voltage distribution, switchgear, uninterruptible power supplies, power distribution units and rack power shelves. Batteries bridge to backup generators. Tradeoffs include redundancy, efficiency of conversion stages and equipment lead times.
+    advanced: Each conversion stage (AC-DC, DC-DC) loses some energy, so architectures that reduce stages or raise distribution voltage improve efficiency. Large AI training loads can fluctuate rapidly, which raises grid-stability and power-quality concerns that facilities can mitigate with energy storage and load management. Grid interconnection studies and transformer supply have been reported as bottlenecks.
+- id: S23
+  name: Data centers
+  children: [Hyperscale, colocation, server racks, GPU clusters]
+  summary: Facilities that house servers and GPU clusters, from huge hyperscale campuses to shared colocation sites.
+  why_it_matters: Data centers are the physical home of AI compute, and their capacity, location and efficiency shape AI's growth.
+  descriptions:
+    beginner: A data center is a building full of computers in tall cabinets called racks. Some are owned by big tech companies, and others rent space to many customers.
+    intermediate: Hyperscale facilities are built by large cloud and internet companies; colocation providers lease space, power and cooling; GPU clusters group accelerators with high-speed networks for AI. Design elements include power, cooling, networking, physical security and operations. Tradeoffs involve location, density, redundancy and time to build.
+    advanced: AI clusters demand higher rack power densities and tightly coupled network fabrics, influencing building layout, cooling choice and power distribution. Efficiency is reported with PUE and WUE, whose boundaries must be stated. This atlas uses aggregate and categorical data rather than facility-level inventories.
+- id: S24
+  name: Thermal management
+  children: [Air, liquid, direct-to-chip, immersion, heat rejection, water]
+  summary: Methods for removing heat from chips and facilities, including air, liquid and immersion cooling and the water they may use.
+  why_it_matters: Cooling consumes energy and sometimes water, and it limits how densely AI hardware can be packed.
+  descriptions:
+    beginner: Computers turn electricity into heat. Thermal management keeps them cool using fans and cold air, liquids pumped near the chips, or even dunking servers in special fluids.
+    intermediate: Air cooling uses fans and hot/cold aisle containment; direct-to-chip liquid cooling uses cold plates; immersion submerges hardware in dielectric fluid; heat rejection to the outdoors uses chillers, dry coolers or cooling towers. Water use depends on the heat-rejection method and climate. Tradeoffs include energy, water, density and retrofit complexity.
+    advanced: Heat removal scales with Q = ṁ × c_p × ΔT; liquids carry far more heat per volume than air, enabling high densities. Warmer facility water temperatures increase free-cooling hours and enable heat reuse. Two-phase cooling exploits latent heat of the coolant. Evaporative systems reduce energy but consume water, a tradeoff that depends on local water stress.
+- id: S25
+  name: Telecommunications
+  children: [Fiber, Ethernet, InfiniBand, satellites, 5G]
+  summary: The communication networks, from fiber and Ethernet to satellites and 5G, that carry data within and between sites.
+  why_it_matters: AI services depend on networks to move data to and from users, between data centers and inside clusters.
+  descriptions:
+    beginner: Telecommunications carries data from place to place through fiber-optic cables, network cables, mobile networks and satellites, so AI services can reach you.
+    intermediate: Wide-area networks use optical fiber with wavelength-division multiplexing; data-center networks use Ethernet or InfiniBand; mobile networks (e.g., 5G) connect devices; satellite networks extend coverage. Tradeoffs include bandwidth, latency, reach, cost and reliability.
+    advanced: Optical fiber capacity is extended by dense wavelength-division multiplexing and coherent modulation. Latency over distance is bounded by the speed of light in fiber, roughly two-thirds of its vacuum speed, which influences data-center siting for latency-sensitive inference. InfiniBand and RDMA over Ethernet target low-latency cluster networking; mobile networks enable edge AI scenarios.
+- id: S26
+  name: Cloud computing
+  children: [IaaS, PaaS, SaaS, managed AI services]
+  summary: On-demand computing services rented over the internet, from raw servers to managed AI platforms.
+  why_it_matters: Cloud services make AI infrastructure accessible without owning hardware, and shape cost and deployment patterns.
+  descriptions:
+    beginner: Cloud computing lets people rent computers, storage and software over the internet and pay as they go, including ready-made AI services.
+    intermediate: IaaS offers virtual machines and storage; PaaS provides managed platforms such as databases and ML tooling; SaaS delivers complete applications; managed AI services offer model APIs and training platforms. Tradeoffs include control, convenience, cost and portability.
+    advanced: Multi-tenant clouds rely on virtualization, orchestration and isolation; managed AI services abstract accelerators behind APIs with quotas and rate limits. Data residency, compliance certifications and the shared-responsibility model shape enterprise adoption. Pricing must be compared with region, term and date specified.
+- id: S27
+  name: AI-native cloud
+  children: [GPU rental, managed training and inference]
+  summary: Cloud providers and services built specifically around renting GPUs and running AI training and inference.
+  why_it_matters: AI-native clouds expand access to accelerator capacity and specialize in the needs of AI workloads.
+  descriptions:
+    beginner: Some cloud companies focus mainly on renting powerful AI chips and making it easy to train and run AI models.
+    intermediate: Offerings include on-demand and reserved GPU instances or clusters, managed Kubernetes or Slurm environments, and hosted inference endpoints. Differentiators include interconnect, storage throughput, scheduling and software stack. Tradeoffs include price, availability, scale and support.
+    advanced: Large training jobs require gang scheduling of many nodes with high-bandwidth fabrics and fast checkpoint storage; inference platforms emphasize autoscaling and batching. Capacity is often sold through multi-month or multi-year reservations, so published on-demand prices may not reflect typical contracts.
+- id: S28
+  name: Distributed computing
+  children: [MPI, Ray, Slurm, Kubernetes, parallel training]
+  summary: Coordinating many computers to work on one job, such as training a large AI model.
+  why_it_matters: Frontier models are far too large to train on a single machine, so distributed systems are essential.
+  descriptions:
+    beginner: Big jobs are split across many computers that work together and share results. Special software organizes who does what and keeps them in sync.
+    intermediate: MPI provides message passing for parallel programs; Slurm schedules batch jobs on clusters; Kubernetes orchestrates containers; Ray provides distributed Python execution. Parallel training uses data, tensor, pipeline and expert parallelism. Tradeoffs include communication overhead, fault tolerance and complexity.
+    advanced: Scaling efficiency is limited by communication-to-computation ratio and stragglers; overlap of communication with computation and topology-aware placement improve efficiency. Collective operations (all-reduce, all-gather, reduce-scatter) dominate synchronization. At large scale, hardware failures are frequent, requiring checkpointing and elastic recovery.
+- id: S29
+  name: High-performance computing
+  children: [Supercomputers, simulation, parallel processing]
+  summary: Supercomputers and parallel processing used for large simulations and, increasingly, AI.
+  why_it_matters: HPC pioneered the parallel computing, interconnects and software that AI now relies on, and it remains central to scientific AI.
+  descriptions:
+    beginner: Supercomputers are the most powerful computers, made of thousands of linked processors. Scientists use them to simulate weather, materials and the universe, and increasingly to run AI.
+    intermediate: HPC systems combine many nodes with fast interconnects, parallel file systems and batch schedulers. Workloads include physics simulations, climate models and AI training. Performance is often reported in FP64 for simulation and lower precision for AI. Tradeoffs include precision, scale, energy and programmability.
+    advanced: Simulation and AI convergence includes surrogate models that approximate expensive simulations and AI-guided experiment design. Public rankings measure specific benchmarks (e.g., dense linear algebra), which do not capture all workloads. Energy efficiency is a major design constraint at exascale.
+- id: S30
+  name: Computational runtimes
+  children: [CUDA, ROCm, Triton, XLA, TensorRT and similar runtimes]
+  summary: Low-level software platforms and compilers that let AI frameworks run efficiently on specific hardware.
+  why_it_matters: Runtimes and compilers unlock hardware performance and strongly influence which accelerators developers can practically use.
+  descriptions:
+    beginner: Runtimes are the translators between AI software and the chips. They take instructions from AI programs and turn them into fast operations the hardware understands.
+    intermediate: GPU programming platforms (e.g., CUDA, ROCm) provide languages, libraries and drivers; kernel languages (e.g., Triton) simplify writing fast kernels; ML compilers (e.g., XLA) optimize computation graphs; inference runtimes (e.g., TensorRT) optimize deployment. Tradeoffs include portability versus peak performance.
+    advanced: Compilers lower graphs through intermediate representations, applying fusion, layout selection, memory planning and autotuning. Hand-tuned libraries for matrix multiply and attention often outperform generic code. Software ecosystem maturity creates switching costs between hardware vendors, motivating portable IRs and open compilers.
+- id: S31
+  name: Data acquisition
+  children: [APIs, scientific instruments, sensors, GPS/GNSS, LiDAR, cameras]
+  summary: Collecting data through APIs, instruments and sensors such as cameras, LiDAR and satellite navigation receivers.
+  why_it_matters: The data captured at this stage defines what AI and autonomous systems can perceive and learn.
+  descriptions:
+    beginner: Data can be collected by asking online services for it, reading measurements from science instruments, or recording with sensors like cameras, laser scanners and GPS.
+    intermediate: APIs provide structured access to digital data; scientific instruments produce measurements; sensors capture images, point clouds, positions and motion. Acquisition requires calibration, timestamps, metadata and storage. Tradeoffs include resolution, sampling rate, cost, privacy and data volume.
+    advanced: Multi-sensor capture needs time synchronization and extrinsic calibration for fusion. GNSS accuracy is improved with augmentation and correction services. Sensor data volumes for autonomous systems motivate edge filtering. Terms of service, licensing and privacy law constrain API and sensor data use.
+- id: S32
+  name: Data engineering
+  children: [Streaming, ETL, workflows, data quality]
+  summary: Building pipelines that move, transform and validate data reliably.
+  why_it_matters: Reliable data pipelines are foundational to trustworthy analytics and AI training.
+  descriptions:
+    beginner: Data engineering builds automated assembly lines for data, moving it, cleaning it and checking it so it is ready to use.
+    intermediate: Batch ETL/ELT processes large datasets periodically; streaming processes events continuously; workflow orchestrators schedule dependent tasks; data quality tools test schemas and values. Tradeoffs include latency, cost and complexity.
+    advanced: Streaming semantics (event time, watermarks, exactly-once processing) and idempotent pipeline design prevent duplicated or lost data. Data contracts and lineage make dependencies explicit. Dataset versioning supports reproducible ML training and audit.
+- id: S33
+  name: Data storage
+  children: [SQL, object storage, warehouses, storage systems]
+  summary: Systems for storing data, from relational databases to object storage and data warehouses.
+  why_it_matters: Storage choices determine how data can be queried, scaled, protected and fed into AI systems.
+  descriptions:
+    beginner: Data has to be kept somewhere. Databases store organized tables, object storage keeps huge numbers of files, and warehouses help analyze large amounts of data.
+    intermediate: Relational databases use SQL with transactions; object storage offers scalable, durable storage for files; data warehouses and lakehouses support analytics with columnar formats; storage systems include block and file storage and parallel file systems. Tradeoffs include consistency, cost, performance and scalability.
+    advanced: Distributed databases navigate consistency and availability tradeoffs under network partitions. Columnar storage and compression accelerate analytics. Object stores provide high durability through replication or erasure coding. AI training needs high aggregate read throughput, while checkpointing needs high write bandwidth.
+- id: S34
+  name: Vector search and embeddings
+  children: [Embedding models, ANN indexes, retrieval]
+  summary: Representing items as numeric vectors and quickly finding similar ones for search and retrieval.
+  why_it_matters: Embeddings and vector search power semantic search, recommendation and retrieval-augmented generation.
+  descriptions:
+    beginner: An embedding turns text or images into a list of numbers so that similar meanings end up close together. Vector search then finds the closest matches, like finding nearby points on a map.
+    intermediate: Embedding models map inputs to vectors; approximate nearest neighbor (ANN) indexes such as graph-based or inverted-file indexes find similar vectors quickly; retrieval pipelines fetch relevant documents for applications. Tradeoffs include recall, latency, memory and index build time.
+    advanced: Similarity is measured by cosine similarity, dot product or Euclidean distance. Graph-based indexes (e.g., HNSW) offer strong recall-latency tradeoffs; product quantization compresses vectors to save memory. Hybrid retrieval combines dense vectors with keyword methods, and rerankers improve precision.
+- id: S35
+  name: Knowledge representation
+  children: [RDF, OWL, ontologies, graphs, semantic reasoning]
+  summary: Formal ways to encode facts, concepts and relationships so machines can query and reason over them.
+  why_it_matters: Structured knowledge provides precise, explainable facts that complement statistical AI.
+  descriptions:
+    beginner: Knowledge representation writes facts in a structured way, like "chip is made in fab," so computers can follow connections and draw conclusions.
+    intermediate: RDF expresses facts as triples; OWL defines classes and properties with formal semantics; ontologies define shared vocabularies; knowledge graphs connect entities; reasoners infer new facts. Tradeoffs include expressivity, reasoning cost and maintenance effort.
+    advanced: OWL profiles trade expressivity for tractable reasoning. SPARQL queries RDF graphs; property graph models offer alternative query languages. Combining graphs with embeddings and language models enables GraphRAG and knowledge-grounded generation, while ontology alignment remains hard.
+- id: S36
+  name: Mathematical foundations
+  children: [Linear algebra, calculus, statistics, information theory]
+  summary: The mathematics underlying AI, including linear algebra, calculus, statistics and information theory.
+  why_it_matters: These tools explain how AI models compute, learn and quantify uncertainty.
+  descriptions:
+    beginner: AI uses math, including tables of numbers (linear algebra), measuring change (calculus), handling uncertainty (statistics) and measuring information.
+    intermediate: Linear algebra represents data and transformations; calculus provides gradients for optimization; statistics supports estimation and evaluation; information theory defines entropy and cross-entropy used in loss functions. Each connects directly to model training and evaluation.
+    advanced: Neural network computation is dominated by matrix multiplication; backpropagation is the chain rule applied to computational graphs; maximum likelihood links probability to loss minimization; KL divergence measures distribution differences. Numerical linear algebra concerns stability and efficiency on hardware.
+- id: S37
+  name: Optimization
+  children: [Gradient methods, convex optimization, operations research]
+  summary: Methods for finding the best solution to a problem, from training neural networks to planning logistics.
+  why_it_matters: Optimization is how models learn and how many industrial decisions are made.
+  descriptions:
+    beginner: Optimization means finding the best choice, like the shortest route or the lowest error. AI training is an optimization that keeps adjusting the model to make fewer mistakes.
+    intermediate: Gradient methods follow slopes downhill; convex optimization has well-understood guarantees; operations research applies linear and integer programming to scheduling, routing and allocation. Tradeoffs include convergence speed, guarantees and scalability.
+    advanced: Stochastic gradient descent with momentum and adaptive methods (e.g., Adam) dominate deep learning; learning-rate schedules matter for stability. Convex problems can be solved to global optimality with interior-point methods; integer programs are NP-hard in general but solved in practice with branch-and-bound and cutting planes.
+- id: S38
+  name: Classical machine learning
+  children: [Regression, random forests, SVM, clustering]
+  summary: Established machine learning methods such as regression, decision trees, support vector machines and clustering.
+  why_it_matters: Classical methods remain widely used, efficient and interpretable, especially for structured tabular data.
+  descriptions:
+    beginner: Before deep learning, computers learned with simpler methods, like drawing the best line through data points or using a series of yes/no questions. These still work well for many problems.
+    intermediate: Regression predicts continuous values; decision trees and ensembles like random forests and gradient boosting handle tabular data well; support vector machines find maximum-margin boundaries; clustering groups unlabeled data. Tradeoffs include interpretability, accuracy and feature engineering effort.
+    advanced: Linear models fit by least squares or regularized objectives (ridge, lasso); SVMs use the kernel trick for nonlinear boundaries; ensembles reduce variance (bagging) or bias (boosting). Gradient-boosted trees remain strong baselines on tabular data, and model selection uses cross-validation.
+- id: S39
+  name: Deep learning
+  children: [Transformers, CNNs, GNNs, diffusion, state-space models]
+  summary: Neural network architectures with many layers, including transformers, CNNs, GNNs, diffusion and state-space models.
+  why_it_matters: Deep learning architectures drive modern advances in language, vision, science and generation.
+  descriptions:
+    beginner: Deep learning uses large neural networks with many layers. Different designs are good at different things, like images, language, networks of connections or generating pictures.
+    intermediate: Transformers use attention for sequences; CNNs use convolutions for images; GNNs process graphs; diffusion models generate by denoising; state-space models handle long sequences efficiently. All are trained with backpropagation. Tradeoffs include compute cost, data needs and inductive bias.
+    advanced: Attention cost grows quadratically with sequence length; state-space models and linear attention scale linearly. Convolutions encode translation equivariance; GNNs encode permutation invariance. Diffusion models learn score or noise prediction. Mixture-of-experts layers increase parameters without proportional compute per token.
+- id: S40
+  name: Advanced AI paradigms
+  children: [Reinforcement learning, causal and symbolic AI, world models]
+  summary: Approaches beyond standard supervised learning, such as reinforcement learning, causal and symbolic AI, and world models.
+  why_it_matters: These paradigms target decision-making, reasoning and understanding of how the world works, beyond pattern recognition.
+  descriptions:
+    beginner: Some AI learns by trial and error, some uses logic and cause-and-effect, and some builds an internal model of how the world works so it can imagine what will happen next.
+    intermediate: Reinforcement learning optimizes actions for reward; causal AI models interventions and counterfactuals; symbolic AI uses logic and rules; world models learn environment dynamics for planning and simulation. Tradeoffs include sample efficiency, interpretability and scalability.
+    advanced: RL formalizes problems as MDPs solved via Bellman equations and policy optimization; causal inference uses structural causal models and identification criteria; world models learn latent dynamics enabling planning in imagination. Integrating these with large pretrained models is an active research area.
+- id: S41
+  name: Model development
+  children: [Pretraining, fine-tuning, alignment, evaluation]
+  summary: The lifecycle of building a model, from pretraining and fine-tuning to alignment and evaluation.
+  why_it_matters: Model development choices determine a model's capabilities, behavior, safety and cost.
+  descriptions:
+    beginner: Building an AI model has stages. First it learns broadly from lots of data, then it is tuned for specific tasks and taught to behave well, and finally it is tested.
+    intermediate: Pretraining builds general capabilities; fine-tuning adapts to tasks or domains; alignment shapes behavior using human or AI feedback; evaluation measures capabilities and risks throughout. Data curation is central at every stage. Tradeoffs include compute budget, data quality and generality.
+    advanced: Pretraining compute for dense transformers is often approximated as 6 × parameters × tokens. Parameter-efficient fine-tuning updates small adapter matrices. Preference optimization methods include RLHF and direct preference optimization. Evaluation should be dated, condition-specified and checked for contamination.
+- id: S42
+  name: Inference engineering
+  children: [Quantization, distillation, batching, caching, serving]
+  summary: Techniques for running trained models efficiently in production.
+  why_it_matters: Inference cost and latency determine whether AI can be deployed widely and affordably.
+  descriptions:
+    beginner: Once a model is trained, it needs to answer requests quickly and cheaply. Inference engineering shrinks models, groups requests and reuses work to do that.
+    intermediate: Quantization lowers numeric precision; distillation trains smaller models from larger ones; batching processes multiple requests together; caching reuses computation such as key-value attention states; serving systems handle routing, scaling and monitoring. Tradeoffs include quality, latency, throughput and cost.
+    advanced: Weight memory ≈ parameters × bytes per parameter; decoding is often memory-bandwidth bound, so batching improves hardware utilization. Continuous batching and paged KV-cache management increase throughput; speculative decoding reduces latency; low-bit quantization requires calibration to limit accuracy loss.
+- id: S43
+  name: AI middleware
+  children: [RAG, GraphRAG, MCP, tool integration]
+  summary: Software layers that connect models to data, knowledge and tools, such as retrieval-augmented generation and tool protocols.
+  why_it_matters: Middleware grounds models in current, specific information and lets them take actions through tools.
+  descriptions:
+    beginner: AI middleware connects a model to other things. It can look up documents before answering (RAG) or let the model use tools and apps through standard connections like MCP.
+    intermediate: Retrieval-augmented generation fetches relevant documents and adds them to the prompt; GraphRAG uses knowledge graphs for retrieval; the Model Context Protocol standardizes how applications expose tools and data to models; tool integration covers function calling and APIs. Tradeoffs include latency, retrieval quality and security.
+    advanced: RAG quality depends on chunking, embedding choice, retrieval recall and reranking; evaluation separates retrieval and generation errors. Tool interfaces require schema design, authentication and least-privilege permissions. Retrieved content can carry prompt-injection attacks, requiring isolation and validation.
+- id: S44
+  name: Agentic AI
+  children: [Planning, memory, coordination, orchestration]
+  summary: AI systems that plan, remember and coordinate multi-step tasks, sometimes with multiple agents.
+  why_it_matters: Agents extend AI from answering to acting, raising new possibilities and new risks.
+  descriptions:
+    beginner: Agentic AI can carry out tasks with many steps. It makes a plan, remembers progress, and can work with other AI agents, like a small team.
+    intermediate: Planning decomposes goals into steps; memory stores context and results; coordination allows multiple agents to share work; orchestration frameworks manage control flow, tool calls and error handling. Tradeoffs include autonomy, reliability, cost and oversight.
+    advanced: Reliability compounds across steps, so verification, retries and human checkpoints matter. Memory architectures combine context windows with retrieval and structured state. Multi-agent systems face communication overhead and emergent failure modes. Governance includes permission scoping, logging and evaluation in realistic environments.
+- id: S45
+  name: Embodied intelligence
+  children: [Robotics, vehicles, drones, human-robot interaction]
+  summary: AI that acts in the physical world through robots, vehicles and drones, including interaction with people.
+  why_it_matters: Embodied AI connects intelligence to physical action, with high stakes for safety and reliability.
+  descriptions:
+    beginner: Embodied intelligence is AI with a body, like robots, self-driving cars and drones. They must sense the world, decide and move safely around people.
+    intermediate: Embodied systems integrate perception, localization, planning and control with hardware. Human-robot interaction covers safety, communication and collaboration. Learning approaches include imitation and reinforcement learning, often in simulation. Tradeoffs include generality, safety and cost.
+    advanced: Sim-to-real transfer uses domain randomization and system identification. Vision-language-action models map perception and instructions to actions. Safety standards constrain collaborative robots and vehicles, and real-world data collection is a key bottleneck.
+- id: S46
+  name: Enterprise AI
+  children: [Assistants, workflow automation, customer service]
+  summary: AI used inside organizations for assistants, workflow automation and customer service.
+  why_it_matters: Enterprise adoption is a major channel through which AI affects productivity and work.
+  descriptions:
+    beginner: Businesses use AI to help employees write and search, automate routine paperwork, and answer customer questions.
+    intermediate: Use cases include AI assistants integrated with documents and email, workflow automation that processes forms and tickets, and customer service chatbots with human handoff. Implementation involves data access, integration, security and change management. Tradeoffs include automation versus quality control.
+    advanced: Enterprise deployments require access controls, data governance, auditability and evaluation on domain-specific tasks. Retrieval over internal knowledge and tool integrations are common patterns. Measured productivity effects depend on task fit and workflow redesign.
+- id: S47
+  name: Scientific AI
+  children: [Drug discovery, materials science, scientific simulation]
+  summary: AI used to accelerate scientific discovery in fields such as drug discovery, materials and simulation.
+  why_it_matters: Scientific AI can speed up discovery cycles and tackle problems too complex for traditional methods.
+  descriptions:
+    beginner: Scientists use AI to predict how molecules behave, suggest new materials and speed up computer simulations, helping discoveries happen faster.
+    intermediate: Applications include protein structure prediction, molecular property prediction and generative design in drug discovery, materials screening, and surrogate models for simulations. Results must be validated experimentally. Tradeoffs include data scarcity, interpretability and validation cost.
+    advanced: Scientific AI uses equivariant networks that respect physical symmetries, physics-informed learning and active learning loops coupling models with experiments. Benchmarks can overstate real-world utility; prospective experimental validation is the stronger evidence.
+- id: S48
+  name: Industrial AI
+  children: [Manufacturing, logistics, process optimization]
+  summary: AI applied to manufacturing, logistics and industrial process optimization.
+  why_it_matters: Industrial AI improves quality, efficiency and uptime in physical operations.
+  descriptions:
+    beginner: Factories and warehouses use AI to spot defects, predict when machines need repair, plan deliveries and run processes more efficiently.
+    intermediate: Use cases include visual quality inspection, predictive maintenance, demand forecasting, routing and scheduling, and process control optimization. Integration with industrial control systems and operational data is required. Tradeoffs include reliability, safety and data availability.
+    advanced: Industrial AI combines machine learning with operations research and control theory; digital twins simulate systems for optimization. Distribution shift from equipment changes and rare failure events challenge models. Safety-critical control loops require validation and fallback behavior.
+- id: S49
+  name: AI security and governance
+  children: [Defensive controls, privacy, reliability, compliance]
+  summary: Practices that protect AI systems, safeguard privacy, ensure reliability and meet compliance obligations.
+  why_it_matters: Trustworthy AI requires defending against attacks, protecting data and meeting legal and organizational requirements.
+  descriptions:
+    beginner: AI needs protection and rules. This includes defending against misuse, keeping personal data private, making sure systems work reliably and following the law.
+    intermediate: Defensive controls include access management, monitoring, red-teaming and incident response; privacy measures include minimization, anonymization and privacy-enhancing technologies; reliability includes testing and monitoring; compliance maps obligations to processes and documentation. Tradeoffs include usability, cost and openness.
+    advanced: Risk frameworks (e.g., NIST AI RMF) and management-system standards structure governance. Differential privacy provides formal privacy guarantees; adversarial robustness and secure model supply chains address attacks. Governance records must be dated and jurisdiction-specific. This atlas covers defensive topics only.
+- id: S50
+  name: AI economics and institutions
+  children: [Markets, firms, labor, education, policy, sovereignty]
+  summary: The markets, firms, workers, education systems and policies that shape and are shaped by AI.
+  why_it_matters: Economic and institutional forces determine how AI's benefits and costs are distributed.
+  descriptions:
+    beginner: AI affects businesses, jobs, schools and governments, and they in turn affect how AI develops. This area looks at markets, companies, workers, education and national policy.
+    intermediate: Topics include market structure and competition, firm strategy and investment, labor market effects, education and skills, public policy and technological sovereignty. Evidence comes from filings, statistics and research. Tradeoffs include growth, equity and security.
+    advanced: Analysis uses industrial organization, labor economics and political economy; key questions include concentration in compute and models, task-level substitution and complementarity, and the effects of industrial policy. Data limitations, revisions and differing definitions require careful sourcing and dating.

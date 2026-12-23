@@ -1,0 +1,180 @@
+[
+  {
+    "slug": "natural-resources-for-chips",
+    "title": "From rocks to chips: the natural resources behind AI",
+    "domain_id": "O01",
+    "subdomain_ids": ["S01", "S02"],
+    "level": "beginner",
+    "estimated_minutes": 8,
+    "prerequisites": ["end-to-end-overview"],
+    "status": "published_draft",
+    "hook": "Every AI answer you read began, years earlier, as rock dug out of the ground. The path from quartz and ore to a chatbot runs through mines, refineries and some of the purest materials humans have ever made.",
+    "objectives": [
+      "Name the main mineral inputs to chips and AI hardware and what each is used for",
+      "Explain the difference between bulk minerals and critical minerals",
+      "Describe why purity, not just quantity, is the defining challenge for chip-grade materials"
+    ],
+    "explanation": [
+      "Chips are made mostly of silicon, the second most abundant element in Earth's crust. Silicon is not mined as a pure element; it comes from silicon-bearing minerals such as high-purity quartz. The quartz is reduced in furnaces to make metallurgical-grade silicon, which is then refined much further. Abundance is not the problem with silicon. The problem is turning ordinary rock into a crystal so pure that its electrical behavior can be controlled atom by atom.",
+      "Silicon is only the start. Copper forms the tiny wires that connect billions of transistors and the thick cables that carry power through data centers. Tungsten, cobalt and other metals appear in contacts and interconnect layers. Gold, tin and silver are used in packaging and soldering. Aluminum, steel and copper go into the racks, busbars, transformers and cooling systems of the buildings that house AI. An AI system therefore depends on a whole basket of minerals, not one.",
+      "Some inputs are called critical minerals. Gallium and germanium are good examples: they are used in compound semiconductors, power and radio-frequency chips, fiber optics and infrared optics. They are mostly recovered as by-products of processing other ores (gallium largely from alumina refining, germanium largely from zinc processing), so their supply depends on industries that have nothing to do with chips. Rare earth elements matter for magnets in motors, robots and hard drives. Governments label minerals critical when they are economically important and supply could be disrupted, and each country keeps its own list.",
+      "Mining and refining also raise questions of responsible sourcing: labor conditions, environmental impact, water use and community consent. Companies in the chip supply chain increasingly trace where their minerals come from. For a learner, the key idea is that the AI value chain begins with geology and chemistry, and constraints at this very first layer, whether in purity, by-product supply or responsible sourcing, can ripple all the way up to the models at the top."
+    ],
+    "worked_example": {
+      "title": "What does 'nine nines' purity mean?",
+      "body": "Electronic-grade silicon is often described as 99.9999999% pure (nine nines). The impurity fraction is 100% - 99.9999999% = 0.0000001%, which is 1 part in 1,000,000,000. So for every billion silicon atoms there is roughly one foreign atom. Compare that with ordinary 99% pure material, which has 1 impurity in every 100 atoms: ten million times more contamination. This is why the refining stage, not the mining stage, is the hard part for silicon."
+    },
+    "recap": [
+      "Silicon is abundant, but chip-grade silicon must be refined to extraordinary purity",
+      "Copper, tungsten, cobalt, gold, tin and many other metals are needed for wiring, packaging and infrastructure",
+      "Gallium and germanium are critical minerals largely recovered as by-products of other ore processing",
+      "Responsible sourcing and supply concentration are part of the story from the very first layer"
+    ],
+    "glossary_terms": ["critical-minerals", "electronic-grade-silicon", "wafer"],
+    "related_entity_ids": [],
+    "source_ids": []
+  },
+  {
+    "slug": "materials-for-semiconductors",
+    "title": "Materials science: wafers, chemicals and advanced materials",
+    "domain_id": "O02",
+    "subdomain_ids": ["S03", "S04", "S05"],
+    "level": "beginner",
+    "estimated_minutes": 10,
+    "prerequisites": ["natural-resources-for-chips"],
+    "status": "published_draft",
+    "hook": "A chip is a layered sandwich of dozens of different materials, each engineered to do one job extremely well. Before any machine can print a circuit, someone has to make a perfect canvas and the inks to paint on it.",
+    "objectives": [
+      "Describe how refined silicon becomes a wafer",
+      "Explain the role of photoresists, specialty gases and wet chemicals in chipmaking",
+      "Give examples of advanced materials such as SiC and GaN and why they matter"
+    ],
+    "explanation": [
+      "Refined polysilicon is melted and a single crystal is slowly pulled from the melt, producing a cylindrical ingot whose atoms are all lined up in one continuous lattice. The ingot is sliced into thin discs, then ground, polished and cleaned until the surface is flatter and smoother than almost anything else humans manufacture. These discs are wafers. Leading-edge fabs use 300 mm wafers; older or specialty fabs use 200 mm and smaller. Every chip in your phone or in an AI accelerator started as a small rectangle on such a wafer.",
+      "Chipmaking then consumes a long list of specialty chemicals. Photoresists are light-sensitive coatings that capture the pattern projected during lithography. Specialty gases are used to deposit thin films and to etch away material. Ultra-pure water and wet chemicals clean the wafer between steps. Slurries polish layers flat. Each of these must be extraordinarily pure and consistent from batch to batch, because the features being made are only a few tens of atoms across and trace contamination can kill a chip.",
+      "Not every chip is silicon. Wide-bandgap semiconductors such as silicon carbide (SiC) and gallium nitride (GaN) handle higher voltages, temperatures and switching speeds, so they are increasingly used in power electronics: the converters that move electricity from the grid to a server rack, and in electric vehicles. Optical materials make lasers and photodetectors for fiber links between AI servers. Research materials such as graphene and other two-dimensional materials are being studied for future devices but are not mainstream manufacturing materials today.",
+      "Materials science also shapes AI hardware beyond the chip itself. Packaging substrates, the polymer and glass layers that carry signals from the chip to the circuit board, are an active area of development because AI processors need more connections and more power than ever. Thermal interface materials move heat from the chip to the cooler. In short, progress in AI depends not only on smarter designs, but also on better materials at every layer of the stack."
+    ],
+    "worked_example": {
+      "title": "Why bigger wafers matter",
+      "body": "Wafer area grows with the square of the diameter. A 300 mm wafer has area π × (150 mm)² ≈ 70,690 mm². A 200 mm wafer has area π × (100 mm)² ≈ 31,420 mm². The ratio is 70,690 / 31,420 = 2.25. So moving from 200 mm to 300 mm wafers gives 2.25 times the area, and roughly 2.25 times as many chips per wafer for the same chip size (slightly more in practice, because a smaller fraction of the area is lost at the curved edge). Each wafer passes through the factory as a unit, so processing more chips per wafer lowers the cost per chip."
+    },
+    "recap": [
+      "Wafers are polished slices of a single silicon crystal; leading fabs use 300 mm wafers",
+      "Photoresists, specialty gases, wet chemicals and slurries are consumed throughout fabrication",
+      "Purity and batch consistency are as important as the chemistry itself",
+      "SiC and GaN are wide-bandgap materials important for power electronics feeding AI infrastructure"
+    ],
+    "glossary_terms": ["wafer", "photoresist", "specialty-gases", "wide-bandgap-semiconductor", "electronic-grade-silicon"],
+    "related_entity_ids": [],
+    "source_ids": []
+  },
+  {
+    "slug": "energy-systems-for-ai",
+    "title": "Energy systems: where AI's electricity comes from",
+    "domain_id": "O03",
+    "subdomain_ids": ["S21", "S22"],
+    "level": "beginner",
+    "estimated_minutes": 10,
+    "prerequisites": ["end-to-end-overview"],
+    "status": "published_draft",
+    "hook": "An AI model is, physically, electricity turned into heat while doing arithmetic. Every token has an energy cost, and that energy has to be generated, transmitted and delivered reliably every second of the day.",
+    "objectives": [
+      "Distinguish power (kW) from energy (kWh)",
+      "Trace electricity from generation through the grid to a server",
+      "Explain why grid connection and reliability shape where AI data centers are built"
+    ],
+    "explanation": [
+      "Two units cause most of the confusion in energy conversations. Power is a rate, measured in watts (W), kilowatts (kW), megawatts (MW) or gigawatts (GW). Energy is an amount, measured in watt-hours or kilowatt-hours (kWh). A 1 kW device running for one hour uses 1 kWh. A data center is usually described by its power capacity (for example 'a 50 MW facility'), while its electricity bill and emissions depend on energy over time (MWh per year).",
+      "Electricity is generated by many kinds of plants: natural gas, coal, nuclear, hydro, wind and solar, with batteries increasingly used to shift energy in time. Each has different characteristics. Nuclear and gas can run steadily around the clock; wind and solar vary with the weather and time of day; batteries smooth short gaps. AI data centers want power that is available nearly every hour of the year, so operators combine grid supply, long-term clean-energy contracts, and on-site backup.",
+      "Between the power plant and the chip lies a chain of equipment. High-voltage transmission lines carry power long distances. Substations and power transformers step the voltage down. Inside the facility, switchgear, uninterruptible power supplies (UPS) and power distribution units bring it to each rack, where power supplies convert it to the low voltages chips use. Every conversion loses a little energy as heat, and every piece of equipment, especially large transformers, has to be manufactured and delivered, which can take a long time.",
+      "Because modern AI facilities can draw as much power as a small city, the ability to connect to the grid has become one of the biggest practical constraints on building them. Utilities must plan new generation and transmission, and that planning moves on timescales of years, much slower than the pace of AI model releases. Understanding energy systems is therefore essential for understanding where AI capacity can grow and how fast."
+    ],
+    "worked_example": {
+      "title": "Power vs energy for a year of operation",
+      "body": "Suppose a data hall draws a steady 1 MW. In one hour it uses 1 MW × 1 h = 1 MWh. A year has 365 × 24 = 8,760 hours, so running continuously it uses 1 MW × 8,760 h = 8,760 MWh, or 8.76 GWh. If the same hall ran at an average of 70% of that power, it would use 0.7 × 8,760 = 6,132 MWh. Notice that the facility's capacity (1 MW) did not change; only the energy used did."
+    },
+    "interaction": "energy-calculator",
+    "recap": [
+      "Power (kW, MW) is a rate; energy (kWh, MWh) is an amount: energy = power × time",
+      "Electricity flows from generation through transmission, substations and transformers to UPS, PDUs and server power supplies",
+      "Each conversion step loses some energy as heat",
+      "Grid connection timelines are a major constraint on how fast AI capacity can grow"
+    ],
+    "glossary_terms": ["kw-and-kwh", "power-grid", "power-transformer", "ups"],
+    "related_entity_ids": [],
+    "source_ids": []
+  },
+  {
+    "slug": "water-and-cooling",
+    "title": "Water and cooling: getting the heat out",
+    "domain_id": "O04",
+    "subdomain_ids": ["S24"],
+    "level": "beginner",
+    "estimated_minutes": 9,
+    "prerequisites": ["energy-systems-for-ai"],
+    "status": "published_draft",
+    "hook": "Almost every watt that goes into an AI chip comes out as heat. If you cannot remove that heat, you cannot run the chip, no matter how fast it is.",
+    "objectives": [
+      "Explain why cooling is required and how heat moves from chip to outdoors",
+      "Compare air cooling, direct-to-chip liquid cooling and immersion cooling",
+      "Describe how data centers use water and how water use is measured"
+    ],
+    "explanation": [
+      "Electrical energy used by a chip ends up as heat. A modern AI accelerator can dissipate hundreds of watts in an area the size of a postage stamp, and a rack full of them can produce as much heat as dozens of household space heaters. Cooling has to carry that heat from the chip, out of the server, out of the building and finally into the outside air or water. Each step in that chain needs equipment and energy.",
+      "Traditional data centers use air cooling: fans blow cool air across heat sinks, and hot air is collected and cooled by air handlers. Air is easy to work with but carries relatively little heat per unit volume, so very dense racks become hard to cool with air alone. Direct-to-chip liquid cooling bolts cold plates onto the hottest chips and pumps coolant through them; the liquid carries the heat to a heat exchanger. Immersion cooling submerges whole servers in a non-conductive fluid. Liquids can carry far more heat than air, which is why dense AI racks increasingly use them.",
+      "Heat ultimately has to be rejected to the environment. Some facilities use evaporative cooling towers, which are energy-efficient but consume water as it evaporates. Others use dry coolers or chillers that use little water but may need more electricity, especially in hot climates. This creates a genuine trade-off between water and energy, and the right choice depends on local climate and water availability. Water may also be consumed indirectly, at power plants that generate the electricity.",
+      "To compare facilities, the industry uses metrics with clearly stated boundaries. Water usage effectiveness (WUE) divides annual site water use by IT energy. Power usage effectiveness (PUE) captures how much extra energy goes into cooling and power delivery. Being explicit about what is inside the measurement boundary (on-site water only, or also water used for electricity generation) matters, because headline numbers can differ greatly depending on what is counted."
+    ],
+    "worked_example": {
+      "title": "How much water flow removes 100 kW of heat?",
+      "body": "Heat carried by a liquid is Q = ṁ × c × ΔT, where ṁ is mass flow, c is specific heat and ΔT is the temperature rise. Water has c ≈ 4,186 J/(kg·K). To remove Q = 100 kW = 100,000 W with a 10 K temperature rise: ṁ = 100,000 / (4,186 × 10) ≈ 2.39 kg/s. Since 1 kg of water is about 1 liter, that is about 2.4 liters per second circulating in a closed loop. Moving the same heat with air (c ≈ 1,005 J/(kg·K), and about 1.2 kg per cubic meter) at the same ΔT would need about 100,000 / (1,005 × 10) ≈ 9.95 kg/s, roughly 8.3 cubic meters of air per second. This is why liquid cooling suits dense racks."
+    },
+    "diagram": "cooling-compare",
+    "recap": [
+      "Nearly all electrical energy used by chips becomes heat that must be removed",
+      "Air cooling is simple; direct-to-chip and immersion liquid cooling handle much higher densities",
+      "Evaporative heat rejection saves energy but consumes water: a real trade-off",
+      "WUE and PUE only make sense with a clearly stated measurement boundary"
+    ],
+    "glossary_terms": ["liquid-cooling", "immersion-cooling", "wue", "pue"],
+    "related_entity_ids": [],
+    "source_ids": ["src:edu-green-grid"]
+  },
+  {
+    "slug": "measuring-ai-energy",
+    "title": "Measuring AI energy: units, PUE and boundaries",
+    "domain_id": "O03",
+    "subdomain_ids": ["S21", "S22", "S24"],
+    "level": "intermediate",
+    "estimated_minutes": 12,
+    "prerequisites": ["energy-systems-for-ai", "water-and-cooling"],
+    "status": "published_draft",
+    "hook": "Two people can quote wildly different energy numbers for the same AI workload and both be telling the truth. The difference is almost always in what they chose to measure.",
+    "objectives": [
+      "Compute the energy of an AI workload from power, time and PUE",
+      "Define a measurement boundary (chip, server, IT load, facility, grid)",
+      "Explain why utilization and efficiency improvements change energy per task"
+    ],
+    "explanation": [
+      "Start with the basic formula: energy = power × time. If you know the average power a server draws while running a workload and how long it runs, you know the IT energy it used. Nameplate or maximum power ratings are upper limits; real average power is usually lower and varies with how busy the chips are. Good measurements use metered power, not rated power.",
+      "Next, decide the boundary. You can measure the accelerator chip alone, the whole server (CPUs, memory, fans, network cards), the IT load of a hall (servers, storage, switches), or the whole facility, including cooling, power conversion losses and lighting. Facility energy is IT energy multiplied by PUE. A broader boundary still includes the electricity grid: transmission losses and the emissions of the generation mix. None of these boundaries is wrong, but numbers are only comparable if the boundaries match.",
+      "Energy per task depends on more than hardware. A model that answers in fewer tokens, a server that batches many requests together, a cluster that keeps its chips busy instead of idle, or a quantized model that moves fewer bytes can all cut energy per answer substantially. Conversely, idle capacity still draws power. That is why it is useful to report energy per useful unit of work (per training run, per thousand queries, per million tokens) and to state the utilization assumed.",
+      "Finally, separate energy from emissions and from water. The same kWh can have very different carbon emissions depending on when and where it was generated, and the same facility can trade water for energy in its cooling design. A careful energy statement says what was measured, over what period, with what boundary, and with what assumptions. The energy calculator in this lesson lets you vary power, hours and PUE to see how each changes the result."
+    ],
+    "worked_example": {
+      "title": "One AI server for a month",
+      "body": "An 8-accelerator server draws an average of 10 kW while running a workload for 30 days. Hours: 30 × 24 = 720 h. IT energy: 10 kW × 720 h = 7,200 kWh. If the facility PUE is 1.2, facility energy = 7,200 × 1.2 = 8,640 kWh, of which 1,440 kWh is overhead (cooling, power conversion, other loads). If the same workload ran in a facility with PUE 1.5, facility energy would be 7,200 × 1.5 = 10,800 kWh. Same chips, same work, 25% more facility energy."
+    },
+    "interaction": "energy-calculator",
+    "recap": [
+      "Energy = average power × time; use measured average power, not nameplate",
+      "Facility energy = IT energy × PUE",
+      "Always state the boundary: chip, server, IT load, facility or grid",
+      "Report energy per unit of useful work and state utilization assumptions"
+    ],
+    "glossary_terms": ["kw-and-kwh", "pue", "wue", "rack"],
+    "related_entity_ids": [],
+    "source_ids": ["src:edu-green-grid"]
+  }
+]

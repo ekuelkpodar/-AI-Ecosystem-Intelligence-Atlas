@@ -1,0 +1,253 @@
+[
+  {
+    "slug": "agentic-ai",
+    "title": "Agentic AI: from answering to acting",
+    "domain_id": "O30",
+    "subdomain_ids": ["S43", "S44"],
+    "level": "intermediate",
+    "estimated_minutes": 13,
+    "prerequisites": ["generative-ai"],
+    "status": "published_draft",
+    "hook": "A chatbot answers your question. An agent takes your goal, breaks it into steps, uses tools, checks the results and keeps going until the job is done, or until it should stop and ask.",
+    "objectives": [
+      "Describe the agent loop: plan, act with tools, observe, repeat",
+      "Explain the roles of memory, context and planning in agents",
+      "Describe what protocols like MCP and A2A standardize"
+    ],
+    "explanation": [
+      "An AI agent wraps a foundation model in a loop. The model receives a goal and context, decides on the next action, and expresses it as a structured tool call: search the web, query a database, run code, send a draft for review. Software executes the call and returns the result, which is added to the model's context. The model then decides what to do next. The loop continues until the goal is achieved, a limit is reached, or a human needs to step in.",
+      "Agents need several capabilities beyond a single model call. Planning breaks a goal into steps and revises the plan when something fails. Context management decides what information to put in the model's limited context window. Memory stores information across steps or sessions, for example in files or a database that can be searched later. Tools give the agent abilities the model lacks on its own, such as fresh information, exact calculation or the ability to change things in the world.",
+      "Standard protocols make tools and agents interoperable. The Model Context Protocol (MCP) defines a standard way for AI applications to connect to tool and data servers, so one integration works across many applications. Agent-to-agent protocols such as A2A aim to let agents from different vendors exchange tasks and messages. Multi-agent systems coordinate several specialized agents, for example a planner, a researcher and a reviewer.",
+      "Because agents act, they need guardrails: limited permissions, budgets on steps and spending, human approval for consequential actions, logging for review and clear conditions for stopping. Agentic AI combines everything below it in the stack, from inference efficiency (agents make many model calls) to evaluation (did the task actually succeed?) to security (agents read untrusted content)."
+    ],
+    "worked_example": {
+      "title": "Tracing an agent through a small task",
+      "body": "Goal: 'Find the PUE definition and compute facility energy for 7,200 kWh of IT load at PUE 1.2.' Step 1 (plan): look up the definition, then calculate. Step 2 (act): call a search tool for 'PUE definition'. Step 3 (observe): the result says PUE = total facility energy / IT energy. Step 4 (act): call a calculator tool with 7,200 × 1.2. Step 5 (observe): 8,640. Step 6 (check): the result is consistent with the definition. Step 7 (finish): report 8,640 kWh with the source and stop, because the goal is met. Three tool calls, each result fed back into context."
+    },
+    "diagram": "agent-loop",
+    "recap": [
+      "Agents loop: decide, call a tool, observe the result, repeat until done or stopped",
+      "Planning, context management, memory and tools extend what a model can do",
+      "MCP standardizes tool connections; A2A targets agent-to-agent communication",
+      "Agents need permissions, budgets, approvals, logs and stop conditions"
+    ],
+    "glossary_terms": ["agent", "tool-use", "mcp", "a2a", "context-window", "foundation-model"],
+    "related_entity_ids": [],
+    "source_ids": ["src:edu-mcp"]
+  },
+  {
+    "slug": "rag-and-tool-use",
+    "title": "RAG and tool use: giving models fresh knowledge and abilities",
+    "domain_id": "O30",
+    "subdomain_ids": ["S34", "S43"],
+    "level": "intermediate",
+    "estimated_minutes": 12,
+    "prerequisites": ["agentic-ai", "knowledge-representation"],
+    "status": "published_draft",
+    "hook": "A model's training data stops at a certain date and never included your company's documents. Retrieval and tools let it look things up instead of guessing.",
+    "objectives": [
+      "Describe the steps of a retrieval-augmented generation (RAG) pipeline",
+      "Explain how tool calling works at the interface level",
+      "Identify common failure points in RAG systems"
+    ],
+    "explanation": [
+      "Retrieval-augmented generation (RAG) has two phases. Offline, documents are split into chunks, each chunk is converted into an embedding, and the embeddings are stored in a vector index along with the original text and metadata. Online, a user's question is embedded, the most similar chunks are retrieved (often combined with keyword search and a re-ranking step), and these chunks are placed into the model's context with instructions to answer using them and cite them.",
+      "RAG grounds answers in specific sources, lets systems use private or recent information without retraining, and makes answers checkable via citations. But each step can fail: poor chunking can split key facts, retrieval can miss the right passage or return near-misses, and the model can still ignore or misread the retrieved text. Evaluating retrieval quality separately from answer quality helps diagnose problems.",
+      "Tool use generalizes this. The application describes available tools to the model, each with a name, a description and a schema for its inputs. When the model decides a tool would help, it outputs a structured call, such as a function name with arguments. The application validates and executes it, then returns the result to the model. Retrieval is one tool; others include calculators, code execution, database queries and business APIs.",
+      "Protocols such as MCP standardize how tools are described and invoked, so a tool server built once can be used by many AI applications. Because retrieved documents and tool outputs may come from untrusted sources, well-designed systems treat them as data rather than instructions and give tools only the permissions they need."
+    ],
+    "worked_example": {
+      "title": "One RAG query, step by step",
+      "body": "Question: 'What does WUE measure?' (1) Embed the question into a vector. (2) Search the index: the top three chunks come from a data-center glossary; the best one says 'WUE = annual site water use (liters) divided by IT equipment energy (kWh).' (3) Build the prompt: instructions + the three chunks + the question. (4) The model answers: 'WUE measures liters of site water used per kWh of IT energy,' citing the glossary chunk. (5) A checker confirms the cited chunk supports the answer. If step 2 had retrieved a chunk about PUE instead, the answer would likely be wrong even though the model worked correctly: retrieval quality matters."
+    },
+    "diagram": "rag-flow",
+    "recap": [
+      "RAG: chunk, embed and index offline; embed, retrieve, re-rank and generate online",
+      "Grounding enables fresh/private knowledge and citations",
+      "Tool calls are structured requests that the application validates and executes",
+      "Treat retrieved and tool content as data, not instructions"
+    ],
+    "glossary_terms": ["rag", "embedding", "vector-database", "tool-use", "mcp", "prompt-injection"],
+    "related_entity_ids": [],
+    "source_ids": ["src:edu-mcp"]
+  },
+  {
+    "slug": "agent-safety-and-termination",
+    "title": "Runtime policies, review and safe termination for agents",
+    "domain_id": "O30",
+    "subdomain_ids": ["S44", "S49"],
+    "level": "intermediate",
+    "estimated_minutes": 11,
+    "prerequisites": ["agentic-ai"],
+    "status": "published_draft",
+    "hook": "The most important feature of an autonomous agent may be knowing when to stop. Good agents are designed with limits, checkpoints and an off switch from day one.",
+    "objectives": [
+      "Describe runtime policies that bound an agent's actions",
+      "Explain when and how humans should review agent actions",
+      "List conditions under which an agent should terminate safely"
+    ],
+    "explanation": [
+      "Runtime policies define what an agent may do while it runs. Following the principle of least privilege, an agent gets only the tools and permissions its task needs: read-only access when it only needs to read, a sandbox for running code, an allow-list of destinations for network calls. Policies also set budgets: maximum steps, maximum time, maximum spending. These limits contain the damage if the agent misunderstands its goal or is misled by content it reads.",
+      "Human review is placed where mistakes are costly or irreversible: sending messages on someone's behalf, spending money, deleting data or changing production systems. A good design shows the reviewer a clear summary of the proposed action and its reason, so approval is meaningful rather than a rubber stamp. Lower-risk actions can proceed automatically but are logged so that they can be audited later.",
+      "Safe termination means the agent stops cleanly when it should. Stop conditions include: the goal is achieved; a budget is exhausted; the agent is stuck repeating the same failing action; it encounters an instruction that conflicts with its policy; it is uncertain about something important; or a human cancels the task. On stopping, it should leave the world in a consistent state, report what it did and did not finish, and avoid half-completed changes where possible.",
+      "These practices connect agentic AI to security and governance. Agents read web pages, emails and documents that may contain injected instructions, so they should treat such content as untrusted data. Logs, evaluations and incident reviews turn individual safeguards into an accountable system."
+    ],
+    "worked_example": {
+      "title": "A step budget and a loop detector",
+      "body": "An agent is given a budget of 20 steps and a rule: stop if the same tool call with the same arguments fails three times in a row. At step 7 it tries to open a file, gets 'permission denied', retries at step 8 and step 9 with the same result. The loop detector triggers at the third failure. The agent stops, reports: 'Completed: steps 1–6 (gathered data). Not completed: could not read the report file due to missing permission. No changes were made to the file.' It used 9 of its 20 steps and asked a human to grant access or adjust the task, rather than escalating its own permissions."
+    },
+    "diagram": "agent-loop",
+    "recap": [
+      "Least-privilege tools and budgets bound what an agent can do",
+      "Put meaningful human review before costly or irreversible actions",
+      "Stop on success, exhausted budget, loops, policy conflicts, uncertainty or cancellation",
+      "Report clearly what was and was not done; treat external content as untrusted"
+    ],
+    "glossary_terms": ["agent", "least-privilege", "human-in-the-loop", "prompt-injection"],
+    "related_entity_ids": [],
+    "source_ids": []
+  },
+  {
+    "slug": "robotics",
+    "title": "Robotics: AI with a body",
+    "domain_id": "O31",
+    "subdomain_ids": ["S45"],
+    "level": "beginner",
+    "estimated_minutes": 11,
+    "prerequisites": ["sensors-and-navigation"],
+    "status": "published_draft",
+    "hook": "Writing a poem is easy for modern AI; folding a towel is still hard. Robotics is where AI meets friction, gravity and the unpredictability of the physical world.",
+    "objectives": [
+      "Describe the sense-plan-act pipeline of a robot",
+      "Explain the roles of perception, control loops and actuators",
+      "Explain why simulation and sim-to-real transfer are important"
+    ],
+    "explanation": [
+      "A robot repeatedly senses its environment, decides what to do and acts. Sensing uses cameras, depth sensors, LiDAR, force and touch sensors, joint encoders and IMUs. Perception turns raw readings into useful information: where objects are, what they are, where the robot itself is. Planning decides on a goal and a path or motion. Control turns the plan into motor commands, and actuators such as electric motors move the joints and wheels.",
+      "Control runs in fast feedback loops. A controller measures the current state (for example a joint angle), compares it with the target and adjusts the motor command to reduce the error, often hundreds or thousands of times per second. Higher-level decisions, such as which object to pick up next, run more slowly. Keeping each loop within its time budget is a hard real-time requirement: a late command can mean a dropped object or a collision.",
+      "Robots come in many forms: industrial arms that weld and assemble with high precision in structured factories, mobile robots that move goods in warehouses, legged robots that walk over rough ground, and humanoid robots designed to work in spaces built for people. Manipulation (using hands and grippers) and locomotion (moving the body) are the two big technical challenges.",
+      "Learning is transforming robotics. Robots can learn skills from demonstrations or through reinforcement learning, and large vision-language models are being connected to robot controllers so robots can follow natural-language instructions. Because real-world practice is slow and can be dangerous, much training happens in physics simulation first; closing the gap between simulation and reality (sim-to-real transfer) is an active research problem."
+    ],
+    "worked_example": {
+      "title": "A control loop's time budget",
+      "body": "A robot arm's joint controller runs at 1,000 Hz, so each cycle has 1 / 1,000 s = 1 ms. Within that millisecond it must read the joint sensor, compute the new command and send it to the motor. Its camera-based perception runs at 30 Hz, giving about 33 ms per frame for detection, so the arm moves through roughly 33 control cycles between each new view of the world. This is why robot software separates fast low-level control from slower perception and planning."
+    },
+    "diagram": "robot-pipeline",
+    "recap": [
+      "Robots sense, perceive, plan, control and act in a continuous loop",
+      "Fast feedback control loops have strict real-time budgets",
+      "Industrial, mobile, legged and humanoid robots face manipulation and locomotion challenges",
+      "Learning from demonstration, RL and simulation are reshaping robotics"
+    ],
+    "glossary_terms": ["actuator", "control-loop", "simulation-to-real", "slam", "sensor-fusion"],
+    "related_entity_ids": [],
+    "source_ids": []
+  },
+  {
+    "slug": "autonomous-systems",
+    "title": "Autonomous systems: vehicles, drones and automated industry",
+    "domain_id": "O32",
+    "subdomain_ids": ["S45", "S48"],
+    "level": "intermediate",
+    "estimated_minutes": 11,
+    "prerequisites": ["robotics", "localization-and-sensor-fusion"],
+    "status": "published_draft",
+    "hook": "A self-driving car makes thousands of safety-critical decisions per minute, in a world full of other people making their own. Autonomy is as much about handling the unexpected as handling the routine.",
+    "objectives": [
+      "Describe the autonomy stack: perception, localization, prediction, planning and control",
+      "Calculate how latency affects distance traveled",
+      "Explain why safety cases, simulation and operational design domains matter"
+    ],
+    "explanation": [
+      "An autonomous vehicle runs a stack of components. Perception detects and tracks cars, pedestrians, cyclists, lanes and signs from cameras, radar and LiDAR. Localization fixes the vehicle's precise position using GNSS, IMU, odometry and maps. Prediction forecasts what other road users will do. Planning chooses a safe, comfortable path and speed. Control steers, accelerates and brakes to follow it. Some newer approaches learn larger portions of this stack end to end with neural networks.",
+      "Autonomous systems also include drones, which add three-dimensional flight and tight weight and power limits; agricultural and mining machines; warehouse and logistics automation; and industrial process automation, where AI adjusts settings in factories and plants. Industrial automation often operates in more structured environments, which makes autonomy easier to achieve safely.",
+      "Safety is the central challenge. Engineers define an operational design domain (ODD): the conditions, such as roads, weather and speeds, where the system is designed to work. They build safety cases arguing, with evidence, that risks are acceptably low. Because rare events matter most and cannot all be encountered on real roads, simulation is used to test millions of scenarios, including dangerous ones, before and alongside real-world testing.",
+      "Timing is part of safety. Every millisecond between a sensor detecting something and the vehicle responding is distance traveled blind. That is why autonomous vehicles carry powerful onboard computers rather than relying on the cloud for driving decisions, and why perception and planning are engineered for predictable latency."
+    ],
+    "worked_example": {
+      "title": "Latency plus braking distance",
+      "body": "A car travels at 20 m/s (72 km/h). If perception and planning take 0.1 s to respond, the car moves 20 × 0.1 = 2 m before braking begins. Braking at a constant 7 m/s², the stopping distance is v² / (2a) = 400 / 14 ≈ 28.6 m. Total ≈ 30.6 m. If system latency rose to 0.5 s, the reaction distance would be 10 m and the total ≈ 38.6 m, about 8 m more, which is why low, predictable latency is a safety requirement."
+    },
+    "interaction": "sensor-fusion",
+    "recap": [
+      "Autonomy stack: perception, localization, prediction, planning, control",
+      "Drones and industrial automation are autonomous systems with their own constraints",
+      "ODDs, safety cases and large-scale simulation underpin safe deployment",
+      "Latency converts directly into distance traveled before reacting"
+    ],
+    "glossary_terms": ["sensor-fusion", "lidar", "radar", "gnss", "control-loop", "edge-inference"],
+    "related_entity_ids": [],
+    "source_ids": []
+  },
+  {
+    "slug": "human-computer-interaction",
+    "title": "Human-computer interaction: talking, seeing and working with AI",
+    "domain_id": "O33",
+    "subdomain_ids": ["S45", "S46"],
+    "level": "beginner",
+    "estimated_minutes": 9,
+    "prerequisites": ["generative-ai"],
+    "status": "published_draft",
+    "hook": "The most capable model is useless if people cannot understand it, trust it appropriately or correct it. The interface is where AI meets human needs.",
+    "objectives": [
+      "Describe voice, vision, text and spatial interfaces for AI",
+      "Explain why latency, transparency and control matter in AI interfaces",
+      "Describe principles for appropriate trust and human oversight"
+    ],
+    "explanation": [
+      "People interact with AI through many channels. Text chat is the most familiar. Voice interfaces chain speech recognition, a language model and speech synthesis, or use models that handle audio directly. Vision interfaces let a model see through a camera or interpret screenshots. Spatial computing places AI in mixed-reality environments, and physical robots interact through movement, gesture and touch.",
+      "Responsiveness shapes the experience. In conversation, delays of more than about a second feel awkward, so voice systems stream partial results and start speaking before the whole answer is ready. Streaming text token by token makes waiting feel shorter. These interface demands feed back into inference engineering: time to first token often matters more to users than total throughput.",
+      "Good AI interfaces support appropriate trust: neither blind reliance nor blanket suspicion. Techniques include showing sources and citations, signalling uncertainty, making it easy to edit or undo AI actions, and explaining what the system can and cannot do. Accessibility matters as well: AI can make computing more accessible, for example through captioning and screen descriptions, but only if interfaces themselves follow accessibility standards.",
+      "For agents and robots that act, interaction design includes oversight: clear previews of proposed actions, confirmation for consequential steps and easy ways to interrupt. Human-computer interaction research studies how these choices affect real outcomes, such as error rates, workload and user satisfaction."
+    ],
+    "worked_example": {
+      "title": "A voice assistant's latency budget",
+      "body": "Target: the assistant starts speaking within 1 second of the user finishing. Illustrative budget: end-of-speech detection 200 ms + speech recognition finalization 150 ms + language model time to first token 400 ms + speech synthesis of the first phrase 150 ms + network 100 ms = 1,000 ms. If the model's first token takes 800 ms instead, the total becomes 1,400 ms and the conversation feels sluggish. Streaming each stage, rather than waiting for complete outputs, is how designers stay within budget."
+    },
+    "recap": [
+      "AI interfaces include text, voice, vision, spatial computing and robots",
+      "Latency and streaming strongly shape perceived quality",
+      "Sources, uncertainty signals and easy correction support appropriate trust",
+      "Acting systems need previews, confirmations and interruptibility"
+    ],
+    "glossary_terms": ["latency", "human-in-the-loop", "llm"],
+    "related_entity_ids": [],
+    "source_ids": []
+  },
+  {
+    "slug": "ai-applications",
+    "title": "AI applications: healthcare, finance, science and industry",
+    "domain_id": "O34",
+    "subdomain_ids": ["S46", "S47", "S48"],
+    "level": "beginner",
+    "estimated_minutes": 10,
+    "prerequisites": ["generative-ai"],
+    "status": "published_draft",
+    "hook": "All the chips, data centers and algorithms in this atlas exist to do something useful for people. Applications are where AI's value, and its risks, become real.",
+    "objectives": [
+      "Give examples of AI in enterprise, science and industry",
+      "Explain why integration, data and workflow change matter as much as model quality",
+      "Reason about the value of an AI application with a simple calculation"
+    ],
+    "explanation": [
+      "Enterprise AI includes assistants for writing and research, customer-service agents, coding assistants, document processing and workflow automation. In finance, AI is used for fraud detection, risk analysis and document review. In education, tutoring and feedback tools are being explored. In healthcare, AI assists with medical imaging, documentation and research, under regulatory oversight because errors can harm patients.",
+      "Scientific AI is accelerating research. Protein structure prediction transformed structural biology; AI models help screen candidate molecules and materials, analyze data from telescopes and particle detectors, and build fast surrogates for expensive simulations such as weather forecasting. Industrial AI optimizes manufacturing processes, predicts equipment failures, inspects products with computer vision and plans logistics.",
+      "Successful applications depend on much more than a good model. They need access to the right data, integration with existing systems, redesigned workflows, user training, evaluation on real tasks, and monitoring after launch. Many pilots stall not because the model fails but because these surrounding pieces are missing. Adoption often follows an S-shaped curve: slow at first, then rapid, then leveling off.",
+      "Every application also has a risk profile. A wrong movie recommendation is low-stakes; a wrong medical or credit decision is not. The level of human oversight, testing and regulation should match the stakes, which links applications directly to the governance layer."
+    ],
+    "worked_example": {
+      "title": "Back-of-envelope value of a support assistant",
+      "body": "Illustrative numbers: a support team handles 10,000 tickets per month at an average of 12 minutes each, so 120,000 minutes = 2,000 hours. An assistant drafts replies and cuts average handling time by 25% on the 60% of tickets it is suited for. Time saved = 10,000 × 0.6 × 12 × 0.25 = 18,000 minutes = 300 hours per month, 15% of the total. Whether this is worthwhile depends on model costs, integration effort, quality checks and how the saved time is used."
+    },
+    "interaction": "adoption-curve",
+    "recap": [
+      "Enterprise, scientific and industrial AI span many sectors",
+      "Data access, integration, workflow change and monitoring determine success",
+      "Adoption tends to follow an S-curve",
+      "Oversight and testing should match the stakes of the application"
+    ],
+    "glossary_terms": ["llm", "agent", "foundation-model"],
+    "related_entity_ids": [],
+    "source_ids": []
+  }
+]

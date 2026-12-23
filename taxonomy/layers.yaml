@@ -1,0 +1,155 @@
+# The 8 macro-layers of the AI value chain (AEIA spec §2.1). Stable IDs L1–L8.
+# Colors are mid-tone hues chosen to read on both navy (#0b1b33) and off-white (#f7f4ec),
+# ramping from earthy (physical) through green/teal/blue to violet (institutional).
+- id: L1
+  name: Physical foundations
+  short: Physical
+  color: "#916438"
+  summary: The minerals, engineered materials, energy and water that every chip, server and data center ultimately depends on.
+  why_it_matters: AI is often described as weightless software, but it runs on mined, refined and powered physical matter; constraints here propagate all the way up the stack.
+  analogy: Like the soil, water and sunlight under a farm, this layer is easy to overlook but nothing grows without it.
+  connects_to:
+    - layer: L2
+      how: Refined silicon, metals, specialty chemicals and gases are the raw inputs to semiconductor equipment and fabrication.
+    - layer: L3
+      how: Electricity generation, grids and water or other heat-rejection resources power and cool servers and data centers.
+    - layer: L8
+      how: Resource availability, mining policy and trade rules make physical inputs a subject of economics and geopolitics.
+  descriptions:
+    beginner: Before there is any AI, someone has to dig up minerals, purify them into very clean materials, and generate the electricity and supply the cooling that computers need. This layer is that physical starting point.
+    intermediate: The layer spans extraction and refining of silicon-bearing minerals, copper and critical minerals; production of wafers, photoresists, substrates and specialty chemicals; electricity generation and delivery; and water and heat-transfer systems. Its outputs are purity-controlled materials and reliable power and cooling capacity. Key tradeoffs involve purity versus cost, resource concentration, energy mix and local environmental impact.
+    advanced: Physical constraints set hard boundaries for the upper layers. Semiconductor-grade silicon requires purities on the order of many nines, and trace contamination directly affects device yield. Electricity is ultimately the dominant operating input for compute, so facility energy is governed by E = P × t and by facility overhead (captured in L3 by PUE). Thermodynamically, essentially all electrical power consumed by IT equipment becomes heat that must be rejected, coupling energy and water or air cooling design. Limitations of analysis here include sparse, lagged and aggregated public statistics.
+- id: L2
+  name: Semiconductor ecosystem
+  short: Semiconductors
+  color: "#84671c"
+  summary: The equipment, design tools, fabrication plants and packaging steps that turn materials into working chips.
+  why_it_matters: Modern AI depends on chips with billions of transistors, and only a specialized, capital-intensive global ecosystem can design and build them.
+  analogy: Like a printing press for microscopic cities, this layer designs the street plans and then prints them layer by layer onto silicon.
+  connects_to:
+    - layer: L1
+      how: Consumes ultra-pure silicon wafers, metals, photoresists, etchants and specialty gases, plus substantial electricity and water.
+    - layer: L3
+      how: Delivers processors, accelerators, memory and networking chips that become servers, clusters and devices.
+    - layer: L8
+      how: Export controls, industrial policy and investment decisions shape where and how chips can be designed and made.
+  descriptions:
+    beginner: Chips are designed on computers, then manufactured in special factories called fabs by repeatedly printing, adding and removing ultra-thin layers on silicon wafers. Finally they are cut apart, packaged and tested.
+    intermediate: The chain runs from design (EDA software, IP blocks, instruction sets, verification) through wafer fabrication (lithography, deposition, etching, cleaning, inspection) to packaging and test (dicing, bonding, chiplets, advanced packaging). Inputs are designs, materials and equipment; outputs are packaged, tested chips. Tradeoffs include performance versus power, die size versus yield, and monolithic versus chiplet designs.
+    advanced: Front-end fabrication patterns transistors and interconnect through hundreds of process steps; lithography resolution follows the Rayleigh criterion CD = k₁ × λ / NA, motivating shorter wavelengths (EUV at 13.5 nm) and higher numerical aperture. Yield falls with die area and defect density (simple Poisson model Y = e^(−A × D₀)), which is one driver of chiplet architectures joined by 2.5D interposers or 3D stacking. Back-end packaging increasingly determines memory bandwidth and power delivery for AI accelerators, blurring the boundary between fabrication and assembly.
+- id: L3
+  name: Computing infrastructure
+  short: Compute
+  color: "#3c7644"
+  summary: The processors, memory, networks, data centers and clouds that provide usable computing capacity for AI.
+  why_it_matters: Training and serving AI models require enormous amounts of parallel computation, fast memory and high-bandwidth networking, organized into facilities and services people can rent or own.
+  analogy: Like a power plant and grid for computation, this layer turns chips into a reliable utility that others can plug into.
+  connects_to:
+    - layer: L2
+      how: Integrates chips from the semiconductor ecosystem into servers, accelerators, memory systems and network fabrics.
+    - layer: L1
+      how: Draws electricity from the grid and rejects heat through air, liquid or water-based cooling systems.
+    - layer: L5
+      how: Provides the matrix-multiply throughput and memory bandwidth that make modern learning algorithms practical at scale.
+    - layer: L6
+      how: Exposes clusters, runtimes and cloud services on which training and inference pipelines are scheduled and run.
+  descriptions:
+    beginner: This layer is where chips become working computers. Thousands of computers are linked together in large buildings called data centers, and cloud companies rent that computing power over the internet.
+    intermediate: Components include host CPUs, GPUs and other accelerators, memory (HBM, DRAM, SSD), networking (Ethernet, InfiniBand, optics), facilities (power, cooling, racks) and service layers (IaaS, PaaS, GPU clouds, HPC). Inputs are chips, power and cooling; outputs are schedulable compute, storage and bandwidth. Tradeoffs include utilization versus latency, density versus cooling, and owning versus renting.
+    advanced: Performance of AI workloads is bounded by the roofline model, attainable FLOP/s = min(peak compute, arithmetic intensity × memory bandwidth), so memory bandwidth and interconnect topology often matter as much as peak FLOPs. Large training jobs require collective communication (all-reduce, all-gather) over low-latency fabrics, and facility design is constrained by rack power density and heat rejection, summarized by PUE. Edge computing extends the layer into energy-constrained devices with very different design points.
+- id: L4
+  name: Data and knowledge
+  short: Data
+  color: "#1f7974"
+  summary: How data is collected, engineered, stored and organized into knowledge that AI systems can learn from and retrieve.
+  why_it_matters: Models learn patterns from data, so its quantity, quality, coverage, rights and structure shape what AI can and cannot do.
+  analogy: Like a library with acquisitions, cataloguing and shelving, this layer gathers material and organizes it so it can be found and used.
+  connects_to:
+    - layer: L3
+      how: Relies on storage systems, networks and compute to ingest, transform and serve data at scale.
+    - layer: L5
+      how: Supplies training corpora, labels and structured knowledge from which learning algorithms estimate models.
+    - layer: L7
+      how: Feeds retrieval, embeddings and knowledge graphs that applications and agents query at run time.
+    - layer: L8
+      how: Is shaped by privacy law, copyright, data-sharing agreements and sovereignty rules.
+  descriptions:
+    beginner: AI learns from examples. This layer is about gathering those examples from the web, sensors, science and businesses, cleaning them up, storing them, and organizing facts so computers can look them up.
+    intermediate: Stages include acquisition (APIs, crawls, instruments, sensors), engineering (ETL/ELT, streaming, workflow orchestration, data quality), storage (databases, object stores, warehouses) and knowledge representation (ontologies, knowledge graphs, embeddings, vector indexes). Tradeoffs include freshness versus cost, schema rigidity versus flexibility, and exact versus approximate retrieval.
+    advanced: Data quality issues such as duplication, label noise, distribution shift and contamination of evaluation sets measurably affect model behavior. Knowledge can be represented symbolically (RDF triples, OWL ontologies with formal semantics) or sub-symbolically as dense embeddings compared by cosine similarity cos(u, v) = (u · v) / (‖u‖ ‖v‖), with approximate nearest neighbor indexes trading recall for speed. Provenance, lineage and licensing metadata are increasingly treated as first-class requirements.
+- id: L5
+  name: Computational intelligence
+  short: Algorithms
+  color: "#316da3"
+  summary: The mathematics, algorithms and model families, from statistics to deep learning and reinforcement learning, that let machines learn and reason.
+  why_it_matters: This is the scientific core of AI; advances here change what is possible with the same hardware and data.
+  analogy: Like the recipes in a kitchen, this layer describes how raw ingredients (data and compute) are transformed into something useful.
+  connects_to:
+    - layer: L4
+      how: Consumes datasets and knowledge structures as the evidence from which models are fit or reasoned over.
+    - layer: L6
+      how: Provides architectures and objectives that engineering teams train, optimize, evaluate and deploy.
+    - layer: L2
+      how: Algorithmic patterns such as dense matrix multiplication and low-precision arithmetic influence what chip designers build.
+  descriptions:
+    beginner: This layer is the "thinking recipe." It uses math such as statistics and algebra to let a computer find patterns in examples, improve by trial and error, and make predictions or generate new content.
+    intermediate: It spans mathematical foundations (linear algebra, probability, information theory), computational methods (optimization, numerical simulation), machine learning paradigms (supervised, unsupervised, self-supervised), deep learning architectures (CNNs, RNNs, transformers, GNNs, state-space models), generative models, reasoning approaches and reinforcement learning. Tradeoffs include bias versus variance, model capacity versus data, and interpretability versus performance.
+    advanced: Most modern methods are framed as minimizing an expected loss over a data distribution, approximated by empirical risk and optimized by stochastic gradient methods θ ← θ − η ∇L(θ). Deep architectures compose differentiable layers; transformers rely on scaled dot-product attention softmax(QKᵀ / √d_k) V. Reinforcement learning instead optimizes expected return through value functions satisfying Bellman equations. Open problems include generalization theory, robustness, causal reasoning and sample efficiency.
+- id: L6
+  name: AI engineering
+  short: Engineering
+  color: "#4f61bc"
+  summary: The practice of training, optimizing, evaluating, serving and tooling AI models so they work reliably in the real world.
+  why_it_matters: A good algorithm on paper is not a usable product; engineering determines cost, speed, reliability and safety of real deployments.
+  analogy: Like turning a prototype engine into a mass-produced car, this layer handles manufacturing, testing, tuning and maintenance.
+  connects_to:
+    - layer: L5
+      how: Implements algorithms and architectures as trainable code with concrete objectives and data pipelines.
+    - layer: L3
+      how: Feeds back into infrastructure demand, since training scale, inference traffic and compiler choices determine what compute, memory and networking are needed.
+    - layer: L7
+      how: Supplies trained, evaluated and served models plus SDKs and runtimes that intelligent systems are built on.
+  descriptions:
+    beginner: Once researchers have an idea for an AI model, engineers have to actually train it on lots of computers, check how well it works, make it run fast and cheaply, and keep it running for users.
+    intermediate: Activities include pretraining and fine-tuning, alignment, distributed training, evaluation against benchmarks and robustness tests, inference optimization (quantization, distillation, batching, caching) and the tooling stack (frameworks, compilers, orchestration, runtimes). Tradeoffs include accuracy versus latency and cost, throughput versus responsiveness, and generality versus specialization.
+    advanced: Training at scale combines data, tensor and pipeline parallelism with mixed-precision arithmetic and checkpointing; memory for weights alone is roughly parameters × bytes per parameter, with optimizer state and activations adding more. Inference is often memory-bandwidth bound in autoregressive decoding, motivating KV caching, batching and quantization. Evaluation faces benchmark saturation, contamination and the gap between static scores and deployed reliability.
+- id: L7
+  name: Intelligent systems
+  short: Systems
+  color: "#7957b6"
+  summary: Complete systems that put AI to work, including agents, robots, autonomous vehicles, interfaces and domain applications.
+  why_it_matters: This is where most people encounter AI, and where models meet messy real-world goals, users, physical environments and consequences.
+  analogy: Like a finished building made from many trades' work, this layer combines models, data, sensors and software into something people actually use.
+  connects_to:
+    - layer: L6
+      how: Builds on served models, SDKs, orchestration and evaluation tooling.
+    - layer: L4
+      how: Retrieves knowledge and records interaction data that flows back into datasets.
+    - layer: L3
+      how: Depends on sensors, edge devices and cloud services for perception, actuation and scale.
+    - layer: L8
+      how: Raises questions of safety, liability, labor impact and regulation as systems are deployed.
+  descriptions:
+    beginner: This layer is AI in action, such as a chatbot that helps you write, a robot arm in a factory, a car that helps you steer, or software that helps a doctor read a scan.
+    intermediate: It covers agentic AI (planning, memory, tool use, protocols such as MCP), robotics and autonomous systems (perception, planning, control), human-computer interaction (voice, vision, spatial interfaces) and sector applications in healthcare, finance, education, manufacturing and science. Tradeoffs include autonomy versus oversight, generality versus reliability and latency versus capability.
+    advanced: Intelligent systems are typically closed-loop, combining perception, state estimation, decision-making and actuation or tool calls. Agents compose model calls with external tools and memory, which introduces compounding error and new security surfaces such as prompt injection. Embodied systems must meet real-time and safety constraints, often using classical control and estimation (e.g., Kalman filtering) alongside learned components. System-level evaluation must consider task success, failure modes and human factors, not only model metrics.
+- id: L8
+  name: Institutional and societal systems
+  short: Society
+  color: "#9e5392"
+  summary: The security practices, laws, research institutions, markets, geopolitics and social changes that surround and steer AI.
+  why_it_matters: Who can build, sell, use and govern AI, and who benefits or bears risks, is decided by institutions as much as by technology.
+  analogy: Like the rules of the road, traffic police, driving schools and car markets around automobiles, this layer shapes how the technology is used.
+  connects_to:
+    - layer: L2
+      how: Export controls, subsidies and industrial policy influence where semiconductor capacity is built and who can buy advanced chips.
+    - layer: L1
+      how: Trade, mining and energy policy affect access to critical minerals and power.
+    - layer: L7
+      how: Regulation, standards and security practices set requirements for deployed AI systems.
+    - layer: L5
+      how: Universities, labs, funding and publication norms drive the research that produces new methods.
+  descriptions:
+    beginner: AI does not exist in a vacuum. Governments make rules about it, companies compete and invest, universities do research, security teams protect it, and it changes jobs and schools. This layer is about all of that.
+    intermediate: It includes AI cybersecurity and safety, governance and regulation (standards, laws, compliance), research and innovation (publications, patents, institutions), the economic ecosystem (firms, markets, labor), geopolitics (trade, export controls, sovereignty) and broad societal effects on employment, education and productivity. Tradeoffs include innovation versus precaution, openness versus security and national versus global coordination.
+    advanced: Institutional analysis uses frameworks such as risk-management standards (e.g., the NIST AI RMF functions Govern, Map, Measure, Manage), risk-tiered legislation, and economic models of complementarity and substitution between AI and labor. Measurement is difficult; data on adoption, investment and productivity is often lagged, inconsistent across jurisdictions or self-reported. Feedback loops run down the stack, as policy changes the location and cost of chip fabrication, energy supply and data access.

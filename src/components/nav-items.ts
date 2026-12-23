@@ -1,0 +1,17 @@
+export const NAV = [
+  { href: "/", label: "Start learning", icon: "◎" },
+  { href: "/atlas", label: "Ecosystem atlas", icon: "▦" },
+  { href: "/supply-chain", label: "Supply chain", icon: "⇉" },
+  { href: "/graph", label: "Knowledge graph", icon: "⬡" },
+  { href: "/map", label: "Global map", icon: "◍" },
+  { href: "/technology", label: "Technology library", icon: "⚙" },
+  { href: "/companies", label: "Company directory", icon: "▤" },
+  { href: "/learn", label: "Learn", icon: "✎" },
+  { href: "/compare", label: "Compare", icon: "⇆" },
+  { href: "/anatomy", label: "Anatomy diagrams", icon: "◫" },
+  { href: "/timeline", label: "Timeline", icon: "⟶" },
+  { href: "/intelligence", label: "Intelligence", icon: "◈" },
+  { href: "/lab", label: "Lab", icon: "⚗" },
+  { href: "/sources", label: "Sources & method", icon: "❝" },
+  { href: "/workspace", label: "My workspace", icon: "☆" },
+] as const;

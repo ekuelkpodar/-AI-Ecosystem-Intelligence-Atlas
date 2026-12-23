@@ -1,0 +1,76 @@
+[
+  {
+    "id": "src:edu-green-grid",
+    "title": "The Green Grid",
+    "publisher": "The Green Grid",
+    "uri": "https://www.thegreengrid.org",
+    "content_type": "official_web_page",
+    "license": "Link only; publisher copyright",
+    "access_method": "link_only",
+    "published_at": null,
+    "accessed_at": null,
+    "notes": "Industry consortium that originated the PUE and WUE data center efficiency metrics."
+  },
+  {
+    "id": "src:edu-gps-gov",
+    "title": "GPS: The Global Positioning System",
+    "publisher": "U.S. Government (GPS.gov)",
+    "uri": "https://www.gps.gov/systems/gps/",
+    "content_type": "government_publication",
+    "license": "Public domain (US Gov)",
+    "jurisdiction": "US",
+    "access_method": "link_only",
+    "published_at": null,
+    "accessed_at": null,
+    "notes": "Official overview of GPS segments and how the system provides positioning and timing."
+  },
+  {
+    "id": "src:edu-attention-paper",
+    "title": "Attention Is All You Need",
+    "publisher": "arXiv (Vaswani et al.)",
+    "uri": "https://arxiv.org/abs/1706.03762",
+    "content_type": "preprint",
+    "license": "Link only; author copyright",
+    "access_method": "link_only",
+    "published_at": "2017-06",
+    "accessed_at": null,
+    "notes": "Paper introducing the Transformer architecture."
+  },
+  {
+    "id": "src:edu-instructgpt-paper",
+    "title": "Training language models to follow instructions with human feedback",
+    "publisher": "arXiv (Ouyang et al.)",
+    "uri": "https://arxiv.org/abs/2203.02155",
+    "content_type": "preprint",
+    "license": "Link only; author copyright",
+    "access_method": "link_only",
+    "published_at": "2022-03",
+    "accessed_at": null,
+    "notes": "Describes supervised fine-tuning plus reinforcement learning from human feedback (RLHF) for language models."
+  },
+  {
+    "id": "src:edu-mcp",
+    "title": "Model Context Protocol",
+    "publisher": "Model Context Protocol project",
+    "uri": "https://modelcontextprotocol.io",
+    "content_type": "technical_documentation",
+    "license": "Link only; see site for license",
+    "access_method": "link_only",
+    "published_at": null,
+    "accessed_at": null,
+    "notes": "Official documentation and specification home for MCP."
+  },
+  {
+    "id": "src:edu-nist-ai-rmf",
+    "title": "AI Risk Management Framework",
+    "publisher": "U.S. National Institute of Standards and Technology (NIST)",
+    "uri": "https://www.nist.gov/itl/ai-risk-management-framework",
+    "content_type": "government_publication",
+    "license": "Public domain (US Gov)",
+    "jurisdiction": "US",
+    "access_method": "link_only",
+    "published_at": null,
+    "accessed_at": null,
+    "notes": "Voluntary framework organized around the Govern, Map, Measure and Manage functions."
+  }
+]

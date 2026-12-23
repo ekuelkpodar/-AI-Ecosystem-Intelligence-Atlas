@@ -1,0 +1,222 @@
+[
+  {
+    "slug": "layer-l1-physical-foundations",
+    "title": "Layer 1: Physical foundations",
+    "layer": "L1",
+    "audience": "all",
+    "summary": "Minerals, materials, energy and cooling: the physical inputs every AI system depends on before a single chip is made.",
+    "outcomes": [
+      "You will be able to name the main mineral and material inputs to chips and explain why purity matters",
+      "You will be able to distinguish power (kW) from energy (kWh) and compute facility energy with PUE",
+      "You will be able to compare air, direct-to-chip and immersion cooling and explain the water-energy trade-off"
+    ],
+    "lesson_slugs": ["natural-resources-for-chips", "materials-for-semiconductors", "energy-systems-for-ai", "water-and-cooling", "measuring-ai-energy"]
+  },
+  {
+    "slug": "layer-l2-semiconductor-ecosystem",
+    "title": "Layer 2: Semiconductor ecosystem",
+    "layer": "L2",
+    "audience": "all",
+    "summary": "How chips are designed, which machines make them, how foundries manufacture them and how packaging turns dies into AI processors.",
+    "outcomes": [
+      "You will be able to explain the difference between equipment makers, chip designers, foundries and packaging providers",
+      "You will be able to describe the conceptual loop that builds one patterned layer of a chip",
+      "You will be able to estimate dies per wafer and yield, and explain why chiplets help"
+    ],
+    "lesson_slugs": ["chip-design", "semiconductor-equipment", "chip-fabrication", "packaging-and-chiplets"]
+  },
+  {
+    "slug": "layer-l3-computing-infrastructure",
+    "title": "Layer 3: Computing infrastructure",
+    "layer": "L3",
+    "audience": "all",
+    "summary": "Accelerators, memory, networking, data centers, cloud, edge devices and sensors: the machines and facilities where AI actually runs.",
+    "outcomes": [
+      "You will be able to describe the roles of CPUs, GPUs, HBM, networks, power and cooling in an AI system",
+      "You will be able to estimate model memory needs and a memory-bandwidth speed limit",
+      "You will be able to explain how cloud, edge and sensor systems extend computing to users and machines"
+    ],
+    "lesson_slugs": ["ai-accelerators", "memory-and-storage", "networking-for-ai", "data-centers", "why-workloads-are-constrained", "cloud-computing", "edge-computing", "sensors-and-navigation", "localization-and-sensor-fusion"]
+  },
+  {
+    "slug": "layer-l4-data-and-knowledge",
+    "title": "Layer 4: Data and knowledge",
+    "layer": "L4",
+    "audience": "all",
+    "summary": "Where AI's data comes from, how pipelines clean and store it, and how knowledge is represented as graphs and embeddings.",
+    "outcomes": [
+      "You will be able to list major data sources and explain why provenance and licensing matter",
+      "You will be able to describe an ETL pipeline and common data quality checks",
+      "You will be able to compare knowledge graphs with embeddings and compute a cosine similarity"
+    ],
+    "lesson_slugs": ["data-acquisition", "data-engineering", "knowledge-representation"]
+  },
+  {
+    "slug": "layer-l5-computational-intelligence",
+    "title": "Layer 5: Computational intelligence",
+    "layer": "L5",
+    "audience": "all",
+    "summary": "The math and science of learning: optimization, machine learning, deep learning, generative models, reasoning and reinforcement learning.",
+    "outcomes": [
+      "You will be able to compute a matrix-vector product and perform gradient descent steps by hand",
+      "You will be able to explain how neural networks, attention and next-token prediction work",
+      "You will be able to contrast symbolic reasoning, causal inference and reinforcement learning"
+    ],
+    "lesson_slugs": ["math-foundations", "computational-methods", "machine-learning-basics", "deep-learning", "generative-ai", "reasoning-and-cognition", "reinforcement-learning"]
+  },
+  {
+    "slug": "layer-l6-ai-engineering",
+    "title": "Layer 6: AI engineering",
+    "layer": "L6",
+    "audience": "all",
+    "summary": "Turning AI science into working systems: training at scale, efficient inference, rigorous evaluation and the software tools in between.",
+    "outcomes": [
+      "You will be able to estimate training compute with 6 × parameters × tokens",
+      "You will be able to calculate KV cache size and explain batching, quantization and distillation",
+      "You will be able to compute precision and recall and explain benchmark limitations"
+    ],
+    "lesson_slugs": ["ai-dev-tools", "model-training", "inference-engineering", "ai-evaluation"]
+  },
+  {
+    "slug": "layer-l7-intelligent-systems",
+    "title": "Layer 7: Intelligent systems",
+    "layer": "L7",
+    "audience": "all",
+    "summary": "AI that acts and interacts: agents, retrieval and tools, robots, autonomous vehicles, interfaces and real-world applications.",
+    "outcomes": [
+      "You will be able to trace an agent loop and explain RAG, MCP and safe termination",
+      "You will be able to describe the sense-plan-act pipeline of robots and autonomous vehicles",
+      "You will be able to reason about the value and risks of an AI application"
+    ],
+    "lesson_slugs": ["agentic-ai", "rag-and-tool-use", "agent-safety-and-termination", "robotics", "autonomous-systems", "human-computer-interaction", "ai-applications"]
+  },
+  {
+    "slug": "layer-l8-institutions-and-society",
+    "title": "Layer 8: Institutional and societal systems",
+    "layer": "L8",
+    "audience": "all",
+    "summary": "Companies, markets, research, security, governance, geopolitics and social change: the human systems that fund, shape and are shaped by AI.",
+    "outcomes": [
+      "You will be able to distinguish the roles of equipment makers, foundries, designers, memory makers, clouds and model developers",
+      "You will be able to describe layered AI security controls and the NIST AI RMF functions",
+      "You will be able to explain export controls, cost per token and the task-based view of AI and jobs"
+    ],
+    "lesson_slugs": ["end-to-end-overview", "company-roles-explained", "economic-ecosystem", "research-and-innovation", "ai-cybersecurity", "governance-and-regulation", "geopolitics-and-supply-chains", "societal-transformation"]
+  },
+  {
+    "slug": "journey-a-sand-to-intelligence",
+    "title": "From sand to intelligence",
+    "journey": "A",
+    "audience": "beginner",
+    "summary": "The beginner end-to-end journey: follow AI from materials and wafers through chip manufacturing, packaging, GPUs and HBM, data centers and cloud, to training, inference and applications.",
+    "outcomes": [
+      "You will be able to explain the differences between ASML, TSMC, chip designers, HBM manufacturers, cloud service providers and foundation model developers",
+      "You will be able to describe why energy, memory, networking and software all constrain real AI workloads",
+      "You will be able to trace a single AI answer down through all eight layers of the value chain"
+    ],
+    "lesson_slugs": ["end-to-end-overview", "materials-for-semiconductors", "chip-fabrication", "packaging-and-chiplets", "company-roles-explained", "ai-accelerators", "memory-and-storage", "data-centers", "cloud-computing", "why-workloads-are-constrained", "model-training", "inference-engineering", "ai-applications"]
+  },
+  {
+    "slug": "journey-b-inside-a-fab",
+    "title": "Inside a semiconductor fab",
+    "journey": "B",
+    "audience": "all",
+    "summary": "Design versus equipment versus foundry; photoresist and lithography; deposition and etch; inspection; packaging, assembly and test. How the interlocking roles fit together, without manufacturing recipes.",
+    "outcomes": [
+      "You will be able to explain how chip designers, equipment makers and foundries depend on each other",
+      "You will be able to put the conceptual steps of patterning a layer in order and match equipment to function",
+      "You will be able to explain yield and why advanced packaging and chiplets matter for AI chips"
+    ],
+    "lesson_slugs": ["company-roles-explained", "materials-for-semiconductors", "chip-design", "semiconductor-equipment", "chip-fabrication", "packaging-and-chiplets"]
+  },
+  {
+    "slug": "journey-c-inside-an-ai-computer",
+    "title": "Inside an AI computer",
+    "journey": "C",
+    "audience": "all",
+    "summary": "Host processor, accelerator, memory, storage, network, power, cooling and software runtime: every part of an AI server and how they limit each other.",
+    "outcomes": [
+      "You will be able to describe the job of each major component in an AI server",
+      "You will be able to calculate model memory and a bandwidth-limited token rate",
+      "You will be able to explain how software runtimes turn model code into accelerator work"
+    ],
+    "lesson_slugs": ["ai-accelerators", "memory-and-storage", "networking-for-ai", "energy-systems-for-ai", "water-and-cooling", "data-centers", "ai-dev-tools", "why-workloads-are-constrained"]
+  },
+  {
+    "slug": "journey-d-how-a-model-learns",
+    "title": "How a model learns",
+    "journey": "D",
+    "audience": "all",
+    "summary": "Data, representations, loss, gradients, optimization, distributed training, evaluation and inference: the life of a model from raw data to answering questions.",
+    "outcomes": [
+      "You will be able to explain how loss, gradients and gradient descent train a model",
+      "You will be able to estimate training compute and describe distributed training",
+      "You will be able to evaluate a model with precision and recall and explain how inference differs from training"
+    ],
+    "lesson_slugs": ["data-engineering", "knowledge-representation", "math-foundations", "machine-learning-basics", "computational-methods", "deep-learning", "model-training", "ai-evaluation", "inference-engineering"]
+  },
+  {
+    "slug": "journey-e-ai-becomes-an-agent",
+    "title": "How AI becomes an agent",
+    "journey": "E",
+    "audience": "all",
+    "summary": "Foundation model, tools, context, RAG, memory, plans, runtime policies, review and safe termination: how a model is wrapped into a system that acts.",
+    "outcomes": [
+      "You will be able to trace an agent loop of planning, tool calls and observations",
+      "You will be able to describe a RAG pipeline and where it can fail",
+      "You will be able to specify runtime policies, review points and stop conditions for an agent"
+    ],
+    "lesson_slugs": ["generative-ai", "agentic-ai", "knowledge-representation", "rag-and-tool-use", "agent-safety-and-termination", "ai-cybersecurity"]
+  },
+  {
+    "slug": "journey-f-robots-and-autonomy",
+    "title": "Robots and autonomous systems",
+    "journey": "F",
+    "audience": "all",
+    "summary": "Sensors, GPS/GNSS, localization, perception, controls and simulation: how machines perceive, locate themselves and act safely in the physical world.",
+    "outcomes": [
+      "You will be able to compare cameras, radar, LiDAR, IMUs and GNSS",
+      "You will be able to fuse two measurements by inverse-variance weighting",
+      "You will be able to explain control loops, latency budgets and the role of simulation"
+    ],
+    "lesson_slugs": ["sensors-and-navigation", "localization-and-sensor-fusion", "robotics", "reinforcement-learning", "autonomous-systems", "edge-computing"]
+  },
+  {
+    "slug": "journey-g-energy-and-sustainability",
+    "title": "Energy, infrastructure and sustainability",
+    "journey": "G",
+    "audience": "all",
+    "summary": "Electricity, energy units, power delivery, efficiency, heat, water and measurement boundaries: the physical footprint of AI and how to measure it honestly.",
+    "outcomes": [
+      "You will be able to convert between power and energy and compute facility energy with PUE",
+      "You will be able to explain how heat is removed and the trade-off between water and energy",
+      "You will be able to state a measurement boundary and explain how efficiency changes energy per task"
+    ],
+    "lesson_slugs": ["energy-systems-for-ai", "water-and-cooling", "data-centers", "measuring-ai-energy", "why-workloads-are-constrained", "inference-engineering"]
+  },
+  {
+    "slug": "journey-h-industry-and-governance",
+    "title": "Global industry and governance",
+    "journey": "H",
+    "audience": "all",
+    "summary": "Company roles, geographic specialization, research, responsible AI, trade and socioeconomic impacts: the institutions that shape AI.",
+    "outcomes": [
+      "You will be able to explain how companies with different roles depend on each other along the AI value chain",
+      "You will be able to describe export controls, sovereignty goals and their trade-offs",
+      "You will be able to apply the NIST AI RMF functions and a task-based view of AI's labor impact"
+    ],
+    "lesson_slugs": ["company-roles-explained", "economic-ecosystem", "geopolitics-and-supply-chains", "research-and-innovation", "governance-and-regulation", "ai-cybersecurity", "societal-transformation"]
+  },
+  {
+    "slug": "practitioner-end-to-end",
+    "title": "Practitioner end-to-end: the AI stack as a system",
+    "audience": "practitioner",
+    "summary": "A faster, more quantitative route through the whole stack for engineers, analysts and technical decision-makers: from silicon constraints to training, serving, agents, evaluation and governance.",
+    "outcomes": [
+      "You will be able to estimate yield, memory, training compute, KV cache and energy for a workload",
+      "You will be able to identify which layer (power, memory, network or software) limits a given AI deployment",
+      "You will be able to design an agent or RAG system with appropriate evaluation, security controls and governance"
+    ],
+    "lesson_slugs": ["end-to-end-overview", "company-roles-explained", "chip-fabrication", "packaging-and-chiplets", "ai-accelerators", "memory-and-storage", "networking-for-ai", "measuring-ai-energy", "why-workloads-are-constrained", "data-engineering", "deep-learning", "model-training", "inference-engineering", "ai-evaluation", "ai-dev-tools", "rag-and-tool-use", "agent-safety-and-termination", "ai-cybersecurity", "governance-and-regulation"]
+  }
+]

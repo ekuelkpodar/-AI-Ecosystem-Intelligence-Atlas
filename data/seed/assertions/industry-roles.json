@@ -1,0 +1,1748 @@
+[
+  {
+    "assertion_id": "a:asml-manufactures-euv-scanner",
+    "subject_id": "org:asml",
+    "predicate": "MANUFACTURES",
+    "object_id": "equip:euv-scanner",
+    "claim": "ASML develops and manufactures EUV lithography systems (scanners) used by chipmakers.",
+    "assertion_class": "observed",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:asml"
+    ],
+    "published_at": null,
+    "valid_from": null,
+    "valid_to": null,
+    "confidence_basis": "Publicly described organizational role; the cited official website describes this product or service area.",
+    "revision": 1,
+    "supersedes": null
+  },
+  {
+    "assertion_id": "a:asml-manufactures-duv-scanner",
+    "subject_id": "org:asml",
+    "predicate": "MANUFACTURES",
+    "object_id": "equip:duv-scanner",
+    "claim": "ASML develops and manufactures DUV lithography systems, including immersion scanners.",
+    "assertion_class": "observed",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:asml"
+    ],
+    "published_at": null,
+    "valid_from": null,
+    "valid_to": null,
+    "confidence_basis": "Publicly described organizational role; the cited official website describes this product or service area.",
+    "revision": 1,
+    "supersedes": null
+  },
+  {
+    "assertion_id": "a:asml-develops-euv-lithography",
+    "subject_id": "org:asml",
+    "predicate": "DEVELOPS",
+    "object_id": "proc:euv-lithography",
+    "claim": "ASML develops EUV lithography technology, including its scanner platforms.",
+    "assertion_class": "observed",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:asml"
+    ],
+    "published_at": null,
+    "valid_from": null,
+    "valid_to": null,
+    "confidence_basis": "Publicly described organizational role; the cited official website describes this product or service area.",
+    "revision": 1,
+    "supersedes": null
+  },
+  {
+    "assertion_id": "a:asml-manufactures-inspection-metrology-tool",
+    "subject_id": "org:asml",
+    "predicate": "MANUFACTURES",
+    "object_id": "equip:inspection-metrology-tool",
+    "claim": "ASML offers metrology and inspection systems as part of its product portfolio.",
+    "assertion_class": "observed",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:asml"
+    ],
+    "published_at": null,
+    "valid_from": null,
+    "valid_to": null,
+    "confidence_basis": "Publicly described organizational role; the cited official website describes this product or service area.",
+    "revision": 1,
+    "supersedes": null
+  },
+  {
+    "assertion_id": "a:carl-zeiss-smt-develops-euv-lithography",
+    "subject_id": "org:carl-zeiss-smt",
+    "predicate": "DEVELOPS",
+    "object_id": "proc:euv-lithography",
+    "claim": "ZEISS Semiconductor Manufacturing Technology develops and supplies optical systems used in EUV lithography.",
+    "assertion_class": "observed",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:zeiss-smt"
+    ],
+    "published_at": null,
+    "valid_from": null,
+    "valid_to": null,
+    "confidence_basis": "Publicly described organizational role; the cited official website describes this product or service area.",
+    "revision": 1,
+    "supersedes": null
+  },
+  {
+    "assertion_id": "a:carl-zeiss-smt-develops-duv-lithography",
+    "subject_id": "org:carl-zeiss-smt",
+    "predicate": "DEVELOPS",
+    "object_id": "proc:duv-lithography",
+    "claim": "ZEISS Semiconductor Manufacturing Technology develops and supplies optical systems used in DUV lithography.",
+    "assertion_class": "observed",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:zeiss-smt"
+    ],
+    "published_at": null,
+    "valid_from": null,
+    "valid_to": null,
+    "confidence_basis": "Publicly described organizational role; the cited official website describes this product or service area.",
+    "revision": 1,
+    "supersedes": null
+  },
+  {
+    "assertion_id": "a:applied-materials-manufactures-deposition-tool",
+    "subject_id": "org:applied-materials",
+    "predicate": "MANUFACTURES",
+    "object_id": "equip:deposition-tool",
+    "claim": "Applied Materials manufactures thin-film deposition equipment for semiconductor fabrication.",
+    "assertion_class": "observed",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:applied-materials"
+    ],
+    "published_at": null,
+    "valid_from": null,
+    "valid_to": null,
+    "confidence_basis": "Publicly described organizational role; the cited official website describes this product or service area.",
+    "revision": 1,
+    "supersedes": null
+  },
+  {
+    "assertion_id": "a:applied-materials-manufactures-etch-tool",
+    "subject_id": "org:applied-materials",
+    "predicate": "MANUFACTURES",
+    "object_id": "equip:etch-tool",
+    "claim": "Applied Materials manufactures etch equipment for semiconductor fabrication.",
+    "assertion_class": "observed",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:applied-materials"
+    ],
+    "published_at": null,
+    "valid_from": null,
+    "valid_to": null,
+    "confidence_basis": "Publicly described organizational role; the cited official website describes this product or service area.",
+    "revision": 1,
+    "supersedes": null
+  },
+  {
+    "assertion_id": "a:applied-materials-manufactures-inspection-metrology-tool",
+    "subject_id": "org:applied-materials",
+    "predicate": "MANUFACTURES",
+    "object_id": "equip:inspection-metrology-tool",
+    "claim": "Applied Materials manufactures inspection and metrology systems for semiconductor fabrication.",
+    "assertion_class": "observed",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:applied-materials"
+    ],
+    "published_at": null,
+    "valid_from": null,
+    "valid_to": null,
+    "confidence_basis": "Publicly described organizational role; the cited official website describes this product or service area.",
+    "revision": 1,
+    "supersedes": null
+  },
+  {
+    "assertion_id": "a:lam-research-manufactures-etch-tool",
+    "subject_id": "org:lam-research",
+    "predicate": "MANUFACTURES",
+    "object_id": "equip:etch-tool",
+    "claim": "Lam Research manufactures plasma etch equipment for semiconductor fabrication.",
+    "assertion_class": "observed",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:lam-research"
+    ],
+    "published_at": null,
+    "valid_from": null,
+    "valid_to": null,
+    "confidence_basis": "Publicly described organizational role; the cited official website describes this product or service area.",
+    "revision": 1,
+    "supersedes": null
+  },
+  {
+    "assertion_id": "a:lam-research-manufactures-deposition-tool",
+    "subject_id": "org:lam-research",
+    "predicate": "MANUFACTURES",
+    "object_id": "equip:deposition-tool",
+    "claim": "Lam Research manufactures thin-film deposition equipment for semiconductor fabrication.",
+    "assertion_class": "observed",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:lam-research"
+    ],
+    "published_at": null,
+    "valid_from": null,
+    "valid_to": null,
+    "confidence_basis": "Publicly described organizational role; the cited official website describes this product or service area.",
+    "revision": 1,
+    "supersedes": null
+  },
+  {
+    "assertion_id": "a:tokyo-electron-manufactures-etch-tool",
+    "subject_id": "org:tokyo-electron",
+    "predicate": "MANUFACTURES",
+    "object_id": "equip:etch-tool",
+    "claim": "Tokyo Electron manufactures etch systems for semiconductor fabrication.",
+    "assertion_class": "observed",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:tokyo-electron"
+    ],
+    "published_at": null,
+    "valid_from": null,
+    "valid_to": null,
+    "confidence_basis": "Publicly described organizational role; the cited official website describes this product or service area.",
+    "revision": 1,
+    "supersedes": null
+  },
+  {
+    "assertion_id": "a:tokyo-electron-manufactures-deposition-tool",
+    "subject_id": "org:tokyo-electron",
+    "predicate": "MANUFACTURES",
+    "object_id": "equip:deposition-tool",
+    "claim": "Tokyo Electron manufactures deposition systems for semiconductor fabrication.",
+    "assertion_class": "observed",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:tokyo-electron"
+    ],
+    "published_at": null,
+    "valid_from": null,
+    "valid_to": null,
+    "confidence_basis": "Publicly described organizational role; the cited official website describes this product or service area.",
+    "revision": 1,
+    "supersedes": null
+  },
+  {
+    "assertion_id": "a:kla-manufactures-inspection-metrology-tool",
+    "subject_id": "org:kla",
+    "predicate": "MANUFACTURES",
+    "object_id": "equip:inspection-metrology-tool",
+    "claim": "KLA manufactures wafer and reticle inspection and metrology systems used for process control.",
+    "assertion_class": "observed",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:kla"
+    ],
+    "published_at": null,
+    "valid_from": null,
+    "valid_to": null,
+    "confidence_basis": "Publicly described organizational role; the cited official website describes this product or service area.",
+    "revision": 1,
+    "supersedes": null
+  },
+  {
+    "assertion_id": "a:synopsys-develops-eda",
+    "subject_id": "org:synopsys",
+    "predicate": "DEVELOPS",
+    "object_id": "tech:eda",
+    "claim": "Synopsys develops electronic design automation software for chip design and verification.",
+    "assertion_class": "observed",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:synopsys"
+    ],
+    "published_at": null,
+    "valid_from": null,
+    "valid_to": null,
+    "confidence_basis": "Publicly described organizational role; the cited official website describes this product or service area.",
+    "revision": 1,
+    "supersedes": null
+  },
+  {
+    "assertion_id": "a:synopsys-develops-semiconductor-ip",
+    "subject_id": "org:synopsys",
+    "predicate": "DEVELOPS",
+    "object_id": "tech:semiconductor-ip",
+    "claim": "Synopsys develops and licenses semiconductor IP blocks such as interface IP.",
+    "assertion_class": "observed",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:synopsys"
+    ],
+    "published_at": null,
+    "valid_from": null,
+    "valid_to": null,
+    "confidence_basis": "Publicly described organizational role; the cited official website describes this product or service area.",
+    "revision": 1,
+    "supersedes": null
+  },
+  {
+    "assertion_id": "a:cadence-develops-eda",
+    "subject_id": "org:cadence",
+    "predicate": "DEVELOPS",
+    "object_id": "tech:eda",
+    "claim": "Cadence develops electronic design automation software for chip and system design.",
+    "assertion_class": "observed",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:cadence"
+    ],
+    "published_at": null,
+    "valid_from": null,
+    "valid_to": null,
+    "confidence_basis": "Publicly described organizational role; the cited official website describes this product or service area.",
+    "revision": 1,
+    "supersedes": null
+  },
+  {
+    "assertion_id": "a:cadence-develops-semiconductor-ip",
+    "subject_id": "org:cadence",
+    "predicate": "DEVELOPS",
+    "object_id": "tech:semiconductor-ip",
+    "claim": "Cadence develops and licenses semiconductor design IP.",
+    "assertion_class": "observed",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:cadence"
+    ],
+    "published_at": null,
+    "valid_from": null,
+    "valid_to": null,
+    "confidence_basis": "Publicly described organizational role; the cited official website describes this product or service area.",
+    "revision": 1,
+    "supersedes": null
+  },
+  {
+    "assertion_id": "a:arm-develops-arm-architecture",
+    "subject_id": "org:arm",
+    "predicate": "DEVELOPS",
+    "object_id": "tech:arm-architecture",
+    "claim": "Arm develops the Arm instruction set architecture and licenses it to chip designers.",
+    "assertion_class": "observed",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:arm"
+    ],
+    "published_at": null,
+    "valid_from": null,
+    "valid_to": null,
+    "confidence_basis": "Publicly described organizational role; the cited official website describes this product or service area.",
+    "revision": 1,
+    "supersedes": null
+  },
+  {
+    "assertion_id": "a:arm-develops-semiconductor-ip",
+    "subject_id": "org:arm",
+    "predicate": "DEVELOPS",
+    "object_id": "tech:semiconductor-ip",
+    "claim": "Arm develops CPU and other processor core IP that it licenses to chip designers; Arm does not manufacture chips.",
+    "assertion_class": "observed",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:arm"
+    ],
+    "published_at": null,
+    "valid_from": null,
+    "valid_to": null,
+    "confidence_basis": "Publicly described organizational role; the cited official website describes this product or service area.",
+    "revision": 1,
+    "supersedes": null
+  },
+  {
+    "assertion_id": "a:riscv-international-develops-risc-v",
+    "subject_id": "org:riscv-international",
+    "predicate": "DEVELOPS",
+    "object_id": "tech:risc-v",
+    "claim": "RISC-V International develops and ratifies the open RISC-V instruction set specifications.",
+    "assertion_class": "observed",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:riscv"
+    ],
+    "published_at": null,
+    "valid_from": null,
+    "valid_to": null,
+    "confidence_basis": "Publicly described organizational role; the cited official website describes this product or service area.",
+    "revision": 1,
+    "supersedes": null
+  },
+  {
+    "assertion_id": "a:shin-etsu-chemical-manufactures-silicon-wafer",
+    "subject_id": "org:shin-etsu-chemical",
+    "predicate": "MANUFACTURES",
+    "object_id": "mat:silicon-wafer",
+    "claim": "Shin-Etsu Chemical manufactures silicon wafers for semiconductor production.",
+    "assertion_class": "observed",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:shin-etsu"
+    ],
+    "published_at": null,
+    "valid_from": null,
+    "valid_to": null,
+    "confidence_basis": "Publicly described organizational role; the cited official website describes this product or service area.",
+    "revision": 1,
+    "supersedes": null
+  },
+  {
+    "assertion_id": "a:shin-etsu-chemical-manufactures-photoresist",
+    "subject_id": "org:shin-etsu-chemical",
+    "predicate": "MANUFACTURES",
+    "object_id": "chem:photoresist",
+    "claim": "Shin-Etsu Chemical manufactures photoresists among its semiconductor materials.",
+    "assertion_class": "observed",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:shin-etsu"
+    ],
+    "published_at": null,
+    "valid_from": null,
+    "valid_to": null,
+    "confidence_basis": "Publicly described organizational role; the cited official website describes this product or service area.",
+    "revision": 1,
+    "supersedes": null
+  },
+  {
+    "assertion_id": "a:sumco-manufactures-silicon-wafer",
+    "subject_id": "org:sumco",
+    "predicate": "MANUFACTURES",
+    "object_id": "mat:silicon-wafer",
+    "claim": "SUMCO manufactures polished and epitaxial silicon wafers.",
+    "assertion_class": "observed",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:sumco"
+    ],
+    "published_at": null,
+    "valid_from": null,
+    "valid_to": null,
+    "confidence_basis": "Publicly described organizational role; the cited official website describes this product or service area.",
+    "revision": 1,
+    "supersedes": null
+  },
+  {
+    "assertion_id": "a:jsr-manufactures-photoresist",
+    "subject_id": "org:jsr",
+    "predicate": "MANUFACTURES",
+    "object_id": "chem:photoresist",
+    "claim": "JSR manufactures photoresists used in semiconductor lithography.",
+    "assertion_class": "observed",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:jsr"
+    ],
+    "published_at": null,
+    "valid_from": null,
+    "valid_to": null,
+    "confidence_basis": "Publicly described organizational role; the cited official website describes this product or service area.",
+    "revision": 1,
+    "supersedes": null
+  },
+  {
+    "assertion_id": "a:tsmc-fabricates-logic-die",
+    "subject_id": "org:tsmc",
+    "predicate": "FABRICATES",
+    "object_id": "hw:logic-die",
+    "claim": "TSMC operates as a pure-play foundry manufacturing logic chips designed by its customers.",
+    "assertion_class": "observed",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:tsmc"
+    ],
+    "published_at": null,
+    "valid_from": null,
+    "valid_to": null,
+    "confidence_basis": "Publicly described organizational role; the cited official website describes this product or service area.",
+    "revision": 1,
+    "supersedes": null
+  },
+  {
+    "assertion_id": "a:tsmc-operates-semiconductor-fab",
+    "subject_id": "org:tsmc",
+    "predicate": "OPERATES",
+    "object_id": "infra:semiconductor-fab",
+    "claim": "TSMC operates semiconductor fabrication facilities (fabs).",
+    "assertion_class": "observed",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:tsmc"
+    ],
+    "published_at": null,
+    "valid_from": null,
+    "valid_to": null,
+    "confidence_basis": "Publicly described organizational role; the cited official website describes this product or service area.",
+    "revision": 1,
+    "supersedes": null
+  },
+  {
+    "assertion_id": "a:tsmc-develops-process-node",
+    "subject_id": "org:tsmc",
+    "predicate": "DEVELOPS",
+    "object_id": "tech:process-node",
+    "claim": "TSMC develops semiconductor process technologies across multiple nodes that it offers to foundry customers.",
+    "assertion_class": "observed",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:tsmc"
+    ],
+    "published_at": null,
+    "valid_from": null,
+    "valid_to": null,
+    "confidence_basis": "Publicly described organizational role; the cited official website describes this product or service area.",
+    "revision": 1,
+    "supersedes": null
+  },
+  {
+    "assertion_id": "a:tsmc-develops-advanced-packaging",
+    "subject_id": "org:tsmc",
+    "predicate": "DEVELOPS",
+    "object_id": "proc:advanced-packaging",
+    "claim": "TSMC develops and offers advanced packaging technologies (for example its 3DFabric family, including CoWoS).",
+    "assertion_class": "observed",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:tsmc"
+    ],
+    "published_at": null,
+    "valid_from": null,
+    "valid_to": null,
+    "confidence_basis": "Publicly described organizational role; the cited official website describes this product or service area.",
+    "revision": 1,
+    "supersedes": null
+  },
+  {
+    "assertion_id": "a:samsung-electronics-fabricates-logic-die",
+    "subject_id": "org:samsung-electronics",
+    "predicate": "FABRICATES",
+    "object_id": "hw:logic-die",
+    "claim": "Samsung Electronics runs a foundry business that manufactures logic chips for external customers as well as its own designs.",
+    "assertion_class": "observed",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:samsung-semiconductor"
+    ],
+    "published_at": null,
+    "valid_from": null,
+    "valid_to": null,
+    "confidence_basis": "Publicly described organizational role; the cited official website describes this product or service area.",
+    "revision": 1,
+    "supersedes": null
+  },
+  {
+    "assertion_id": "a:samsung-electronics-manufactures-hbm",
+    "subject_id": "org:samsung-electronics",
+    "predicate": "MANUFACTURES",
+    "object_id": "mem:hbm",
+    "claim": "Samsung Electronics manufactures high-bandwidth memory (HBM).",
+    "assertion_class": "observed",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:samsung-semiconductor"
+    ],
+    "published_at": null,
+    "valid_from": null,
+    "valid_to": null,
+    "confidence_basis": "Publicly described organizational role; the cited official website describes this product or service area.",
+    "revision": 1,
+    "supersedes": null
+  },
+  {
+    "assertion_id": "a:samsung-electronics-manufactures-dram",
+    "subject_id": "org:samsung-electronics",
+    "predicate": "MANUFACTURES",
+    "object_id": "mem:dram",
+    "claim": "Samsung Electronics manufactures DRAM.",
+    "assertion_class": "observed",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:samsung-semiconductor"
+    ],
+    "published_at": null,
+    "valid_from": null,
+    "valid_to": null,
+    "confidence_basis": "Publicly described organizational role; the cited official website describes this product or service area.",
+    "revision": 1,
+    "supersedes": null
+  },
+  {
+    "assertion_id": "a:samsung-electronics-manufactures-nand-flash",
+    "subject_id": "org:samsung-electronics",
+    "predicate": "MANUFACTURES",
+    "object_id": "mem:nand-flash",
+    "claim": "Samsung Electronics manufactures NAND flash memory.",
+    "assertion_class": "observed",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:samsung-semiconductor"
+    ],
+    "published_at": null,
+    "valid_from": null,
+    "valid_to": null,
+    "confidence_basis": "Publicly described organizational role; the cited official website describes this product or service area.",
+    "revision": 1,
+    "supersedes": null
+  },
+  {
+    "assertion_id": "a:samsung-electronics-manufactures-ssd",
+    "subject_id": "org:samsung-electronics",
+    "predicate": "MANUFACTURES",
+    "object_id": "hw:ssd",
+    "claim": "Samsung Electronics manufactures solid-state drives.",
+    "assertion_class": "observed",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:samsung-semiconductor"
+    ],
+    "published_at": null,
+    "valid_from": null,
+    "valid_to": null,
+    "confidence_basis": "Publicly described organizational role; the cited official website describes this product or service area.",
+    "revision": 1,
+    "supersedes": null
+  },
+  {
+    "assertion_id": "a:samsung-electronics-operates-semiconductor-fab",
+    "subject_id": "org:samsung-electronics",
+    "predicate": "OPERATES",
+    "object_id": "infra:semiconductor-fab",
+    "claim": "Samsung Electronics operates semiconductor fabrication facilities for memory and foundry production.",
+    "assertion_class": "observed",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:samsung-semiconductor"
+    ],
+    "published_at": null,
+    "valid_from": null,
+    "valid_to": null,
+    "confidence_basis": "Publicly described organizational role; the cited official website describes this product or service area.",
+    "revision": 1,
+    "supersedes": null
+  },
+  {
+    "assertion_id": "a:intel-develops-cpu",
+    "subject_id": "org:intel",
+    "predicate": "DEVELOPS",
+    "object_id": "hw:cpu",
+    "claim": "Intel designs CPUs, including x86 processors for PCs and servers.",
+    "assertion_class": "observed",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:intel"
+    ],
+    "published_at": null,
+    "valid_from": null,
+    "valid_to": null,
+    "confidence_basis": "Publicly described organizational role; the cited official website describes this product or service area.",
+    "revision": 1,
+    "supersedes": null
+  },
+  {
+    "assertion_id": "a:intel-fabricates-logic-die",
+    "subject_id": "org:intel",
+    "predicate": "FABRICATES",
+    "object_id": "hw:logic-die",
+    "claim": "Intel fabricates its own logic chips as an integrated device manufacturer and offers foundry services to external customers.",
+    "assertion_class": "observed",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:intel"
+    ],
+    "published_at": null,
+    "valid_from": null,
+    "valid_to": null,
+    "confidence_basis": "Publicly described organizational role; the cited official website describes this product or service area.",
+    "revision": 1,
+    "supersedes": null
+  },
+  {
+    "assertion_id": "a:intel-develops-x86",
+    "subject_id": "org:intel",
+    "predicate": "DEVELOPS",
+    "object_id": "tech:x86",
+    "claim": "Intel originated the x86 instruction set architecture and continues to develop it.",
+    "assertion_class": "observed",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:intel"
+    ],
+    "published_at": null,
+    "valid_from": null,
+    "valid_to": null,
+    "confidence_basis": "Publicly described organizational role; the cited official website describes this product or service area.",
+    "revision": 1,
+    "supersedes": null
+  },
+  {
+    "assertion_id": "a:intel-operates-semiconductor-fab",
+    "subject_id": "org:intel",
+    "predicate": "OPERATES",
+    "object_id": "infra:semiconductor-fab",
+    "claim": "Intel operates semiconductor fabrication facilities.",
+    "assertion_class": "observed",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:intel"
+    ],
+    "published_at": null,
+    "valid_from": null,
+    "valid_to": null,
+    "confidence_basis": "Publicly described organizational role; the cited official website describes this product or service area.",
+    "revision": 1,
+    "supersedes": null
+  },
+  {
+    "assertion_id": "a:sk-hynix-manufactures-hbm",
+    "subject_id": "org:sk-hynix",
+    "predicate": "MANUFACTURES",
+    "object_id": "mem:hbm",
+    "claim": "SK hynix manufactures high-bandwidth memory (HBM).",
+    "assertion_class": "observed",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:sk-hynix"
+    ],
+    "published_at": null,
+    "valid_from": null,
+    "valid_to": null,
+    "confidence_basis": "Publicly described organizational role; the cited official website describes this product or service area.",
+    "revision": 1,
+    "supersedes": null
+  },
+  {
+    "assertion_id": "a:sk-hynix-manufactures-dram",
+    "subject_id": "org:sk-hynix",
+    "predicate": "MANUFACTURES",
+    "object_id": "mem:dram",
+    "claim": "SK hynix manufactures DRAM.",
+    "assertion_class": "observed",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:sk-hynix"
+    ],
+    "published_at": null,
+    "valid_from": null,
+    "valid_to": null,
+    "confidence_basis": "Publicly described organizational role; the cited official website describes this product or service area.",
+    "revision": 1,
+    "supersedes": null
+  },
+  {
+    "assertion_id": "a:sk-hynix-manufactures-nand-flash",
+    "subject_id": "org:sk-hynix",
+    "predicate": "MANUFACTURES",
+    "object_id": "mem:nand-flash",
+    "claim": "SK hynix manufactures NAND flash memory.",
+    "assertion_class": "observed",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:sk-hynix"
+    ],
+    "published_at": null,
+    "valid_from": null,
+    "valid_to": null,
+    "confidence_basis": "Publicly described organizational role; the cited official website describes this product or service area.",
+    "revision": 1,
+    "supersedes": null
+  },
+  {
+    "assertion_id": "a:micron-manufactures-hbm",
+    "subject_id": "org:micron",
+    "predicate": "MANUFACTURES",
+    "object_id": "mem:hbm",
+    "claim": "Micron Technology manufactures high-bandwidth memory (HBM).",
+    "assertion_class": "observed",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:micron"
+    ],
+    "published_at": null,
+    "valid_from": null,
+    "valid_to": null,
+    "confidence_basis": "Publicly described organizational role; the cited official website describes this product or service area.",
+    "revision": 1,
+    "supersedes": null
+  },
+  {
+    "assertion_id": "a:micron-manufactures-dram",
+    "subject_id": "org:micron",
+    "predicate": "MANUFACTURES",
+    "object_id": "mem:dram",
+    "claim": "Micron Technology manufactures DRAM.",
+    "assertion_class": "observed",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:micron"
+    ],
+    "published_at": null,
+    "valid_from": null,
+    "valid_to": null,
+    "confidence_basis": "Publicly described organizational role; the cited official website describes this product or service area.",
+    "revision": 1,
+    "supersedes": null
+  },
+  {
+    "assertion_id": "a:micron-manufactures-nand-flash",
+    "subject_id": "org:micron",
+    "predicate": "MANUFACTURES",
+    "object_id": "mem:nand-flash",
+    "claim": "Micron Technology manufactures NAND flash memory.",
+    "assertion_class": "observed",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:micron"
+    ],
+    "published_at": null,
+    "valid_from": null,
+    "valid_to": null,
+    "confidence_basis": "Publicly described organizational role; the cited official website describes this product or service area.",
+    "revision": 1,
+    "supersedes": null
+  },
+  {
+    "assertion_id": "a:micron-manufactures-ssd",
+    "subject_id": "org:micron",
+    "predicate": "MANUFACTURES",
+    "object_id": "hw:ssd",
+    "claim": "Micron Technology manufactures solid-state drives.",
+    "assertion_class": "observed",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:micron"
+    ],
+    "published_at": null,
+    "valid_from": null,
+    "valid_to": null,
+    "confidence_basis": "Publicly described organizational role; the cited official website describes this product or service area.",
+    "revision": 1,
+    "supersedes": null
+  },
+  {
+    "assertion_id": "a:ase-group-packages-logic-die",
+    "subject_id": "org:ase-group",
+    "predicate": "PACKAGES",
+    "object_id": "hw:logic-die",
+    "claim": "ASE provides semiconductor packaging and test services for chips designed and fabricated by other companies.",
+    "assertion_class": "observed",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:ase"
+    ],
+    "published_at": null,
+    "valid_from": null,
+    "valid_to": null,
+    "confidence_basis": "Publicly described organizational role; the cited official website describes this product or service area.",
+    "revision": 1,
+    "supersedes": null
+  },
+  {
+    "assertion_id": "a:ase-group-develops-advanced-packaging",
+    "subject_id": "org:ase-group",
+    "predicate": "DEVELOPS",
+    "object_id": "proc:advanced-packaging",
+    "claim": "ASE develops and offers advanced packaging technologies such as fan-out and system-in-package.",
+    "assertion_class": "observed",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:ase"
+    ],
+    "published_at": null,
+    "valid_from": null,
+    "valid_to": null,
+    "confidence_basis": "Publicly described organizational role; the cited official website describes this product or service area.",
+    "revision": 1,
+    "supersedes": null
+  },
+  {
+    "assertion_id": "a:amkor-packages-logic-die",
+    "subject_id": "org:amkor",
+    "predicate": "PACKAGES",
+    "object_id": "hw:logic-die",
+    "claim": "Amkor provides semiconductor packaging and test services for chips designed and fabricated by other companies.",
+    "assertion_class": "observed",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:amkor"
+    ],
+    "published_at": null,
+    "valid_from": null,
+    "valid_to": null,
+    "confidence_basis": "Publicly described organizational role; the cited official website describes this product or service area.",
+    "revision": 1,
+    "supersedes": null
+  },
+  {
+    "assertion_id": "a:amkor-develops-advanced-packaging",
+    "subject_id": "org:amkor",
+    "predicate": "DEVELOPS",
+    "object_id": "proc:advanced-packaging",
+    "claim": "Amkor develops and offers advanced packaging technologies.",
+    "assertion_class": "observed",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:amkor"
+    ],
+    "published_at": null,
+    "valid_from": null,
+    "valid_to": null,
+    "confidence_basis": "Publicly described organizational role; the cited official website describes this product or service area.",
+    "revision": 1,
+    "supersedes": null
+  },
+  {
+    "assertion_id": "a:nvidia-develops-gpu",
+    "subject_id": "org:nvidia",
+    "predicate": "DEVELOPS",
+    "object_id": "hw:gpu",
+    "claim": "NVIDIA designs GPUs, including data-center GPUs for AI; fabrication is outsourced to foundries.",
+    "assertion_class": "observed",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:nvidia"
+    ],
+    "published_at": null,
+    "valid_from": null,
+    "valid_to": null,
+    "confidence_basis": "Publicly described organizational role; the cited official website describes this product or service area.",
+    "revision": 1,
+    "supersedes": null
+  },
+  {
+    "assertion_id": "a:nvidia-develops-cuda",
+    "subject_id": "org:nvidia",
+    "predicate": "DEVELOPS",
+    "object_id": "sw:cuda",
+    "claim": "NVIDIA develops CUDA, its parallel computing platform and programming model for NVIDIA GPUs.",
+    "assertion_class": "observed",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:cuda-docs"
+    ],
+    "published_at": null,
+    "valid_from": null,
+    "valid_to": null,
+    "confidence_basis": "Publicly described organizational role; the cited official website describes this product or service area.",
+    "revision": 1,
+    "supersedes": null
+  },
+  {
+    "assertion_id": "a:nvidia-develops-tensorrt",
+    "subject_id": "org:nvidia",
+    "predicate": "DEVELOPS",
+    "object_id": "sw:tensorrt",
+    "claim": "NVIDIA develops TensorRT, an SDK for optimizing inference on NVIDIA GPUs.",
+    "assertion_class": "observed",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:tensorrt"
+    ],
+    "published_at": null,
+    "valid_from": null,
+    "valid_to": null,
+    "confidence_basis": "Publicly described organizational role; the cited official website describes this product or service area.",
+    "revision": 1,
+    "supersedes": null
+  },
+  {
+    "assertion_id": "a:nvidia-develops-ai-server",
+    "subject_id": "org:nvidia",
+    "predicate": "DEVELOPS",
+    "object_id": "hw:ai-server",
+    "claim": "NVIDIA designs complete AI server systems built around its GPUs.",
+    "assertion_class": "observed",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:nvidia"
+    ],
+    "published_at": null,
+    "valid_from": null,
+    "valid_to": null,
+    "confidence_basis": "Publicly described organizational role; the cited official website describes this product or service area.",
+    "revision": 1,
+    "supersedes": null
+  },
+  {
+    "assertion_id": "a:nvidia-offers-network-switch",
+    "subject_id": "org:nvidia",
+    "predicate": "OFFERS",
+    "object_id": "net:network-switch",
+    "claim": "NVIDIA offers data-center networking switches, including InfiniBand and Ethernet switches.",
+    "assertion_class": "observed",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:nvidia"
+    ],
+    "published_at": null,
+    "valid_from": null,
+    "valid_to": null,
+    "confidence_basis": "Publicly described organizational role; the cited official website describes this product or service area.",
+    "revision": 1,
+    "supersedes": null
+  },
+  {
+    "assertion_id": "a:nvidia-offers-nic",
+    "subject_id": "org:nvidia",
+    "predicate": "OFFERS",
+    "object_id": "net:nic",
+    "claim": "NVIDIA offers network adapters (NICs) and DPUs for data-center servers.",
+    "assertion_class": "observed",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:nvidia"
+    ],
+    "published_at": null,
+    "valid_from": null,
+    "valid_to": null,
+    "confidence_basis": "Publicly described organizational role; the cited official website describes this product or service area.",
+    "revision": 1,
+    "supersedes": null
+  },
+  {
+    "assertion_id": "a:amd-develops-gpu",
+    "subject_id": "org:amd",
+    "predicate": "DEVELOPS",
+    "object_id": "hw:gpu",
+    "claim": "AMD designs GPUs, including Instinct data-center accelerators; fabrication is outsourced to foundries.",
+    "assertion_class": "observed",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:amd"
+    ],
+    "published_at": null,
+    "valid_from": null,
+    "valid_to": null,
+    "confidence_basis": "Publicly described organizational role; the cited official website describes this product or service area.",
+    "revision": 1,
+    "supersedes": null
+  },
+  {
+    "assertion_id": "a:amd-develops-cpu",
+    "subject_id": "org:amd",
+    "predicate": "DEVELOPS",
+    "object_id": "hw:cpu",
+    "claim": "AMD designs x86 CPUs, including EPYC server processors.",
+    "assertion_class": "observed",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:amd"
+    ],
+    "published_at": null,
+    "valid_from": null,
+    "valid_to": null,
+    "confidence_basis": "Publicly described organizational role; the cited official website describes this product or service area.",
+    "revision": 1,
+    "supersedes": null
+  },
+  {
+    "assertion_id": "a:amd-develops-fpga",
+    "subject_id": "org:amd",
+    "predicate": "DEVELOPS",
+    "object_id": "hw:fpga",
+    "claim": "AMD designs FPGAs and adaptive SoCs (from its acquisition of Xilinx).",
+    "assertion_class": "observed",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:amd"
+    ],
+    "published_at": null,
+    "valid_from": null,
+    "valid_to": null,
+    "confidence_basis": "Publicly described organizational role; the cited official website describes this product or service area.",
+    "revision": 1,
+    "supersedes": null
+  },
+  {
+    "assertion_id": "a:amd-develops-rocm",
+    "subject_id": "org:amd",
+    "predicate": "DEVELOPS",
+    "object_id": "sw:rocm",
+    "claim": "AMD develops ROCm, an open software platform for GPU computing on AMD GPUs.",
+    "assertion_class": "observed",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:rocm-docs"
+    ],
+    "published_at": null,
+    "valid_from": null,
+    "valid_to": null,
+    "confidence_basis": "Publicly described organizational role; the cited official website describes this product or service area.",
+    "revision": 1,
+    "supersedes": null
+  },
+  {
+    "assertion_id": "a:broadcom-develops-network-switch",
+    "subject_id": "org:broadcom",
+    "predicate": "DEVELOPS",
+    "object_id": "net:network-switch",
+    "claim": "Broadcom designs Ethernet switch silicon used in data-center network switches.",
+    "assertion_class": "observed",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:broadcom"
+    ],
+    "published_at": null,
+    "valid_from": null,
+    "valid_to": null,
+    "confidence_basis": "Publicly described organizational role; the cited official website describes this product or service area.",
+    "revision": 1,
+    "supersedes": null
+  },
+  {
+    "assertion_id": "a:broadcom-develops-ai-asic",
+    "subject_id": "org:broadcom",
+    "predicate": "DEVELOPS",
+    "object_id": "hw:ai-asic",
+    "claim": "Broadcom offers custom ASIC design for customers, including custom accelerators.",
+    "assertion_class": "observed",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:broadcom"
+    ],
+    "published_at": null,
+    "valid_from": null,
+    "valid_to": null,
+    "confidence_basis": "Publicly described organizational role; the cited official website describes this product or service area.",
+    "revision": 1,
+    "supersedes": null
+  },
+  {
+    "assertion_id": "a:google-develops-tpu",
+    "subject_id": "org:google",
+    "predicate": "DEVELOPS",
+    "object_id": "hw:tpu",
+    "claim": "Google designs Tensor Processing Units (TPUs) and makes them available through Google Cloud.",
+    "assertion_class": "observed",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:google-cloud-tpu"
+    ],
+    "published_at": null,
+    "valid_from": null,
+    "valid_to": null,
+    "confidence_basis": "Publicly described organizational role; the cited official website describes this product or service area.",
+    "revision": 1,
+    "supersedes": null
+  },
+  {
+    "assertion_id": "a:google-offers-iaas",
+    "subject_id": "org:google",
+    "predicate": "OFFERS",
+    "object_id": "cloud:iaas",
+    "claim": "Google Cloud offers infrastructure-as-a-service compute, storage and networking.",
+    "assertion_class": "observed",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:google-cloud"
+    ],
+    "published_at": null,
+    "valid_from": null,
+    "valid_to": null,
+    "confidence_basis": "Publicly described organizational role; the cited official website describes this product or service area.",
+    "revision": 1,
+    "supersedes": null
+  },
+  {
+    "assertion_id": "a:google-offers-gpu-cloud",
+    "subject_id": "org:google",
+    "predicate": "OFFERS",
+    "object_id": "cloud:gpu-cloud",
+    "claim": "Google Cloud offers GPU- and TPU-accelerated compute instances.",
+    "assertion_class": "observed",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:google-cloud"
+    ],
+    "published_at": null,
+    "valid_from": null,
+    "valid_to": null,
+    "confidence_basis": "Publicly described organizational role; the cited official website describes this product or service area.",
+    "revision": 1,
+    "supersedes": null
+  },
+  {
+    "assertion_id": "a:google-offers-managed-ai-service",
+    "subject_id": "org:google",
+    "predicate": "OFFERS",
+    "object_id": "cloud:managed-ai-service",
+    "claim": "Google Cloud offers managed AI services, including hosted model access and ML platforms.",
+    "assertion_class": "observed",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:google-cloud"
+    ],
+    "published_at": null,
+    "valid_from": null,
+    "valid_to": null,
+    "confidence_basis": "Publicly described organizational role; the cited official website describes this product or service area.",
+    "revision": 1,
+    "supersedes": null
+  },
+  {
+    "assertion_id": "a:google-operates-hyperscale-data-center",
+    "subject_id": "org:google",
+    "predicate": "OPERATES",
+    "object_id": "infra:hyperscale-data-center",
+    "claim": "Google operates large-scale data centers that run its services and Google Cloud.",
+    "assertion_class": "observed",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:google-datacenters"
+    ],
+    "published_at": null,
+    "valid_from": null,
+    "valid_to": null,
+    "confidence_basis": "Publicly described organizational role; the cited official website describes this product or service area.",
+    "revision": 1,
+    "supersedes": null
+  },
+  {
+    "assertion_id": "a:google-develops-tensorflow",
+    "subject_id": "org:google",
+    "predicate": "DEVELOPS",
+    "object_id": "sw:tensorflow",
+    "claim": "TensorFlow was created at Google and is developed as an open-source framework.",
+    "assertion_class": "observed",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:tensorflow"
+    ],
+    "published_at": null,
+    "valid_from": null,
+    "valid_to": null,
+    "confidence_basis": "Publicly described organizational role; the cited official website describes this product or service area.",
+    "revision": 1,
+    "supersedes": null
+  },
+  {
+    "assertion_id": "a:google-develops-jax",
+    "subject_id": "org:google",
+    "predicate": "DEVELOPS",
+    "object_id": "sw:jax",
+    "claim": "JAX is developed as an open-source project originating at Google.",
+    "assertion_class": "observed",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:jax"
+    ],
+    "published_at": null,
+    "valid_from": null,
+    "valid_to": null,
+    "confidence_basis": "Publicly described organizational role; the cited official website describes this product or service area.",
+    "revision": 1,
+    "supersedes": null
+  },
+  {
+    "assertion_id": "a:google-develops-xla",
+    "subject_id": "org:google",
+    "predicate": "DEVELOPS",
+    "object_id": "sw:xla",
+    "claim": "XLA originated at Google and is now developed in the open as part of the OpenXLA project.",
+    "assertion_class": "observed",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:openxla"
+    ],
+    "published_at": null,
+    "valid_from": null,
+    "valid_to": null,
+    "confidence_basis": "Publicly described organizational role; the cited official website describes this product or service area.",
+    "revision": 1,
+    "supersedes": null
+  },
+  {
+    "assertion_id": "a:google-develops-gemini",
+    "subject_id": "org:google",
+    "predicate": "DEVELOPS",
+    "object_id": "model:gemini",
+    "claim": "Google develops the Gemini family of multimodal AI models.",
+    "assertion_class": "observed",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:google-cloud"
+    ],
+    "published_at": null,
+    "valid_from": null,
+    "valid_to": null,
+    "confidence_basis": "Publicly described organizational role; the cited official website describes this product or service area.",
+    "revision": 1,
+    "supersedes": null
+  },
+  {
+    "assertion_id": "a:google-develops-a2a",
+    "subject_id": "org:google",
+    "predicate": "DEVELOPS",
+    "object_id": "proto:a2a",
+    "claim": "Google introduced the Agent2Agent (A2A) protocol in 2025; it is developed as an open-source project.",
+    "assertion_class": "observed",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:a2a"
+    ],
+    "published_at": null,
+    "valid_from": null,
+    "valid_to": null,
+    "confidence_basis": "Publicly described organizational role; the cited official website describes this product or service area.",
+    "revision": 1,
+    "supersedes": null
+  },
+  {
+    "assertion_id": "a:microsoft-offers-iaas",
+    "subject_id": "org:microsoft",
+    "predicate": "OFFERS",
+    "object_id": "cloud:iaas",
+    "claim": "Microsoft Azure offers infrastructure-as-a-service compute, storage and networking.",
+    "assertion_class": "observed",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:azure"
+    ],
+    "published_at": null,
+    "valid_from": null,
+    "valid_to": null,
+    "confidence_basis": "Publicly described organizational role; the cited official website describes this product or service area.",
+    "revision": 1,
+    "supersedes": null
+  },
+  {
+    "assertion_id": "a:microsoft-offers-paas",
+    "subject_id": "org:microsoft",
+    "predicate": "OFFERS",
+    "object_id": "cloud:paas",
+    "claim": "Microsoft Azure offers platform-as-a-service products such as managed application and database platforms.",
+    "assertion_class": "observed",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:azure"
+    ],
+    "published_at": null,
+    "valid_from": null,
+    "valid_to": null,
+    "confidence_basis": "Publicly described organizational role; the cited official website describes this product or service area.",
+    "revision": 1,
+    "supersedes": null
+  },
+  {
+    "assertion_id": "a:microsoft-offers-gpu-cloud",
+    "subject_id": "org:microsoft",
+    "predicate": "OFFERS",
+    "object_id": "cloud:gpu-cloud",
+    "claim": "Microsoft Azure offers GPU-accelerated virtual machines for AI workloads.",
+    "assertion_class": "observed",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:azure"
+    ],
+    "published_at": null,
+    "valid_from": null,
+    "valid_to": null,
+    "confidence_basis": "Publicly described organizational role; the cited official website describes this product or service area.",
+    "revision": 1,
+    "supersedes": null
+  },
+  {
+    "assertion_id": "a:microsoft-offers-managed-ai-service",
+    "subject_id": "org:microsoft",
+    "predicate": "OFFERS",
+    "object_id": "cloud:managed-ai-service",
+    "claim": "Microsoft Azure offers managed AI services, including hosted model access.",
+    "assertion_class": "observed",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:azure"
+    ],
+    "published_at": null,
+    "valid_from": null,
+    "valid_to": null,
+    "confidence_basis": "Publicly described organizational role; the cited official website describes this product or service area.",
+    "revision": 1,
+    "supersedes": null
+  },
+  {
+    "assertion_id": "a:amazon-web-services-offers-iaas",
+    "subject_id": "org:amazon-web-services",
+    "predicate": "OFFERS",
+    "object_id": "cloud:iaas",
+    "claim": "AWS offers infrastructure-as-a-service, including EC2 compute and S3 storage.",
+    "assertion_class": "observed",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:aws"
+    ],
+    "published_at": null,
+    "valid_from": null,
+    "valid_to": null,
+    "confidence_basis": "Publicly described organizational role; the cited official website describes this product or service area.",
+    "revision": 1,
+    "supersedes": null
+  },
+  {
+    "assertion_id": "a:amazon-web-services-offers-paas",
+    "subject_id": "org:amazon-web-services",
+    "predicate": "OFFERS",
+    "object_id": "cloud:paas",
+    "claim": "AWS offers platform services such as managed databases and serverless computing.",
+    "assertion_class": "observed",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:aws"
+    ],
+    "published_at": null,
+    "valid_from": null,
+    "valid_to": null,
+    "confidence_basis": "Publicly described organizational role; the cited official website describes this product or service area.",
+    "revision": 1,
+    "supersedes": null
+  },
+  {
+    "assertion_id": "a:amazon-web-services-offers-gpu-cloud",
+    "subject_id": "org:amazon-web-services",
+    "predicate": "OFFERS",
+    "object_id": "cloud:gpu-cloud",
+    "claim": "AWS offers GPU-accelerated compute instances for AI training and inference.",
+    "assertion_class": "observed",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:aws"
+    ],
+    "published_at": null,
+    "valid_from": null,
+    "valid_to": null,
+    "confidence_basis": "Publicly described organizational role; the cited official website describes this product or service area.",
+    "revision": 1,
+    "supersedes": null
+  },
+  {
+    "assertion_id": "a:amazon-web-services-offers-managed-ai-service",
+    "subject_id": "org:amazon-web-services",
+    "predicate": "OFFERS",
+    "object_id": "cloud:managed-ai-service",
+    "claim": "AWS offers managed AI services, including hosted foundation-model access and ML platforms.",
+    "assertion_class": "observed",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:aws"
+    ],
+    "published_at": null,
+    "valid_from": null,
+    "valid_to": null,
+    "confidence_basis": "Publicly described organizational role; the cited official website describes this product or service area.",
+    "revision": 1,
+    "supersedes": null
+  },
+  {
+    "assertion_id": "a:amazon-web-services-operates-hyperscale-data-center",
+    "subject_id": "org:amazon-web-services",
+    "predicate": "OPERATES",
+    "object_id": "infra:hyperscale-data-center",
+    "claim": "AWS operates data centers grouped into regions and availability zones worldwide.",
+    "assertion_class": "observed",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:aws-global-infrastructure"
+    ],
+    "published_at": null,
+    "valid_from": null,
+    "valid_to": null,
+    "confidence_basis": "Publicly described organizational role; the cited official website describes this product or service area.",
+    "revision": 1,
+    "supersedes": null
+  },
+  {
+    "assertion_id": "a:coreweave-offers-gpu-cloud",
+    "subject_id": "org:coreweave",
+    "predicate": "OFFERS",
+    "object_id": "cloud:gpu-cloud",
+    "claim": "CoreWeave offers GPU cloud infrastructure for AI workloads.",
+    "assertion_class": "observed",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:coreweave"
+    ],
+    "published_at": null,
+    "valid_from": null,
+    "valid_to": null,
+    "confidence_basis": "Publicly described organizational role; the cited official website describes this product or service area.",
+    "revision": 1,
+    "supersedes": null
+  },
+  {
+    "assertion_id": "a:openai-develops-gpt",
+    "subject_id": "org:openai",
+    "predicate": "DEVELOPS",
+    "object_id": "model:gpt",
+    "claim": "OpenAI develops the GPT family of large language models.",
+    "assertion_class": "observed",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:openai"
+    ],
+    "published_at": null,
+    "valid_from": null,
+    "valid_to": null,
+    "confidence_basis": "Publicly described organizational role; the cited official website describes this product or service area.",
+    "revision": 1,
+    "supersedes": null
+  },
+  {
+    "assertion_id": "a:openai-offers-managed-ai-service",
+    "subject_id": "org:openai",
+    "predicate": "OFFERS",
+    "object_id": "cloud:managed-ai-service",
+    "claim": "OpenAI offers access to its models through an API platform.",
+    "assertion_class": "observed",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:openai"
+    ],
+    "published_at": null,
+    "valid_from": null,
+    "valid_to": null,
+    "confidence_basis": "Publicly described organizational role; the cited official website describes this product or service area.",
+    "revision": 1,
+    "supersedes": null
+  },
+  {
+    "assertion_id": "a:anthropic-develops-claude",
+    "subject_id": "org:anthropic",
+    "predicate": "DEVELOPS",
+    "object_id": "model:claude",
+    "claim": "Anthropic develops the Claude family of large language models.",
+    "assertion_class": "observed",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:anthropic"
+    ],
+    "published_at": null,
+    "valid_from": null,
+    "valid_to": null,
+    "confidence_basis": "Publicly described organizational role; the cited official website describes this product or service area.",
+    "revision": 1,
+    "supersedes": null
+  },
+  {
+    "assertion_id": "a:anthropic-offers-managed-ai-service",
+    "subject_id": "org:anthropic",
+    "predicate": "OFFERS",
+    "object_id": "cloud:managed-ai-service",
+    "claim": "Anthropic offers access to its Claude models through an API.",
+    "assertion_class": "observed",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:anthropic"
+    ],
+    "published_at": null,
+    "valid_from": null,
+    "valid_to": null,
+    "confidence_basis": "Publicly described organizational role; the cited official website describes this product or service area.",
+    "revision": 1,
+    "supersedes": null
+  },
+  {
+    "assertion_id": "a:anthropic-develops-mcp",
+    "subject_id": "org:anthropic",
+    "predicate": "DEVELOPS",
+    "object_id": "proto:mcp",
+    "claim": "Anthropic introduced the Model Context Protocol in 2024 as an open protocol for connecting AI applications to tools and data.",
+    "assertion_class": "observed",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:mcp"
+    ],
+    "published_at": null,
+    "valid_from": null,
+    "valid_to": null,
+    "confidence_basis": "Publicly described organizational role; the cited official website describes this product or service area.",
+    "revision": 1,
+    "supersedes": null
+  },
+  {
+    "assertion_id": "a:meta-develops-llama",
+    "subject_id": "org:meta",
+    "predicate": "DEVELOPS",
+    "object_id": "model:llama",
+    "claim": "Meta develops the Llama family of large language models and releases their weights under its license terms.",
+    "assertion_class": "observed",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:meta-ai"
+    ],
+    "published_at": null,
+    "valid_from": null,
+    "valid_to": null,
+    "confidence_basis": "Publicly described organizational role; the cited official website describes this product or service area.",
+    "revision": 1,
+    "supersedes": null
+  },
+  {
+    "assertion_id": "a:meta-develops-pytorch",
+    "subject_id": "org:meta",
+    "predicate": "DEVELOPS",
+    "object_id": "sw:pytorch",
+    "claim": "PyTorch originated at Meta AI; it is now governed by the PyTorch Foundation under the Linux Foundation.",
+    "assertion_class": "observed",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:pytorch"
+    ],
+    "published_at": null,
+    "valid_from": null,
+    "valid_to": null,
+    "confidence_basis": "Publicly described organizational role; the cited official website describes this product or service area.",
+    "revision": 1,
+    "supersedes": null
+  },
+  {
+    "assertion_id": "a:mlcommons-develops-mlperf",
+    "subject_id": "org:mlcommons",
+    "predicate": "DEVELOPS",
+    "object_id": "bench:mlperf",
+    "claim": "MLCommons develops and publishes the MLPerf benchmark suites.",
+    "assertion_class": "observed",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:mlperf"
+    ],
+    "published_at": null,
+    "valid_from": null,
+    "valid_to": null,
+    "confidence_basis": "Publicly described organizational role; the cited official website describes this product or service area.",
+    "revision": 1,
+    "supersedes": null
+  },
+  {
+    "assertion_id": "a:nist-ai-rmf-published-by-nist",
+    "subject_id": "std:nist-ai-rmf",
+    "predicate": "PUBLISHED_BY",
+    "object_id": "org:nist",
+    "claim": "The AI Risk Management Framework is published by NIST.",
+    "assertion_class": "observed",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:nist-ai-rmf"
+    ],
+    "published_at": null,
+    "valid_from": null,
+    "valid_to": null,
+    "confidence_basis": "Publicly described organizational role; the cited official website describes this product or service area.",
+    "revision": 1,
+    "supersedes": null
+  },
+  {
+    "assertion_id": "a:iso-iec-42001-published-by-iso",
+    "subject_id": "std:iso-iec-42001",
+    "predicate": "PUBLISHED_BY",
+    "object_id": "org:iso",
+    "claim": "ISO/IEC 42001 is published by ISO (jointly with IEC).",
+    "assertion_class": "observed",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:iso-42001"
+    ],
+    "published_at": null,
+    "valid_from": null,
+    "valid_to": null,
+    "confidence_basis": "Publicly described organizational role; the cited official website describes this product or service area.",
+    "revision": 1,
+    "supersedes": null
+  },
+  {
+    "assertion_id": "a:rdf-published-by-w3c",
+    "subject_id": "std:rdf",
+    "predicate": "PUBLISHED_BY",
+    "object_id": "org:w3c",
+    "claim": "RDF is published as a set of W3C Recommendations.",
+    "assertion_class": "observed",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:w3c-rdf"
+    ],
+    "published_at": null,
+    "valid_from": null,
+    "valid_to": null,
+    "confidence_basis": "Publicly described organizational role; the cited official website describes this product or service area.",
+    "revision": 1,
+    "supersedes": null
+  },
+  {
+    "assertion_id": "a:owl-published-by-w3c",
+    "subject_id": "std:owl",
+    "predicate": "PUBLISHED_BY",
+    "object_id": "org:w3c",
+    "claim": "OWL is published as a W3C Recommendation.",
+    "assertion_class": "observed",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:w3c-owl"
+    ],
+    "published_at": null,
+    "valid_from": null,
+    "valid_to": null,
+    "confidence_basis": "Publicly described organizational role; the cited official website describes this product or service area.",
+    "revision": 1,
+    "supersedes": null
+  },
+  {
+    "assertion_id": "a:european-commission-related-concept-eu-ai-act",
+    "subject_id": "org:european-commission",
+    "predicate": "RELATED_CONCEPT",
+    "object_id": "reg:eu-ai-act",
+    "claim": "The EU AI Act originated as a legislative proposal by the European Commission; it was adopted by the European Parliament and the Council.",
+    "assertion_class": "observed",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:eu-ai-act"
+    ],
+    "published_at": null,
+    "valid_from": null,
+    "valid_to": null,
+    "confidence_basis": "Publicly described organizational role; the cited official website describes this product or service area.",
+    "revision": 1,
+    "supersedes": null
+  },
+  {
+    "assertion_id": "a:linux-foundation-related-concept-kubernetes",
+    "subject_id": "org:linux-foundation",
+    "predicate": "RELATED_CONCEPT",
+    "object_id": "sw:kubernetes",
+    "claim": "Kubernetes is hosted by the Cloud Native Computing Foundation, part of the Linux Foundation.",
+    "assertion_class": "observed",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:kubernetes"
+    ],
+    "published_at": null,
+    "valid_from": null,
+    "valid_to": null,
+    "confidence_basis": "Publicly described organizational role; the cited official website describes this product or service area.",
+    "revision": 1,
+    "supersedes": null
+  },
+  {
+    "assertion_id": "a:linux-foundation-related-concept-pytorch",
+    "subject_id": "org:linux-foundation",
+    "predicate": "RELATED_CONCEPT",
+    "object_id": "sw:pytorch",
+    "claim": "The PyTorch Foundation, which governs PyTorch, is part of the Linux Foundation.",
+    "assertion_class": "observed",
+    "evidence_status": "single_source",
+    "source_ids": [
+      "src:pytorch"
+    ],
+    "published_at": null,
+    "valid_from": null,
+    "valid_to": null,
+    "confidence_basis": "Publicly described organizational role; the cited official website describes this product or service area.",
+    "revision": 1,
+    "supersedes": null
+  }
+]

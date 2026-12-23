@@ -1,0 +1,77 @@
+[
+  {
+    "id": "q:data-acquisition-provenance",
+    "type": "mcq",
+    "domain_id": "O16",
+    "lesson_slug": "data-acquisition",
+    "prompt": "Why should a team record provenance metadata for the data it collects?",
+    "options": [
+      {"id": "a", "text": "It makes the data load faster on GPUs", "why": "Incorrect. Provenance is about traceability, not speed."},
+      {"id": "b", "text": "It allows auditing, removing data when required, checking licenses and avoiding training on evaluation sets", "why": "Correct. Knowing where data came from and how it was processed makes later fixes and compliance possible."},
+      {"id": "c", "text": "It increases the number of parameters in the model", "why": "Incorrect. Metadata does not change model size."},
+      {"id": "d", "text": "It is only needed for image data", "why": "Incorrect. Provenance matters for every kind of data."}
+    ],
+    "answer": "b"
+  },
+  {
+    "id": "q:data-acquisition-camera-rate",
+    "type": "numeric",
+    "domain_id": "O16",
+    "lesson_slug": "data-acquisition",
+    "prompt": "A 1920 × 1080 camera with 3 bytes per pixel runs at 30 frames per second. What is its raw data rate in MB/s (1 MB = 1,000,000 bytes)? Round to the nearest whole number.",
+    "answer": 187,
+    "tolerance": 1,
+    "unit": "MB/s",
+    "explanation": "1,920 × 1,080 × 3 = 6,220,800 bytes per frame; × 30 = 186,624,000 bytes/s ≈ 187 MB/s."
+  },
+  {
+    "id": "q:data-engineering-etl-order",
+    "type": "order",
+    "domain_id": "O17",
+    "lesson_slug": "data-engineering",
+    "prompt": "Put the steps of a classic ETL pipeline in order.",
+    "items": [
+      {"id": "load", "text": "Load into the destination store"},
+      {"id": "extract", "text": "Extract from source systems"},
+      {"id": "transform", "text": "Transform: clean, deduplicate, join"}
+    ],
+    "answer": ["extract", "transform", "load"],
+    "explanation": "ETL stands for extract, transform, load, in that order. (ELT is a variant that loads before transforming.)"
+  },
+  {
+    "id": "q:data-engineering-dedup",
+    "type": "numeric",
+    "domain_id": "O17",
+    "lesson_slug": "data-engineering",
+    "prompt": "A corpus of 10,000,000 documents loses 1,500,000 duplicates, then a quality filter removes 20% of what remains. How many documents are left?",
+    "answer": 6800000,
+    "tolerance": 0,
+    "unit": "documents",
+    "explanation": "10,000,000 − 1,500,000 = 8,500,000. Removing 20%: 8,500,000 × 0.8 = 6,800,000."
+  },
+  {
+    "id": "q:knowledge-cosine",
+    "type": "numeric",
+    "domain_id": "O18",
+    "lesson_slug": "knowledge-representation",
+    "prompt": "What is the cosine similarity of vectors a = (1, 2, 2) and b = (2, 1, 2)? Round to two decimals.",
+    "answer": 0.89,
+    "tolerance": 0.01,
+    "unit": "",
+    "explanation": "Dot product = 2 + 2 + 4 = 8. |a| = |b| = 3. Cosine = 8 / 9 ≈ 0.89."
+  },
+  {
+    "id": "q:knowledge-triple",
+    "type": "mcq",
+    "domain_id": "O18",
+    "lesson_slug": "knowledge-representation",
+    "prompt": "Which of these is a knowledge graph triple?",
+    "options": [
+      {"id": "a", "text": "(Foundry X, manufactures, Chip Y)", "why": "Correct. A triple has a subject, a predicate (relationship) and an object."},
+      {"id": "b", "text": "(0.12, −0.48, 0.91)", "why": "Incorrect. That is a numeric vector, like an embedding, not a typed relationship."},
+      {"id": "c", "text": "'Foundries are important'", "why": "Incorrect. A free-text sentence is not a structured triple."},
+      {"id": "d", "text": "A table with one column of prices", "why": "Incorrect. A single column does not express a subject-predicate-object relationship."}
+    ],
+    "answer": "a"
+  }
+]
